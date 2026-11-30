@@ -1111,7 +1111,9 @@ function renderData(msg){
   </div>
   <div class="card"><h2>💾 Mein Fortschritt</h2>
     <p>${nf} Punkte als gefunden markiert. Der Fortschritt bleibt nur auf diesem Handy gespeichert.</p>
-    <button class="btn" id="exp">Sichern / Teilen</button>
+    <button class="btn main" id="plink">🔗 Fortschritt-Link</button>
+    <p class="small">Schick dir den Link (z. B. per WhatsApp oder Mail) und öffne ihn am anderen Gerät, PC oder Handy. Die Haken werden dort nach einer Rückfrage dazugenommen. Der Link enthält nur deine Haken und geht nicht über einen Server. Nicht öffentlich posten, sonst übernimmt jemand anderes deine Haken.</p>
+    <button class="btn" id="exp">Sichern / Teilen (Text)</button>
     <textarea id="imp" placeholder="Gesicherten Text hier einfügen …"></textarea>
     <button class="btn" id="impB">Einlesen</button>
     <button class="btn warn" id="reset">Alles zurücksetzen</button>
@@ -1131,6 +1133,7 @@ function renderData(msg){
   </div>`;
   $('#upd').onclick = () => startUpdate(false);
   $('#fsave').onclick = savePhotos;
+  $('#plink').onclick = shareProgressLink;
   $('#fload').onclick = () => { const i = $('#fotoIn'); i.value = ''; i.click(); };
   $('#auto').onchange = e => LS.set('autoUpdate', e.target.checked);
   $('#showen').onchange = e => LS.set('showEn', e.target.checked);
@@ -1150,6 +1153,48 @@ function renderData(msg){
   $('#reset').onclick = () => ask('Wirklich <b>alle</b> Haken löschen?<br>Der alte Stand wird vorher gesichert und kann mit „Letzten Stand wiederherstellen“ zurückgeholt werden.', () => { LS.set('backupFound', {t: Date.now(), found}); found = {}; LS.set('found', found); updateHeader(); renderData('Alle Haken gelöscht. Der alte Stand ist gesichert.'); });
   const rb = $('#restore'); if (rb) rb.onclick = () => { const b = LS.get('backupFound', null); if (!b) return; ask(`Stand vom ${fmtDate(b.t)} wiederherstellen?<br>Die jetzigen Haken werden dabei ersetzt.`, () => { found = b.found || {}; LS.set('found', found); updateHeader(); renderData('✓ Alter Stand wiederhergestellt.'); }); };
 }
+/* ---------- Fortschritt-Link: Haken gepackt im #-Teil der Adresse (wird nie an den Server geschickt) ---------- */
+const b64u = {
+  enc(bytes){ let s = ''; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); },
+  dec(str){ const s = atob(str.replace(/-/g,'+').replace(/_/g,'/')); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+};
+async function packProgress(){
+  const raw = new TextEncoder().encode(Object.keys(found).join('\n'));
+  if (window.CompressionStream) {
+    const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
+    return 'z' + b64u.enc(new Uint8Array(out));
+  }
+  return 'u' + b64u.enc(raw);
+}
+async function unpackProgress(p){
+  let bytes = b64u.dec(p.slice(1));
+  if (p[0] === 'z') bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  else if (p[0] !== 'u') throw new Error('unbekanntes Format');
+  return new TextDecoder().decode(bytes).split('\n').filter(Boolean);
+}
+async function shareProgressLink(){
+  const n = Object.keys(found).length; if (!n) { toast('Noch nichts abgehakt'); return; }
+  const base = /^https?:/.test(location.protocol) && !location.hostname.match(/^(localhost|127\.)/) ? location.origin + location.pathname : 'https://lucyfreaze-addons.github.io/leonida/';
+  const url = base + '#f=' + await packProgress();
+  const text = `Mein Leonida-Fortschritt (${n} Haken)`;
+  if (navigator.share) { try { await navigator.share({title: 'Leonida-Fortschritt', text, url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  if (navigator.clipboard) { try { await navigator.clipboard.writeText(url); toast('🔗 Link kopiert, jetzt z. B. per Mail an dich schicken'); return; } catch (e) {} }
+  $('#imp').value = url; toast('Link steht im Textfeld, bitte kopieren');
+}
+async function takeProgressFromLink(){
+  const h = location.hash; if (!h.startsWith('#f=')) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  let ids;
+  try { ids = await unpackProgress(h.slice(3)); } catch (e) { toast('Der Fortschritt-Link ist kaputt oder unvollständig'); return; }
+  const neu = ids.filter(id => !found[id]);
+  if (!neu.length) { toast('✓ Alles aus dem Link ist schon abgehakt'); return; }
+  ask(`Fortschritt aus dem Link übernehmen?<br><b>${neu.length}</b> neue Haken kommen dazu (${ids.length} im Link).<br>Deine bisherigen Haken bleiben.`, () => {
+    const t = Date.now(); for (const id of neu) found[id] = t;
+    LS.set('found', found); updateHeader(); refreshViews(); if (curView === 'vMap') drawMarkers();
+    toast(`✓ ${neu.length} Haken übernommen`);
+  });
+}
+window.addEventListener('hashchange', takeProgressFromLink);
 function startUpdate(silent){
   if (updating) return;
   if (!(window.Android && Android.updateData)) { if (!silent) renderData(window.Android ? 'Aktualisieren geht nicht.' : 'In der Web-Version kommen neue Fundorte mit jedem Update der Seite.'); return; }
@@ -1179,7 +1224,7 @@ loadRaw().then(txt => {
   try { applyData(txt); }
   catch (e) { $('#vList').innerHTML = '<div class="empty">Daten konnten nicht geladen werden.</div>'; return; }
   updateHeader(); renderList();
-  initPhotos(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); });
+  initPhotos(); takeProgressFromLink(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); });
   if (LS.get('autoUpdate', true) && Date.now() - LS.get('lastCheck', 0) > 20*3600e3) setTimeout(() => startUpdate(true), 1500);
 });
 if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!window.__reloaded) { window.__reloaded = true; location.reload(); } });
