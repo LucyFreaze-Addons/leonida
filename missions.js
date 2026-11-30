@@ -1,0 +1,272 @@
+/* Alle Missionen nach Kapitel (Quellen: powerpyx.com, games.gg, promptowy.com, Stand 27.11.2026).
+   Zeile: Kapitel|Nummer|Name|Art|Figur|Auftraggeber/Kartenname|Hinweis
+   Art: main = Hauptmission, opt = optional, sf = Strangers & Freaks, timed = zeitlich begrenzt (Sanduhr)
+   Kapitel 9 = jederzeit */
+window.MISSIONS_RAW = `
+0|1|Prologue|main|Lucia|-|Überfall zum Einstieg und Flucht, Steuerung lernen
+1|2|Gone Fishing|main|Jason|-|Pakete aus einem Flugzeug, Lager der Kingfishers. Schaltet „Lab Fees“ und „Just a Scratch“ frei
+1|3|Gear Up|main|Jason|Pick Up Another Gun|Waffen bei Ammu-Nation kaufen
+1|4|Unwanted Attention|main|Jason|Go See Cal|Auto vom Abschlepphof der Polizei holen
+1|5|Lab Fees|main|Jason|Collect Brian's Rent|-
+1|6|Pipework|main|Jason|Collect Mandy's Rent|Kommt nach den vier Aufträgen davor
+1|7|Just a Scratch|main|Jason|Fix Your Car|Auto kostenlos reparieren
+1|-|Get Shirley's Rum|sf|-|Shirley|⚠️ Verpassbar, nur in Kapitel 1. Zählt nicht für die Strangers-Trophäe
+1|-|Steal the Scooter|sf|-|Shirley|⚠️ Verpassbar, nur in Kapitel 1. Belohnung Penumbra in die Garage fahren
+1|8|Hey Arnold!|main|Jason|Meet Brian|Verfolgung mit Brian und Cal, mit einer Entscheidung
+1|9|Island Dreams|main|Jason|Work for Kenton|Tauchen, 3 Schätze
+1|10|Feng Shui|main|Jason|Meet Cal|Möbel schleppen mit Cal
+1|-|Pick up Groceries & Drop Off Groceries|opt|Jason|-|Vor „Coming Home“, Lucia freut sich
+1|-|Buy Flowers|opt|Jason|-|Vor „Coming Home“, Lucia freut sich
+1|-|Buy Lucia a Necklace|opt|Jason|Juwelier|Vor „Coming Home“, hilft in Kapitel 2
+1|-|Get The Chop|opt|Jason|Friseur|Haarschnitt vor „Coming Home“
+1|-|Get Lucia's Clothes|opt|Jason|-|Vor „Coming Home“, Haus herrichten
+1|-|Catch a Bigger Fish|sf|Jason|-|Strangers & Freaks in Kapitel 1
+1|11|Coming Home|main|Jason|-|Lucia kommt aus dem Gefängnis
+1|12|Clean Up After Donnie|main|Jason|Donnie's Drop|Verlorenes Paket im Sumpf
+1|13|Buck Me|main|Jason|Set Up Bank Account|BuckMe-App statt Bankkonto
+1|14|Down to Earth|main|Jason|Meet Brian|Wasserflugzeug mit Lucia. Schaltet „Day Release“ und „Clear Skies“ frei
+1|-|Meditate with Lucia|opt|Jason|Jasons Haus|⚠️ Verpassbar: am Morgen nach „Down to Earth“ mit Lucia auf den Balkon
+1|-|Find the Lost Drugs|opt|Jason|-|Nach „Down to Earth“: Pakete in vier Sumpfgebieten, vor Ende von „Clear Skies“ verkaufen
+1|15|Deposit Cash Into BuckMe|main|Jason|-|💰 Bargeld einzahlen, bevor „Tourist Trap“ alles löscht
+1|16|Save for the Future|main|Jason|-|💰 Sparkonto für das ganze Spiel
+1|17|Day Release|main|Jason & Lucia|Meet Mattia & Kat|Jacht und eine Nacht in Vice City. Sonnenbrille für Lucia mitnehmen
+1|-|Clock Out|opt|Jason|-|Lucia vor 16 Uhr von der Arbeit abholen
+1|18|Clear Skies|main|Jason|Join Donnie On A Job|Flugzeug mit Donnie begleiten
+1|19|Building a Life|main|Jason|-|Tisch mit Lucia, nötig für „Swamped“
+1|-|Ring the Bell!|opt|Jason|Cal, Rusty Anchor|⚠️ Verpassbar, vor „Tourist Trap“. Belohnung: Rusty-Anchor-T-Shirt
+1|20|Swamped|main|Jason|Meet Brian|Ausflug zu den Kingfishers mit Brian und Lori
+1|21|Don Gone|main|Jason|Head to Donnie's Trailer|⚠️ Revolver aus Donnies Kofferraum holen, bevor das Auto zerstört wird
+1|-|Donnie's Lost Drugs|opt|Jason|-|Tasche aus dem gesunkenen Boot, 1.200 $
+1|22|Recalibration|main|Jason|Talk to Lucia|Angeln mit Cal. 💾 Danach speichern, alles Verpassbare erledigen
+1|23|Tourist Trap|main|Jason, dann Lucia|Take Up Mattia's Offer|🔒 Ab hier kein Zurück
+1|24|Home Sweet Home|main|Lucia|-|Flucht vor der Großfahndung in Key Lento
+1|25|Discharge Time|main|Lucia & Jason|-|Krankenhaus in Vice City, Ende von Kapitel 1
+2|26|What's in the Bag?|main|Lucia|-|Start von Kapitel 2 in Port Gellhorn
+2|27|Ambulance Chaser|main|Lucia|Move the Ambulance|Quad. Reihenfolge je nach Quelle anders
+2|28|Take Care of Jason|main|Lucia|-|Sich um Jason kümmern
+2|29|Overnight Charges|main|Lucia|See Linda, The Manager|Rezeption im Motel, Halskette
+2|30|Just Moved In|main|Lucia|-|Acht Einkäufe im Alpha-Laden
+2|31|Girls' Trip|main|Lucia|Find Painkillers|Vicki, Dunk, Waschanlage
+2|-|Pick Up A Gun|opt|Lucia|-|Wird während „Moses“ angeboten
+2|32|Moses|main|Lucia|Take A Vehicle to Moses|Slim Jim, Peilsender
+2|33|New Look|main|Lucia|-|Haarschnitt bei Pearl House
+2|34|How Do I Look?|main|Lucia|-|Kleidung von Bargain World
+2|35|Painkiller Supplier|main|Lucia|-|Auf Dunks Anruf warten
+2|36|Daily Driver|main|Lucia|Steal the Crawler for Moses|Garage
+2|37|Behind on Payments|main|Lucia|-|💰 900 $ Miete für Linda, wird nach „Slam Dunk“ teurer
+2|38|Slam Dunk|main|Lucia|Find Painkillers|Dr. Bill und die Kolts
+2|39|Breakfast Run|main|Lucia & Jason|Check on Jason|Mehrere Überfälle
+2|40|Coffee Break|main|Jason & Lucia|-|Zwischen Jason und Lucia wechseln, 4 Aufgaben
+2|-|Thrillbillies (Check Out the Mud Club)|sf|-|Billy|Billy 1, Mud Club. Lieber im Motel-Kapitel machen
+2|-|Twist Wrist, Smash, Grab (Join Billy on a Job)|sf|-|Billy|Billy 2
+2|-|Hit Avery Pawn|opt|-|Coffee Break|-
+2|-|Hit Kingpin Bowling|opt|-|-|Trophäe „Let's Go Bowling“, Spezialwaffe Gutterball
+2|-|Impounded Vehicle|opt|-|Coffee Break|-
+2|41|Prepare for Vice City|main|Jason & Lucia|-|💰 15.000 $ für den Umzug
+2|42|Afternoon Delight|main|Jason & Lucia|-|Überfall auf den Delights-Club, 10.000 $
+2|-|Check Out McKittrick Farm|sf|-|Kyle|Kyle 1, zählt für die Strangers-Trophäe
+2|-|Collect Chemicals for Kyle|sf|-|Kyle|Kyle 2, zählt für die Strangers-Trophäe
+2|-|Veteran Hunted (Meet Bret)|sf|Jason|Bret Vogel|Bret 1, nur Jason
+2|-|Gellhorn's Missing Tourists|sf|-|Alvan|Zählt für die Strangers-Trophäe
+2|-|Missing Person (Return to the Trophy Room)|sf|-|Alvan|Zählt für die Strangers-Trophäe
+2|-|UFO Abduction|sf|-|-|🕵️ Geheim, ohne Markierung: ab Kapitel 2 nachts nach 22 Uhr in Kelly County. Belohnung: Bonus auf einen Wert
+2|-|Defeat Satan|sf|-|Dave und Beelzebub|🕵️ Geheim: spät nachts in Port Gellhorn. Belohnung: mehr Gesundheit, Schrotflinte, Tattoo
+2|-|Manhunt (Hyde Island)|sf|-|-|🕵️ Geheim: Hyde Island oder die Frau mit dem Sofa. Belohnung etwa 15.000 $ und Scharfschützengewehr
+2|-|Mushroom Trip (Obstacle Course)|sf|-|-|🕵️ Geheim: Container am Lake Tallaloko. Belohnung: mehr Ausdauer für die Figur, die isst
+2|-|Steal Vehicles for Moses|sf|-|Moses|Zählt nicht für die Strangers-Trophäe
+2|-|Collect Moses' Gift|sf|-|Moses|Zählt nicht für die Strangers-Trophäe
+2|-|Bret's Hunting Decks|sf|-|Bret Vogel|Trophäe „Fair Game“
+2|-|The Impaler (Steal the Impaler)|sf|-|Billy|Zählt nicht für die Strangers-Trophäe
+2|-|Hometown Heroes (Join Billy on a Job)|sf|-|Billy|Trophäe „The Lone Rider“
+2|43|Checking Out|main|Jason & Lucia|Move to Vice City|🔒 Ab hier kein Zurück, Ende von Kapitel 2. Motel-Karten und -Magazine vorher holen
+3|44|Welcome to Vice City|main|-|-|Erster Tag in Vice City
+3|45|Dealer's Choice (Go See Dre'Quan)|main|Jason|Dre'Quan|Entscheidung: gestreckt oder rein
+3|46|Meet the Heders (Meet Brian & Lori)|main|-|Brian & Lori|Doppel-Date
+3|47|Dubious Provenance (Visit the Antique Store)|main|-|Antiquitätenladen|⚠️ Halifax die Statue gleich geben, sonst fallen Teil 2 und 3 weg
+3|48|Mami Knows Best (Catch Up With Mia)|main|Lucia|Mia|Lucias Familie
+3|-|Get Your Wheels|opt|-|-|-
+3|49|Tyrone|main|Jason|Tyrone|Mit Tyrone über einen Job reden
+3|50|Here, Kitty Kitty (Speak with Tyrone)|main|Jason|Tyrone|Charles finden, ohne Geld für Bestechung
+3|51|Send Money to Lorena|main|-|-|-
+3|-|Encrypted Hard Drive|main|-|-|-
+3|52|Car Service (Steal The Car for Raul)|main|Lucia|Raul|Schafter V12
+3|53|Send More Money to Lorena|main|-|-|-
+3|54|Top Billing (Watch the Real Dimez)|main|-|-|Hausparty, Jacki von der Tür weglocken
+3|55|Boobie Time (Talk to Boobie)|main|Jason|Boobie|Tasche zurückholen, schaltet Yasmani frei
+3|56|Yasmani's Jewelry Jobs|sf|-|Yasmani|Richardson Jewelry, Donovan Banks & Co, Casa de Empeño, Schmuck an Yasmani verkaufen. Zählt für die Trophäe
+3|57|First Impressions (Meeting with Raul)|main|-|Raul|Garagencode und Autotausch
+3|58|Caught Slipping|main|-|-|Vorfall in der Bayside-Wohnung
+3|59|Crosstown Traffic (Meet Raul / Meet Karim)|main|Lucia / Jason|Raul / Karim|Mit der U-Bahn zurück zum Boot, je Figur anders
+3|60|Credit Check (Meet Raul's Crew)|main|-|Raul|Rauls Basis, Fleeca-Reihe
+3|61|Clonin' Keys, Makin' GS (Steal the Zorrusso for Randy)|main|-|Randy|Zorrusso-Autos, Bonus für pünktliche Lieferung
+3|-|Race Against Yago (Yago Quest 3)|timed|-|Yago|⏳ Sanduhr! Sofort starten, sonst weg (Strangers-Trophäe)
+3|62|Sinfrontera National Bank (Scope Out the Bank)|main|-|-|Vorbereitung Kartell-Überfall
+3|63|Security Expert|main|-|-|Vorbereitung Kartell-Überfall: Nicole aus dem Haus holen
+3|64|Heist Planning|main|-|-|Vorbereitung Kartell-Überfall
+3|65|Ride Or Die (Meet Dre'Quan)|main|Jason|Dre'Quan|DWNPLY im Eris-Laden
+3|-|Raul's Next Job|main|-|Raul|-
+3|66|Company Property (Meet Brian)|main|-|Brian|Vorbereitung Kartell-Überfall
+3|67|The Missing Link (Meet Andrea)|main|Lucia|Andrea|Monty treffen. ⚠️ Montys 1992-Pistole im Fotoraum aufheben
+3|68|Safe Word (Steal the Practice Safe)|main|-|-|Vorbereitung Kartell-Überfall. ⚠️ Gil's Kalinga aus dem Safe mitnehmen
+3|69|Cooties (Shoot the Music Video)|main|-|-|Fotos und Auto. Belohnung: Bae-Luxe's Schläger
+3|70|South Leonida Real Estate (Meet Mia)|main|Lucia|Mia|Treffen mit M7
+3|-|This is a Free Call From… (Pick up Shayna)|timed|Lucia|Shayna|⏳ Sanduhr! Sofort abholen, wenn Lucias Anruf kommt (laut GTAbase in Kapitel 3)
+3|71|Hidden Charges (Prepping the Explosives)|main|-|-|Vorbereitung Kartell-Überfall
+3|72|Bricked Up (Return to the Apartment)|main|-|-|⚠️ Rote Drogentasche (3.500 $) im ersten Raum mitnehmen
+3|-|Join a Street Race (Yago Quest 1)|sf|-|Yago|Zählt für die Strangers-Trophäe
+3|-|Buddy? (Check on Kyle)|sf|-|Kyle|Ende der Kyle-Reihe
+3|-|Bumper to Bumper (Mentor Yago)|sf|Jason|Yago|Yago 2
+3|-|Mall Rats (Join Billy on a Job)|sf|nur allein|Billy|Billy 3, zählt für die Trophäe
+3|-|Brother To Brother (Back up Yago)|sf|Jason|Yago|Ende der Yago-Reihe
+3|-|Maritime Dispute (Stop by Kenton's Shop)|sf|-|Kenton|Ab Kapitel 3, Trophäe „This Was No Boat Accident“
+3|-|Climbing the Cellerichain (Teil 1–3)|sf|Lucia|Andy|Zählt nicht für die Strangers-Trophäe
+3|-|Pay the Cellerica Fee|sf|Lucia|Andy|-
+3|-|Peach! (Join the Cellerica Initiation)|sf|Lucia|Andy|-
+3|-|Read the Label (Retrieve the Cellerica Van)|sf|Lucia|Andy|-
+3|-|Puff Puff Pass (Meet at the Warehouse)|sf|Lucia|Andy|Trophäe „Road to Rehabilitation“
+3|-|Yasmani's ATM Jobs|sf|-|Yasmani|Kann man auslassen
+3|-|Yasmani's Payday Loan Jobs|sf|-|Yasmani|-
+3|-|Steal the Gold Blammer|sf|-|Yasmani|Kann man auslassen
+3|-|Yasmani's Bank Jobs|sf|-|Yasmani|Kann man auslassen
+3|-|Tail the Security Van|sf|-|Yasmani|-
+3|-|Randy's Wish List (Car Locations)|sf|-|Randy|-
+3|-|Dale Mamba (Steal the Declasse Mamba GT)|sf|-|Randy|-
+3|-|Mansion Thrax (Steal the Truffade Thrax)|sf|-|Randy|-
+3|-|Delivery Day (Meet Randy)|sf|-|Randy|Trophäe „Supply & Demand“
+3|-|Collect the Tempesta|sf|-|Randy|-
+3|-|Take Out Kitty Litter (Kitty Litter Labs)|sf|-|Tyrone|-
+3|-|Spin On This (Shut Down the Labs)|sf|-|Tyrone|Trophäe „Spin On This!“
+3|-|Dunk's Robbery Tips|sf|-|Dunk|-
+3|-|The Unknown Stuntman|sf|-|Papa Audacity|Zählt für die Strangers-Trophäe
+3|-|Trial by Tire (Meet the AudaCity Engineer)|sf|-|Papa Audacity|Zählt für die Strangers-Trophäe
+3|-|Quit Your Job, Sell Your House (Help Papa Audacity)|sf|-|Papa Audacity|Zählt für die Strangers-Trophäe
+3|-|AudaCity Stunts|sf|-|Papa Audacity|Zählt für die Strangers-Trophäe
+3|-|Catching a Whale (Help Papa Audacity)|sf|-|Papa Audacity|Zählt für die Strangers-Trophäe
+3|-|The Audacity (Attend the Launch Party)|sf|-|Papa Audacity|Zählt für die Strangers-Trophäe
+3|-|Capri Cops (By Invitation Only)|sf|-|-|🕵️ Geheim: in Capri verhaften lassen. Schrotflinte im Kofferraum nicht vergessen
+3|-|President Russo's Bunkers|sf|-|José Bermudez|🕵️ Geheim: Denkmal in Downtown. Belohnung: Panzer, Pistole, Sturmgewehr
+3|-|Project Rumba (Brainwashing)|sf|-|José Bermudez|🕵️ Nach den Bunkern. Belohnung: mehr Fokus, Tattoo, Pistole
+3|73|The Cartel Heist (Start the Heist)|main|-|Raul|Banküberfall, Flucht mit dem Bus. 🔒 Danach ist die Bayside-Wohnung weg
+4|74|Ocean Beach|main|-|Rauls Anruf|-
+4|75|Another Life|main|-|-|-
+4|76|Pool Day|main|-|-|-
+4|-|Attend Eddie Acosta's Party|sf|nur allein|Eddie Acosta|-
+4|77|Company Cars (Speak to the Concierge)|main|-|Concierge|-
+4|78|Lawyer Up (Meet Abe Gonzalez)|main|-|Abe Gonzalez|-
+4|79|Party Hard (Work Personal Security)|main|-|-|Eröffnung der Megamundo-Zentrale
+4|-|Pay Abe's Fee|main|-|Abe|💰 75.000 $ nötig, sonst geht es nicht weiter
+4|80|Heavy Lifting (Bring Raul the Hard Drive)|main|-|Raul|-
+4|-|It's A Date!|opt|-|-|-
+4|81|Photo/Shoot (Shoot a Promo)|main|-|-|Fotos mit Dre'Quan
+4|-|Bad Driver! (Find Felipe)|opt|-|Andrea / Felipe|⚠️ Vor „Power Play“ machen. Töten: 20.000 $, verschonen: „Felipe's Gift“
+4|82|Making Gainz (Raul's Plan)|main|Lucia|Raul|-
+4|-|Blood Sweat and Gear (Work Out)|main|Lucia|-|-
+4|83|Too Much Baggage (Scope Out the Airport)|main|Jason|-|Flughafen auskundschaften
+4|84|Watch It (Meet Dre'Quan)|main|Jason|Dre'Quan|-
+4|85|Cash Injections (Hang Out With Nate)|main|Lucia|Nate|-
+4|86|Amateur Hour (Workout)|main|Lucia|-|-
+4|-|Call Nate|main|Lucia|Nate|-
+4|87|Dirty Work (Deal with Raina)|main|-|Raina|-
+4|-|Nate Will Be in Touch (Help Kordell's Crew)|main|-|Kordell|-
+4|88|Adventures in Babysitting (Work Security for Andrés)|main|Jason|Andrés|-
+4|-|Rafa's Kidnapping|main|Jason|-|-
+4|89|Fresh Evidence (Meet Dre'Quan)|main|Jason|Dre'Quan|-
+4|90|Power Play (Help Kordell's Crew)|main|Lucia|Kordell|🔒 Beendet „Bad Driver!“
+4|91|Child's Play (Rescue Rafa from Kidnappers)|main|-|-|-
+4|92|Headliners (Help With The Launch Party)|main|-|-|-
+4|93|Close Surveillance (Spy on the Bodybuilders)|main|Jason|-|-
+4|94|Delivery Method (Help Andrea)|main|Jason|Andrea|-
+4|95|Team Building (Meet Kordell)|main|Lucia|Kordell|-
+4|96|Fully Catered (Steal a Catering Truck)|main|-|-|-
+4|-|Heist Plans in Place|main|-|-|Vorbereitung Flughafen-Überfall
+4|97|VCIA Takedown (Start the Airport Heist)|main|-|-|Flughafen-Überfall. ⚠️ Francisco's LMG 6 vor dem Van aufheben
+4|98|Tie Up Loose Ends|main|-|-|-
+4|-|That's Where The Money Is… (Wait at the Cafe)|opt|-|Yasmani|-
+4|-|Call Valentina Back|main|-|Valentina|-
+4|-|Dre'Quan's Gift|opt|-|Dre'Quan|-
+4|-|The Last Mile: Passing the Torch (Recover Pete's Plane)|sf|Jason|Pilot Pete|Spezialwaffe Pete's KZ-59, Safe-Code 3718
+4|-|The Last Mile: Backseat Pilot (Deliver Packages)|sf|Jason|Pilot Pete|Zählt für die Strangers-Trophäe
+4|-|Pete's Deliveries: Southpoint Airfield|sf|Jason|Pilot Pete|Zählt für die Strangers-Trophäe
+4|-|Pete's Deliveries: Avery Allen & Co.|sf|Jason|Pilot Pete|Zählt für die Strangers-Trophäe
+4|-|Deliver Packages|sf|Jason|Pilot Pete|Zählt für die Strangers-Trophäe
+4|99|Sunset (Stop by the Front Desk)|main|-|-|🔒 Laut einem Guide der letzte sichere Punkt
+4|100|Starting From Zero|main|-|-|💾 Entscheidung am Kapitelende, vorher speichern
+5|101|Bird in the Hand|main|Jason & Lucia|-|-
+5|102|Taking Liberties|main|-|-|-
+5|103|Doggie Bag (Meet Vinny)|main|-|Vinny|-
+5|104|VC Baby (Talk to Mattia)|main|-|Mattia|-
+5|105|Operation Savage Glory|main|-|-|Ladung zurückholen
+5|106|Honest Abe (Negotiate a Deal with Abe)|main|-|Abe|Nur in einer Quelle
+5|107|Unfinished Business|main|-|-|Nur in einer Quelle
+5|-|Pay Abe's Fee (Kapitel 5)|main|-|Abe|Nur in einer Quelle
+5|108|Protective Custody (Meet with Abe)|main|-|Abe|💰 Für das BuckMe-Ende erst 2 Mio. $ sparen, dann „Proceed“
+5|109|The End of the Road|main|-|-|💾 Finale, vorher von Hand speichern
+9|-|The Final Flush (Meet at Frank's Waffles)|sf|-|Dr. Merle|Zählt für die Strangers-Trophäe
+9|-|Retest Freddie's Defenses|sf|-|Freddie|Zählt für die Strangers-Trophäe
+9|-|Bring Out the Chimp (Help Save the Chimps)|sf|-|Dodos Rising|Demonstranten
+9|-|Sisters of the Sea (Help Free the Orca)|sf|-|Dodos Rising|Demonstranten
+9|-|Twin Flames (Shut Down the Fracking Site)|sf|-|Dodos Rising|Demonstranten
+9|-|Dodo Rise (Meet with the Dodos Contact)|sf|-|Dodos Rising|Demonstranten
+9|-|Scarlet Sun (Return to Scarlet)|sf|-|Scarlet|-
+9|-|Help Kirk Find Mr. Mangrove|sf|-|Kirk|Kirk 3, nach „Suche nach Baumfiguren“, nur nachts. Mr. Mangrove erschießen gibt 10.000 $
+`;
+
+/* Deutsche Titel. Hauptmissionen nach redbull.com/de-de (Spielfassung), Nebenmissionen nach gtabase.com/de,
+   der Rest selbst übersetzt. Schlüssel = englischer Name ohne Klammerzusatz. */
+window.MISSIONS_DE = {
+ 'UFO Abduction':'UFO-Entführung','Defeat Satan':'Besiege Satan','Manhunt':'Menschenjagd (Hyde Island)','Mushroom Trip':'Pilztrip',
+ 'Capri Cops':'Capri Cops (Nur auf Einladung)',"President Russo's Bunkers":'Präsident Russos Bunker','Project Rumba':'Projekt Rumba (Gehirnwäsche)',
+ 'Help Kirk Find Mr. Mangrove':'Hilf Kirk, Mr. Mangrove zu finden',
+ 'Prologue':'Prolog','Gone Fishing':'Angeltour','Gear Up':'Zu den Waffen','Lab Fees':'Laborgebühren','Just a Scratch':'Nur ein Kratzer',
+ 'Unwanted Attention':'Unerwünschte Aufmerksamkeit','Pipework':'Rohre verlegen',"Get Shirley's Rum":'Hol Shirleys Rum','Steal the Scooter':'Den Roller stehlen',
+ 'Hey Arnold!':'Hey, Arnold!','Island Dreams':'Island Dreams','Feng Shui':'Feng Shui','Pick up Groceries & Drop Off Groceries':'Besorge Lebensmittel',
+ 'Buy Flowers':'Kaufe Blumen','Buy Lucia a Necklace':'Kaufe Lucia eine Kette','Get The Chop':'Schnipp, Schnapp, Haare ab',"Get Lucia's Clothes":'Hole Lucias Klamotten ab',
+ 'Catch a Bigger Fish':'Einen größeren Fisch fangen','Coming Home':'Heimkehr','Clean Up After Donnie':'Verwische Donnies Spuren','Buck Me':'Buck Mich',
+ 'Down to Earth':'Boden der Tatsachen','Meditate with Lucia':'Meditiere mit Lucia','Deposit Cash Into BuckMe':'Zahle bei BuckMe Bargeld ein','Save for the Future':'Spare für die Zukunft',
+ 'Find the Lost Drugs':'Finde die verlorenen Drogen','Day Release':'Freigang','Clock Out':'Feierabend','Clear Skies':'Klarer Himmel','Building a Life':'Ein Leben aufbauen',
+ 'Ring the Bell!':'Läute die Glocke!','Swamped':'Unter aller Sau','Don Gone':'Don ist weg',"Donnie's Lost Drugs":'Donnies verlorene Drogen','Recalibration':'Neujustierung',
+ 'Tourist Trap':'Touristenfalle','Home Sweet Home':'Trautes Heim','Discharge Time':'Gegen ärztlichen Rat',
+ "What's in the Bag?":'Was ist in der Tasche?','Take Care of Jason':'Krankenschwester spielen','Overnight Charges':'Übernachtungskosten','Just Moved In':'Frisch eingezogen',
+ "Girls' Trip":'Girls-Trip','Pick Up A Gun':'Nimm eine Waffe','Moses':'Moses','New Look':'Neuer Look','How Do I Look?':'Wie sehe ich aus?','Painkiller Supplier':'Hast du Pillen?',
+ 'Ambulance Chaser':'Kranke Jagd','Behind on Payments':'Zahlungsrückstand','Slam Dunk':'Gott sei Dunk','Daily Driver':'Alltagsfahrer','Breakfast Run':'Frühstück to Go',
+ 'Coffee Break':'Kaffeepause','Check Out McKittrick Farm':'Sieh dir die McKittrick-Farm an','Collect Chemicals for Kyle':'Chemikalien für Kyle sammeln','Thrillbillies':'Thrillbillies',
+ 'Twist Wrist, Smash, Grab':'Losbrettern, plattmachen …','Hit Avery Pawn':'Überfall auf Avery Pawn','Hit Kingpin Bowling':'Überfall auf Kingpin Bowling',
+ 'Impounded Vehicle':'Beschlagnahmtes Fahrzeug','Prepare for Vice City':'Bereitet euch auf Vice City vor','Veteran Hunted':'Veteran auf der Jagd',
+ 'Afternoon Delight':'Afternoon Delight','Checking Out':'Check-out',"Gellhorn's Missing Tourists":'Gellhorns vermisste Touristen','Missing Person':'Vermisste Person',
+ 'Steal Vehicles for Moses':'Fahrzeuge für Moses stehlen',"Collect Moses' Gift":'Hol Moses’ Geschenk ab',"Bret's Hunting Decks":'Brets Jagdkarten',
+ 'The Impaler':'Der Pfähler','Hometown Heroes':'Helden der Heimat',
+ 'Welcome to Vice City':'Welcome to Vice City',"Dealer's Choice":'Dealerempfehlung','Dubious Provenance':'Dubiose Herkunft','Mami Knows Best':'Mami weiß es am besten',
+ 'Get Your Wheels':'Hol dir deinen fahrbaren Untersatz','Join a Street Race':'Mach bei einem Straßenrennen mit','Here, Kitty Kitty':'Hier, Katzi, Katzi!',
+ 'Send Money to Lorena':'Schick Lorena Geld','Encrypted Hard Drive':'Verschlüsselte Festplatte','Boobie Time':'Boobie Time','Buddy?':'Kumpel?',
+ 'Meet the Heders':'Triff die Heders',"Yasmani's Jewelry Jobs":'Yasmanis Schmuckjobs','Bumper to Bumper':'Stoßstange an Stoßstange','Car Service':'Fahrdienst',
+ 'Send More Money to Lorena':'Schick Lorena mehr Geld','Top Billing':'Headliner','First Impressions':'Erste Eindrücke','Crosstown Traffic':'Quer durch die Stadt',
+ 'Credit Check':'Kreditwürdigkeit',"Clonin' Keys, Makin' GS":'Stiehl den Zorrusso für Randy','Ride Or Die':'Ride or die',"Raul's Next Job":'Rauls nächster Job',
+ 'Race Against Yago':'Rennen gegen Yago','Sinfrontera National Bank':'Sinfrontera National Bank','Security Expert':'Sicherheitsexpertin','Caught Slipping':'Falsche Adresse',
+ 'Heist Planning':'Planung des Überfalls','Company Property':'Firmeneigentum','Safe Word':'Safeword','The Missing Link':'Das fehlende Puzzleteil',
+ 'Mall Rats':'Einkaufszentrum-Ratten','Brother To Brother':'Von Bruder zu Bruder','Cooties':'Cooties','Hidden Charges':'Explosiver Empfang','Bricked Up':'Ziegelhagel',
+ 'South Leonida Real Estate':'South Leonida Real Estate','The Cartel Heist':'Der Kartellüberfall','Maritime Dispute':'Streit auf See',
+ 'Climbing the Cellerichain':'Die Cellerica-Leiter hinauf','Pay the Cellerica Fee':'Bezahle die Cellerica-Gebühr','Peach!':'Pfirsich!','Read the Label':'Lies das Etikett',
+ 'Puff Puff Pass':'Zug, Zug, weiter','Yasmani\'s ATM Jobs':'Yasmanis Geldautomaten-Jobs',"Yasmani's Payday Loan Jobs":'Yasmanis Kredithai-Jobs',
+ 'Steal the Gold Blammer':'Stiehl den goldenen Blammer',"Yasmani's Bank Jobs":'Yasmanis Bankjobs','Tail the Security Van':'Folge dem Geldtransporter',
+ "Randy's Wish List":'Randys Wunschliste','Dale Mamba':'Dale Mamba','Mansion Thrax':'Villa Thrax','Delivery Day':'Liefertag','Collect the Tempesta':'Hol den Tempesta ab',
+ 'Take Out Kitty Litter':'Katzenstreu entsorgen','Spin On This':'Dreh dich darum',"Dunk's Robbery Tips":'Dunks Überfall-Tipps','The Unknown Stuntman':'Der unbekannte Stuntman',
+ 'Trial by Tire':'Feuerprobe auf Reifen','Quit Your Job, Sell Your House':'Kündige den Job, verkauf dein Haus','AudaCity Stunts':'AudaCity-Stunts',
+ 'Catching a Whale':'Einen Wal fangen','The Audacity':'Die Dreistigkeit',
+ 'Ocean Beach':'Ocean Beach','Another Life':'Ein anderes Leben','Pool Day':'Tag am Pool','Company Cars':'Firmenwagen','Lawyer Up':'Ein Anwalt muss her',
+ 'Heavy Lifting':'Schwerstarbeit',"It's A Date!":'Es ist ein Date!','Party Hard':'Wilde Party',"Pay Abe's Fee":'Abes Honorar bezahlen','Photo/Shoot':'Photo/Shoot',
+ 'Bad Driver!':'Schlechter Fahrer!',"Attend Eddie Acosta's Party":'Geh auf Eddie Acostas Party',"Dre'Quan's Gift":'Dre’Quans Geschenk','Making Gainz':'Alles für die Gainz',
+ 'Blood Sweat and Gear':'Blut, Schweiß und Ausrüstung','Too Much Baggage':'Übergepäck','Watch It':'Die Uhr tickt','Amateur Hour':'Schäferstündchen','Call Nate':'Ruf Nate an',
+ 'Cash Injections':'Geldspritzen','Dirty Work':'Schmutzige Spielchen','Nate Will Be in Touch':'Nate meldet sich','Adventures in Babysitting':'Nanny für eine Nacht',
+ "Rafa's Kidnapping":'Rafas Entführung','Fresh Evidence':'Beweissicherung',"Child's Play":'Kinderspiel','This is a Free Call From…':'Dies ist ein kostenloser Anruf von …',
+ 'Power Play':'Machtspiel','Close Surveillance':'Unter Beobachtung','Delivery Method':'Projekt Lieferung','Team Building':'Teambuilding','Fully Catered':'Cateringservice',
+ 'Heist Plans in Place':'Die Pläne stehen','Headliners':'Headliners','VCIA Takedown':'VCIA-Showdown','Tie Up Loose Ends':'Lose Enden verknüpfen',
+ "That's Where The Money Is…":'Da liegt das Geld …','Call Valentina Back':'Ruf Valentina zurück','Sunset':'Sonnenuntergang','Starting From Zero':'Bei null anfangen',
+ 'The Last Mile: Passing the Torch':'Die letzte Meile: Staffelübergabe','The Last Mile: Backseat Pilot':'Die letzte Meile: Pilot vom Rücksitz',
+ "Pete's Deliveries: Southpoint Airfield":'Petes Lieferungen: Southpoint Airfield',"Pete's Deliveries: Avery Allen & Co.":'Petes Lieferungen: Avery Allen & Co.',
+ 'Deliver Packages':'Liefere Pakete',
+ 'Bird in the Hand':'Ausgeflogen','Taking Liberties':'Ein schmutziges Geschäft','Doggie Bag':'Auf den Hund gekommen','VC Baby':'VC Baby',
+ 'Operation Savage Glory':'Operation: Savage Glory','Honest Abe':'Der ehrliche Abe','Unfinished Business':'Unerledigte Angelegenheiten','Protective Custody':'Schutzhaft',
+ 'The End of the Road':'Das Ende der Straße',
+ 'The Final Flush':'Die letzte Spülung',"Retest Freddie's Defenses":'Teste Freddies Verteidigung erneut','Bring Out the Chimp':'Rettet die Schimpansen',
+ 'Sisters of the Sea':'Schwestern des Meeres','Twin Flames':'Zwillingsflammen','Dodo Rise':'Aufstand der Dodos','Scarlet Sun':'Scharlachrote Sonne'
+};
