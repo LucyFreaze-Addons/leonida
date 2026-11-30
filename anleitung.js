@@ -1,0 +1,50 @@
+/* Anleitung im Reiter „Daten“. Abschnitte: [Titel, [Absätze/Listenpunkte], nurWeb]. Text in kurzen Sätzen. */
+window.ANLEITUNG = [
+  ['📲 App aufs Handy holen', [
+    'iPhone: Seite in Safari öffnen, unten auf Teilen tippen und „Zum Home-Bildschirm“ wählen.',
+    'Android: Seite in Chrome öffnen, oben rechts auf ⋮ tippen und „App installieren“ oder „Zum Startbildschirm“ wählen.',
+    'PC: einfach im Browser öffnen. In Chrome oder Edge kann man sie über das Symbol in der Adressleiste auch als App installieren.',
+    'Nach dem ersten Öffnen läuft die App auch ohne Internet. Neue Versionen kommen von selbst.'
+  ], true],
+  ['✅ Abhaken', [
+    'Liste: Kategorie antippen, dann das Kästchen links bei einem Fundort antippen. Nochmal tippen nimmt den Haken weg.',
+    'Karte: Punkt antippen und „✓ Gefunden“ wählen.',
+    '„Gefundene ausblenden“ zeigt nur noch, was noch fehlt.',
+    'Oben rechts steht, wie viel du schon gesammelt hast.'
+  ]],
+  ['🗺️ Karte', [
+    'Mit einem Finger ziehen, mit zwei Fingern zoomen, doppelt tippen zum Hineinzoomen.',
+    '„Was zeigen?“ wählt, welche Kategorien auf der Karte erscheinen.',
+    'Bei jedem Fundort bringt dich 🗺️ direkt zur Stelle auf der Karte.',
+    '🌐 öffnet den Punkt auf der Fan-Karte gta6-maps.net.'
+  ]],
+  ['📜 Kapitel und Missionen', [
+    'Im Reiter „Kapitel“ stehen alle Missionen in der Reihenfolge des Spiels. Eingerückte Missionen sind optional.',
+    'Das rote Band warnt vor dem Punkt ohne Rückkehr. Was darüber noch offen ist, solltest du vorher erledigen.',
+    '„▸ Schritte“ klappt die Zwischenschritte, Entscheidungen und Tipps auf. 📍 zeigt Start und Ziel auf der Karte.',
+    '⏳ bei einem Fundort heißt: verpassbar, rechtzeitig holen.'
+  ]],
+  ['🔑 Extras und Meditation', [
+    'Unter „Extras“: Gratis-Autos, Safe-Codes, Garagen mit Preisen, das Laptop-Rätsel und alle Meditationsplätze.',
+    'Meditation: Jason und Lucia haben eigene Haken. Zusammen sind es 18 Meditationen.'
+  ]],
+  ['📷 Eigene Fotos', [
+    'Im Spiel einen Screenshot machen (z. B. mit der Share-Taste) und aufs Handy holen.',
+    'Beim Fundort auf 📷 tippen und das Bild auswählen. Eigene Fotos haben einen grünen Rahmen.',
+    'Foto antippen zeigt es groß. Dort kann man es auch löschen.',
+    'Die Fotos bleiben nur auf deinem Gerät. „Fotos sichern“ macht eine Datei, „Fotos einlesen“ holt sie zurück (z. B. auf dem PC oder einem neuen Handy).',
+    '🖼️ „Fotos bei Fextralife/MeowDB“ öffnet die Fan-Seite, auf der es Bilder zu diesem Fundort gibt.'
+  ]],
+  ['🔗 Fortschritt aufs andere Gerät', [
+    'Unter „Daten“ auf „🔗 Fortschritt-Link“ tippen und den Link an dich selbst schicken (Mail, WhatsApp).',
+    'Am anderen Gerät den Link öffnen und die Rückfrage bestätigen. Deine Haken kommen dazu, vorhandene bleiben.',
+    'Der Link ist eine Momentaufnahme. Für neue Haken einfach einen neuen Link machen.',
+    'Den Link nicht öffentlich posten: Wer ihn öffnet, kann deine Haken übernehmen.',
+    'Ohne Link geht es auch: „Sichern / Teilen (Text)“ und den Text am anderen Gerät bei „Einlesen“ einfügen.'
+  ]],
+  ['🔒 Daten und Datenschutz', [
+    'Haken und Fotos liegen nur auf deinem Gerät. Es gibt kein Konto und keinen Server.',
+    'Wer die Browserdaten löscht, löscht auch die Haken. Darum ab und zu einen Fortschritt-Link an dich schicken.',
+    '„Alles zurücksetzen“ sichert vorher den alten Stand. „Letzten Stand wiederherstellen“ holt ihn zurück.'
+  ]]
+];
