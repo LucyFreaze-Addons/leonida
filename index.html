@@ -126,6 +126,15 @@ nav .nb{position:absolute;top:4px;left:calc(50% + 6px);background:var(--pink);co
 .srcl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .srcl button{font-size:12px;padding:5px 9px;border-radius:999px;background:#2a2238;color:#e6d9ff;border:1px solid #4a3d66}
 .pics img{width:calc(50% - 3px);flex:1 1 0;min-width:0;max-width:170px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--bg3)}
+#legal{position:fixed;inset:0;z-index:22;background:var(--bg);overflow:auto;padding:14px 14px 40px;display:none}
+#legal h1{font-size:19px;margin:4px 0 2px}
+#legal h3{font-size:15px;margin:16px 0 4px;color:var(--cyan)}
+#legal a{color:var(--cyan)}
+#legal p{font-size:13.5px;line-height:1.45;margin:0 0 6px;color:#e6dcf7}
+#legal .stand{font-size:12px;color:var(--muted, #a99bc4)}
+#legal .close{position:sticky;top:0;float:right;font-size:15px}
+.legall{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.legall a{color:var(--cyan)}
 #viewer{position:fixed;inset:0;background:#000e;z-index:25;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:10px}
 #viewer img{max-width:100%;max-height:80%;border-radius:10px}
 #viewer div{color:#ccc;font-size:13px;text-align:center}
@@ -198,10 +207,11 @@ details.steps li{margin-bottom:3px}
 </div>
 <div id="dlg"><div><div id="dlgText"></div><div class="row"><button id="dlgNo">Abbrechen</button><button id="dlgYes" class="ok">Ja</button></div></div></div>
 <div id="toast"></div>
+<div id="legal"></div>
 <div id="viewer"><img alt=""><button id="vdel" class="btn warn" style="display:none;max-width:280px">🗑 Eigenes Foto löschen</button><div>Antippen zum Schließen</div></div>
 <input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="fotoIn" style="display:none">
 
-<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="quellen_links.js"></script><script src="anleitung.js"></script>
+<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="quellen_links.js"></script><script src="anleitung.js"></script><script src="recht.js"></script>
 <script src="missions.js"></script>
 <script src="cards.js"></script>
 <script src="fundorte.js"></script>
@@ -226,7 +236,7 @@ const FLAVOR = new URLSearchParams(location.search).get('flavor') || window.FLAV
 const CLEAN = FLAVOR !== 'privat'; // Discord- und Web-Version: keine fremden Bilder, Symbole und Texte
 const FAN_MAP = 'https://gta6-maps.net/?m=';
 const REMOTE_TILES = 'https://gta6-maps.net/tiles/leonida/game/day-6e89934c/';
-const LOCAL_MAX_Z = 6;
+const LOCAL_MAX_Z = 7; // alle Kartenteile kommen aus der App selbst (kein fremder Server)
 const TILE_BOUNDS = {minX:-12032, maxX:5120, minY:-10240, maxY:12032};
 const HOME = {minX:-9632, minY:-8322, maxX:2789.9, maxY:9415};
 
@@ -790,6 +800,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.da
 function updateBack(){ $('#backBtn').style.display = (curView==='vList' && list.mode!=='cats') ? 'block' : 'none'; }
 $('#backBtn').onclick = () => window.onBack();
 window.onBack = function(){
+  if ($('#legal').style.display === 'block') { $('#legal').style.display = 'none'; return true; }
   if ($('#viewer').style.display==='flex') { $('#viewer').style.display='none'; return true; }
   if ($('#dlg').style.display==='flex') { $('#dlg').style.display='none'; return true; }
   if ($('#panel').style.display==='block') { closePanel(); return true; }
@@ -1140,6 +1151,7 @@ function renderData(msg){
     Karte und Ortsdaten: <a href="#" data-u="https://map.gtadb.org">gtadb.org</a> und Mitwirkende, Lizenz <a href="#" data-u="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>.<br>
     Fundort-Liste: <a href="#" data-u="https://gta6-maps.net">gta6-maps.net</a>. Tipps, Missions-Schritte und Fundort-Texte in eigenen Worten.<br>
     ${CLEAN ? 'Fotos: eigene Screenshots der Spieler.' : 'Nur für den privaten Gebrauch. Kein offizielles Rockstar-Produkt.'}
+    <div class="legall">${window.IMPRESSUM ? '<a href="#" data-legal="impressum">Impressum</a>' : ''}<a href="#" data-legal="datenschutz">Datenschutz</a><a href="#" data-legal="hinweise">Hinweise und Haftung</a></div>
   </div>`;
   $('#upd').onclick = () => startUpdate(false);
   $('#fsave').onclick = savePhotos;
@@ -1148,6 +1160,7 @@ function renderData(msg){
   $('#auto').onchange = e => LS.set('autoUpdate', e.target.checked);
   $('#showen').onchange = e => LS.set('showEn', e.target.checked);
   $('#vData').querySelectorAll('.newl button').forEach(b => b.onclick = () => focusOnMap(b.dataset.id));
+  $('#vData').querySelectorAll('[data-legal]').forEach(a => a.onclick = e => { e.preventDefault(); showLegal(a.dataset.legal); });
   $('#vData').querySelectorAll('a[data-u]').forEach(a => a.onclick = e => { e.preventDefault(); openUrl(a.dataset.u); });
   $('#exp').onclick = () => {
     const txt = 'LEONIDA1:' + Object.keys(found).join(',');
@@ -1205,6 +1218,21 @@ async function takeProgressFromLink(){
   });
 }
 window.addEventListener('hashchange', takeProgressFromLink);
+/* ---------- Impressum, Datenschutz, Hinweise ---------- */
+function linkify(t){ return esc(t).replace(/https?:\/\/[^\s)]+/g, u => `<a href="#" data-u="${u}">${u.replace(/^https?:\/\//,'')}</a>`); }
+function showLegal(kind){
+  const L = $('#legal'); let h = '<button class="btn close" id="lclose">✕ Schließen</button>';
+  if (kind === 'impressum') {
+    const I = window.IMPRESSUM; if (!I) return;
+    h += `<h1>Impressum</h1><p class="stand">Angaben gemäß § 18 Abs. 1 MStV</p><h3>Betreiber</h3><p>${esc(I.name)}<br>${(I.anschrift||[]).map(esc).join('<br>')}</p><h3>Kontakt</h3><p>E-Mail: ${esc(I.email)}</p><h3>Hinweis</h3><p>Leonida-Sammler ist ein privates, nicht-kommerzielles Fanprojekt ohne Werbung.</p>`;
+  } else {
+    const R = (window.RECHT||{})[kind]; if (!R) return;
+    h += `<h1>${esc(R.titel)}</h1><p class="stand">${esc(R.stand)}</p>` + R.teile.map(([t, ps]) => `<h3>${esc(t)}</h3>` + ps.map(p => `<p>${linkify(p)}</p>`).join('')).join('');
+  }
+  L.innerHTML = h; L.scrollTop = 0; L.style.display = 'block';
+  $('#lclose').onclick = () => L.style.display = 'none';
+  L.querySelectorAll('a[data-u]').forEach(a => a.onclick = e => { e.preventDefault(); openUrl(a.dataset.u); });
+}
 function startUpdate(silent){
   if (updating) return;
   if (!(window.Android && Android.updateData)) { if (!silent) renderData(window.Android ? 'Aktualisieren geht nicht.' : 'In der Web-Version kommen neue Fundorte mit jedem Update der Seite.'); return; }
