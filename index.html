@@ -123,6 +123,8 @@ nav .nb{position:absolute;top:4px;left:calc(50% + 6px);background:var(--pink);co
 .pics{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .pics img.own{border-color:#4ade80}
 .act button.cam{font-size:16px}
+.srcl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.srcl button{font-size:12px;padding:5px 9px;border-radius:999px;background:#2a2238;color:#e6d9ff;border:1px solid #4a3d66}
 .pics img{width:calc(50% - 3px);flex:1 1 0;min-width:0;max-width:170px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--bg3)}
 #viewer{position:fixed;inset:0;background:#000e;z-index:25;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:10px}
 #viewer img{max-width:100%;max-height:80%;border-radius:10px}
@@ -191,7 +193,7 @@ details.steps li{margin-bottom:3px}
 <div id="viewer"><img alt=""><button id="vdel" class="btn warn" style="display:none;max-width:280px">🗑 Eigenes Foto löschen</button><div>Antippen zum Schließen</div></div>
 <input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="fotoIn" style="display:none">
 
-<script src="flavor.js"></script><script src="fotos_eigen.js"></script>
+<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="quellen_links.js"></script>
 <script src="missions.js"></script>
 <script src="cards.js"></script>
 <script src="fundorte.js"></script>
@@ -464,6 +466,10 @@ function savePhotos(){
 
 function showEn(){ return LS.get('showEn', false); }
 function enLine(m){ return showEn() && m._de && m._de !== m.title ? `<div class="small">🇬🇧 ${esc(m.title)}</div>` : ''; }
+function srcHtml(id){
+  const l = (window.SRC_LINKS||{})[id]; if (!l || !l.length) return '';
+  return `<div class="srcl">${l.map(([n,u]) => `<button data-src="${esc(u)}">🖼️ Fotos bei ${esc(n)}</button>`).join('')}</div>`;
+}
 function descHtml(m){ if (CLEAN) return ''; const d=(window.DESC_DE||{})[m.id]||m.description; return d ? `<div class="desc">${esc(d)}</div>` : ''; }
 function fundHtml(id){ const t=(window.CARD_TXT||{})[id]; return t ? `<div class="fund">📍 ${esc(t)}</div>` : ''; }
 function showPic(src, own){ const v=$('#viewer'); v.querySelector('img').src=src; const b=$('#vdel'); b.style.display=own?'block':'none'; b.dataset.k=own||''; v.style.display='flex'; }
@@ -489,6 +495,7 @@ function catIcon(id, cls){
 }
 function toast(t){ const e=$('#toast'); e.textContent=t; e.style.display='block'; clearTimeout(toast.h); toast.h=setTimeout(()=>e.style.display='none',2600); }
 function ask(text, yes){ $('#dlgText').innerHTML=text; $('#dlg').style.display='flex'; $('#dlgYes').onclick=()=>{ $('#dlg').style.display='none'; yes(); }; }
+document.addEventListener('click', e => { const sb = e.target.closest('[data-src]'); if (sb) { e.stopPropagation(); openUrl(sb.dataset.src); return; } }, true);
 document.addEventListener('click', e => { const im = e.target.closest('.pics img'); if (im) { e.stopPropagation(); showPic(im.dataset.big, im.dataset.own); } }, true);
 $('#vdel').onclick = e => {
   e.stopPropagation(); const k = $('#vdel').dataset.k; if (!k) return;
@@ -819,7 +826,7 @@ function itemHtml(m){
     <button class="chk" aria-label="gefunden">✓</button>
     <div class="txt"><div class="t">${esc(m._de||m.title)}${newIds[m.id]?'<span class="badge">NEU</span>':''}</div>${enLine(m)}
       <div class="s">${list.mode==='search'?esc(catInfo(m.category)[1])+' · ':''}${esc(reg)}</div>
-      ${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(m.id)}${picsHtml(m.id)}</div>
+      ${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(m.id)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
     <div class="act"><button class="go" title="Auf meiner Karte">🗺️</button><button class="cam" title="Eigenes Foto">📷</button><button class="web" title="Fan-Karte im Browser">🌐</button></div></div>`;
 }
 function renderItems(el){
@@ -1036,7 +1043,7 @@ function openPopup(id){
   const p = $('#popup');
   p.innerHTML = `<button class="x">✕</button><div class="t">${esc(m._de||m.title)}${newIds[id]?'<span class="badge">NEU</span>':''}</div>${enLine(m)}
     <div class="small">${catIcon(m.category,'')} ${esc(catInfo(m.category)[1])} · ${esc(reg)}</div>
-    ${kapHint(id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(id)}${picsHtml(id)}
+    ${kapHint(id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(id)}${picsHtml(id)}${srcHtml(id)}
     <div class="row"><button class="${f?'':'ok'}" id="pf">${f?'↺ Doch nicht gefunden':'✓ Gefunden'}</button><button id="pc">📷 Foto</button><button id="pw">🌐 Fan-Karte</button><button id="pl">📋 Liste</button></div>`;
   p.querySelector('.small img') && (p.querySelector('.small img').style.cssText='width:16px;height:16px;vertical-align:-3px');
   p.style.display='block';
@@ -1175,7 +1182,7 @@ loadRaw().then(txt => {
   initPhotos(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); });
   if (LS.get('autoUpdate', true) && Date.now() - LS.get('lastCheck', 0) > 20*3600e3) setTimeout(() => startUpdate(true), 1500);
 });
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
