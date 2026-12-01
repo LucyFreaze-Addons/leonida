@@ -1,0 +1,83 @@
+/* Imprint, privacy policy and notes of the Leonida-Sammler app (English). As of 30.11.2026.
+   IMPRESSUM is the legally required German imprint and is kept unchanged. */
+window.IMPRESSUM = {
+  name: 'Luciano Santoro',
+  anschrift: ['An der Froschlache 7', '67063 Ludwigshafen', 'Deutschland'],
+  email: 'lucianosantoro@kabelmail.de'
+};
+
+window.RECHT = {
+  datenschutz: {
+    titel: 'Privacy Policy',
+    stand: 'As of: November 30, 2026',
+    teile: [
+      ['In short', [
+        'This is a translation for convenience. The German version is legally binding.',
+        'The app does not collect any data about you. There is no account, no cookies, no tracking, no advertising and no statistics.',
+        'Your checkmarks, settings and own photos stay on your device. We do not receive them.'
+      ]],
+      ['1. Controller', [
+        'The controller responsible for this app is the operator, see imprint.'
+      ]],
+      ['2. Hosting on GitHub Pages', [
+        'The app is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.',
+        'When you open the app, GitHub processes technically necessary data: your IP address, date and time, the requested file and information about your browser and device (server logs). This serves the delivery and security of the site. We have no access to these logs.',
+        'The legal basis is Art. 6(1)(f) GDPR (legitimate interest in a secure, working site). Data may be transferred to the USA in the process. According to its own statements, GitHub relies on the EU-US Data Privacy Framework and standard contractual clauses for this.',
+        'More on this in GitHub\'s privacy statement: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement'
+      ]],
+      ['3. Storage on your device', [
+        'For the app to work, it stores in the browser on your device: your checkmarks and settings (localStorage), your own photos (IndexedDB) and the app files including map tiles for use without internet (service worker, cache).',
+        'This data does not leave your device. The storage is strictly necessary for the function you requested (Section 25(2) No. 2 TDDDG).',
+        'Deletion: delete the website data of this site in the browser settings or remove the app from the home screen. After that, checkmarks and photos are gone.'
+      ]],
+      ['4. Progress link and backups', [
+        'The progress link contains your checkmarks in the part after the #. This part is not sent to GitHub or any other server when the link is opened.',
+        'Whether and how you pass on the link or a backup (text or photo file) is your decision. When sending via WhatsApp, mail, etc., the privacy policies of these services apply.'
+      ]],
+      ['5. Own photos and photo pack', [
+        'Photos you add via 📷 stay on your device.',
+        'If you voluntarily send us a photo backup for the shared photo pack, we use the photos only for that purpose. They are then published in the app. Only send screenshots that you took yourself and that do not show any people or personal data. On request, we will remove your photo again.',
+        'The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time.'
+      ]],
+      ['6. Links to other sites', [
+        'The app contains links, e.g. to gta6-maps.net, Fextralife, MeowDB, gtadb.org and Creative Commons. The external site only opens when you tap a link. From then on, its privacy policy applies.',
+        'The map loads all map tiles from GitHub, not from external servers.'
+      ]],
+      ['7. Your rights', [
+        'You have the right of access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR). Since we ourselves do not store any data about you, this mainly concerns submitted photos.',
+        'You can lodge a complaint with a data protection supervisory authority, e.g. the authority of your federal state.'
+      ]]
+    ]
+  },
+  hinweise: {
+    titel: 'Notes and Liability',
+    stand: 'As of: November 30, 2026',
+    teile: [
+      ['Unofficial fan app', [
+        'This is a translation for convenience. The German version is legally binding.',
+        'Leonida-Sammler is a free, non-commercial fan project without advertising.',
+        'The app is not affiliated with Rockstar Games or Take-Two Interactive and is neither endorsed nor reviewed by them. Grand Theft Auto, GTA and related names and trademarks belong to Take-Two Interactive Software, Inc.',
+        'The app follows Rockstar Games\' rules for fan content (non-commercial, no content before release).'
+      ]],
+      ['Spoilers', [
+        'The mission steps describe events from the story. If you do not want to know anything in advance, better not expand them.'
+      ]],
+      ['No warranty', [
+        'All information has been compiled with care, but may be incomplete, outdated or wrong, especially shortly after game updates.',
+        'Use is at your own risk. Liability for damages arising from the use of the app is excluded to the extent permitted by law. This does not apply in cases of intent, gross negligence or injury to life, body or health.'
+      ]],
+      ['Links', [
+        'The operators of linked sites are solely responsible for their content. At the time of linking, no legal violations were apparent. If we become aware of a legal violation, we will remove the link.'
+      ]],
+      ['Sources and licenses', [
+        'Map and location data: gtadb.org and contributors, license CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.de). The map tiles were re-cut by gta6-maps.net and are used here unchanged.',
+        'Location list: gta6-maps.net.',
+        'Tips, mission steps, location texts and translations: written in our own words.',
+        'Photos in the photo pack: players\' own screenshots, with their consent.'
+      ]],
+      ['Something wrong or a rights problem?', [
+        'Write to us, the contact details are in the imprint. We will quickly correct or remove the content.'
+      ]]
+    ]
+  }
+};

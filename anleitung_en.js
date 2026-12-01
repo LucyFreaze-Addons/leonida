@@ -1,0 +1,56 @@
+/* Guide in the "Data" tab. Sections: [title, [paragraphs/list items], webOnly]. Text in short sentences. */
+window.ANLEITUNG = [
+  ['📲 Get the app on your phone', [
+    'Language: switch it with the 🇩🇪/🇬🇧 button at the top or under "Data" → "Language".',
+    'iPhone: open the page in Safari, tap Share at the bottom and choose "Add to Home Screen".',
+    'Android: open the page in Chrome, tap ⋮ at the top right and choose "Install app" or "Add to Home Screen".',
+    'PC: just open it in the browser. In Chrome or Edge you can also install it as an app via the icon in the address bar.',
+    'A short welcome appears at start. With "Don\'t show again" it stays away; at the top of this guide you can turn it back on with "Show welcome at start".',
+    'After the first opening, the app also works without internet. New versions arrive by themselves when you open it, or under "Data" with "🔄 Check for a new version".'
+  ], true],
+  ['✅ Checking off', [
+    'List: tap a category, then tap the box on the left of a location. Tapping again removes the checkmark.',
+    'Map: tap a point and choose "✓ Found".',
+    '"Hide found" shows only what is still missing.',
+    'The top right shows how much you have already collected.'
+  ]],
+  ['🗺️ Map', [
+    'Drag with one finger, zoom with two fingers, double-tap to zoom in.',
+    '"What to show?" chooses which categories appear on the map.',
+    'For every location, 🗺️ takes you straight to the spot on the map.',
+    '🌐 opens the point on the fan map gta6-maps.net.'
+  ]],
+  ['📜 Chapters and missions', [
+    'The "Chapters" tab lists all missions in the order of the game. Indented missions are optional.',
+    'The red band warns about the point of no return. Anything above it that is still open should be done before.',
+    '"▸ Steps" expands the intermediate steps, decisions and tips. 📍 shows start and destination on the map.',
+    '🕒 green = can wait, ⚠️ red = this chapter only.',
+    'Green side missions can be moved to a later chapter with "📅 I\'ll do it in:". That way you can see whether a chapter is really finished. "(Start)" moves them back.',
+    '⏳ at a location means: missable, do it right away.'
+  ]],
+  ['🔑 Extras and meditation', [
+    'Under "Extras": free cars, safe codes, garages with prices, the laptop puzzle, all meditation spots, cheats, trophies and the progress as in the game.',
+    '🔫 Weapons: all 130 unique weapons with search. The search also knows other spellings (e.g. 1922 and 1992).',
+    'Meditation: Jason and Lucia have their own checkmarks. Together there are 18 meditations.'
+  ]],
+  ['📷 Your own photos', [
+    'Take a screenshot in the game (e.g. with the Share button) and get it onto your phone.',
+    'At the location, tap 📷 and pick the image. Your own photos have a green frame.',
+    'Tapping a photo shows it large. You can also delete it there.',
+    'The photos stay only on your device. "Back up photos (file)" creates a file, "Import photos" brings them back (e.g. on the PC or a new phone).',
+    '🖼️ "Photos at Fextralife/MeowDB" opens the fan site that has images of this location.'
+  ]],
+  ['🔗 Progress to another device', [
+    'Under "Data", tap "🔗 Progress link" and send the link to yourself (mail, WhatsApp).',
+    'On the other device, open the link and confirm the prompt. Your checkmarks are added, existing ones stay.',
+    'The link is a snapshot. For new checkmarks, just create a new link.',
+    'The link also carries your trophy counters.',
+    'Do not post the link publicly: anyone who opens it can take over your checkmarks.',
+    'It also works without a link: "Back up / share (text)" and paste the text on the other device under "Import".'
+  ]],
+  ['🔒 Data and privacy', [
+    'Checkmarks and photos are stored only on your device. There is no account and no server.',
+    'Deleting the browser data also deletes the checkmarks. So send yourself a progress link every now and then.',
+    '"Reset everything" first backs up the old state. "Restore last state" brings it back.'
+  ]]
+];

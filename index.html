@@ -249,7 +249,9 @@ details.steps li{margin-bottom:3px}
 <div id="viewer"><img alt=""><button id="vdel" class="btn warn" style="display:none;max-width:280px">🗑 Eigenes Foto löschen</button><div>Antippen zum Schließen</div></div>
 <input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="fotoIn" style="display:none">
 
-<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="quellen_links.js"></script><script src="anleitung.js"></script><script src="recht.js"></script>
+<script>window.__EN = (function(){ try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'de' || q === 'en') return q === 'en'; var v = JSON.parse(localStorage.getItem('ls_lang')); if (v === 'de' || v === 'en') return v === 'en'; } catch (e) {} return !/^de/i.test(navigator.language || 'de'); })();
+function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '') + '.js"><\/script>'); }</script>
+<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
 <script src="missions.js"></script>
 <script src="cards.js"></script>
 <script src="fundorte.js"></script>
@@ -262,11 +264,11 @@ details.steps li{margin-bottom:3px}
 <script src="beschreibung_de2.js"></script>
 <script src="fotos.js"></script>
 <script src="fotos_lokal.js"></script>
-<script src="extras.js"></script>
+<script>LJS("extras")</script>
 <script src="schritte.js"></script>
 <script src="missions_text.js"></script>
-<script src="missions_orte.js"></script><script src="schritte2.js"></script><script src="extras_medi.js"></script><script src="extras_cheats.js"></script><script src="extras_trophaeen.js"></script><script src="extras_fortschritt.js"></script><script src="extras_waffen.js"></script>
-<script src="en_daten.js"></script><script src="fundorte_en.js"></script><script src="missions_en.js"></script>
+<script src="missions_orte.js"></script><script src="schritte2.js"></script><script>LJS("extras_medi")</script><script>LJS("extras_cheats")</script><script>LJS("extras_trophaeen")</script><script>LJS("extras_fortschritt")</script><script src="extras_waffen.js"></script>
+<script src="en_daten.js"></script><script src="fundorte_en.js"></script><script src="missions_en.js"></script><script src="schritte_en.js"></script><script src="schritte2_en.js"></script><script src="waffen_en.js"></script>
 <script src="titel.js"></script>
 <script>
 'use strict';
@@ -800,10 +802,10 @@ function missionBtns(x){
   return `<div class="links">${x.ms.map(b => { const m = MISSIONS.find(y => mBase(y.name) === b); return `<button data-jm="${esc(b)}">📜 ${esc(m ? (m.de || m.name) : b)}${m ? ' · ' + (m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')) : ''}</button>`; }).join('')}</div>`;
 }
 function stepsHtml(m){
-  const S = window.MISSION_STEPS || {}, base = m.name.replace(/ \(.*\)$/,'').replace(/ \(Yago Quest.*$/,'').trim();
+  const S = EN && window.MISSION_STEPS_EN || window.MISSION_STEPS || {}, base = m.name.replace(/ \(.*\)$/,'').replace(/ \(Yago Quest.*$/,'').trim();
   const x = S[m.name] || S[base]; if (!x) return '';
   const n = (x.s||[]).length;
-  return `<details class="steps"><summary>▸ ${n ? n + T(' Schritte', n === 1 ? ' step' : ' steps') : T('Worum geht’s','What it\'s about')}${x.c?' · '+T('Entscheidung','Choice'):''}${EN?' (DE)':''}</summary>
+  return `<details class="steps"><summary>▸ ${n ? n + T(' Schritte', n === 1 ? ' step' : ' steps') : T('Worum geht’s','What it\'s about')}${x.c?' · '+T('Entscheidung','Choice'):''}</summary>
     ${x.i?`<div style="margin-top:4px">${esc(x.i)}</div>`:''}${n?`<ol>${x.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
     ${x.c?`<div class="kap">⚖️ ${T('Entscheidung','Choice')}: ${esc(x.c)}</div>`:''}${x.t?`<div class="tip">${esc(x.t)}</div>`:''}</details>`;
 }
@@ -812,81 +814,81 @@ const ex = { tab: LS.get('exTab','autos'), q:'', openOnly: false, fk: LS.get('ex
 function eur(n){ return n ? (EN ? '$' + n.toLocaleString('en-US') : n.toLocaleString('de-DE') + ' $') : T('gratis','free'); }
 function renderExtra(){
   const E = window.EXTRAS; const el = $('#vExtra');
-  if (!E) { el.innerHTML = '<div class="empty">Keine Extras geladen.</div>'; return; }
+  if (!E) { el.innerHTML = `<div class="empty">${T('Keine Extras geladen.','No extras loaded.')}</div>`; return; }
   const tabs = [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['fort',T('📊 Fortschritt','📊 Progress')]];
   let h = `<div class="chips">${tabs.map(t=>`<button class="chip${ex.tab===t[0]?' on':''}" data-x="${t[0]}">${t[1]}</button>`).join('')}</div>`;
-  if (EN) h += `<div class="c" style="margin:-2px 0 8px">🇩🇪 Extras texts are still in German. English is coming soon.</div>`;
   const done = id => !!found['x:'+id];
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
-  const un = x => x.u ? '<span class="unsure">nicht sicher</span>' : '';
+  const un = x => x.u ? `<span class="unsure">${T('nicht sicher','not confirmed')}</span>` : '';
   const sqn = t => String(t || '').toLowerCase().replace(/[’']/g, '');
   const sq = sqn(ex.q).trim(), hit = (...a) => !sq || sqn(a.join(' ')).includes(sq);
   const sbox = ph => `<input class="search" id="xq" type="search" placeholder="🔍 ${ph}" value="${esc(ex.q)}">`;
-  const none = w => `<div class="empty">Kein${w} gefunden.</div>`;
+  const none = (de, en) => `<div class="empty">${T(de, en)}</div>`;
   if (ex.tab === 'autos') {
     const l = E.autos; const f = l.filter(x=>done(x.id)).length;
-    h += `<div class="sum"><div class="big">${f} / ${l.length}</div><div class="c">kostenlose Fahrzeuge geholt</div></div>`;
-    const kls = E.klassen || ['Sonstige'];
-    h += `<div class="chips">${['Alle'].concat(kls.filter(k=>l.some(x=>x.kl===k))).map(k=>`<button class="chip${(ex.kl||'Alle')===k?' on':''}" data-kl="${esc(k)}">${esc(k)}</button>`).join('')}</div>`;
-    h += sbox('Auto oder Ort suchen (z. B. Penumbra, Key Lento, Boot)');
+    h += `<div class="sum"><div class="big">${f} / ${l.length}</div><div class="c">${T('kostenlose Fahrzeuge geholt','free vehicles collected')}</div></div>`;
+    const OTHER = T('Sonstige','Other'), kls = E.klassen || [OTHER];
+    h += `<div class="chips">${['Alle'].concat(kls.filter(k=>l.some(x=>x.kl===k))).map(k=>`<button class="chip${(ex.kl||'Alle')===k?' on':''}" data-kl="${esc(k)}">${esc(k === 'Alle' ? T('Alle','All') : k)}</button>`).join('')}</div>`;
+    h += sbox(T('Auto oder Ort suchen (z. B. Penumbra, Key Lento, Boot)','Search car or place (e.g. Penumbra, Key Lento, boat)'));
     let hits = 0;
     for (const k of kls) {
       if (ex.kl && ex.kl !== 'Alle' && ex.kl !== k) continue;
-      const g0 = l.filter(x => (x.kl||'Sonstige') === k);
+      const g0 = l.filter(x => (x.kl||OTHER) === k);
       const g = g0.filter(x => hit(x.t, x.ort, x.wie, x.hinweis, k)); if (!g.length) continue; hits += g.length;
       h += `<div class="set">${esc(k)}<span>${g0.filter(x=>done(x.id)).length} / ${g0.length}</span></div>`;
       for (const x of g) h += row(x.id, `<div class="t">${esc(x.t)}${un(x)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="fund">${esc(x.wie)}</div>${missionBtns(x)}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}${x.m?picsHtml(x.m):''}`, x.m);
     }
-    if (sq && !hits) h += none(' Auto');
+    if (sq && !hits) h += none('Kein Auto gefunden.','No car found.');
   } else if (ex.tab === 'codes') {
     const q = ex.q.toLowerCase();
     const l = E.codes.filter(x => !q || (x.code+' '+x.t+' '+(x.ort||'')+' '+(x.mis||'')).toLowerCase().includes(q));
-    h += `<input class="search" id="xq" type="search" placeholder="🔍 Code oder Ort suchen" value="${esc(ex.q)}"><div class="c" style="margin-bottom:8px">${E.codes.length} Codes. Codes von Läden, Banken und Pfandhäusern sind bei jedem Überfall neu und fehlen deshalb.</div>`;
+    h += `<input class="search" id="xq" type="search" placeholder="${T('🔍 Code oder Ort suchen','🔍 Search code or place')}" value="${esc(ex.q)}"><div class="c" style="margin-bottom:8px">${E.codes.length} Codes. ${T('Codes von Läden, Banken und Pfandhäusern sind bei jedem Überfall neu und fehlen deshalb.','Codes of stores, banks and pawn shops change with every robbery, so they are not listed.')}</div>`;
     for (const x of l) h += row(x.id, `<div class="s">${esc(x.typ)} · ${esc(x.ort||'')}</div><div class="codebig">${esc(x.code)}</div><div class="t">${esc(x.t)}${un(x)}</div>${x.clue?`<div class="s">🔎 ${esc(x.clue)}</div>`:''}${x.inhalt?`<div class="s">🎁 ${esc(x.inhalt)}</div>`:''}${x.ms?missionBtns(x):(x.mis?`<div class="s">📜 ${esc(x.mis)}</div>`:'')}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}`);
   } else if (ex.tab === 'garagen') {
     const kauf0 = E.garagen.filter(g=>g.art==='kauf'), gh = g => hit(g.t, g.ort, g.wie, g.hinweis);
     const kauf = kauf0.filter(gh), frei = E.garagen.filter(g=>g.art!=='kauf').filter(gh), unt = E.unterkuenfte.filter(gh);
     const sum = kauf0.reduce((a,g)=>a+g.preis,0), f = kauf0.filter(g=>done(g.id)).length;
-    h += `<div class="sum"><div class="big">${f} / ${kauf0.length} gekauft</div><div class="c">${esc(E.garagenInfo)}</div><div class="c" style="margin-top:4px">Alle zusammen: <span class="price">${eur(sum)}</span></div></div>`;
-    h += sbox('Garage oder Ort suchen (z. B. Vice Beach, Port Gellhorn)');
-    if (kauf.length) h += `<div class="set">Zum Kaufen (App „Vice City Real Estate“)<span>1 Platz je Garage</span></div>`;
+    h += `<div class="sum"><div class="big">${f} / ${kauf0.length} ${T('gekauft','bought')}</div><div class="c">${esc(E.garagenInfo)}</div><div class="c" style="margin-top:4px">${T('Alle zusammen:','All together:')} <span class="price">${eur(sum)}</span></div></div>`;
+    h += sbox(T('Garage oder Ort suchen (z. B. Vice Beach, Port Gellhorn)','Search garage or place (e.g. Vice Beach, Port Gellhorn)'));
+    if (kauf.length) h += `<div class="set">${T('Zum Kaufen (App „Vice City Real Estate“)','To buy ("Vice City Real Estate" app)')}<span>${T('1 Platz je Garage','1 spot per garage')}</span></div>`;
     for (const g of kauf) h += row(g.id, `<div class="t">${esc(g.t)}</div><div class="s">📍 ${esc(g.ort)}</div><div class="price">${eur(g.preis)}</div>${g.hinweis?`<div class="tip">${esc(g.hinweis)}</div>`:''}`);
-    if (frei.length) h += `<div class="set">Kostenlos (Story, Code, Bonus)<span></span></div>`;
-    for (const g of frei) h += row(g.id, `<div class="t">${esc(g.t)}</div><div class="s">📍 ${esc(g.ort)}${g.platz?' · '+g.platz+' Platz'+(g.platz>1?'e':''):''}</div><div class="price">gratis</div><div class="fund">${esc(g.wie||'')}</div>`);
-    if (unt.length) h += `<div class="set">Unterkünfte (nicht kaufbar)<span></span></div>`;
+    if (frei.length) h += `<div class="set">${T('Kostenlos (Story, Code, Bonus)','Free (story, code, bonus)')}<span></span></div>`;
+    for (const g of frei) h += row(g.id, `<div class="t">${esc(g.t)}</div><div class="s">📍 ${esc(g.ort)}${g.platz?' · '+g.platz+(EN?(g.platz>1?' spots':' spot'):' Platz'+(g.platz>1?'e':'')):''}</div><div class="price">${T('gratis','free')}</div><div class="fund">${esc(g.wie||'')}</div>`);
+    if (unt.length) h += `<div class="set">${T('Unterkünfte (nicht kaufbar)','Places to stay (not for sale)')}<span></span></div>`;
     for (const u of unt) h += `<div class="item"><div class="txt"><div class="t">${esc(u.t)}${un(u)}</div><div class="s">📍 ${esc(u.ort)}</div><div class="s">${esc(u.wie)}</div></div></div>`;
-    if (sq && !kauf.length && !frei.length && !unt.length) h += none('e Garage');
+    if (sq && !kauf.length && !frei.length && !unt.length) h += none('Keine Garage gefunden.','No garage found.');
   } else if (ex.tab === 'waffen' && E.waffen) {
     const W = E.waffen, wd = w => wDone(w);
     const q = (ex.q || '').toLowerCase().replace(/[’']/g, '').trim();
     const U = W.filter(w => w[4] !== 'std'), N = W.filter(w => w[4] === 'std');
-    h += `<div class="sum"><div class="big">${W.filter(wd).length} / ${W.length}</div><div class="c">Waffen gesamt · ⭐ einzigartige ${U.filter(wd).length} / ${U.length} · normale ${N.filter(wd).length} / ${N.length}</div></div>`;
-    h += `<div class="chips">${[['alle','Alle'],['uni','⭐ Einzigartige'],['std','Normale']].map(c => `<button class="chip${(ex.wf||'alle')===c[0]?' on':''}" data-wf="${c[0]}">${c[1]}</button>`).join('')}</div>`;
-    h += `<input class="search" id="xq" type="search" placeholder="🔍 Waffe suchen, auch deutsch (z. B. Silver, Geldsack, Nipper, Messer)" value="${esc(ex.q)}">`;
+    h += `<div class="sum"><div class="big">${W.filter(wd).length} / ${W.length}</div><div class="c">${T('Waffen gesamt','weapons total')} · ⭐ ${T('einzigartige','unique')} ${U.filter(wd).length} / ${U.length} · ${T('normale','standard')} ${N.filter(wd).length} / ${N.length}</div></div>`;
+    h += `<div class="chips">${[['alle',T('Alle','All')],['uni',T('⭐ Einzigartige','⭐ Unique')],['std',T('Normale','Standard')]].map(c => `<button class="chip${(ex.wf||'alle')===c[0]?' on':''}" data-wf="${c[0]}">${c[1]}</button>`).join('')}</div>`;
+    h += `<input class="search" id="xq" type="search" placeholder="${T('🔍 Waffe suchen, auch deutsch (z. B. Silver, Geldsack, Nipper, Messer)','🔍 Search weapon (e.g. Silver, Nipper, knife)')}" value="${esc(ex.q)}">`;
     let hits = 0;
     for (const art of E.waffenArten) {
       const all = W.filter(w => w[3] === art && ((ex.wf||'alle') === 'alle' || (ex.wf === 'std') === (w[4] === 'std')));
       if (!all.length) continue;
-      const l = all.filter(w => !q || [w[1], ...w[2], w[3], w[5], w[1].replace(/1992/g, '1922'), w[1].replace(/-/g, '')].join(' ').toLowerCase().replace(/[’']/g, '').includes(q));
+      const WH = EN && window.WAFFEN_HINT_EN || {}, WA = EN && window.WAFFEN_ART_EN || {};
+      const l = all.filter(w => !q || [w[1], ...w[2], w[3], WA[w[3]] || '', w[5], WH[w[0]] || '', w[1].replace(/1992/g, '1922'), w[1].replace(/-/g, '')].join(' ').toLowerCase().replace(/[’']/g, '').includes(q));
       if (!l.length) continue; hits += l.length;
-      h += `<div class="set">${esc(art.replace(/^Std: /, 'Normale Waffen: ').replace(/^(Pistolen|Maschinen|Schrot|Gewehre|Scharf|Schwere|Nahkampf$)/, '⭐ $1'))}<span>${all.filter(wd).length} / ${all.length}</span></div>`;
+      h += `<div class="set">${esc(EN ? (/^Std: |^Nahkampf \(|^Wurf/.test(art) ? '' : '⭐ ') + (WA[art] || art) : art.replace(/^Std: /, 'Normale Waffen: ').replace(/^(Pistolen|Maschinen|Schrot|Gewehre|Scharf|Schwere|Nahkampf$)/, '⭐ $1'))}<span>${all.filter(wd).length} / ${all.length}</span></div>`;
       for (const w of l) {
-        const [id, n, alt, , how, txt, ms] = w;
+        const [id, n, alt, , how, txt0, ms] = w, txt = WH[id] || txt0;
         const tip = ms.map(m => TIPS[m]).find(Boolean) || '';
-        const wie = how === 'buy' ? `🛒 Kaufen: ${txt}` : how === 'ue' ? `🎁 ${txt}` : how === 'std' ? '' : txt ? `${txt.startsWith('Im deutschen') ? '🇩🇪' : '📍'} ${txt}` : '';
-        const more = ms.slice(1).filter(m => byId[m]).map((m, i) => `<button data-jp="${esc(m)}">📍 Weiterer Ort ${i + 2}</button>`).join('');
-        h += `<div class="item${wd(w) ? ' found' : ''}" data-xid="${id}"${ms[0] ? ` data-wm="${esc(ms[0])}"` : ''}><button class="chk">✓</button><div class="txt"><div class="t">${esc(n)}</div>${alt.length ? `<div class="troph-orig">auch: ${esc(alt.join(', '))}</div>` : ''}${wie ? `<div class="fund">${esc(wie)}</div>` : ''}${tip ? `<div class="s">${esc(tip)}</div>` : ''}${!ms.length && !txt && how !== 'std' ? '<div class="s">Fundort noch unbekannt</div>' : ''}${more ? `<div class="links">${more}</div>` : ''}</div>${ms[0] && byId[ms[0]] ? `<div class="act"><button class="go" data-m="${esc(ms[0])}">🗺️</button></div>` : ''}</div>`;
+        const wie = how === 'buy' ? `🛒 ${T('Kaufen','Buy')}: ${txt}` : how === 'ue' ? `🎁 ${txt}` : how === 'std' ? '' : txt ? `${/^Im deutschen|^In the German/.test(txt) ? '🇩🇪' : '📍'} ${txt}` : '';
+        const more = ms.slice(1).filter(m => byId[m]).map((m, i) => `<button data-jp="${esc(m)}">📍 ${T('Weiterer Ort','Another spot')} ${i + 2}</button>`).join('');
+        h += `<div class="item${wd(w) ? ' found' : ''}" data-xid="${id}"${ms[0] ? ` data-wm="${esc(ms[0])}"` : ''}><button class="chk">✓</button><div class="txt"><div class="t">${esc(n)}</div>${alt.length ? `<div class="troph-orig">${T('auch','also')}: ${esc(alt.join(', '))}</div>` : ''}${wie ? `<div class="fund">${esc(wie)}</div>` : ''}${tip ? `<div class="s">${esc(tip)}</div>` : ''}${!ms.length && !txt && how !== 'std' ? `<div class="s">${T('Fundort noch unbekannt','Location still unknown')}</div>` : ''}${more ? `<div class="links">${more}</div>` : ''}</div>${ms[0] && byId[ms[0]] ? `<div class="act"><button class="go" data-m="${esc(ms[0])}">🗺️</button></div>` : ''}</div>`;
       }
     }
-    if (q && !hits) h += `<div class="empty">Keine Waffe gefunden.</div>`;
-    h += `<div class="c" style="margin-top:8px">Haken = Waffe gefunden. Bei Waffen mit Kartenpunkt ist es derselbe Haken wie in der Liste „Spezialwaffen“ (dort nur die 117 Waffen mit Kartenpunkt). ⭐ = einzigartige Waffe. Namen und Fundorte nach gtapilot.com, gta6-maps.net, gtabase.com und meowdb.com (Stand 01.12.2026). Die Suche kennt englische und deutsche Namen, die Schreibweise kann im Spiel leicht abweichen (z. B. 1922/1992).</div>`;
+    if (q && !hits) h += `<div class="empty">${T('Keine Waffe gefunden.','No weapon found.')}</div>`;
+    h += `<div class="c" style="margin-top:8px">${T('Haken = Waffe gefunden. Bei Waffen mit Kartenpunkt ist es derselbe Haken wie in der Liste „Spezialwaffen“ (dort nur die 117 Waffen mit Kartenpunkt). ⭐ = einzigartige Waffe. Namen und Fundorte nach gtapilot.com, gta6-maps.net, gtabase.com und meowdb.com (Stand 01.12.2026). Die Suche kennt englische und deutsche Namen, die Schreibweise kann im Spiel leicht abweichen (z. B. 1922/1992).','Checkmark = weapon found. For weapons with a map spot it is the same checkmark as in the "Unique Weapons" list (which only has the 117 weapons with a map spot). ⭐ = unique weapon. Names and locations from gtapilot.com, gta6-maps.net, gtabase.com and meowdb.com (as of 12/01/2026). The spelling in the game may differ slightly (e.g. 1922/1992).')}</div>`;
   } else if (ex.tab === 'fort' && E.fortschritt) {
     const F = E.fortschritt;
     const kPct = k => { const zs = k[4].filter(z => !z[4] || !z[4].startsWith('sum:') ); if (!zs.length) return null; return Math.floor(zs.reduce((a, z) => { const p = trValue(z[0]); return a + p.v / p.ziel; }, 0) / zs.length * 100); };
     h += `<div class="card lap"><div class="s">${esc(F.info)}</div></div><div class="fgrid">`;
-    for (const k of F.karten) { const p = kPct(k); h += `<button class="fk${ex.fk === k[0] ? ' on' : ''}" data-fk="${k[0]}"><div class="i">${k[1]}</div><div class="n">${esc(k[2])}</div><div class="p">${p === null ? 'ohne Zähler' : p + ' %'}</div>${p === null ? '' : `<div class="pbar"><i style="width:${p}%"></i></div>`}</button>`; }
+    for (const k of F.karten) { const p = kPct(k); h += `<button class="fk${ex.fk === k[0] ? ' on' : ''}" data-fk="${k[0]}"><div class="i">${k[1]}</div><div class="n">${esc(k[2])}</div><div class="p">${p === null ? T('ohne Zähler','no counters') : p + ' %'}</div>${p === null ? '' : `<div class="pbar"><i style="width:${p}%"></i></div>`}</button>`; }
     h += `</div>`;
-    h += sbox('Zähler suchen (z. B. Rennen, Flamingos, Stunts)');
+    h += sbox(T('Zähler suchen (z. B. Rennen, Flamingos, Stunts)','Search counters (e.g. races, flamingos, stunts)'));
     const k = F.karten.find(x => x[0] === ex.fk);
     if (sq) {
       let hits = 0;
@@ -895,68 +897,68 @@ function renderExtra(){
         h += `<div class="set">${kk[1]} ${esc(kk[2])}<span></span></div>`;
         for (const [id, name, , , auto, hint] of zs) h += `<div class="fz"><div class="t">${esc(name)}</div>${hint ? `<div class="h">${esc(hint)}</div>` : ''}${progHtml(id)}</div>`;
       }
-      if (!hits) h += none('en Zähler');
+      if (!hits) h += none('Keinen Zähler gefunden.','No counter found.');
     } else if (k) {
       h += `<div class="set" id="fdet">${k[1]} ${esc(k[2])}<span>${kPct(k) === null ? '' : kPct(k) + ' %'}</span></div><div class="s">${esc(k[3])}</div>`;
-      if (k[0] === 'story') h += `<button class="btn" data-gokap="1" style="margin-top:8px">📜 Zum Reiter „Kapitel“</button>`;
+      if (k[0] === 'story') h += `<button class="btn" data-gokap="1" style="margin-top:8px">📜 ${T('Zum Reiter „Kapitel“','Go to the "Chapters" tab')}</button>`;
       for (const [id, name, , , auto, hint] of k[4]) h += `<div class="fz"><div class="t">${esc(name)}</div>${hint ? `<div class="h">${esc(hint)}</div>` : ''}${progHtml(id)}</div>`;
-    } else h += `<div class="c" style="margin-top:8px">👆 Tippe eine Karte an.</div>`;
-    h += `<div class="c" style="margin-top:8px">Zahlen nach gameta.gg und outputlag.com (Stand 01.12.2026). Im Spiel kann es nach Updates leicht anders sein.</div>`;
+    } else h += `<div class="c" style="margin-top:8px">👆 ${T('Tippe eine Karte an.','Tap a card.')}</div>`;
+    h += `<div class="c" style="margin-top:8px">${T('Zahlen nach gameta.gg und outputlag.com (Stand 01.12.2026). Im Spiel kann es nach Updates leicht anders sein.','Numbers from gameta.gg and outputlag.com (as of 12/01/2026). They may change slightly after game updates.')}</div>`;
   } else if (ex.tab === 'troph' && E.trophaeen) {
-    const T = E.trophaeen, all = T.gruppen.flatMap(g => g[1]);
-    const ST = {P:['🏆','Platin'], G:['🥇','Gold'], S:['🥈','Silber'], B:['🥉','Bronze']};
+    const TR = E.trophaeen, all = TR.gruppen.flatMap(g => g[1]);
+    const ST = {P:['🏆',T('Platin','Platinum')], G:['🥇','Gold'], S:['🥈',T('Silber','Silver')], B:['🥉','Bronze']};
     const cnt = k => `${all.filter(t => t[3] === k && done('tr-'+t[0])).length}/${all.filter(t => t[3] === k).length}`;
-    h += `<div class="sum"><div class="big">${all.filter(t => done('tr-'+t[0])).length} / ${all.length}</div><div class="c">Trophäen erhalten · ${['P','G','S','B'].map(k => ST[k][0] + ' ' + cnt(k)).join(' · ')}</div></div>`;
-    h += `<div class="card lap"><div class="s">${esc(T.info)}</div></div>`;
+    h += `<div class="sum"><div class="big">${all.filter(t => done('tr-'+t[0])).length} / ${all.length}</div><div class="c">${T('Trophäen erhalten','trophies earned')} · ${['P','G','S','B'].map(k => ST[k][0] + ' ' + cnt(k)).join(' · ')}</div></div>`;
+    h += `<div class="card lap"><div class="s">${esc(TR.info)}</div></div>`;
     const q = (ex.q || '').toLowerCase().trim();
-    h += `<input class="search" id="xq" type="search" placeholder="🔍 Trophäe suchen (z. B. Aalflüsterer, Angeln, Bronze)" value="${esc(ex.q)}">`;
+    h += `<input class="search" id="xq" type="search" placeholder="${T('🔍 Trophäe suchen (z. B. Aalflüsterer, Angeln, Bronze)','🔍 Search trophy (e.g. fishing, bronze)')}" value="${esc(ex.q)}">`;
     let hits = 0;
-    for (const [gname, list0] of T.gruppen) {
+    for (const [gname, list0] of TR.gruppen) {
       const list = list0.filter(t => !q || [t[1], t[2], ST[t[3]][1], t[4], t[5], gname].join(' ').toLowerCase().includes(q));
       if (!list.length) continue; hits += list.length;
       h += `<div class="set">${esc(gname)}<span>${list0.filter(t => done('tr-'+t[0])).length} / ${list0.length}</span></div>`;
       for (const [id, de, en, st, wie, tipp, L] of list) {
         const l = L || {};
-        const extra = (l.tab ? `<button data-xt="${l.tab}">${l.tab === 'medi' ? '🧘 Meditation' : l.tab === 'garagen' ? '🏠 Garagen' : esc(l.tab)}</button>` : '')
+        const extra = (l.tab ? `<button data-xt="${l.tab}">${l.tab === 'medi' ? '🧘 Meditation' : l.tab === 'garagen' ? T('🏠 Garagen','🏠 Garages') : esc(l.tab)}</button>` : '')
           + (l.cat || []).map(c => `<button data-cat="${esc(c)}">${catIcon(c,'')} ${esc(catInfo(c)[1])}</button>`).join('');
         h += row('tr-'+id, `<div class="t">${ST[st][0]} ${esc(de)}</div>${en !== de ? `<div class="troph-orig">${esc(en)} · ${ST[st][1]}</div>` : `<div class="troph-orig">${ST[st][1]}</div>`}<div class="fund">🎯 ${esc(wie)}</div>${tipp ? `<div class="s">${esc(tipp)}</div>` : ''}${progHtml(id)}${l.ms ? missionBtns({ms: l.ms}) : ''}${extra ? `<div class="links">${extra}</div>` : ''}`);
       }
     }
-    if (q && !hits) h += `<div class="empty">Keine Trophäe gefunden.</div>`;
-    h += `<div class="c" style="margin-top:8px">Deutsche Namen nach redbull.com, Tipps in eigenen Worten nach gtabase.com. Haken = Trophäe erhalten.</div>`;
+    if (q && !hits) h += `<div class="empty">${T('Keine Trophäe gefunden.','No trophy found.')}</div>`;
+    h += `<div class="c" style="margin-top:8px">${T('Deutsche Namen nach redbull.com, Tipps in eigenen Worten nach gtabase.com. Haken = Trophäe erhalten.','Tips in our own words based on gtabase.com. Checkmark = trophy earned.')}</div>`;
   } else if (ex.tab === 'cheats' && E.cheats) {
     const C = E.cheats, all = C.gruppen.flatMap(g => g[1]);
     const q = (ex.q || '').toLowerCase();
-    h += `<div class="sum"><div class="big">${all.filter(c => done('cheat-'+c[0])).length} / ${all.length}</div><div class="c">Cheats freigeschaltet</div></div>`;
-    h += `<div class="card lap"><h2>So geht’s</h2><ol>${C.wie.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="tip">⚠️ ${esc(C.achtung)}</div></div>`;
-    h += `<input class="search" id="xq" type="search" placeholder="🔍 Cheat suchen (z. B. Panzer, Geld)" value="${esc(ex.q)}">`;
+    h += `<div class="sum"><div class="big">${all.filter(c => done('cheat-'+c[0])).length} / ${all.length}</div><div class="c">${T('Cheats freigeschaltet','cheats unlocked')}</div></div>`;
+    h += `<div class="card lap"><h2>${T('So geht’s','How it works')}</h2><ol>${C.wie.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="tip">⚠️ ${esc(C.achtung)}</div></div>`;
+    h += `<input class="search" id="xq" type="search" placeholder="${T('🔍 Cheat suchen (z. B. Panzer, Geld)','🔍 Search cheat (e.g. tank, money)')}" value="${esc(ex.q)}">`;
     for (const [gname, list] of C.gruppen) {
       const l = list.filter(c => !q || (c[1]+' '+c[2]+' '+c[3]).toLowerCase().includes(q)); if (!l.length) continue;
       h += `<div class="set">${esc(gname)}<span>${list.filter(c => done('cheat-'+c[0])).length} / ${list.length}</span></div>`;
-      for (const [id, t, was, frei, code] of l) h += row('cheat-'+id, `<div class="t">${esc(t)}</div><div class="cheatcode">${esc(code)}</div><div class="s">${esc(was)}</div><div class="fund">🔓 Freischalten: ${esc(frei)}</div>`);
+      for (const [id, t, was, frei, code] of l) h += row('cheat-'+id, `<div class="t">${esc(t)}</div><div class="cheatcode">${esc(code)}</div><div class="s">${esc(was)}</div><div class="fund">🔓 ${T('Freischalten','Unlock')}: ${esc(frei)}</div>`);
     }
-    h += `<div class="c" style="margin-top:8px">Haken = Cheat freigeschaltet. Quelle: gtabase.com, abgeglichen mit redbull.com.</div>`;
+    h += `<div class="c" style="margin-top:8px">${T('Haken = Cheat freigeschaltet. Quelle: gtabase.com, abgeglichen mit redbull.com.','Checkmark = cheat unlocked. Source: gtabase.com, checked against redbull.com.')}</div>`;
   } else if (ex.tab === 'medi' && E.medi) {
     const D = E.medi, NAME = {j:'Jason', l:'Lucia', z:'Jason + Lucia'};
     const wer = q => q.wer === 'jl' ? ['j','l'] : [q.wer];
     const slots = D.list.flatMap(q => wer(q).map(w => 'x:medi-'+q.id+'-'+w));
-    h += `<div class="sum"><div class="big">${slots.filter(k=>found[k]).length} / ${slots.length}</div><div class="c">Meditationen geschafft (für 100 % reichen 15)</div></div>`;
-    h += `<div class="card lap"><h2>Freischalten</h2><ul>${D.frei.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><h2>So geht’s</h2><ol>${D.wie.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="tip">${esc(D.tipp)}</div><div class="s">🎁 ${esc(D.belohnung)}</div></div>`;
-    h += sbox('Meditationsplatz oder Ort suchen (z. B. Strand, Lucia)');
+    h += `<div class="sum"><div class="big">${slots.filter(k=>found[k]).length} / ${slots.length}</div><div class="c">${T('Meditationen geschafft (für 100 % reichen 15)','meditations done (15 are enough for 100%)')}</div></div>`;
+    h += `<div class="card lap"><h2>${T('Freischalten','Unlock')}</h2><ul>${D.frei.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><h2>${T('So geht’s','How it works')}</h2><ol>${D.wie.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="tip">${esc(D.tipp)}</div><div class="s">🎁 ${esc(D.belohnung)}</div></div>`;
+    h += sbox(T('Meditationsplatz oder Ort suchen (z. B. Strand, Lucia)','Search spot or place (e.g. beach, Lucia)'));
     const ml = D.list.filter(q => hit(q.t, q.ort, q.hinweis, wer(q).map(w => NAME[w]).join(' ')));
-    if (sq && !ml.length) h += none('en Platz');
+    if (sq && !ml.length) h += none('Keinen Platz gefunden.','No spot found.');
     for (const q of ml) {
       const ws = wer(q), all = ws.every(w => found['x:medi-'+q.id+'-'+w]);
       const btns = ws.map(w => { const k = 'medi-'+q.id+'-'+w, on = !!found['x:'+k]; return `<button class="mk${on?' on':''}" data-mk="${k}" data-mm="${q.m}">${on?'✓':'○'} ${NAME[w]}</button>`; }).join('');
       h += `<div class="item${all?' found':''}" data-xid="medi-${q.id}"><div class="txt"><div class="t">🧘 ${esc(q.t)}</div><div class="s">📍 ${esc(q.ort)}</div><div class="links">${btns}</div>${q.hinweis?`<div class="tip">${esc(q.hinweis)}</div>`:''}${picsHtml(q.m)}</div>${byId[q.m]?`<div class="act"><button class="go" data-m="${q.m}">🗺️</button></div>`:''}</div>`;
     }
     const X = D.extra;
-    if (X && byId[X.m] && hit(X.t, X.ort)) h += `<div class="set">Sonstiges<span></span></div><div class="item" data-xid="medi-extra"><div class="txt"><div class="t">${esc(X.t)}</div><div class="s">${esc(X.ort)}</div></div><div class="act"><button class="go" data-m="${X.m}">🗺️</button></div></div>`;
+    if (X && byId[X.m] && hit(X.t, X.ort)) h += `<div class="set">${T('Sonstiges','Other')}<span></span></div><div class="item" data-xid="medi-extra"><div class="txt"><div class="t">${esc(X.t)}</div><div class="s">${esc(X.ort)}</div></div><div class="act"><button class="go" data-m="${X.m}">🗺️</button></div></div>`;
   } else {
     const L = E.laptop, id = 'laptop-growler';
     h += `<div class="card lap"><h2>${esc(L.titel)}</h2><ol>${L.schritte.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="tip">${esc(L.hinweis)}</div>${picsHtml(L.m)}</div>`;
-    h += row(id, `<div class="t">Erledigt: Growler und Garage geholt</div>`, L.m);
-    h += `<div class="c">Bisher ist nur dieser eine Laptop mit Passwort bekannt. Weitere Computer-Codes stehen unter „Codes“ (z. B. CLEAVES im Krabbenlabor).</div>`;
+    h += row(id, `<div class="t">${T('Erledigt: Growler und Garage geholt','Done: got the Growler and the garage')}</div>`, L.m);
+    h += `<div class="c">${T('Bisher ist nur dieser eine Laptop mit Passwort bekannt. Weitere Computer-Codes stehen unter „Codes“ (z. B. CLEAVES im Krabbenlabor).','So far only this one laptop with a password is known. More computer codes are under "Codes" (e.g. CLEAVES in the crab lab).')}</div>`;
   }
   const st = el.scrollTop; el.innerHTML = h; el.scrollTop = st;
   el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { ex.tab = b.dataset.x; ex.q = ''; LS.set('exTab', ex.tab); renderExtra(); el.scrollTop = 0; });
@@ -965,9 +967,9 @@ function renderExtra(){
 }
 $('#vExtra').addEventListener('change', e => {
   const pc = e.target.closest('[data-tppct]');
-  if (pc) { const id = pc.dataset.tppct, z = window.EXTRAS.trophaeenZiele[id]; const p = Math.max(0, Math.min(100, +pc.value || 0)); setTrProg(id, Math.ceil(z[0] * p / 100 - 1e-9)); const st = $('#vExtra').scrollTop; renderExtra(); $('#vExtra').scrollTop = st; toast(`✓ ${p} % gespeichert`); return; }
+  if (pc) { const id = pc.dataset.tppct, z = window.EXTRAS.trophaeenZiele[id]; const p = Math.max(0, Math.min(100, +pc.value || 0)); setTrProg(id, Math.ceil(z[0] * p / 100 - 1e-9)); const st = $('#vExtra').scrollTop; renderExtra(); $('#vExtra').scrollTop = st; toast(T(`✓ ${p} % gespeichert`, `✓ ${p}% saved`)); return; }
   const i = e.target.closest('[data-tpin]'); if (!i) return;
-  setTrProg(i.dataset.tpin, i.value); const st = $('#vExtra').scrollTop; renderExtra(); $('#vExtra').scrollTop = st; toast('✓ Stand gespeichert');
+  setTrProg(i.dataset.tpin, i.value); const st = $('#vExtra').scrollTop; renderExtra(); $('#vExtra').scrollTop = st; toast(T('✓ Stand gespeichert','✓ Count saved'));
 });
 $('#vExtra').addEventListener('click', e => {
   const jm = e.target.closest('[data-jm]'); if (jm) { gotoMission(jm.dataset.jm); return; }
@@ -997,7 +999,7 @@ $('#vKap').addEventListener('change', e => {
   const m = MISSIONS.find(x => x.key === sel.dataset.mv); if (!m) return;
   const n = +sel.value; if (n === m.ch) delete msMove[m.key]; else msMove[m.key] = n;
   LS.set('msMove', msMove); renderKap(); updateKapBadge();
-  toast(n === m.ch ? '✓ Zurück in Kapitel ' + m.ch : `✓ Verschoben nach ${n === 9 ? '„Jederzeit“' : 'Kapitel ' + n}`);
+  toast(n === m.ch ? T('✓ Zurück in Kapitel ','✓ Back in chapter ') + m.ch : T(`✓ Verschoben nach ${n === 9 ? '„Jederzeit“' : 'Kapitel ' + n}`, `✓ Moved to ${n === 9 ? '"Anytime"' : 'chapter ' + n}`));
 });
 $('#vKap').addEventListener('click', e => {
   if (e.target.closest('[data-mv]')) return;
@@ -1035,7 +1037,7 @@ $('#vKap').addEventListener('click', e => {
   $('#viewer').lastElementChild.textContent = 'Tap to close';
   $('#welcome').firstElementChild.innerHTML = `<h2>👋 Welcome to Leonida-Sammler</h2>
 <p>Check off everything you found in GTA 6: collectibles, missions, extras and trophies.</p>
-<p>New here? The guide explains everything in short steps. (The guide and the Extras are still in German, English is coming soon.)</p>
+<p>New here? The guide explains everything in short steps.</p>
 <button class="btn main" id="wHelp">❓ Open the guide</button>
 <button class="btn" id="wGo">Let’s go</button>
 <label class="tog"><input type="checkbox" id="wOff">Don’t show again</label>
@@ -1385,8 +1387,8 @@ function renderData(msg){
   const nf = Object.keys(found).filter(id => byId[id]).length;
   const added = lastAdded.filter(id => byId[id]);
   const H = (window.ANLEITUNG || []).filter(a => !a[2] || CLEAN);
-  const langCard = `<div class="card"><h2>🌐 Sprache / Language</h2><div class="langrow"><button class="btn${EN?'':' main'}" data-lang="de">🇩🇪 Deutsch</button><button class="btn${EN?' main':''}" data-lang="en">🇬🇧 English</button></div>${EN?'<p class="small">Names, map, chapters and the missables list are in English. The guide, Extras and mission steps are still in German.</p>':''}</div>`;
-  const help = H.length ? `<div class="card" id="help"><h2>❓ ${T('Anleitung','Guide')}${EN?' (DE)':''}</h2><label class="tog" style="margin-bottom:8px"><input type="checkbox" id="wOn"${LS.get('welcomeOff', false)?'':' checked'}>${T('Begrüßung beim Start zeigen','Show welcome at start')}</label>${H.map(a => `<details class="help"><summary>${esc(a[0])}</summary><ul>${a[1].map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}</div>` : '';
+  const langCard = `<div class="card"><h2>🌐 Sprache / Language</h2><div class="langrow"><button class="btn${EN?'':' main'}" data-lang="de">🇩🇪 Deutsch</button><button class="btn${EN?' main':''}" data-lang="en">🇬🇧 English</button></div></div>`;
+  const help = H.length ? `<div class="card" id="help"><h2>❓ ${T('Anleitung','Guide')}</h2><label class="tog" style="margin-bottom:8px"><input type="checkbox" id="wOn"${LS.get('welcomeOff', false)?'':' checked'}>${T('Begrüßung beim Start zeigen','Show welcome at start')}</label>${H.map(a => `<details class="help"><summary>${esc(a[0])}</summary><ul>${a[1].map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}</div>` : '';
   $('#vData').innerHTML = langCard + help + `
   ${WEB ? `<div class="card"><h2>🔄 ${T('App aktualisieren','Update the app')}</h2>
     <p>${T('Neue Fundorte, Missionen und Funktionen kommen mit neuen Versionen der App. Normalerweise lädt die App sie beim Öffnen von selbst.','New spots, missions and features come with new versions of the app. Usually the app loads them by itself when you open it.')}</p>
@@ -1421,7 +1423,7 @@ function renderData(msg){
     ${T('Karte und Ortsdaten','Map and location data')}: <a href="#" data-u="https://map.gtadb.org">gtadb.org</a> ${T('und Mitwirkende, Lizenz','and contributors, license')} <a href="#" data-u="https://creativecommons.org/licenses/by/4.0/${T('deed.de','')}">CC BY 4.0</a>.<br>
     ${T('Fundort-Liste','Spot list')}: <a href="#" data-u="https://gta6-maps.net">gta6-maps.net</a>. ${T('Tipps, Missions-Schritte und Fundort-Texte in eigenen Worten.','Tips, mission steps and spot texts in our own words.')}<br>
     ${CLEAN ? T('Fotos: eigene Screenshots der Spieler.','Photos: players\' own screenshots.') : 'Nur für den privaten Gebrauch. Kein offizielles Rockstar-Produkt.'}
-    <div class="legall">${window.IMPRESSUM ? '<a href="#" data-legal="impressum">Impressum</a>' : ''}<a href="#" data-legal="datenschutz">${T('Datenschutz','Privacy (DE)')}</a><a href="#" data-legal="hinweise">${T('Hinweise und Haftung','Notes and liability (DE)')}</a></div>
+    <div class="legall">${window.IMPRESSUM ? '<a href="#" data-legal="impressum">Impressum</a>' : ''}<a href="#" data-legal="datenschutz">${T('Datenschutz','Privacy')}</a><a href="#" data-legal="hinweise">${T('Hinweise und Haftung','Notes and liability')}</a></div>
   </div>`;
   $('#vData').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { if (b.dataset.lang !== LANG) setLang(b.dataset.lang); });
   $('#upd').onclick = () => startUpdate(false);
