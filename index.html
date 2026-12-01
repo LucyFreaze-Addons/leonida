@@ -152,6 +152,13 @@ details.steps summary{color:var(--cyan);cursor:pointer;list-style:none}
 details.steps summary::-webkit-details-marker{display:none}
 details.steps ol{margin:6px 0 0;padding-left:20px;color:#e6dcf7}
 details.steps li{margin-bottom:3px}
+.tprog{margin-top:6px}
+.tprog .pbar{height:7px;background:#2a2238;border-radius:4px;overflow:hidden}
+.tprog .pbar i{display:block;height:100%;background:linear-gradient(90deg,#ff4fa3,#ff9a3c)}
+.tprog .prow{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12.5px;color:#cfc3e6;flex-wrap:wrap}
+.tprog input{width:92px;padding:5px 7px;border-radius:8px;border:1px solid #4a3d66;background:#1b1528;color:#fff;font-size:14px}
+.tprog button{padding:5px 10px;border-radius:8px;border:1px solid #4a3d66;background:#2a2238;color:#e6d9ff;font-size:13px}
+.tprog .auto{color:#4ade80}
 .troph-orig{font-size:12px;color:#a99bc4;margin-top:1px}
 .cheatcode{font-size:22px;letter-spacing:3px;font-weight:700;color:#ffd23f;margin:4px 0;word-break:break-all}
 .codebig{font:700 22px/1.1 ui-monospace,Consolas,monospace;color:var(--yellow);letter-spacing:1px;margin:4px 0}
@@ -746,7 +753,7 @@ function renderExtra(){
         const l = L || {};
         const extra = (l.tab ? `<button data-xt="${l.tab}">${l.tab === 'medi' ? '🧘 Meditation' : l.tab === 'garagen' ? '🏠 Garagen' : esc(l.tab)}</button>` : '')
           + (l.cat || []).map(c => `<button data-cat="${esc(c)}">${catIcon(c,'')} ${esc(catInfo(c)[1])}</button>`).join('');
-        h += row('tr-'+id, `<div class="t">${ST[st][0]} ${esc(de)}</div>${en !== de ? `<div class="troph-orig">${esc(en)} · ${ST[st][1]}</div>` : `<div class="troph-orig">${ST[st][1]}</div>`}<div class="fund">🎯 ${esc(wie)}</div>${tipp ? `<div class="s">${esc(tipp)}</div>` : ''}${l.ms ? missionBtns({ms: l.ms}) : ''}${extra ? `<div class="links">${extra}</div>` : ''}`);
+        h += row('tr-'+id, `<div class="t">${ST[st][0]} ${esc(de)}</div>${en !== de ? `<div class="troph-orig">${esc(en)} · ${ST[st][1]}</div>` : `<div class="troph-orig">${ST[st][1]}</div>`}<div class="fund">🎯 ${esc(wie)}</div>${tipp ? `<div class="s">${esc(tipp)}</div>` : ''}${progHtml(id)}${l.ms ? missionBtns({ms: l.ms}) : ''}${extra ? `<div class="links">${extra}</div>` : ''}`);
       }
     }
     if (q && !hits) h += `<div class="empty">Keine Trophäe gefunden.</div>`;
@@ -787,8 +794,15 @@ function renderExtra(){
   el.querySelectorAll('[data-kl]').forEach(b => b.onclick = () => { ex.kl = b.dataset.kl; renderExtra(); });
   const xq = $('#xq'); if (xq) xq.oninput = () => { ex.q = xq.value; clearTimeout(renderExtra.t); renderExtra.t = setTimeout(() => { const p = xq.selectionStart; renderExtra(); const n = $('#xq'); n.focus(); n.setSelectionRange(p,p); }, 250); };
 }
+$('#vExtra').addEventListener('change', e => {
+  const i = e.target.closest('[data-tpin]'); if (!i) return;
+  setTrProg(i.dataset.tpin, i.value); const st = $('#vExtra').scrollTop; renderExtra(); $('#vExtra').scrollTop = st; toast('✓ Stand gespeichert');
+});
 $('#vExtra').addEventListener('click', e => {
   const jm = e.target.closest('[data-jm]'); if (jm) { gotoMission(jm.dataset.jm); return; }
+  const tpp = e.target.closest('[data-tpplus]');
+  if (tpp) { const id = tpp.dataset.tpplus, p = trValue(id); setTrProg(id, Math.max(p.man, p.auto) + (+tpp.dataset.step || 1)); renderExtra(); return; }
+  if (e.target.closest('[data-tpin]')) return;
   const xt = e.target.closest('[data-xt]'); if (xt) { ex.tab = xt.dataset.xt; ex.q = ''; LS.set('exTab', ex.tab); renderExtra(); $('#vExtra').scrollTop = 0; return; }
   const ct = e.target.closest('[data-cat]'); if (ct) { list.mode = 'items'; list.cat = ct.dataset.cat; list.q = ''; list.region = ''; show('vList'); return; }
   const mk = e.target.closest('[data-mk]');
@@ -1224,7 +1238,7 @@ const b64u = {
   dec(str){ const s = atob(str.replace(/-/g,'+').replace(/_/g,'/')); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
 };
 async function packProgress(){
-  const raw = new TextEncoder().encode(Object.keys(found).join('\n'));
+  const raw = new TextEncoder().encode(Object.keys(found).concat(Object.entries(trProg).map(([k, v]) => 'tp:' + k + ':' + v)).join('\n'));
   if (window.CompressionStream) {
     const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
     return 'z' + b64u.enc(new Uint8Array(out));
@@ -1251,12 +1265,15 @@ async function takeProgressFromLink(){
   history.replaceState(null, '', location.pathname + location.search);
   let ids;
   try { ids = await unpackProgress(h.slice(3)); } catch (e) { toast('Der Fortschritt-Link ist kaputt oder unvollständig'); return; }
+  const tps = ids.filter(x => x.startsWith('tp:')).map(x => { const p = x.split(':'); return [p[1], +p[2] || 0]; }).filter(([k, v]) => v > (+trProg[k] || 0));
+  ids = ids.filter(x => !x.startsWith('tp:'));
   const neu = ids.filter(id => !found[id]);
-  if (!neu.length) { toast('✓ Alles aus dem Link ist schon abgehakt'); return; }
-  ask(`Fortschritt aus dem Link übernehmen?<br><b>${neu.length}</b> neue Haken kommen dazu (${ids.length} im Link).<br>Deine bisherigen Haken bleiben.`, () => {
+  if (!neu.length && !tps.length) { toast('✓ Alles aus dem Link ist schon da'); return; }
+  ask(`Fortschritt aus dem Link übernehmen?<br><b>${neu.length}</b> neue Haken kommen dazu (${ids.length} im Link)${tps.length ? `<br><b>${tps.length}</b> Trophäen-Zähler werden erhöht` : ''}.<br>Deine bisherigen Haken bleiben.`, () => {
+    for (const [k, v] of tps) trProg[k] = v; if (tps.length) LS.set('trProg', trProg);
     const t = Date.now(); for (const id of neu) found[id] = t;
     LS.set('found', found); updateHeader(); refreshViews(); if (curView === 'vMap') drawMarkers();
-    toast(`✓ ${neu.length} Haken übernommen`);
+    toast(`✓ ${neu.length} Haken übernommen${tps.length ? `, ${tps.length} Zähler` : ''}`);
   });
 }
 window.addEventListener('hashchange', takeProgressFromLink);
@@ -1274,6 +1291,36 @@ function showLegal(kind){
   L.innerHTML = h; L.scrollTop = 0; L.style.display = 'block';
   $('#lclose').onclick = () => L.style.display = 'none';
   L.querySelectorAll('a[data-u]').forEach(a => a.onclick = e => { e.preventDefault(); openUrl(a.dataset.u); });
+}
+/* ---------- Trophäen-Fortschritt (Zähler wie in der PS App) ---------- */
+let trProg = LS.get('trProg', {});
+function trAuto(kind){
+  const E = window.EXTRAS || {};
+  if (kind === 'medi' && E.medi) return E.medi.list.reduce((a, q) => a + (q.wer === 'jl' ? ['j','l'] : [q.wer]).filter(w => found['x:medi-'+q.id+'-'+w]).length, 0);
+  if (kind === 'cards') { const sets = {}; for (const m of (byCat['collectible-cards'] || [])) { const k = m._set || ''; sets[k] = sets[k] || [0, 0]; sets[k][1]++; if (isFound(m.id)) sets[k][0]++; } return Object.values(sets).filter(x => x[1] && x[0] === x[1]).length; }
+  if (kind === 'waink') return ['waink-landmarks','waink-curiosities','waink-sculptures'].reduce((a, c) => a + (byCat[c] || []).filter(m => isFound(m.id)).length, 0);
+  if (kind === 'garagen' && E.garagen) return E.garagen.filter(g => g.art === 'kauf' && found['x:'+g.id]).length;
+  if (kind === 'troph' && E.trophaeen) return E.trophaeen.gruppen.flatMap(g => g[1]).filter(t => t[0] !== 'platin' && found['x:tr-'+t[0]]).length;
+  return 0;
+}
+function trValue(id){
+  const z = ((window.EXTRAS || {}).trophaeenZiele || {})[id]; if (!z) return null;
+  const auto = z[2] ? trAuto(z[2]) : 0, man = +trProg[id] || 0;
+  return {ziel: z[0], unit: z[1], kind: z[2], auto, man, v: Math.min(z[0], Math.max(auto, man))};
+}
+const fmtN = n => n.toLocaleString('de-DE');
+function progHtml(id){
+  const p = trValue(id); if (!p) return '';
+  const pct = Math.floor(p.v / p.ziel * 100);
+  const step = p.ziel >= 10000 ? 10000 : 1;
+  return `<div class="tprog" data-tp="${id}"><div class="pbar"><i style="width:${pct}%"></i></div><div class="prow"><b>${fmtN(p.v)} / ${fmtN(p.ziel)}</b> ${esc(p.unit)} · ${pct} %${p.kind && p.auto >= p.man ? ' <span class="auto">· automatisch aus deinen Haken</span>' : ''}</div>
+    <div class="prow">Mein Stand: <input type="number" inputmode="numeric" min="0" max="${p.ziel}" step="${step}" value="${p.man || ''}" placeholder="${p.kind ? fmtN(p.auto) : '0'}" data-tpin="${id}"><button data-tpplus="${id}" data-step="${step}">+${fmtN(step)}</button></div></div>`;
+}
+function setTrProg(id, n){
+  const z = ((window.EXTRAS || {}).trophaeenZiele || {})[id]; if (!z) return;
+  n = Math.max(0, Math.min(z[0], Math.round(+n || 0)));
+  if (n) trProg[id] = n; else delete trProg[id];
+  LS.set('trProg', trProg); LS.set('trProgT', Date.now());
 }
 /* ---------- Web-Version: nach neuer App-Version suchen ---------- */
 const WEB = !window.Android && /^https?:/.test(location.protocol);

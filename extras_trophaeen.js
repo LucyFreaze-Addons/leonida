@@ -76,3 +76,13 @@ window.EXTRAS.trophaeen = {
     ]]
   ]
 };
+/* Ziele für Trophäen mit Zähler: id -> [Ziel, Einheit, automatisch aus] (auto: medi, cards, waink, garagen, troph) */
+window.EXTRAS.trophaeenZiele = {
+  'platin': [54, 'Trophäen', 'troph'], 'langer-weg': [100, '%'],
+  'fremde': [8, 'Missionsstränge'], 'stunts': [250, 'Stunts'], 'scharfschuetze': [42, 'Goldmedaillen'],
+  'deck': [3, 'Kartensets', 'cards'], 'wainker': [100, 'WAiNK-Orte', 'waink'], 'von-allem': [9, 'Aktivitätsarten'],
+  'top-fun': [14, 'Standorte'], 'kudos': [20, 'Rennen'], 'meditation': [18, 'Meditationen', 'medi'],
+  'letzte-sache': [50, 'Herausforderungen'], 'goodtime': [100, '% der Karte'], 'abhebung': [5, 'Banktresore'],
+  'schaedling': [9, 'Gangs'], 'autos': [100, 'Fahrzeuge'], 'waschen': [250000, '$'], 'goenn': [100000, '$'],
+  'boxen': [8, 'Garagen', 'garagen'], 'sofort': [10, 'Fahrzeuge'], 'taten': [500, 'Taten']
+};

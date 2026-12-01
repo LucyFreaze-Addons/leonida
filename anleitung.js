@@ -39,6 +39,7 @@ window.ANLEITUNG = [
     'Unter „Daten“ auf „🔗 Fortschritt-Link“ tippen und den Link an dich selbst schicken (Mail, WhatsApp).',
     'Am anderen Gerät den Link öffnen und die Rückfrage bestätigen. Deine Haken kommen dazu, vorhandene bleiben.',
     'Der Link ist eine Momentaufnahme. Für neue Haken einfach einen neuen Link machen.',
+    'Der Link nimmt auch deine Trophäen-Zähler mit.',
     'Den Link nicht öffentlich posten: Wer ihn öffnet, kann deine Haken übernehmen.',
     'Ohne Link geht es auch: „Sichern / Teilen (Text)“ und den Text am anderen Gerät bei „Einlesen“ einfügen.'
   ]],
