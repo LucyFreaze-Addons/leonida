@@ -156,6 +156,7 @@ details.steps li{margin-bottom:3px}
 .tprog .pbar{height:7px;background:#2a2238;border-radius:4px;overflow:hidden}
 .tprog .pbar i{display:block;height:100%;background:linear-gradient(90deg,#ff4fa3,#ff9a3c)}
 .tprog .prow{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12.5px;color:#cfc3e6;flex-wrap:wrap}
+.tprog input.pct{width:64px}
 .tprog input{width:92px;padding:5px 7px;border-radius:8px;border:1px solid #4a3d66;background:#1b1528;color:#fff;font-size:14px}
 .tprog button{padding:5px 10px;border-radius:8px;border:1px solid #4a3d66;background:#2a2238;color:#e6d9ff;font-size:13px}
 .tprog .auto{color:#4ade80}
@@ -795,6 +796,8 @@ function renderExtra(){
   const xq = $('#xq'); if (xq) xq.oninput = () => { ex.q = xq.value; clearTimeout(renderExtra.t); renderExtra.t = setTimeout(() => { const p = xq.selectionStart; renderExtra(); const n = $('#xq'); n.focus(); n.setSelectionRange(p,p); }, 250); };
 }
 $('#vExtra').addEventListener('change', e => {
+  const pc = e.target.closest('[data-tppct]');
+  if (pc) { const id = pc.dataset.tppct, z = window.EXTRAS.trophaeenZiele[id]; const p = Math.max(0, Math.min(100, +pc.value || 0)); setTrProg(id, Math.ceil(z[0] * p / 100 - 1e-9)); const st = $('#vExtra').scrollTop; renderExtra(); $('#vExtra').scrollTop = st; toast(`✓ ${p} % gespeichert`); return; }
   const i = e.target.closest('[data-tpin]'); if (!i) return;
   setTrProg(i.dataset.tpin, i.value); const st = $('#vExtra').scrollTop; renderExtra(); $('#vExtra').scrollTop = st; toast('✓ Stand gespeichert');
 });
@@ -802,7 +805,7 @@ $('#vExtra').addEventListener('click', e => {
   const jm = e.target.closest('[data-jm]'); if (jm) { gotoMission(jm.dataset.jm); return; }
   const tpp = e.target.closest('[data-tpplus]');
   if (tpp) { const id = tpp.dataset.tpplus, p = trValue(id); setTrProg(id, Math.max(p.man, p.auto) + (+tpp.dataset.step || 1)); renderExtra(); return; }
-  if (e.target.closest('[data-tpin]')) return;
+  if (e.target.closest('[data-tpin],[data-tppct]')) return;
   const xt = e.target.closest('[data-xt]'); if (xt) { ex.tab = xt.dataset.xt; ex.q = ''; LS.set('exTab', ex.tab); renderExtra(); $('#vExtra').scrollTop = 0; return; }
   const ct = e.target.closest('[data-cat]'); if (ct) { list.mode = 'items'; list.cat = ct.dataset.cat; list.q = ''; list.region = ''; show('vList'); return; }
   const mk = e.target.closest('[data-mk]');
@@ -1314,7 +1317,8 @@ function progHtml(id){
   const pct = Math.floor(p.v / p.ziel * 100);
   const step = p.ziel >= 10000 ? 10000 : 1;
   return `<div class="tprog" data-tp="${id}"><div class="pbar"><i style="width:${pct}%"></i></div><div class="prow"><b>${fmtN(p.v)} / ${fmtN(p.ziel)}</b> ${esc(p.unit)} · ${pct} %${p.kind && p.auto >= p.man ? ' <span class="auto">· automatisch aus deinen Haken</span>' : ''}</div>
-    <div class="prow">Mein Stand: <input type="number" inputmode="numeric" min="0" max="${p.ziel}" step="${step}" value="${p.man || ''}" placeholder="${p.kind ? fmtN(p.auto) : '0'}" data-tpin="${id}"><button data-tpplus="${id}" data-step="${step}">+${fmtN(step)}</button></div></div>`;
+    <div class="prow">Mein Stand: <input type="number" inputmode="numeric" min="0" max="${p.ziel}" step="${step}" value="${p.man || ''}" placeholder="${p.kind ? fmtN(p.auto) : '0'}" data-tpin="${id}"><button data-tpplus="${id}" data-step="${step}">+${fmtN(step)}</button></div>
+    <div class="prow">oder Prozent aus der PS App: <input class="pct" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="${pct}" data-tppct="${id}"> %</div></div>`;
 }
 function setTrProg(id, n){
   const z = ((window.EXTRAS || {}).trophaeenZiele || {})[id]; if (!z) return;
