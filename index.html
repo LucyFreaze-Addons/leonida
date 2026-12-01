@@ -172,6 +172,7 @@ details.steps li{margin-bottom:3px}
 .item.sub .chk{width:26px;height:26px;font-size:14px;border-radius:8px}
 .item.sub .t{font-size:14px}
 .mdesc{color:#cfc3e6;font-size:13px;margin-top:3px}
+.mw{font-size:12.5px;margin-top:3px;font-weight:600}.mw.spaet{color:#4ade80}.mw.nur{color:#ff6b8b}
 .badge2{font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 .links button.mk.on{background:#1f5133;color:#bff5cf;border-color:#2f7a4c}
 .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -344,6 +345,7 @@ const CATS = {
 const REGIONS = {'vice-city':'Vice City','leonida-keys':'Leonida Keys','grassrivers':'Grassrivers','port-gellhorn':'Port Gellhorn','ambrosia':'Ambrosia'};
 const PETE = 'Kapitel 4, „The Last Mile“: Hangar am Sundown-Flugplatz, hinter der roten Tür. Safe im selben Raum: Code 3718. Nur für Jason.';
 const CRAB = 'Krabben-Labor: Der Safe hat den Code 0072, darin steht der Türcode 0212. Danach greift eine Riesenkrabbe an.';
+const PW = 'Peewees-Werbetafel: ab Kapitel 2. Mit WAiNK scannen, jeder Scan gibt einen Buchstaben von Mr. Enigma. Alle 4 ergeben BELVILLE: dann in der Peewees-Filiale in Belville mit der Filialleitung reden. Belohnung: Kappe und T-Shirt „Mr. Enigma x Peewees“ für beide Figuren. Zählt zu den 100 WAiNK-Scans. ';
 // Eigene Tipps auf Deutsch (aus Fan-Seiten zusammengetragen)
 const TIPS = {
  'donnie-s-h-and-l-38':'⚠️ VERPASSBAR: Kapitel 1, Mission „Don Gone“. Den Kofferraum von Donnies rotem Blista öffnen, bevor das Auto zerstört wird.',
@@ -366,7 +368,12 @@ const TIPS = {
  'mahi-nipper-38':'Kaufen bei Chuck’s Tackle & Shot nach dem Hinterhalt „Gear Up“ (1.160 $).',
  'final-chapter-kvga-12':'Auftrag „Western Nightblade“ von Moses in Ambrosia.',
  'kolt-and-associates-vatra-smg':'Kapitel 2, Raub „Kolt & Associates“: Waffenkoffer auf der Werkbank.',
- 'michael-de-santa-s-boat':'Segelboot in Jasons Garten in Key Lento. Auf dem Bildschirm am Boot ist Los Santos zu sehen.'
+ 'michael-de-santa-s-boat':'Segelboot in Jasons Garten in Key Lento. Auf dem Bildschirm am Boot ist Los Santos zu sehen.',
+ 'peewees-billboard-mariana-county':PW+'Ort: östlich vom Waffenladen Richardson Hunting Supplies, Grenze Grassrivers / North Mariana County. Die Tafel steht zwischen den Fahrbahnen, von Westen scannen.',
+ 'peewees-billboard-vice-dale':PW+'Ort: Balsero, Auffahrt nordwestlich von Ron Stop’n’Snack. Die Tafel steht südlich der Auffahrt, von Westen scannen.',
+ 'peewees-billboard-leonard-county':PW+'Ort: Waning Sands, Kreuzung an der Nordwestecke vom Mount Hailes Club, Ostufer Lake Leonida. Die Tafel steht östlich der Straße, von Norden scannen.',
+ 'peewees-billboard-lummox-county':PW+'Ort: von Grayson nach Südosten Richtung Mount Kalaga National Park. Die Tafel steht westlich der Straße, von der Nordseite scannen.',
+ 'peewees-belville':'Hier holst du die Belohnung der 4 Peewees-Werbetafeln ab (Kappe und T-Shirt „Mr. Enigma x Peewees“): drinnen mit der Filialleitung reden, wenn alle 4 gescannt sind.'
 };
 /* Verpassbare Sachen nach Kapitel (aus game-checklists.com und vifieldguide.com, Stand 26.11.2026).
    u = umstritten oder nur von Spielern gemeldet, m = passende Kartenpunkte */
@@ -586,6 +593,17 @@ function updateHeader(){
 /* ---------- Kapitel ---------- */
 const CH_SUB = ['', 'Just Like Paradise', 'Paradise Lost', 'Tits Ass Drug Money', 'Vice City, Baby', 'Top of the World, Ma'];
 const PONR_MISSIONS = new Set(['Tourist Trap','Checking Out','The Cartel Heist','Sunset','Unfinished Business']);
+/* Wann geht eine Nebenmission? Quellen: powerpyx.com, alcasthq.com (Stand 01.12.2026).
+   Strangers & Freaks bleiben offen, auch nach der Story. Ausnahmen hier. */
+const M_NUR_KAPITEL = new Set(["Get Shirley's Rum","Steal the Scooter","Pick up Groceries & Drop Off Groceries","Buy Flowers","Buy Lucia a Necklace","Get The Chop","Get Lucia's Clothes","Meditate with Lucia","Find the Lost Drugs","Clock Out","Ring the Bell!","Pick Up A Gun","Bad Driver!"]);
+const M_SPAETER = new Set(["Peewees' Billboards"]);
+function mWann(m){
+  if (m.type === 'main' || m.type === 'timed' || m.ch === 9) return '';
+  const b = m.name.replace(/ \(.*\)$/,'').trim();
+  if (M_NUR_KAPITEL.has(b)) return '<div class="mw nur">⚠️ Nur in diesem Kapitel, danach weg</div>';
+  if (m.type === 'sf' || M_SPAETER.has(b)) return `<div class="mw spaet">🕒 Ab ${m.ch ? 'Kapitel ' + m.ch : 'Prolog'} – geht auch später noch, sogar nach der Story</div>`;
+  return '';
+}
 const MTYPE = {main:['Haupt','#3fd6e0'], opt:['Optional','#4ade80'], sf:['Strangers & Freaks','#c792ff'], timed:['⏳ Sanduhr','#ff4fa3']};
 const MISSIONS = (window.MISSIONS_RAW||'').trim().split('\n').filter(l => l && !l.startsWith('#')).map((l,i) => {
   const [ch,nr,name,type,who,giver,note] = l.split('|');
@@ -607,7 +625,8 @@ function renderKap(){
     <div class="chips">${[['mis','📜 Missionen'],['miss','⚠️ Nicht verpassen']].map(m => `<button class="chip${kap.mode===m[0]?' on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>`;
   if (kap.mode==='mis') {
     h += `<div class="chips">${[['all','Alle'],['main','Haupt'],['opt','Optional'],['sf','Strangers & Freaks'],['timed','⏳ Sanduhr']].map(f => `<button class="chip${kap.filter===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
-      <label class="tog"><input type="checkbox" id="kOpen"${kap.openOnly?' checked':''}>Erledigte ausblenden</label>`;
+      <label class="tog"><input type="checkbox" id="kOpen"${kap.openOnly?' checked':''}>Erledigte ausblenden</label>
+      <div class="c" style="margin-top:6px"><span style="color:#4ade80">🕒 geht auch später</span> · <span style="color:#ff6b8b">⚠️ nur in diesem Kapitel</span> · ⏳ sofort machen</div>`;
     const next = MISSIONS.find(m => m.ch===cur && m.type==='main' && !found[m.key]);
     if (next) h += `<div class="c" style="margin-top:8px">Als Nächstes: <b style="color:var(--text)">${esc(next.de||next.name)}</b>${dash(next.giver)?' · '+esc(next.giver):''}</div>`;
   } else {
@@ -639,7 +658,7 @@ function renderKap(){
           h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
             <div class="txt"><div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
             <div class="s"><span style="color:${t[1]}">${t[0]}</span>${dash(m.who)?' · 👤 '+esc(m.who):''}${dash(m.giver)?' · 📍 '+esc(m.giver):''}</div>
-            ${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
+            ${mWann(m)}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
         }
       }
       h += '</div>';

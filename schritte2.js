@@ -179,6 +179,7 @@ Object.assign(window.MISSION_DESC, {
 });
 Object.assign(window.MISSION_PLACES, {
 "Collect Moses' Gift":[['moses','Moses’ Werkstatt']],
+"Peewees' Billboards":[['peewees-billboard-mariana-county','Mariana County'],['peewees-billboard-vice-dale','Vice-Dale'],['peewees-billboard-leonard-county','Leonard County'],['peewees-billboard-lummox-county','Lummox County'],['peewees-belville','Belohnung: Peewees Belville']],
 'UFO Abduction':[['ufo-event-suspicious-car','Verdächtiges Auto (ein möglicher Ort)']],
 'Defeat Satan':[['easter-egg-satan','Start: Haus „Höllenloch“']],
 'Manhunt':[['hyde-island-kidnap-challenge','Hyde Island'],['lady-loading-a-couch-hyde-island','Frau mit dem Sofa (Vice City)']],

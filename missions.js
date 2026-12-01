@@ -78,6 +78,7 @@ window.MISSIONS_RAW = `
 2|-|Bret's Hunting Decks|sf|-|Bret Vogel|Trophäe „Fair Game“
 2|-|The Impaler (Steal the Impaler)|sf|-|Billy|Zählt nicht für die Strangers-Trophäe
 2|-|Hometown Heroes (Join Billy on a Job)|sf|-|Billy|Trophäe „The Lone Rider“
+2|-|Peewees' Billboards|opt|-|Mr. Enigma|4 Peewees-Plakate mit WAiNK scannen, die Buchstaben ergeben BELVILLE. Dann in der Peewees-Filiale Belville mit der Filialleitung reden: Kappe und T-Shirt „Mr. Enigma x Peewees“
 2|43|Checking Out|main|Jason & Lucia|Move to Vice City|🔒 Ab hier kein Zurück, Ende von Kapitel 2. Motel-Karten und -Magazine vorher holen
 3|44|Welcome to Vice City|main|-|-|Erster Tag in Vice City
 3|45|Dealer's Choice (Go See Dre'Quan)|main|Jason|Dre'Quan|Entscheidung: gestreckt oder rein
@@ -214,7 +215,7 @@ window.MISSIONS_RAW = `
 /* Deutsche Titel. Hauptmissionen nach redbull.com/de-de (Spielfassung), Nebenmissionen nach gtabase.com/de,
    der Rest selbst übersetzt. Schlüssel = englischer Name ohne Klammerzusatz. */
 window.MISSIONS_DE = {
- 'UFO Abduction':'UFO-Entführung','Defeat Satan':'Besiege Satan','Manhunt':'Menschenjagd (Hyde Island)','Mushroom Trip':'Pilztrip',
+ 'UFO Abduction':'UFO-Entführung',"Peewees' Billboards":'Peewees-Werbetafeln (Mr. Enigma)','Defeat Satan':'Besiege Satan','Manhunt':'Menschenjagd (Hyde Island)','Mushroom Trip':'Pilztrip',
  'Capri Cops':'Capri Cops (Nur auf Einladung)',"President Russo's Bunkers":'Präsident Russos Bunker','Project Rumba':'Projekt Rumba (Gehirnwäsche)',
  'Help Kirk Find Mr. Mangrove':'Hilf Kirk, Mr. Mangrove zu finden',
  'Prologue':'Prolog','Gone Fishing':'Angeltour','Gear Up':'Zu den Waffen','Lab Fees':'Laborgebühren','Just a Scratch':'Nur ein Kratzer',
