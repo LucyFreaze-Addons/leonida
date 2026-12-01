@@ -735,8 +735,13 @@ function renderExtra(){
     const cnt = k => `${all.filter(t => t[3] === k && done('tr-'+t[0])).length}/${all.filter(t => t[3] === k).length}`;
     h += `<div class="sum"><div class="big">${all.filter(t => done('tr-'+t[0])).length} / ${all.length}</div><div class="c">Trophäen erhalten · ${['P','G','S','B'].map(k => ST[k][0] + ' ' + cnt(k)).join(' · ')}</div></div>`;
     h += `<div class="card lap"><div class="s">${esc(T.info)}</div></div>`;
-    for (const [gname, list] of T.gruppen) {
-      h += `<div class="set">${esc(gname)}<span>${list.filter(t => done('tr-'+t[0])).length} / ${list.length}</span></div>`;
+    const q = (ex.q || '').toLowerCase().trim();
+    h += `<input class="search" id="xq" type="search" placeholder="🔍 Trophäe suchen (z. B. Aalflüsterer, Angeln, Bronze)" value="${esc(ex.q)}">`;
+    let hits = 0;
+    for (const [gname, list0] of T.gruppen) {
+      const list = list0.filter(t => !q || [t[1], t[2], ST[t[3]][1], t[4], t[5], gname].join(' ').toLowerCase().includes(q));
+      if (!list.length) continue; hits += list.length;
+      h += `<div class="set">${esc(gname)}<span>${list0.filter(t => done('tr-'+t[0])).length} / ${list0.length}</span></div>`;
       for (const [id, de, en, st, wie, tipp, L] of list) {
         const l = L || {};
         const extra = (l.tab ? `<button data-xt="${l.tab}">${l.tab === 'medi' ? '🧘 Meditation' : l.tab === 'garagen' ? '🏠 Garagen' : esc(l.tab)}</button>` : '')
@@ -744,6 +749,7 @@ function renderExtra(){
         h += row('tr-'+id, `<div class="t">${ST[st][0]} ${esc(de)}</div>${en !== de ? `<div class="troph-orig">${esc(en)} · ${ST[st][1]}</div>` : `<div class="troph-orig">${ST[st][1]}</div>`}<div class="fund">🎯 ${esc(wie)}</div>${tipp ? `<div class="s">${esc(tipp)}</div>` : ''}${l.ms ? missionBtns({ms: l.ms}) : ''}${extra ? `<div class="links">${extra}</div>` : ''}`);
       }
     }
+    if (q && !hits) h += `<div class="empty">Keine Trophäe gefunden.</div>`;
     h += `<div class="c" style="margin-top:8px">Deutsche Namen nach redbull.com, Tipps in eigenen Worten nach gtabase.com. Haken = Trophäe erhalten.</div>`;
   } else if (ex.tab === 'cheats' && E.cheats) {
     const C = E.cheats, all = C.gruppen.flatMap(g => g[1]);
@@ -777,7 +783,7 @@ function renderExtra(){
     h += `<div class="c">Bisher ist nur dieser eine Laptop mit Passwort bekannt. Weitere Computer-Codes stehen unter „Codes“ (z. B. CLEAVES im Krabbenlabor).</div>`;
   }
   const st = el.scrollTop; el.innerHTML = h; el.scrollTop = st;
-  el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { ex.tab = b.dataset.x; LS.set('exTab', ex.tab); renderExtra(); el.scrollTop = 0; });
+  el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { ex.tab = b.dataset.x; ex.q = ''; LS.set('exTab', ex.tab); renderExtra(); el.scrollTop = 0; });
   el.querySelectorAll('[data-kl]').forEach(b => b.onclick = () => { ex.kl = b.dataset.kl; renderExtra(); });
   const xq = $('#xq'); if (xq) xq.oninput = () => { ex.q = xq.value; clearTimeout(renderExtra.t); renderExtra.t = setTimeout(() => { const p = xq.selectionStart; renderExtra(); const n = $('#xq'); n.focus(); n.setSelectionRange(p,p); }, 250); };
 }
