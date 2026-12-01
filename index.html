@@ -1160,11 +1160,14 @@ function renderData(msg){
   const H = (window.ANLEITUNG || []).filter(a => !a[2] || CLEAN);
   const help = H.length ? `<div class="card" id="help"><h2>❓ Anleitung</h2>${H.map(a => `<details class="help"><summary>${esc(a[0])}</summary><ul>${a[1].map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}</div>` : '';
   $('#vData').innerHTML = help + `
-  <div class="card"><h2>🔄 Neue Fundorte holen</h2>
+  ${WEB ? `<div class="card"><h2>🔄 App aktualisieren</h2>
+    <p>Neue Fundorte, Missionen und Funktionen kommen mit neuen Versionen der App. Normalerweise lädt die App sie beim Öffnen von selbst.</p>
+    <p>App-Stand: <b>${esc(buildText())}</b><br>Fundorte: <b>${markers.length}</b> Punkte<br>Zuletzt geprüft: <b>${fmtDate(LS.get('lastCheck',0))}</b></p>
+    <button class="btn main" id="upd">${updating?'⏳ Suche …':'🔄 Nach neuer Version suchen'}</button>` : `<div class="card"><h2>🔄 Neue Fundorte holen</h2>
     <p>Die Liste kommt von der Fan-Karte gta6-maps.net. Dort tragen Spieler laufend neue Fundorte ein.</p>
     <p>Stand der Daten: <b>${markers.length}</b> Punkte<br>Zuletzt aktualisiert: <b>${fmtDate(LS.get('lastUpdate',0))}</b><br>Zuletzt geprüft: <b>${fmtDate(LS.get('lastCheck',0))}</b></p>
     <button class="btn main" id="upd">${updating?'⏳ Lade …':'Jetzt aktualisieren'}</button>
-    <label class="tog" style="margin-top:8px"><input type="checkbox" id="auto"${auto?' checked':''}>Beim Start einmal am Tag selbst nachsehen</label>
+    <label class="tog" style="margin-top:8px"><input type="checkbox" id="auto"${auto?' checked':''}>Beim Start einmal am Tag selbst nachsehen</label>`}
     <label class="tog" style="margin-top:8px"><input type="checkbox" id="showen"${showEn()?' checked':''}>Englische Originalnamen klein darunter zeigen</label>
     <div id="upMsg">${msg||''}</div>
     ${added.length?`<div class="newl"><p>Zuletzt neu dazugekommen (${added.length}):</p>${added.slice(0,60).map(id=>`<button data-id="${esc(id)}">${catIcon(byId[id].category,'')} ${esc(byId[id]._de||byId[id].title)}</button>`).join('')}</div>`:''}
@@ -1196,7 +1199,7 @@ function renderData(msg){
   $('#fsave').onclick = savePhotos;
   $('#plink').onclick = shareProgressLink;
   $('#fload').onclick = () => { const i = $('#fotoIn'); i.value = ''; i.click(); };
-  $('#auto').onchange = e => LS.set('autoUpdate', e.target.checked);
+  if ($('#auto')) $('#auto').onchange = e => LS.set('autoUpdate', e.target.checked);
   $('#showen').onchange = e => LS.set('showEn', e.target.checked);
   $('#vData').querySelectorAll('.newl button').forEach(b => b.onclick = () => focusOnMap(b.dataset.id));
   $('#vData').querySelectorAll('[data-legal]').forEach(a => a.onclick = e => { e.preventDefault(); showLegal(a.dataset.legal); });
@@ -1272,8 +1275,30 @@ function showLegal(kind){
   $('#lclose').onclick = () => L.style.display = 'none';
   L.querySelectorAll('a[data-u]').forEach(a => a.onclick = e => { e.preventDefault(); openUrl(a.dataset.u); });
 }
+/* ---------- Web-Version: nach neuer App-Version suchen ---------- */
+const WEB = !window.Android && /^https?:/.test(location.protocol);
+function buildText(){ const b = window.BUILD; if (!b) return 'Entwicklerversion'; const d = new Date(b); return isNaN(d) ? b : fmtDate(d.getTime()); }
+async function checkWebUpdate(){
+  updating = true; if (curView === 'vData') renderData('Suche nach einer neuen Version …');
+  try {
+    const t = await (await fetch('flavor.js', {cache: 'no-store'})).text();
+    const m = t.match(/BUILD = '([^']+)'/), neu = m && m[1];
+    LS.set('lastCheck', Date.now());
+    const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+    if (reg) { try { await reg.update(); } catch (e) {} }
+    if (neu && neu !== window.BUILD) {
+      toast('🔄 Neue Version gefunden, lade neu …');
+      setTimeout(() => location.reload(), 600);
+      return;
+    }
+    updating = false; if (curView === 'vData') renderData(`✓ Du hast schon die neueste Version (${esc(buildText())}).`);
+  } catch (e) {
+    updating = false; if (curView === 'vData') renderData('❌ Keine Verbindung. Versuch es später nochmal.');
+  }
+}
 function startUpdate(silent){
   if (updating) return;
+  if (WEB && !silent) { checkWebUpdate(); return; }
   if (!(window.Android && Android.updateData)) { if (!silent) renderData(window.Android ? 'Aktualisieren geht nicht.' : 'In der Web-Version kommen neue Fundorte mit jedem Update der Seite.'); return; }
   updating = true; startUpdate.silent = silent;
   if (curView==='vData') renderData('Lade die neue Liste …');

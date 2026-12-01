@@ -4,7 +4,7 @@ window.ANLEITUNG = [
     'iPhone: Seite in Safari öffnen, unten auf Teilen tippen und „Zum Home-Bildschirm“ wählen.',
     'Android: Seite in Chrome öffnen, oben rechts auf ⋮ tippen und „App installieren“ oder „Zum Startbildschirm“ wählen.',
     'PC: einfach im Browser öffnen. In Chrome oder Edge kann man sie über das Symbol in der Adressleiste auch als App installieren.',
-    'Nach dem ersten Öffnen läuft die App auch ohne Internet. Neue Versionen kommen von selbst.'
+    'Nach dem ersten Öffnen läuft die App auch ohne Internet. Neue Versionen kommen beim Öffnen von selbst, oder unter „Daten“ mit „🔄 Nach neuer Version suchen“.'
   ], true],
   ['✅ Abhaken', [
     'Liste: Kategorie antippen, dann das Kästchen links bei einem Fundort antippen. Nochmal tippen nimmt den Haken weg.',
