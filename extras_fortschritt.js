@@ -17,7 +17,7 @@ window.EXTRAS.fortschritt = {
       ['fp-fzscan', 'Grundmodelle gescannt', 277, 'Fahrzeuge', '', '100 %: 200 von 277']
     ]],
     ['waffen', '🔫', 'Waffen', 'Alle normalen Waffen, die man kaufen oder finden kann.', [
-      ['fp-waffen', 'Standardwaffen', 66, 'Waffen', '', '100 %: 50 von 66']
+      ['fp-waffen', 'Standardwaffen', 66, 'Waffen', 'waffenstd', '100 %: 50 von 66. Füllt sich aus Extras → Waffen → Normale']
     ]],
     ['tiere', '🐾', 'Tiere', '255 Tiere in 8 Gruppen. Man erforscht sie z. B. beim Jagen, Angeln oder Fotografieren.', [
       ['fp-tiere', 'Tiere erforscht (gesamt)', 255, 'Tiere', 'sum:fp-t-jagd+fp-t-voegel+fp-t-angeln+fp-t-katzen+fp-t-sonst+fp-t-saeuger+fp-t-wasser+fp-t-reptil', '100 %: 100 von 255. Füllt sich aus den Gruppen darunter'],

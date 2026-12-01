@@ -817,24 +817,27 @@ function renderExtra(){
   } else if (ex.tab === 'waffen' && E.waffen) {
     const W = E.waffen, wd = w => wDone(w);
     const q = (ex.q || '').toLowerCase().replace(/[’']/g, '').trim();
-    h += `<div class="sum"><div class="big">${W.filter(wd).length} / ${W.length}</div><div class="c">einzigartige Waffen · ${W.filter(w => w[6].length).length} mit Fundort auf der Karte</div></div>`;
-    h += `<input class="search" id="xq" type="search" placeholder="🔍 Waffe suchen (z. B. Silver, Nipper, K17, Messer)" value="${esc(ex.q)}">`;
+    const U = W.filter(w => w[4] !== 'std'), N = W.filter(w => w[4] === 'std');
+    h += `<div class="sum"><div class="big">${W.filter(wd).length} / ${W.length}</div><div class="c">Waffen gesamt · ⭐ einzigartige ${U.filter(wd).length} / ${U.length} · normale ${N.filter(wd).length} / ${N.length}</div></div>`;
+    h += `<div class="chips">${[['alle','Alle'],['uni','⭐ Einzigartige'],['std','Normale']].map(c => `<button class="chip${(ex.wf||'alle')===c[0]?' on':''}" data-wf="${c[0]}">${c[1]}</button>`).join('')}</div>`;
+    h += `<input class="search" id="xq" type="search" placeholder="🔍 Waffe suchen, auch deutsch (z. B. Silver, Geldsack, Nipper, Messer)" value="${esc(ex.q)}">`;
     let hits = 0;
     for (const art of E.waffenArten) {
-      const all = W.filter(w => w[3] === art);
+      const all = W.filter(w => w[3] === art && ((ex.wf||'alle') === 'alle' || (ex.wf === 'std') === (w[4] === 'std')));
+      if (!all.length) continue;
       const l = all.filter(w => !q || [w[1], ...w[2], w[3], w[5], w[1].replace(/1992/g, '1922'), w[1].replace(/-/g, '')].join(' ').toLowerCase().replace(/[’']/g, '').includes(q));
       if (!l.length) continue; hits += l.length;
-      h += `<div class="set">${esc(art)}<span>${all.filter(wd).length} / ${all.length}</span></div>`;
+      h += `<div class="set">${esc(art.replace(/^Std: /, 'Normale Waffen: ').replace(/^(Pistolen|Maschinen|Schrot|Gewehre|Scharf|Schwere|Nahkampf$)/, '⭐ $1'))}<span>${all.filter(wd).length} / ${all.length}</span></div>`;
       for (const w of l) {
         const [id, n, alt, , how, txt, ms] = w;
         const tip = ms.map(m => TIPS[m]).find(Boolean) || '';
-        const wie = how === 'buy' ? `🛒 Kaufen: ${txt}` : how === 'ue' ? `🎁 ${txt}` : txt ? `📍 ${txt}` : '';
+        const wie = how === 'buy' ? `🛒 Kaufen: ${txt}` : how === 'ue' ? `🎁 ${txt}` : how === 'std' ? '' : txt ? `📍 ${txt}` : '';
         const more = ms.slice(1).filter(m => byId[m]).map((m, i) => `<button data-jp="${esc(m)}">📍 Weiterer Ort ${i + 2}</button>`).join('');
-        h += `<div class="item${wd(w) ? ' found' : ''}" data-xid="${id}"${ms[0] ? ` data-wm="${esc(ms[0])}"` : ''}><button class="chk">✓</button><div class="txt"><div class="t">${esc(n)}</div>${alt.length ? `<div class="troph-orig">auch: ${esc(alt.join(', '))}</div>` : ''}${wie ? `<div class="fund">${esc(wie)}</div>` : ''}${tip ? `<div class="s">${esc(tip)}</div>` : ''}${!ms.length && !txt ? '<div class="s">Fundort noch unbekannt</div>' : ''}${more ? `<div class="links">${more}</div>` : ''}</div>${ms[0] && byId[ms[0]] ? `<div class="act"><button class="go" data-m="${esc(ms[0])}">🗺️</button></div>` : ''}</div>`;
+        h += `<div class="item${wd(w) ? ' found' : ''}" data-xid="${id}"${ms[0] ? ` data-wm="${esc(ms[0])}"` : ''}><button class="chk">✓</button><div class="txt"><div class="t">${esc(n)}</div>${alt.length ? `<div class="troph-orig">auch: ${esc(alt.join(', '))}</div>` : ''}${wie ? `<div class="fund">${esc(wie)}</div>` : ''}${tip ? `<div class="s">${esc(tip)}</div>` : ''}${!ms.length && !txt && how !== 'std' ? '<div class="s">Fundort noch unbekannt</div>' : ''}${more ? `<div class="links">${more}</div>` : ''}</div>${ms[0] && byId[ms[0]] ? `<div class="act"><button class="go" data-m="${esc(ms[0])}">🗺️</button></div>` : ''}</div>`;
       }
     }
     if (q && !hits) h += `<div class="empty">Keine Waffe gefunden.</div>`;
-    h += `<div class="c" style="margin-top:8px">Haken = Waffe gefunden. Bei Waffen mit Kartenpunkt ist es derselbe Haken wie in der Liste „Einzigartige Waffen“. Namen und Fundorte nach gtapilot.com und gta6-maps.net (Stand 01.12.2026), die Schreibweise kann im Spiel leicht abweichen (z. B. 1922/1992).</div>`;
+    h += `<div class="c" style="margin-top:8px">Haken = Waffe gefunden. Bei Waffen mit Kartenpunkt ist es derselbe Haken wie in der Liste „Spezialwaffen“ (dort nur die 117 Waffen mit Kartenpunkt). ⭐ = einzigartige Waffe. Namen und Fundorte nach gtapilot.com, gta6-maps.net, gtabase.com und meowdb.com (Stand 01.12.2026). Die Suche kennt englische und deutsche Namen, die Schreibweise kann im Spiel leicht abweichen (z. B. 1922/1992).</div>`;
   } else if (ex.tab === 'fort' && E.fortschritt) {
     const F = E.fortschritt;
     const kPct = k => { const zs = k[4].filter(z => !z[4] || !z[4].startsWith('sum:') ); if (!zs.length) return null; return Math.floor(zs.reduce((a, z) => { const p = trValue(z[0]); return a + p.v / p.ziel; }, 0) / zs.length * 100); };
@@ -917,6 +920,7 @@ $('#vExtra').addEventListener('click', e => {
   const tpp = e.target.closest('[data-tpplus]');
   if (tpp) { const id = tpp.dataset.tpplus, p = trValue(id); setTrProg(id, Math.max(p.man, p.auto) + (+tpp.dataset.step || 1)); renderExtra(); return; }
   if (e.target.closest('[data-tpin],[data-tppct]')) return;
+  const wf = e.target.closest('[data-wf]'); if (wf) { ex.wf = wf.dataset.wf; renderExtra(); return; }
   const jpx = e.target.closest('[data-jp]'); if (jpx) { focusOnMap(jpx.dataset.jp); return; }
   const fk = e.target.closest('[data-fk]'); if (fk) { ex.fk = ex.fk === fk.dataset.fk ? '' : fk.dataset.fk; LS.set('exFk', ex.fk); renderExtra(); const d = $('#fdet'); if (d) d.scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
   if (e.target.closest('[data-gokap]')) { show('vKap'); return; }
@@ -1442,7 +1446,8 @@ function trAuto(kind){
   if (kind === 'cards') { const sets = {}; for (const m of (byCat['collectible-cards'] || [])) { const k = m._set || ''; sets[k] = sets[k] || [0, 0]; sets[k][1]++; if (isFound(m.id)) sets[k][0]++; } return Object.values(sets).filter(x => x[1] && x[0] === x[1]).length; }
   if (kind === 'waink') return ['waink-landmarks','waink-curiosities','waink-sculptures'].reduce((a, c) => a + (byCat[c] || []).filter(m => isFound(m.id)).length, 0);
   if (kind === 'garagen' && E.garagen) return E.garagen.filter(g => g.art === 'kauf' && found['x:'+g.id]).length;
-  if (kind === 'waffen' && E.waffen) return E.waffen.filter(wDone).length;
+  if (kind === 'waffen' && E.waffen) return E.waffen.filter(w => w[4] !== 'std' && wDone(w)).length;
+  if (kind === 'waffenstd' && E.waffen) return E.waffen.filter(w => w[4] === 'std' && /^Std: /.test(w[3]) && wDone(w)).length;
   if (kind && kind.startsWith('cat:')) return (byCat[kind.slice(4)] || []).filter(m => isFound(m.id)).length;
   if (kind && kind.startsWith('sum:')) return kind.slice(4).split('+').reduce((a, id) => a + ((trValue(id) || {}).v || 0), 0);
   if (kind === 'troph' && E.trophaeen) return E.trophaeen.gruppen.flatMap(g => g[1]).filter(t => t[0] !== 'platin' && found['x:tr-'+t[0]]).length;
