@@ -533,7 +533,7 @@ let found = LS.get('found',{});
 let newIds = LS.get('newIds',{});
 let mapCats = new Set(LS.get('mapCats',DEFAULT_MAP_CATS));
 let hideFound = LS.get('hideFound',false);
-let markers = [], byId = {}, byCat = {};
+let markers = [], byId = {}, byCat = {}, altByCat = {};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -566,15 +566,33 @@ function applyData(txt){
   const aliases = d.aliases || {};
   // umbenannte Einträge: Fortschritt mitnehmen
   for (const o in aliases) { const n = aliases[o]; if (found[o] && !found[n]) found[n] = found[o]; }
-  markers = d.markers; byId = {}; byCat = {};
+  markers = d.markers; byId = {}; byCat = {}; altByCat = {};
+  // Gleiche Sammelkarte an zwei möglichen Orten: ein Eintrag, zweiter Ort als Knopf
+  const cardKeep = {};
+  for (const m of markers) if (m.category === 'collectible-cards') {
+    const k = cardKeep[m.title];
+    if (!k || (MISS_BY_MARKER[m.id] && !MISS_BY_MARKER[k])) cardKeep[m.title] = m.id;
+  }
+  for (const m of markers) {
+    delete m._dupOf; delete m._alt;
+    if (m.category === 'collectible-cards' && cardKeep[m.title] !== m.id) m._dupOf = cardKeep[m.title];
+  }
   for (const m of markers) {
     byId[m.id] = m;
+    if (m._dupOf) {
+      if (found[m.id] && !found[m._dupOf]) found[m._dupOf] = found[m.id];
+      delete found[m.id];
+      m._de = window.deTitle ? deTitle(m.title) : m.title; m._t = '';
+      (altByCat[m.category] = altByCat[m.category] || []).push(m);
+      continue;
+    }
     m._de = window.deTitle ? deTitle(m.title) : m.title;
     m._t = (m.title + ' ' + m._de + ' ' + (m.locality||'') + ' ' + (TIPS[m.id]||'') + ' ' + ((window.CARD_TXT||{})[m.id]||'')).toLowerCase();
     const cm = /^(.*?) card: (.*)$/i.exec(m.title);
     if (m.category === 'collectible-cards') m._set = cm ? cm[1] : 'Sonstige';
     (byCat[m.category] = byCat[m.category] || []).push(m);
   }
+  for (const m of markers) if (m._dupOf && byId[m._dupOf]) (byId[m._dupOf]._alt = byId[m._dupOf]._alt || []).push(m.id);
   const known = LS.get('known', null);
   const added = [];
   if (known) {
@@ -589,8 +607,9 @@ function applyData(txt){
   LS.set('newIds', newIds); LS.set('found', found);
   return added;
 }
-function isFound(id){ return !!found[id]; }
+function isFound(id){ const m = byId[id]; return !!found[m && m._dupOf || id]; }
 function setFound(id, v){
+  const dm = byId[id]; if (dm && dm._dupOf) id = dm._dupOf;
   if (v) found[id] = Date.now(); else delete found[id];
   delete newIds[id];
   LS.set('found', found); LS.set('newIds', newIds);
@@ -926,6 +945,9 @@ function renderCats(el){
   $('#gq').onkeydown = e => { if (e.key==='Enter' && e.target.value.trim()) { list.mode='search'; list.q=e.target.value.trim(); list.limit=300; renderList(); el.scrollTop=0; } };
   $('#gq').onsearch = $('#gq').onkeydown.bind(null,{key:'Enter',target:$('#gq')});
 }
+function altHtml(m){
+  return m._alt && m._alt.length ? `<div class="links">${m._alt.map((id, i) => `<button data-jp="${esc(id)}">📍 Anderer möglicher Fundort${m._alt.length > 1 ? ' ' + (i + 2) : ''}</button>`).join('')}</div>` : '';
+}
 function itemHtml(m){
   const reg = [REGIONS[m.region]||m.region, m.locality].filter(Boolean).join(' · ');
   const tip = TIPS[m.id];
@@ -933,14 +955,14 @@ function itemHtml(m){
     <button class="chk" aria-label="gefunden">✓</button>
     <div class="txt"><div class="t">${esc(m._de||m.title)}${newIds[m.id]?'<span class="badge">NEU</span>':''}</div>${enLine(m)}
       <div class="s">${list.mode==='search'?esc(catInfo(m.category)[1])+' · ':''}${esc(reg)}</div>
-      ${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(m.id)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
+      ${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
     <div class="act"><button class="go" title="Auf meiner Karte">🗺️</button><button class="cam" title="Eigenes Foto">📷</button><button class="web" title="Fan-Karte im Browser">🌐</button></div></div>`;
 }
 function renderItems(el){
   let items, title;
   if (list.mode==='search') {
     const q = list.q.toLowerCase();
-    items = markers.filter(m => m._t.includes(q));
+    items = markers.filter(m => !m._dupOf && m._t.includes(q));
     title = `Suche: „${esc(list.q)}“`;
   } else {
     items = byCat[list.cat] || [];
@@ -979,6 +1001,7 @@ function renderItems(el){
 $('#vList').addEventListener('click', e => {
   const it = e.target.closest('.item'); if (!it) return;
   const id = it.dataset.id;
+  const jp = e.target.closest('[data-jp]'); if (jp) { focusOnMap(jp.dataset.jp); return; }
   if (e.target.closest('.chk')) {
     const v = !isFound(id); setFound(id, v); it.classList.toggle('found', v);
     const b = it.querySelector('.badge'); if (b) b.remove();
@@ -1049,7 +1072,7 @@ function renderMap(){
 }
 function visibleMarkers(){
   const out = [];
-  for (const cat of mapCats) for (const m of (byCat[cat]||[])) if (!hideFound || !isFound(m.id) || m.id===map.hl) out.push(m);
+  for (const cat of mapCats) for (const m of (byCat[cat]||[]).concat(altByCat[cat]||[])) if (!hideFound || !isFound(m.id) || m.id===map.hl) out.push(m);
   return out;
 }
 function drawMarkers(){
