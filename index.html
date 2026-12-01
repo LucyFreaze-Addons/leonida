@@ -178,6 +178,12 @@ details.steps li{margin-bottom:3px}
 .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .links button{font-size:12px;padding:5px 9px;border-radius:999px;background:#13304a;color:#bfe9ff;border:1px solid #23577e}
 .item.flash{outline:2px solid var(--pink);outline-offset:2px}
+#welcome{position:fixed;inset:0;background:#000b;z-index:21;display:none;align-items:center;justify-content:center;padding:20px}
+#welcome>div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:380px;width:100%}
+#welcome h2{margin:0 0 8px;font-size:18px}
+#welcome p{font-size:14px;line-height:1.45;margin:0 0 8px;color:#e6dcf7}
+#welcome .btn{display:block;width:100%;margin-top:8px}
+#welcome .tog{margin-top:12px}
 #dlg{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}
 #dlg>div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:360px;width:100%}
 #dlg .row{display:flex;gap:8px;margin-top:14px}
@@ -220,6 +226,13 @@ details.steps li{margin-bottom:3px}
 <div id="dlg"><div><div id="dlgText"></div><div class="row"><button id="dlgNo">Abbrechen</button><button id="dlgYes" class="ok">Ja</button></div></div></div>
 <div id="toast"></div>
 <div id="legal"></div>
+<div id="welcome"><div><h2>👋 Willkommen beim Leonida-Sammler</h2>
+<p>Hier hakst du alles ab, was du in GTA 6 gefunden hast: Sammelobjekte, Missionen, Extras und Trophäen.</p>
+<p>Neu hier? Die Anleitung erklärt in kurzen Schritten, wie alles geht.</p>
+<button class="btn main" id="wHelp">❓ Zur Anleitung</button>
+<button class="btn" id="wGo">Los geht’s</button>
+<label class="tog"><input type="checkbox" id="wOff">Nicht mehr anzeigen</label>
+<div class="small" style="margin-top:6px">Die Anleitung findest du immer unten unter „Daten“.</div></div></div>
 <div id="viewer"><img alt=""><button id="vdel" class="btn warn" style="display:none;max-width:280px">🗑 Eigenes Foto löschen</button><div>Antippen zum Schließen</div></div>
 <input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="fotoIn" style="display:none">
 
@@ -1205,6 +1218,7 @@ function renderData(msg){
     <button class="btn main" id="upd">${updating?'⏳ Lade …':'Jetzt aktualisieren'}</button>
     <label class="tog" style="margin-top:8px"><input type="checkbox" id="auto"${auto?' checked':''}>Beim Start einmal am Tag selbst nachsehen</label>`}
     <label class="tog" style="margin-top:8px"><input type="checkbox" id="showen"${showEn()?' checked':''}>Englische Originalnamen klein darunter zeigen</label>
+    <label class="tog" style="margin-top:8px"><input type="checkbox" id="wOn"${LS.get('welcomeOff', false)?'':' checked'}>Begrüßung mit Link zur Anleitung beim Start zeigen</label>
     <div id="upMsg">${msg||''}</div>
     ${added.length?`<div class="newl"><p>Zuletzt neu dazugekommen (${added.length}):</p>${added.slice(0,60).map(id=>`<button data-id="${esc(id)}">${catIcon(byId[id].category,'')} ${esc(byId[id]._de||byId[id].title)}</button>`).join('')}</div>`:''}
   </div>
@@ -1237,6 +1251,7 @@ function renderData(msg){
   $('#fload').onclick = () => { const i = $('#fotoIn'); i.value = ''; i.click(); };
   if ($('#auto')) $('#auto').onchange = e => LS.set('autoUpdate', e.target.checked);
   $('#showen').onchange = e => LS.set('showEn', e.target.checked);
+  $('#wOn').onchange = e => LS.set('welcomeOff', !e.target.checked);
   $('#vData').querySelectorAll('.newl button').forEach(b => b.onclick = () => focusOnMap(b.dataset.id));
   $('#vData').querySelectorAll('[data-legal]').forEach(a => a.onclick = e => { e.preventDefault(); showLegal(a.dataset.legal); });
   $('#vData').querySelectorAll('a[data-u]').forEach(a => a.onclick = e => { e.preventDefault(); openUrl(a.dataset.u); });
@@ -1299,6 +1314,14 @@ async function takeProgressFromLink(){
   });
 }
 window.addEventListener('hashchange', takeProgressFromLink);
+/* ---------- Begrüßung beim Start (abwählbar) ---------- */
+function showWelcome(){
+  if (LS.get('welcomeOff', false) || location.hash.startsWith('#f=')) return;
+  const w = $('#welcome'); $('#wOff').checked = false; w.style.display = 'flex';
+  const close = () => { if ($('#wOff').checked) LS.set('welcomeOff', true); w.style.display = 'none'; };
+  $('#wGo').onclick = close;
+  $('#wHelp').onclick = () => { close(); show('vData'); setTimeout(() => { const h = $('#help'); if (h) { h.scrollIntoView({block: 'start'}); const d = h.querySelector('details'); if (d) d.open = true; } }, 50); };
+}
 /* ---------- Impressum, Datenschutz, Hinweise ---------- */
 function linkify(t){ return esc(t).replace(/https?:\/\/[^\s)]+/g, u => `<a href="#" data-u="${u}">${u.replace(/^https?:\/\//,'')}</a>`); }
 function showLegal(kind){
@@ -1397,7 +1420,7 @@ loadRaw().then(txt => {
   catch (e) { $('#vList').innerHTML = '<div class="empty">Daten konnten nicht geladen werden.</div>'; return; }
   updateHeader(); renderList();
   initPhotos(); takeProgressFromLink();
-  if (!LS.get('helpSeen', false)) { LS.set('helpSeen', true); setTimeout(() => toast('❓ Die Anleitung findest du unten unter „Daten“'), 1200); } loadMyPics().then(() => { if (myPicCount()) refreshViews(); });
+  showWelcome(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); });
   if (LS.get('autoUpdate', true) && Date.now() - LS.get('lastCheck', 0) > 20*3600e3) setTimeout(() => startUpdate(true), 1500);
 });
 if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!window.__reloaded) { window.__reloaded = true; location.reload(); } });
