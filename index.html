@@ -427,7 +427,7 @@ const MISS = [
  {id:'c2-vicki', ch:2, t:'Karte „Vicki“ (Delights)', w:'Starlet Motel, Bad im Büro, auf dem Boden neben der Toilette.', u:1, m:['delights-card-vicki-standard-022']},
  {id:'c2-victor', ch:2, t:'Karte „Victor Maravilla“ (Corkers)', w:'Starlet Motel, Kühlschrank in der Küche.', u:1, m:['los-santos-corkers-card-victor-maravilla-standard-033']},
  {id:'c2-bryson', ch:2, t:'Karte „Bryson Powers“ (Narcos)', w:'Starlet Motel, Waschküche. Danach evtl. mit Brettern vernagelt.', u:1, m:['vice-city-narcos-card-bryson-powers-standard-029']},
- {id:'c2-help', ch:2, t:'Magazin „Help Me Help You Help Me“', w:'Starlet Motel, Tisch an der Rezeption.', u:1},
+ {id:'c2-help', ch:2, t:'Buch „Help Me, Help You, Help Me“', w:'Starlet Motel, Tisch an der Rezeption.', u:1, m:['help-me-help-you-help-me']},
  {id:'c2-wang', ch:2, t:'Buch „Children of Wizard Wang“', w:'Starlet Motel, Tisch in der Cafeteria.', u:1, m:['book-swap-children-of-wizard-wang']},
  {id:'c2-rent', ch:2, t:'Lindas Miete und Lucias Halskette', w:'Bezahlen (ca. 900 $). Nach „Slam Dunk“ wird es teurer.'},
  {id:'c2-pool', ch:2, t:'Billard-Gegner im Delights Cabaret', w:'Ihn schlagen. Ein Guide sagt, der Club öffnet später wieder.', u:1},
@@ -575,14 +575,17 @@ function applyData(txt){
   for (const o in aliases) { const n = aliases[o]; if (found[o] && !found[n]) found[n] = found[o]; }
   markers = d.markers; byId = {}; byCat = {}; altByCat = {};
   // Gleiche Sammelkarte an zwei möglichen Orten: ein Eintrag, zweiter Ort als Knopf
+  // Auch Zeitschriften, Bücher und Comics: gleiches Heft an mehreren Orten zählt im Spiel nur einmal
+  const MERGE = new Set(['collectible-cards', 'magazines', 'comics']);
+  const mkey = m => m.category + '|' + m.title.replace(/\s*#\d+$/, '').trim().toLowerCase();
   const cardKeep = {};
-  for (const m of markers) if (m.category === 'collectible-cards') {
-    const k = cardKeep[m.title];
-    if (!k || (MISS_BY_MARKER[m.id] && !MISS_BY_MARKER[k])) cardKeep[m.title] = m.id;
+  for (const m of markers) if (MERGE.has(m.category)) {
+    const k = cardKeep[mkey(m)];
+    if (!k || (MISS_BY_MARKER[m.id] && !MISS_BY_MARKER[k])) cardKeep[mkey(m)] = m.id;
   }
   for (const m of markers) {
     delete m._dupOf; delete m._alt;
-    if (m.category === 'collectible-cards' && cardKeep[m.title] !== m.id) m._dupOf = cardKeep[m.title];
+    if (MERGE.has(m.category) && cardKeep[mkey(m)] !== m.id) m._dupOf = cardKeep[mkey(m)];
   }
   for (const m of markers) {
     byId[m.id] = m;
@@ -968,7 +971,7 @@ function renderCats(el){
   $('#gq').onsearch = $('#gq').onkeydown.bind(null,{key:'Enter',target:$('#gq')});
 }
 function altHtml(m){
-  return m._alt && m._alt.length ? `<div class="links">${m._alt.map((id, i) => `<button data-jp="${esc(id)}">📍 Anderer möglicher Fundort${m._alt.length > 1 ? ' ' + (i + 2) : ''}</button>`).join('')}</div>` : '';
+  return m._alt && m._alt.length ? `<div class="links">${m._alt.map((id, i) => `<button data-jp="${esc(id)}">📍 ${m.category === 'collectible-cards' ? 'Anderer möglicher Fundort' : 'Weiteres Exemplar'}${m._alt.length > 1 ? ' ' + (i + 2) : ''}</button>`).join('')}</div>` : '';
 }
 function itemHtml(m){
   const reg = [REGIONS[m.region]||m.region, m.locality].filter(Boolean).join(' · ');
