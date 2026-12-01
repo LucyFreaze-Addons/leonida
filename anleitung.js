@@ -28,7 +28,8 @@ window.ANLEITUNG = [
     '⏳ bei einem Fundort heißt: verpassbar, rechtzeitig holen.'
   ]],
   ['🔑 Extras und Meditation', [
-    'Unter „Extras“: Gratis-Autos, Safe-Codes, Garagen mit Preisen, das Laptop-Rätsel und alle Meditationsplätze.',
+    'Unter „Extras“: Gratis-Autos, Safe-Codes, Garagen mit Preisen, das Laptop-Rätsel, alle Meditationsplätze, Cheats, Trophäen und der Fortschritt wie im Spiel.',
+    '🔫 Waffen: alle 130 einzigartigen Waffen mit Suche. Die Suche kennt auch andere Schreibweisen (z. B. 1922 und 1992).',
     'Meditation: Jason und Lucia haben eigene Haken. Zusammen sind es 18 Meditationen.'
   ]],
   ['📷 Eigene Fotos', [

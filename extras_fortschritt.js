@@ -10,7 +10,7 @@ window.EXTRAS.fortschritt = {
       ['fp-gesamt', 'Spielabschluss gesamt', 100, '%', '', 'Wird erst nach der Story freigeschaltet'],
       ['fp-story', 'Story-Abschluss', 100, '%', '', 'Die Story zählt etwa die Hälfte vom Gesamtabschluss'],
       ['fp-standout', 'Besondere Fahrzeuge gefunden', 280, 'Fahrzeuge', 'cat:standout-vehicles', 'Partner-Fortschritt'],
-      ['fp-unikwaffen', 'Einzigartige Waffenvarianten', 130, 'Waffen', 'cat:unique-weapons', 'Partner-Fortschritt'],
+      ['fp-unikwaffen', 'Einzigartige Waffenvarianten', 130, 'Waffen', 'waffen', 'Partner-Fortschritt. Füllt sich aus Extras → Waffen'],
       ['fp-gym', 'Fitnessstudio-Mitgliedschaften', 8, 'Studios', '', 'Partner-Fortschritt']
     ]],
     ['fahrzeuge', '🚗', 'Fahrzeuge', 'Fahrzeuge mit der WAiNK-App scannen. Boote und Flugzeuge zählen mit, besondere Fahrzeuge nicht.', [

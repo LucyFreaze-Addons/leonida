@@ -262,7 +262,7 @@ details.steps li{margin-bottom:3px}
 <script src="extras.js"></script>
 <script src="schritte.js"></script>
 <script src="missions_text.js"></script>
-<script src="missions_orte.js"></script><script src="schritte2.js"></script><script src="extras_medi.js"></script><script src="extras_cheats.js"></script><script src="extras_trophaeen.js"></script><script src="extras_fortschritt.js"></script>
+<script src="missions_orte.js"></script><script src="schritte2.js"></script><script src="extras_medi.js"></script><script src="extras_cheats.js"></script><script src="extras_trophaeen.js"></script><script src="extras_fortschritt.js"></script><script src="extras_waffen.js"></script>
 <script src="titel.js"></script>
 <script>
 'use strict';
@@ -606,6 +606,8 @@ function applyData(txt){
     (byCat[m.category] = byCat[m.category] || []).push(m);
   }
   for (const m of markers) if (m._dupOf && byId[m._dupOf]) (byId[m._dupOf]._alt = byId[m._dupOf]._alt || []).push(m.id);
+  // Waffen: andere Schreibweisen (z. B. 1922/1992) mit durchsuchbar machen
+  for (const w of ((window.EXTRAS || {}).waffen || [])) for (const id of w[6]) if (byId[id]) byId[id]._t += ' ' + [w[1], ...w[2], w[1].replace(/1992/g, '1922')].join(' ').toLowerCase();
   const known = LS.get('known', null);
   const added = [];
   if (known) {
@@ -782,7 +784,7 @@ function eur(n){ return n ? n.toLocaleString('de-DE') + ' $' : 'gratis'; }
 function renderExtra(){
   const E = window.EXTRAS; const el = $('#vExtra');
   if (!E) { el.innerHTML = '<div class="empty">Keine Extras geladen.</div>'; return; }
-  const tabs = [['autos','🚗 Gratis-Autos'],['codes','🔢 Codes'],['garagen','🏠 Garagen'],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['troph','🏆 Trophäen'],['fort','📊 Fortschritt']];
+  const tabs = [['autos','🚗 Gratis-Autos'],['codes','🔢 Codes'],['garagen','🏠 Garagen'],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen','🔫 Waffen'],['troph','🏆 Trophäen'],['fort','📊 Fortschritt']];
   let h = `<div class="chips">${tabs.map(t=>`<button class="chip${ex.tab===t[0]?' on':''}" data-x="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   const done = id => !!found['x:'+id];
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
@@ -812,6 +814,27 @@ function renderExtra(){
     for (const g of frei) h += row(g.id, `<div class="t">${esc(g.t)}</div><div class="s">📍 ${esc(g.ort)}${g.platz?' · '+g.platz+' Platz'+(g.platz>1?'e':''):''}</div><div class="price">gratis</div><div class="fund">${esc(g.wie||'')}</div>`);
     h += `<div class="set">Unterkünfte (nicht kaufbar)<span></span></div>`;
     for (const u of E.unterkuenfte) h += `<div class="item"><div class="txt"><div class="t">${esc(u.t)}${un(u)}</div><div class="s">📍 ${esc(u.ort)}</div><div class="s">${esc(u.wie)}</div></div></div>`;
+  } else if (ex.tab === 'waffen' && E.waffen) {
+    const W = E.waffen, wd = w => wDone(w);
+    const q = (ex.q || '').toLowerCase().replace(/[’']/g, '').trim();
+    h += `<div class="sum"><div class="big">${W.filter(wd).length} / ${W.length}</div><div class="c">einzigartige Waffen · ${W.filter(w => w[6].length).length} mit Fundort auf der Karte</div></div>`;
+    h += `<input class="search" id="xq" type="search" placeholder="🔍 Waffe suchen (z. B. Silver, Nipper, K17, Messer)" value="${esc(ex.q)}">`;
+    let hits = 0;
+    for (const art of E.waffenArten) {
+      const all = W.filter(w => w[3] === art);
+      const l = all.filter(w => !q || [w[1], ...w[2], w[3], w[5], w[1].replace(/1992/g, '1922'), w[1].replace(/-/g, '')].join(' ').toLowerCase().replace(/[’']/g, '').includes(q));
+      if (!l.length) continue; hits += l.length;
+      h += `<div class="set">${esc(art)}<span>${all.filter(wd).length} / ${all.length}</span></div>`;
+      for (const w of l) {
+        const [id, n, alt, , how, txt, ms] = w;
+        const tip = ms.map(m => TIPS[m]).find(Boolean) || '';
+        const wie = how === 'buy' ? `🛒 Kaufen: ${txt}` : how === 'ue' ? `🎁 ${txt}` : txt ? `📍 ${txt}` : '';
+        const more = ms.slice(1).filter(m => byId[m]).map((m, i) => `<button data-jp="${esc(m)}">📍 Weiterer Ort ${i + 2}</button>`).join('');
+        h += `<div class="item${wd(w) ? ' found' : ''}" data-xid="${id}"${ms[0] ? ` data-wm="${esc(ms[0])}"` : ''}><button class="chk">✓</button><div class="txt"><div class="t">${esc(n)}</div>${alt.length ? `<div class="troph-orig">auch: ${esc(alt.join(', '))}</div>` : ''}${wie ? `<div class="fund">${esc(wie)}</div>` : ''}${tip ? `<div class="s">${esc(tip)}</div>` : ''}${!ms.length && !txt ? '<div class="s">Fundort noch unbekannt</div>' : ''}${more ? `<div class="links">${more}</div>` : ''}</div>${ms[0] && byId[ms[0]] ? `<div class="act"><button class="go" data-m="${esc(ms[0])}">🗺️</button></div>` : ''}</div>`;
+      }
+    }
+    if (q && !hits) h += `<div class="empty">Keine Waffe gefunden.</div>`;
+    h += `<div class="c" style="margin-top:8px">Haken = Waffe gefunden. Bei Waffen mit Kartenpunkt ist es derselbe Haken wie in der Liste „Einzigartige Waffen“. Namen und Fundorte nach gtapilot.com und gta6-maps.net (Stand 01.12.2026), die Schreibweise kann im Spiel leicht abweichen (z. B. 1922/1992).</div>`;
   } else if (ex.tab === 'fort' && E.fortschritt) {
     const F = E.fortschritt;
     const kPct = k => { const zs = k[4].filter(z => !z[4] || !z[4].startsWith('sum:') ); if (!zs.length) return null; return Math.floor(zs.reduce((a, z) => { const p = trValue(z[0]); return a + p.v / p.ziel; }, 0) / zs.length * 100); };
@@ -894,6 +917,7 @@ $('#vExtra').addEventListener('click', e => {
   const tpp = e.target.closest('[data-tpplus]');
   if (tpp) { const id = tpp.dataset.tpplus, p = trValue(id); setTrProg(id, Math.max(p.man, p.auto) + (+tpp.dataset.step || 1)); renderExtra(); return; }
   if (e.target.closest('[data-tpin],[data-tppct]')) return;
+  const jpx = e.target.closest('[data-jp]'); if (jpx) { focusOnMap(jpx.dataset.jp); return; }
   const fk = e.target.closest('[data-fk]'); if (fk) { ex.fk = ex.fk === fk.dataset.fk ? '' : fk.dataset.fk; LS.set('exFk', ex.fk); renderExtra(); const d = $('#fdet'); if (d) d.scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
   if (e.target.closest('[data-gokap]')) { show('vKap'); return; }
   const xt = e.target.closest('[data-xt]'); if (xt) { ex.tab = xt.dataset.xt; ex.q = ''; LS.set('exTab', ex.tab); renderExtra(); $('#vExtra').scrollTop = 0; return; }
@@ -906,6 +930,7 @@ $('#vExtra').addEventListener('click', e => {
     LS.set('found', found); updateHeader(); renderExtra(); return;
   }
   const it = e.target.closest('.item'); if (!it || !it.dataset.xid) return;
+  if (it.dataset.wm && e.target.closest('.chk')) { setFound(it.dataset.wm, !isFound(it.dataset.wm)); drawMarkers(); renderExtra(); return; }
   if (e.target.closest('.chk')) { const k = 'x:' + it.dataset.xid; if (found[k]) delete found[k]; else found[k] = Date.now(); LS.set('found', found); renderExtra(); }
   else if (e.target.closest('.go')) focusOnMap(e.target.closest('.go').dataset.m);
 });
@@ -1410,12 +1435,14 @@ function showLegal(kind){
 }
 /* ---------- Trophäen-Fortschritt (Zähler wie in der PS App) ---------- */
 let trProg = LS.get('trProg', {});
+function wDone(w){ return w[6].length ? isFound(w[6][0]) : !!found['x:' + w[0]]; }
 function trAuto(kind){
   const E = window.EXTRAS || {};
   if (kind === 'medi' && E.medi) return E.medi.list.reduce((a, q) => a + (q.wer === 'jl' ? ['j','l'] : [q.wer]).filter(w => found['x:medi-'+q.id+'-'+w]).length, 0);
   if (kind === 'cards') { const sets = {}; for (const m of (byCat['collectible-cards'] || [])) { const k = m._set || ''; sets[k] = sets[k] || [0, 0]; sets[k][1]++; if (isFound(m.id)) sets[k][0]++; } return Object.values(sets).filter(x => x[1] && x[0] === x[1]).length; }
   if (kind === 'waink') return ['waink-landmarks','waink-curiosities','waink-sculptures'].reduce((a, c) => a + (byCat[c] || []).filter(m => isFound(m.id)).length, 0);
   if (kind === 'garagen' && E.garagen) return E.garagen.filter(g => g.art === 'kauf' && found['x:'+g.id]).length;
+  if (kind === 'waffen' && E.waffen) return E.waffen.filter(wDone).length;
   if (kind && kind.startsWith('cat:')) return (byCat[kind.slice(4)] || []).filter(m => isFound(m.id)).length;
   if (kind && kind.startsWith('sum:')) return kind.slice(4).split('+').reduce((a, id) => a + ((trValue(id) || {}).v || 0), 0);
   if (kind === 'troph' && E.trophaeen) return E.trophaeen.gruppen.flatMap(g => g[1]).filter(t => t[0] !== 'platin' && found['x:tr-'+t[0]]).length;
