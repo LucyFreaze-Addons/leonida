@@ -179,6 +179,9 @@ details.steps li{margin-bottom:3px}
 .item.sub .chk{width:26px;height:26px;font-size:14px;border-radius:8px}
 .item.sub .t{font-size:14px}
 .mdesc{color:#cfc3e6;font-size:13px;margin-top:3px}
+.mvrow{font-size:12.5px;margin-top:4px;color:#cfc3e6;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mvrow select{padding:3px 6px;border-radius:8px;border:1px solid #4a3d66;background:#1b1528;color:#fff;font-size:12.5px}
+.mvnote{color:#ffd27a}
 .mw{font-size:12.5px;margin-top:3px;font-weight:600}.mw.spaet{color:#4ade80}.mw.nur{color:#ff6b8b}
 .badge2{font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 .links button.mk.on{background:#1f5133;color:#bff5cf;border-color:#2f7a4c}
@@ -639,13 +642,24 @@ const PONR_MISSIONS = new Set(['Tourist Trap','Checking Out','The Cartel Heist',
    Strangers & Freaks bleiben offen, auch nach der Story. Ausnahmen hier. */
 const M_NUR_KAPITEL = new Set(["Get Shirley's Rum","Steal the Scooter","Pick up Groceries & Drop Off Groceries","Buy Flowers","Buy Lucia a Necklace","Get The Chop","Get Lucia's Clothes","Meditate with Lucia","Find the Lost Drugs","Clock Out","Ring the Bell!","Pick Up A Gun","Bad Driver!"]);
 const M_SPAETER = new Set(["Peewees' Billboards"]);
+function mLater(m){
+  if (m.type === 'main' || m.type === 'timed' || m.ch === 9) return false;
+  const b = m.name.replace(/ \(.*\)$/,'').trim();
+  return !M_NUR_KAPITEL.has(b) && (m.type === 'sf' || M_SPAETER.has(b));
+}
 function mWann(m){
   if (m.type === 'main' || m.type === 'timed' || m.ch === 9) return '';
   const b = m.name.replace(/ \(.*\)$/,'').trim();
   if (M_NUR_KAPITEL.has(b)) return '<div class="mw nur">⚠️ Nur in diesem Kapitel, danach weg</div>';
-  if (m.type === 'sf' || M_SPAETER.has(b)) return `<div class="mw spaet">🕒 Ab ${m.ch ? 'Kapitel ' + m.ch : 'Prolog'} – geht auch später noch, sogar nach der Story</div>`;
-  return '';
+  if (!mLater(m)) return '';
+  const mv = mCh(m) !== m.ch;
+  const opts = [1,2,3,4,5,9].filter(n => n >= m.ch).map(n => `<option value="${n}"${mCh(m) === n ? ' selected' : ''}>${n === 9 ? 'Nach der Story / jederzeit' : 'Kapitel ' + n}${n === m.ch ? ' (Start)' : ''}</option>`).join('');
+  return `<div class="mw spaet">🕒 Ab ${m.ch ? 'Kapitel ' + m.ch : 'Prolog'} – geht auch später noch, sogar nach der Story</div>
+    <div class="mvrow">📅 Erledige ich in: <select data-mv="${esc(m.key)}">${opts}</select>${mv ? ` <span class="mvnote">verschoben aus Kapitel ${m.ch}</span>` : ''}</div>`;
 }
+/* Nebenmissionen auf ein späteres Kapitel verschieben (nur Planung, Haken bleibt gleich) */
+let msMove = LS.get('msMove', {});
+function mCh(m){ const n = msMove[m.key]; return n === undefined || !mLater(m) ? m.ch : n; }
 const MTYPE = {main:['Haupt','#3fd6e0'], opt:['Optional','#4ade80'], sf:['Strangers & Freaks','#c792ff'], timed:['⏳ Sanduhr','#ff4fa3']};
 const MISSIONS = (window.MISSIONS_RAW||'').trim().split('\n').filter(l => l && !l.startsWith('#')).map((l,i) => {
   const [ch,nr,name,type,who,giver,note] = l.split('|');
@@ -681,7 +695,7 @@ function renderKap(){
     const cls = c.n===cur ? ' now' : (c.n<cur ? ' past' : '');
     const tag = c.n===cur ? '<span class="nowtag">JETZT</span>' : '';
     if (kap.mode==='mis') {
-      const all = MISSIONS.filter(m => m.ch===c.n);
+      const all = MISSIONS.filter(m => mCh(m)===c.n);
       const done = all.filter(m => found[m.key]).length;
       h += `<div class="chap${cls}"><h2 data-tog="${c.n}"><div>${isOpen?'▾':'▸'} ${c.name}${tag}${CH_SUB[c.n]?`<div class="small">${CH_SUB[c.n]}</div>`:''}</div><span>${done} / ${all.length}</span></h2>`;
       if (isOpen) {
@@ -895,7 +909,15 @@ $('#vExtra').addEventListener('click', e => {
   if (e.target.closest('.chk')) { const k = 'x:' + it.dataset.xid; if (found[k]) delete found[k]; else found[k] = Date.now(); LS.set('found', found); renderExtra(); }
   else if (e.target.closest('.go')) focusOnMap(e.target.closest('.go').dataset.m);
 });
+$('#vKap').addEventListener('change', e => {
+  const sel = e.target.closest('[data-mv]'); if (!sel) return;
+  const m = MISSIONS.find(x => x.key === sel.dataset.mv); if (!m) return;
+  const n = +sel.value; if (n === m.ch) delete msMove[m.key]; else msMove[m.key] = n;
+  LS.set('msMove', msMove); renderKap(); updateKapBadge();
+  toast(n === m.ch ? '✓ Zurück in Kapitel ' + m.ch : `✓ Verschoben nach ${n === 9 ? '„Jederzeit“' : 'Kapitel ' + n}`);
+});
 $('#vKap').addEventListener('click', e => {
+  if (e.target.closest('[data-mv]')) return;
   const jp = e.target.closest('[data-jp]'); if (jp) { focusOnMap(jp.dataset.jp); return; }
   const jx = e.target.closest('[data-jx]'); if (jx) { const [t, id] = jx.dataset.jx.split('|'); gotoExtra(t, id); return; }
   const it = e.target.closest('.item'); if (!it) return;
@@ -1322,7 +1344,7 @@ const b64u = {
   dec(str){ const s = atob(str.replace(/-/g,'+').replace(/_/g,'/')); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
 };
 async function packProgress(){
-  const raw = new TextEncoder().encode(Object.keys(found).concat(Object.entries(trProg).map(([k, v]) => 'tp:' + k + ':' + v)).join('\n'));
+  const raw = new TextEncoder().encode(Object.keys(found).concat(Object.entries(trProg).map(([k, v]) => 'tp:' + k + ':' + v), Object.entries(msMove).map(([k, v]) => 'mv:' + v + ':' + k)).join('\n'));
   if (window.CompressionStream) {
     const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
     return 'z' + b64u.enc(new Uint8Array(out));
@@ -1350,11 +1372,13 @@ async function takeProgressFromLink(){
   let ids;
   try { ids = await unpackProgress(h.slice(3)); } catch (e) { toast('Der Fortschritt-Link ist kaputt oder unvollständig'); return; }
   const tps = ids.filter(x => x.startsWith('tp:')).map(x => { const p = x.split(':'); return [p[1], +p[2] || 0]; }).filter(([k, v]) => v > (+trProg[k] || 0));
-  ids = ids.filter(x => !x.startsWith('tp:'));
+  const mvs = ids.filter(x => x.startsWith('mv:')).map(x => { const p = x.slice(3), n = p.split(':')[0]; return [p.slice(n.length + 1), +n]; }).filter(([k]) => msMove[k] === undefined);
+  ids = ids.filter(x => !x.startsWith('tp:') && !x.startsWith('mv:'));
   const neu = ids.filter(id => !found[id]);
-  if (!neu.length && !tps.length) { toast('✓ Alles aus dem Link ist schon da'); return; }
+  if (!neu.length && !tps.length && !mvs.length) { toast('✓ Alles aus dem Link ist schon da'); return; }
   ask(`Fortschritt aus dem Link übernehmen?<br><b>${neu.length}</b> neue Haken kommen dazu (${ids.length} im Link)${tps.length ? `<br><b>${tps.length}</b> Trophäen-Zähler werden erhöht` : ''}.<br>Deine bisherigen Haken bleiben.`, () => {
     for (const [k, v] of tps) trProg[k] = v; if (tps.length) LS.set('trProg', trProg);
+    for (const [k, n] of mvs) msMove[k] = n; if (mvs.length) LS.set('msMove', msMove);
     const t = Date.now(); for (const id of neu) found[id] = t;
     LS.set('found', found); updateHeader(); refreshViews(); if (curView === 'vMap') drawMarkers();
     toast(`✓ ${neu.length} Haken übernommen${tps.length ? `, ${tps.length} Zähler` : ''}`);
