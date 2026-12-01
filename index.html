@@ -1008,6 +1008,9 @@ function renderCats(el){
   for (const c of cats) {
     const [a,b] = countCat(c); f+=a; t+=b;
     const nNew = byCat[c].filter(m => newIds[m.id]).length;
+    const EW = (window.EXTRAS || {}).waffen;
+    if (c === 'unique-weapons' && EW) { const wa = EW.filter(wDone).length; html += `<button class="cat${wa===EW.length?' done':''}" data-xjump="waffen">${catIcon(c,'ic')}<div class="n">🔫 Waffen</div>
+      <div class="c">${wa} / ${EW.length} · in Extras</div><div class="bar"><i style="width:${wa/EW.length*100}%"></i></div></button>`; continue; }
     html += `<button class="cat${a===b?' done':''}" data-cat="${c}">${catIcon(c,'ic')}<div class="n">${esc(catInfo(c)[1])}</div>
       <div class="c">${a} / ${b}${a===b?' ✓':''}</div><div class="bar"><i style="width:${b?a/b*100:0}%"></i></div>${nNew?`<span class="badge">+${nNew} neu</span>`:''}</button>`;
   }
@@ -1017,7 +1020,7 @@ function renderCats(el){
     <div class="sum"><div class="big">${f} / ${t}</div><div class="c">${GROUPS.find(g=>g[0]===list.group)[1]} erledigt</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div></div>
     <div class="cats">${html}</div>`;
   el.querySelectorAll('.chip').forEach(b => b.onclick = () => { list.group=b.dataset.g; LS.set('group',list.group); renderList(); });
-  el.querySelectorAll('.cat').forEach(b => b.onclick = () => { list.mode='items'; list.cat=b.dataset.cat; list.q=''; list.region=''; list.limit=300; renderList(); el.scrollTop=0; });
+  el.querySelectorAll('.cat').forEach(b => b.onclick = () => { if (b.dataset.xjump) { ex.tab = b.dataset.xjump; ex.q = ''; LS.set('exTab', ex.tab); show('vExtra'); $('#vExtra').scrollTop = 0; return; } list.mode='items'; list.cat=b.dataset.cat; list.q=''; list.region=''; list.limit=300; renderList(); el.scrollTop=0; });
   $('#gq').onkeydown = e => { if (e.key==='Enter' && e.target.value.trim()) { list.mode='search'; list.q=e.target.value.trim(); list.limit=300; renderList(); el.scrollTop=0; } };
   $('#gq').onsearch = $('#gq').onkeydown.bind(null,{key:'Enter',target:$('#gq')});
 }
