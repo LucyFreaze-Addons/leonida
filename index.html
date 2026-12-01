@@ -389,7 +389,7 @@ const TIPS = {
  'peewees-belville':'Hier holst du die Belohnung der 4 Peewees-Werbetafeln ab (Kappe und T-Shirt „Mr. Enigma x Peewees“): drinnen mit der Filialleitung reden, wenn alle 4 gescannt sind.'
 };
 /* Verpassbare Sachen nach Kapitel (aus game-checklists.com und vifieldguide.com, Stand 26.11.2026).
-   u = umstritten oder nur von Spielern gemeldet, m = passende Kartenpunkte */
+   u = nicht sicher (umstritten) oder nur von Spielern gemeldet, m = passende Kartenpunkte */
 const CHAPTERS = [
  {n:0, name:'Prolog', lock:'Ende der Flucht nach dem Ladenüberfall'},
  {n:1, name:'Kapitel 1', lock:'„Touristenfalle“ (#23). Ein Guide nennt schon „Neujustierung“ (#22), also sicherheitshalber alles davor erledigen.'},
@@ -450,7 +450,7 @@ function chName(n){ return CHAPTERS[n].name; }
 function missDone(x){ return !!found['mx:'+x.id] || !!(x.m && x.m.length && x.m.every(id => found[id])); }
 function kapHint(id){
   const x = MISS_BY_MARKER[id]; if (!x) return '';
-  return `<div class="kap">⏳ Verpassbar in <b>${chName(x.ch)}</b>${x.until?': '+esc(x.until):''}. Spätestens vor ${esc(CHAPTERS[x.ch].lock.split('.')[0])}.${x.u?' <span class="unsure">umstritten</span>':''}</div>`;
+  return `<div class="kap">⏳ Verpassbar in <b>${chName(x.ch)}</b>${x.until?': '+esc(x.until):''}. Spätestens vor ${esc(CHAPTERS[x.ch].lock.split('.')[0])}.${x.u?` <span class="unsure">nicht sicher</span> Sicherheitshalber vor Abschluss dieser Mission holen.`:''}</div>`;
 }
 function picsHtml(id){
   const own = (myPics[id]||[]).map(p => ({u:p.d, k:p.k}));
@@ -662,7 +662,7 @@ function renderKap(){
     const next = MISSIONS.find(m => m.ch===cur && m.type==='main' && !found[m.key]);
     if (next) h += `<div class="c" style="margin-top:8px">Als Nächstes: <b style="color:var(--text)">${esc(next.de||next.name)}</b>${dash(next.giver)?' · '+esc(next.giver):''}</div>`;
   } else {
-    h += `<div class="c">Alles hier geht nach dem Kapitel verloren. „umstritten“ heißt: Die Fan-Seiten sind sich nicht einig, also lieber trotzdem mitnehmen.</div>`;
+    h += `<div class="c">Alles hier geht nach dem Kapitel verloren. „nicht sicher“ heißt: Die Fan-Seiten sind sich nicht einig, ob es wirklich verloren geht. Sicherheitshalber vor Abschluss der genannten Mission holen.</div>`;
   }
   h += '</div>';
   const chs = kap.mode==='mis' ? [...CHAPTERS, {n:9, name:'Jederzeit', lock:''}] : CHAPTERS;
@@ -703,7 +703,7 @@ function renderKap(){
         for (const x of items) {
           const d = missDone(x);
           h += `<div class="item${d?' found':''}" data-mx="${x.id}"><button class="chk">✓</button>
-            <div class="txt"><div class="t">${esc(x.t)}${x.u?'<span class="unsure">umstritten</span>':''}</div>
+            <div class="txt"><div class="t">${esc(x.t)}${x.u?'<span class="unsure">nicht sicher</span>':''}</div>
             <div class="s">${esc(x.w)}</div>${x.until?`<div class="until">⏰ ${esc(x.until)}</div>`:''}${x.m&&x.m[0]?picsHtml(x.m[0]):''}</div>
             ${x.m&&x.m.length&&byId[x.m[0]]?`<div class="act"><button class="go">🗺️</button><button class="web">🌐</button></div>`:''}</div>`;
         }
@@ -762,7 +762,7 @@ function renderExtra(){
   let h = `<div class="chips">${tabs.map(t=>`<button class="chip${ex.tab===t[0]?' on':''}" data-x="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   const done = id => !!found['x:'+id];
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
-  const un = x => x.u ? '<span class="unsure">umstritten</span>' : '';
+  const un = x => x.u ? '<span class="unsure">nicht sicher</span>' : '';
   if (ex.tab === 'autos') {
     const l = E.autos; const f = l.filter(x=>done(x.id)).length;
     h += `<div class="sum"><div class="big">${f} / ${l.length}</div><div class="c">kostenlose Fahrzeuge geholt</div></div>`;
