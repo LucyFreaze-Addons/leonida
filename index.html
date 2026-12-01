@@ -1207,7 +1207,7 @@ function renderData(msg){
   const nf = Object.keys(found).filter(id => byId[id]).length;
   const added = lastAdded.filter(id => byId[id]);
   const H = (window.ANLEITUNG || []).filter(a => !a[2] || CLEAN);
-  const help = H.length ? `<div class="card" id="help"><h2>❓ Anleitung</h2>${H.map(a => `<details class="help"><summary>${esc(a[0])}</summary><ul>${a[1].map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}</div>` : '';
+  const help = H.length ? `<div class="card" id="help"><h2>❓ Anleitung</h2><label class="tog" style="margin-bottom:8px"><input type="checkbox" id="wOn"${LS.get('welcomeOff', false)?'':' checked'}>Begrüßung beim Start zeigen</label>${H.map(a => `<details class="help"><summary>${esc(a[0])}</summary><ul>${a[1].map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}</div>` : '';
   $('#vData').innerHTML = help + `
   ${WEB ? `<div class="card"><h2>🔄 App aktualisieren</h2>
     <p>Neue Fundorte, Missionen und Funktionen kommen mit neuen Versionen der App. Normalerweise lädt die App sie beim Öffnen von selbst.</p>
@@ -1218,7 +1218,6 @@ function renderData(msg){
     <button class="btn main" id="upd">${updating?'⏳ Lade …':'Jetzt aktualisieren'}</button>
     <label class="tog" style="margin-top:8px"><input type="checkbox" id="auto"${auto?' checked':''}>Beim Start einmal am Tag selbst nachsehen</label>`}
     <label class="tog" style="margin-top:8px"><input type="checkbox" id="showen"${showEn()?' checked':''}>Englische Originalnamen klein darunter zeigen</label>
-    <label class="tog" style="margin-top:8px"><input type="checkbox" id="wOn"${LS.get('welcomeOff', false)?'':' checked'}>Begrüßung mit Link zur Anleitung beim Start zeigen</label>
     <div id="upMsg">${msg||''}</div>
     ${added.length?`<div class="newl"><p>Zuletzt neu dazugekommen (${added.length}):</p>${added.slice(0,60).map(id=>`<button data-id="${esc(id)}">${catIcon(byId[id].category,'')} ${esc(byId[id]._de||byId[id].title)}</button>`).join('')}</div>`:''}
   </div>
