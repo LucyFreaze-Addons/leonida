@@ -606,6 +606,8 @@ function applyData(txt){
     (byCat[m.category] = byCat[m.category] || []).push(m);
   }
   for (const m of markers) if (m._dupOf && byId[m._dupOf]) (byId[m._dupOf]._alt = byId[m._dupOf]._alt || []).push(m.id);
+  // „556 Apokalypse“ war kurz ein eigener Eintrag: Haken an die Cockroach Xtreme 556 geben
+  if (found['x:w-556-apokalypse']) { found['cockroach-xtreme-556-assault-rifle'] = found['cockroach-xtreme-556-assault-rifle'] || found['x:w-556-apokalypse']; delete found['x:w-556-apokalypse']; }
   // Waffen: andere Schreibweisen (z. B. 1922/1992) mit durchsuchbar machen
   for (const w of ((window.EXTRAS || {}).waffen || [])) for (const id of w[6]) if (byId[id]) byId[id]._t += ' ' + [w[1], ...w[2], w[1].replace(/1992/g, '1922')].join(' ').toLowerCase();
   const known = LS.get('known', null);
@@ -831,7 +833,7 @@ function renderExtra(){
       for (const w of l) {
         const [id, n, alt, , how, txt, ms] = w;
         const tip = ms.map(m => TIPS[m]).find(Boolean) || '';
-        const wie = how === 'buy' ? `🛒 Kaufen: ${txt}` : how === 'ue' ? `🎁 ${txt}` : how === 'std' ? '' : txt ? `📍 ${txt}` : '';
+        const wie = how === 'buy' ? `🛒 Kaufen: ${txt}` : how === 'ue' ? `🎁 ${txt}` : how === 'std' ? '' : txt ? `${txt.startsWith('Im deutschen') ? '🇩🇪' : '📍'} ${txt}` : '';
         const more = ms.slice(1).filter(m => byId[m]).map((m, i) => `<button data-jp="${esc(m)}">📍 Weiterer Ort ${i + 2}</button>`).join('');
         h += `<div class="item${wd(w) ? ' found' : ''}" data-xid="${id}"${ms[0] ? ` data-wm="${esc(ms[0])}"` : ''}><button class="chk">✓</button><div class="txt"><div class="t">${esc(n)}</div>${alt.length ? `<div class="troph-orig">auch: ${esc(alt.join(', '))}</div>` : ''}${wie ? `<div class="fund">${esc(wie)}</div>` : ''}${tip ? `<div class="s">${esc(tip)}</div>` : ''}${!ms.length && !txt && how !== 'std' ? '<div class="s">Fundort noch unbekannt</div>' : ''}${more ? `<div class="links">${more}</div>` : ''}</div>${ms[0] && byId[ms[0]] ? `<div class="act"><button class="go" data-m="${esc(ms[0])}">🗺️</button></div>` : ''}</div>`;
       }
