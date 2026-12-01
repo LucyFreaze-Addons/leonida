@@ -200,6 +200,8 @@ details.steps li{margin-bottom:3px}
 #dlg .row button{flex:1;padding:11px;border-radius:10px;background:var(--bg3)}
 #dlg .row button.ok{background:var(--pink);color:#fff;font-weight:700}
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#000d;color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;z-index:30;display:none;max-width:90%;text-align:center}
+#langBtn{background:#ffffff14;border:1px solid #ffffff30;color:var(--text);border-radius:14px;padding:3px 9px;font-size:13px;margin:0 8px 0 auto;cursor:pointer;white-space:nowrap}
+.langrow{display:flex;gap:8px;margin-top:6px}.langrow .btn{flex:1;margin:0}
 </style>
 </head>
 <body>
@@ -207,6 +209,7 @@ details.steps li{margin-bottom:3px}
   <header>
     <button id="backBtn" aria-label="Zurück">‹</button>
     <h1 id="title"><b>Leonida</b>-Sammler</h1>
+    <button id="langBtn" aria-label="Sprache / Language"></button>
     <span id="prog"></span>
   </header>
   <main>
@@ -263,12 +266,24 @@ details.steps li{margin-bottom:3px}
 <script src="schritte.js"></script>
 <script src="missions_text.js"></script>
 <script src="missions_orte.js"></script><script src="schritte2.js"></script><script src="extras_medi.js"></script><script src="extras_cheats.js"></script><script src="extras_trophaeen.js"></script><script src="extras_fortschritt.js"></script><script src="extras_waffen.js"></script>
+<script src="en_daten.js"></script><script src="fundorte_en.js"></script><script src="missions_en.js"></script>
 <script src="titel.js"></script>
 <script>
 'use strict';
 /* ---------- Grunddaten ---------- */
 const FLAVOR = new URLSearchParams(location.search).get('flavor') || window.FLAVOR || 'privat';
 const CLEAN = FLAVOR !== 'privat'; // Discord- und Web-Version: keine fremden Bilder, Symbole und Texte
+/* Sprache: ?lang=en / ?lang=de in der Adresse, sonst gespeicherte Wahl, sonst Sprache des Geräts */
+const LANG = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'de' || q === 'en') { try { localStorage.setItem('ls_lang', JSON.stringify(q)); } catch (e) {} return q; }
+  try { const v = JSON.parse(localStorage.getItem('ls_lang')); if (v === 'de' || v === 'en') return v; } catch (e) {}
+  return /^de/i.test(navigator.language || 'de') ? 'de' : 'en';
+})();
+const EN = LANG === 'en';
+const T = (de, en) => EN ? en : de;
+const LOC = EN ? 'en-US' : 'de-DE';
+function setLang(l){ try { localStorage.setItem('ls_lang', JSON.stringify(l)); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.toString()); }
 const FAN_MAP = 'https://gta6-maps.net/?m=';
 const REMOTE_TILES = 'https://gta6-maps.net/tiles/leonida/game/day-6e89934c/';
 const LOCAL_MAX_Z = 7; // alle Kartenteile kommen aus der App selbst (kein fremder Server)
@@ -456,11 +471,19 @@ const MISS = [
 ];
 const MISS_BY_MARKER = {};
 for (const x of MISS) for (const id of (x.m||[])) MISS_BY_MARKER[id] = x;
+if (EN && window.EN) {
+  const X = window.EN;
+  for (const g of GROUPS) if (X.groups && X.groups[g[0]]) g[1] = X.groups[g[0]];
+  for (const id in (X.cats || {})) if (CATS[id]) CATS[id][1] = X.cats[id];
+  Object.assign(TIPS, X.tips || {});
+  (X.chapters || []).forEach((c, i) => { if (CHAPTERS[i]) Object.assign(CHAPTERS[i], c); });
+  for (const x of MISS) { const e = (X.miss || {})[x.id]; if (e) { if (e.t) x.t = e.t; if (e.w) x.w = e.w; if (e.until) x.until = e.until; } }
+}
 function chName(n){ return CHAPTERS[n].name; }
 function missDone(x){ return !!found['mx:'+x.id] || !!(x.m && x.m.length && x.m.every(id => found[id])); }
 function kapHint(id){
   const x = MISS_BY_MARKER[id]; if (!x) return '';
-  return `<div class="kap">⏳ Verpassbar in <b>${chName(x.ch)}</b>${x.until?': '+esc(x.until):''}. Spätestens vor ${esc(CHAPTERS[x.ch].lock.split('.')[0])}.${x.u?` <span class="unsure">nicht sicher</span> Sicherheitshalber vor Abschluss dieser Mission holen.`:''}</div>`;
+  return `<div class="kap">⏳ ${T('Verpassbar in','Missable in')} <b>${chName(x.ch)}</b>${x.until?': '+esc(x.until):''}. ${T('Spätestens vor','At the latest before')} ${esc(CHAPTERS[x.ch].lock.split('.')[0])}.${x.u?` <span class="unsure">${T('nicht sicher','not confirmed')}</span> ${T('Sicherheitshalber vor Abschluss dieser Mission holen.','To be safe, get it before finishing this mission.')}`:''}</div>`;
 }
 function picsHtml(id){
   const own = (myPics[id]||[]).map(p => ({u:p.d, k:p.k}));
@@ -468,7 +491,7 @@ function picsHtml(id){
   const ext = CLEAN ? [] : ((window.CARD_IMGS||{})[id]||[]).slice(0,2).map(f => 'cards/' + f).concat((window.LOCAL_PHOTOS||{})[id]||[], ((window.PHOTOS||{})[id]||[]).map(p => p[0])).map(u => ({u}));
   const l = own.concat(pack, ext).slice(0, 4);
   if (!l.length) return '';
-  return `<div class="pics">${l.map(x => x.k ? `<img class="own" src="${x.u}" alt="Eigenes Foto" data-big="${x.u}" data-own="${esc(x.k)}">` : `<img loading="lazy" src="${esc(x.u)}" alt="Foto" data-big="${esc(x.u)}" onerror="this.remove()">`).join('')}</div>`;
+  return `<div class="pics">${l.map(x => x.k ? `<img class="own" src="${x.u}" alt="${T('Eigenes Foto','Own photo')}" data-big="${x.u}" data-own="${esc(x.k)}">` : `<img loading="lazy" src="${esc(x.u)}" alt="Foto" data-big="${esc(x.u)}" onerror="this.remove()">`).join('')}</div>`;
 }
 /* ---------- Eigene Fotos (IndexedDB, bleiben auf dem Gerät) ---------- */
 let myPics = {};
@@ -494,7 +517,7 @@ function shrinkImage(file){
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
       res(c.toDataURL('image/jpeg', 0.82));
     };
-    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Bild nicht lesbar')); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error(T('Bild nicht lesbar','image not readable'))); };
     img.src = url;
   });
 }
@@ -502,35 +525,35 @@ function pickPhoto(id){ const i = $('#camIn'); i.dataset.id = id; i.value = ''; 
 function initPhotos(){
 $('#camIn').onchange = e => {
   const f = e.target.files && e.target.files[0], id = e.target.dataset.id; if (!f || !id) return;
-  shrinkImage(f).then(d => { const v = {k: id + '|' + Date.now(), id, d, t: Date.now()}; return PDB.put(v).then(() => { (myPics[id] = myPics[id] || []).push(v); toast('📷 Foto gespeichert'); refreshViews(); }); })
-    .catch(err => toast('Foto ging nicht: ' + err.message));
+  shrinkImage(f).then(d => { const v = {k: id + '|' + Date.now(), id, d, t: Date.now()}; return PDB.put(v).then(() => { (myPics[id] = myPics[id] || []).push(v); toast(T('📷 Foto gespeichert','📷 Photo saved')); refreshViews(); }); })
+    .catch(err => toast(T('Foto ging nicht: ','Photo failed: ') + err.message));
 };
 $('#fotoIn').onchange = e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
   f.text().then(t => {
-    const d = JSON.parse(t); if (!d || d.format !== 'LEONIDA-FOTOS1' || !Array.isArray(d.fotos)) throw new Error('keine Foto-Sicherung');
+    const d = JSON.parse(t); if (!d || d.format !== 'LEONIDA-FOTOS1' || !Array.isArray(d.fotos)) throw new Error(T('keine Foto-Sicherung','not a photo backup'));
     const have = new Set(Object.values(myPics).flat().map(v => v.id + '|' + v.t));
     const neu = d.fotos.filter(x => x.id && x.d && String(x.d).startsWith('data:image/') && !have.has(x.id + '|' + x.t));
-    return Promise.all(neu.map(x => { const v = {k: x.id + '|' + x.t, id: x.id, d: x.d, t: x.t}; return PDB.put(v).then(() => (myPics[x.id] = myPics[x.id] || []).push(v)); })).then(() => { toast(`✓ ${neu.length} Fotos eingelesen`); refreshViews(); });
-  }).catch(err => toast('Einlesen ging nicht: ' + err.message));
+    return Promise.all(neu.map(x => { const v = {k: x.id + '|' + x.t, id: x.id, d: x.d, t: x.t}; return PDB.put(v).then(() => (myPics[x.id] = myPics[x.id] || []).push(v)); })).then(() => { toast(T(`✓ ${neu.length} Fotos eingelesen`, `✓ ${neu.length} photos imported`)); refreshViews(); });
+  }).catch(err => toast(T('Einlesen ging nicht: ','Import failed: ') + err.message));
 };
 }
 function savePhotos(){
-  const l = Object.values(myPics).flat(); if (!l.length) { toast('Noch keine eigenen Fotos'); return; }
+  const l = Object.values(myPics).flat(); if (!l.length) { toast(T('Noch keine eigenen Fotos','No own photos yet')); return; }
   const txt = JSON.stringify({format:'LEONIDA-FOTOS1', t: Date.now(), fotos: l.map(v => ({id:v.id, t:v.t, d:v.d}))});
   const name = 'leonida-fotos-' + new Date().toISOString().slice(0,10) + '.json';
-  if (window.Android && Android.saveFile) { const r = Android.saveFile(name, txt); toast(r ? r : `✓ ${l.length} Fotos in „Download/${name}“ gespeichert`); return; }
+  if (window.Android && Android.saveFile) { const r = Android.saveFile(name, txt); toast(r ? r : T(`✓ ${l.length} Fotos in „Download/${name}“ gespeichert`, `✓ ${l.length} photos saved to "Download/${name}"`)); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'application/json'})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
 function showEn(){ return LS.get('showEn', false); }
-function enLine(m){ return showEn() && m._de && m._de !== m.title ? `<div class="small">🇬🇧 ${esc(m.title)}</div>` : ''; }
+function enLine(m){ return showEn() && m._other && m._other !== m._de ? `<div class="small">${EN ? '🇩🇪' : '🇬🇧'} ${esc(m._other)}</div>` : ''; }
 function srcHtml(id){
   const l = (window.SRC_LINKS||{})[id]; if (!l || !l.length) return '';
-  return `<div class="srcl">${l.map(([n,u]) => `<button data-src="${esc(u)}">🖼️ Fotos bei ${esc(n)}</button>`).join('')}</div>`;
+  return `<div class="srcl">${l.map(([n,u]) => `<button data-src="${esc(u)}">🖼️ ${T('Fotos bei','Photos at')} ${esc(n)}</button>`).join('')}</div>`;
 }
 function descHtml(m){ if (CLEAN) return ''; const d=(window.DESC_DE||{})[m.id]||m.description; return d ? `<div class="desc">${esc(d)}</div>` : ''; }
-function fundHtml(id){ const t=(window.CARD_TXT||{})[id]; return t ? `<div class="fund">📍 ${esc(t)}</div>` : ''; }
+function fundHtml(id){ const t=(EN && (window.CARD_TXT_EN||{})[id]) || (window.CARD_TXT||{})[id]; return t ? `<div class="fund">📍 ${esc(t)}</div>` : ''; }
 function showPic(src, own){ const v=$('#viewer'); v.querySelector('img').src=src; const b=$('#vdel'); b.style.display=own?'block':'none'; b.dataset.k=own||''; v.style.display='flex'; }
 const DEFAULT_MAP_CATS = ['collectible-cards','magazines','comics','book-swaps','unique-weapons','easter-eggs','hidden-items','treasures','meteorites','messages-in-a-bottle'];
 
@@ -558,11 +581,11 @@ document.addEventListener('click', e => { const sb = e.target.closest('[data-src
 document.addEventListener('click', e => { const im = e.target.closest('.pics img'); if (im) { e.stopPropagation(); showPic(im.dataset.big, im.dataset.own); } }, true);
 $('#vdel').onclick = e => {
   e.stopPropagation(); const k = $('#vdel').dataset.k; if (!k) return;
-  ask('Dieses eigene Foto löschen?', () => PDB.del(k).then(() => { for (const id in myPics) myPics[id] = myPics[id].filter(v => v.k !== k); $('#viewer').style.display = 'none'; toast('Foto gelöscht'); refreshViews(); }));
+  ask(T('Dieses eigene Foto löschen?','Delete this photo?'), () => PDB.del(k).then(() => { for (const id in myPics) myPics[id] = myPics[id].filter(v => v.k !== k); $('#viewer').style.display = 'none'; toast(T('Foto gelöscht','Photo deleted')); refreshViews(); }));
 };
 $('#viewer').onclick = () => $('#viewer').style.display='none';
 $('#dlgNo').onclick = () => $('#dlg').style.display='none';
-function fmtDate(t){ if(!t) return '–'; const d=new Date(t); return d.toLocaleDateString('de-DE')+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}); }
+function fmtDate(t){ if(!t) return '–'; const d=new Date(t); return d.toLocaleDateString(LOC)+' '+d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}); }
 
 /* ---------- Daten laden ---------- */
 function loadRaw(){
@@ -595,14 +618,15 @@ function applyData(txt){
     if (m._dupOf) {
       if (found[m.id] && !found[m._dupOf]) found[m._dupOf] = found[m.id];
       delete found[m.id];
-      m._de = window.deTitle ? deTitle(m.title) : m.title; m._t = '';
+      const de0 = window.deTitle ? deTitle(m.title) : m.title; m._de = EN ? m.title : de0; m._other = EN ? de0 : m.title; m._t = '';
       (altByCat[m.category] = altByCat[m.category] || []).push(m);
       continue;
     }
-    m._de = window.deTitle ? deTitle(m.title) : m.title;
-    m._t = (m.title + ' ' + m._de + ' ' + (m.locality||'') + ' ' + (TIPS[m.id]||'') + ' ' + ((window.CARD_TXT||{})[m.id]||'')).toLowerCase();
+    const de = window.deTitle ? deTitle(m.title) : m.title;
+    m._de = EN ? m.title : de; m._other = EN ? de : m.title;
+    m._t = (m.title + ' ' + de + ' ' + (m.locality||'') + ' ' + (TIPS[m.id]||'') + ' ' + ((window.CARD_TXT||{})[m.id]||'') + ' ' + ((window.CARD_TXT_EN||{})[m.id]||'')).toLowerCase();
     const cm = /^(.*?) card: (.*)$/i.exec(m.title);
-    if (m.category === 'collectible-cards') m._set = cm ? cm[1] : 'Sonstige';
+    if (m.category === 'collectible-cards') m._set = cm ? cm[1] : T('Sonstige','Other');
     (byCat[m.category] = byCat[m.category] || []).push(m);
   }
   for (const m of markers) if (m._dupOf && byId[m._dupOf]) (byId[m._dupOf]._alt = byId[m._dupOf]._alt || []).push(m.id);
@@ -636,7 +660,7 @@ function countCat(cat){ const l = byCat[cat]||[]; let f=0; for (const m of l) if
 function updateHeader(){
   let f=0, t=0;
   for (const cat in byCat) if (catInfo(cat)[0]==='c') { const [a,b]=countCat(cat); f+=a; t+=b; }
-  $('#prog').innerHTML = `${f} / ${t}<br>gesammelt`;
+  $('#prog').innerHTML = `${f} / ${t}<br>${T('gesammelt','collected')}`;
   updateKapBadge();
 }
 /* ---------- Kapitel ---------- */
@@ -654,21 +678,22 @@ function mLater(m){
 function mWann(m){
   if (m.type === 'main' || m.type === 'timed' || m.ch === 9) return '';
   const b = m.name.replace(/ \(.*\)$/,'').trim();
-  if (M_NUR_KAPITEL.has(b)) return '<div class="mw nur">⚠️ Nur in diesem Kapitel, danach weg</div>';
+  if (M_NUR_KAPITEL.has(b)) return `<div class="mw nur">⚠️ ${T('Nur in diesem Kapitel, danach weg','Only in this chapter, gone afterwards')}</div>`;
   if (!mLater(m)) return '';
   const mv = mCh(m) !== m.ch;
-  const opts = [1,2,3,4,5,9].filter(n => n >= m.ch).map(n => `<option value="${n}"${mCh(m) === n ? ' selected' : ''}>${n === 9 ? 'Nach der Story / jederzeit' : 'Kapitel ' + n}${n === m.ch ? ' (Start)' : ''}</option>`).join('');
-  return `<div class="mw spaet">🕒 Ab ${m.ch ? 'Kapitel ' + m.ch : 'Prolog'} – geht auch später noch, sogar nach der Story</div>
-    <div class="mvrow">📅 Erledige ich in: <select data-mv="${esc(m.key)}">${opts}</select>${mv ? ` <span class="mvnote">verschoben aus Kapitel ${m.ch}</span>` : ''}</div>`;
+  const opts = [1,2,3,4,5,9].filter(n => n >= m.ch).map(n => `<option value="${n}"${mCh(m) === n ? ' selected' : ''}>${n === 9 ? T('Nach der Story / jederzeit','After the story / anytime') : T('Kapitel ','Chapter ') + n}${n === m.ch ? ' (Start)' : ''}</option>`).join('');
+  return `<div class="mw spaet">🕒 ${T('Ab','From')} ${m.ch ? T('Kapitel ','Chapter ') + m.ch : T('Prolog','Prologue')} – ${T('geht auch später noch, sogar nach der Story','can be done later, even after the story')}</div>
+    <div class="mvrow">📅 ${T('Erledige ich in:','I\'ll do it in:')} <select data-mv="${esc(m.key)}">${opts}</select>${mv ? ` <span class="mvnote">${T('verschoben aus Kapitel','moved from chapter')} ${m.ch}</span>` : ''}</div>`;
 }
 /* Nebenmissionen auf ein späteres Kapitel verschieben (nur Planung, Haken bleibt gleich) */
 let msMove = LS.get('msMove', {});
 function mCh(m){ const n = msMove[m.key]; return n === undefined || !mLater(m) ? m.ch : n; }
-const MTYPE = {main:['Haupt','#3fd6e0'], opt:['Optional','#4ade80'], sf:['Strangers & Freaks','#c792ff'], timed:['⏳ Sanduhr','#ff4fa3']};
+const MTYPE = {main:[T('Haupt','Main'),'#3fd6e0'], opt:['Optional','#4ade80'], sf:['Strangers & Freaks','#c792ff'], timed:[T('⏳ Sanduhr','⏳ Timed'),'#ff4fa3']};
 const MISSIONS = (window.MISSIONS_RAW||'').trim().split('\n').filter(l => l && !l.startsWith('#')).map((l,i) => {
   const [ch,nr,name,type,who,giver,note] = l.split('|');
   const DE = window.MISSIONS_DE || {}, base = name.replace(/ \(.*\)$/,'').trim();
-  return {key:'ms:'+ch+'|'+name, ch:+ch, nr, name, de: DE[name] || DE[base] || '', type, who, giver, note, i};
+  const H = EN && window.MISSION_HINT_EN || {};
+  return {key:'ms:'+ch+'|'+name, ch:+ch, nr, name, de: EN ? '' : (DE[name] || DE[base] || ''), type, who, giver, note: H[name] || H[base] || note, i};
 });
 const kap = { mode: LS.get('kapMode','mis'), filter: LS.get('kapFilter','all'), open: null, openOnly: LS.get('kapOpenOnly', false) };
 function kapOpen(n){ return MISS.filter(x => x.ch===n && !missDone(x)).length + MISSIONS.filter(m => m.ch===n && m.type==='timed' && !found[m.key]).length; }
@@ -680,41 +705,42 @@ function dash(s){ return s && s !== '-' ? s : ''; }
 function renderKap(){
   const cur = LS.get('chapter', 1);
   if (!kap.open) kap.open = new Set([cur]);
-  let h = `<div class="sum"><div class="c">Wir sind gerade in:</div>
-    <div class="chips" style="margin-top:6px">${CHAPTERS.map(c => `<button class="chip${c.n===cur?' on':''}" data-ch="${c.n}">${c.n?'Kap. '+c.n:'Prolog'}</button>`).join('')}</div>
-    <div class="chips">${[['mis','📜 Missionen'],['miss','⚠️ Nicht verpassen']].map(m => `<button class="chip${kap.mode===m[0]?' on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>`;
+  let h = `<div class="sum"><div class="c">${T('Wir sind gerade in:','We are currently in:')}</div>
+    <div class="chips" style="margin-top:6px">${CHAPTERS.map(c => `<button class="chip${c.n===cur?' on':''}" data-ch="${c.n}">${c.n?T('Kap. ','Ch. ')+c.n:T('Prolog','Prologue')}</button>`).join('')}</div>
+    <div class="chips">${[['mis',T('📜 Missionen','📜 Missions')],['miss',T('⚠️ Nicht verpassen','⚠️ Don\'t miss')]].map(m => `<button class="chip${kap.mode===m[0]?' on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>`;
   if (kap.mode==='mis') {
-    h += `<div class="chips">${[['all','Alle'],['main','Haupt'],['opt','Optional'],['sf','Strangers & Freaks'],['timed','⏳ Sanduhr']].map(f => `<button class="chip${kap.filter===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
-      <label class="tog"><input type="checkbox" id="kOpen"${kap.openOnly?' checked':''}>Erledigte ausblenden</label>
-      <div class="c" style="margin-top:6px"><span style="color:#4ade80">🕒 geht auch später</span> · <span style="color:#ff6b8b">⚠️ nur in diesem Kapitel</span> · ⏳ sofort machen</div>`;
+    h += `<div class="chips">${[['all',T('Alle','All')],['main',T('Haupt','Main')],['opt','Optional'],['sf','Strangers & Freaks'],['timed',T('⏳ Sanduhr','⏳ Timed')]].map(f => `<button class="chip${kap.filter===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+      <label class="tog"><input type="checkbox" id="kOpen"${kap.openOnly?' checked':''}>${T('Erledigte ausblenden','Hide completed')}</label>
+      <div class="c" style="margin-top:6px"><span style="color:#4ade80">🕒 ${T('geht auch später','can wait')}</span> · <span style="color:#ff6b8b">⚠️ ${T('nur in diesem Kapitel','this chapter only')}</span> · ⏳ ${T('sofort machen','do it right away')}</div>`;
     const next = MISSIONS.find(m => m.ch===cur && m.type==='main' && !found[m.key]);
-    if (next) h += `<div class="c" style="margin-top:8px">Als Nächstes: <b style="color:var(--text)">${esc(next.de||next.name)}</b>${dash(next.giver)?' · '+esc(next.giver):''}</div>`;
+    if (next) h += `<div class="c" style="margin-top:8px">${T('Als Nächstes:','Up next:')} <b style="color:var(--text)">${esc(next.de||next.name)}</b>${dash(next.giver)?' · '+esc(next.giver):''}</div>`;
   } else {
-    h += `<div class="c">Alles hier geht nach dem Kapitel verloren. „nicht sicher“ heißt: Die Fan-Seiten sind sich nicht einig, ob es wirklich verloren geht. Sicherheitshalber vor Abschluss der genannten Mission holen.</div>`;
+    h += `<div class="c">${T('Alles hier geht nach dem Kapitel verloren. „nicht sicher“ heißt: Die Fan-Seiten sind sich nicht einig, ob es wirklich verloren geht. Sicherheitshalber vor Abschluss der genannten Mission holen.','Everything here is lost after the chapter. "not confirmed" means fan sites disagree whether it is really lost. To be safe, get it before finishing the mission named.')}</div>`;
   }
   h += '</div>';
-  const chs = kap.mode==='mis' ? [...CHAPTERS, {n:9, name:'Jederzeit', lock:''}] : CHAPTERS;
+  const chs = kap.mode==='mis' ? [...CHAPTERS, {n:9, name:T('Jederzeit','Anytime'), lock:''}] : CHAPTERS;
   for (const c of chs) {
     const isOpen = kap.open.has(c.n);
     const cls = c.n===cur ? ' now' : (c.n<cur ? ' past' : '');
-    const tag = c.n===cur ? '<span class="nowtag">JETZT</span>' : '';
+    const tag = c.n===cur ? `<span class="nowtag">${T('JETZT','NOW')}</span>` : '';
     if (kap.mode==='mis') {
       const all = MISSIONS.filter(m => mCh(m)===c.n);
       const done = all.filter(m => found[m.key]).length;
       h += `<div class="chap${cls}"><h2 data-tog="${c.n}"><div>${isOpen?'▾':'▸'} ${c.name}${tag}${CH_SUB[c.n]?`<div class="small">${CH_SUB[c.n]}</div>`:''}</div><span>${done} / ${all.length}</span></h2>`;
       if (isOpen) {
-        if (c.lock) h += `<div class="lock">🔒 Kein Zurück ab: ${esc(c.lock)}</div>`;
+        if (c.lock) h += `<div class="lock">🔒 ${T('Kein Zurück ab:','No way back from:')} ${esc(c.lock)}</div>`;
         const shown = all.filter(m => (kap.filter==='all' || m.type===kap.filter) && !(kap.openOnly && found[m.key]));
-        if (!shown.length) h += `<div class="empty">Nichts offen 🎉</div>`;
+        if (!shown.length) h += `<div class="empty">${T('Nichts offen 🎉','Nothing left 🎉')}</div>`;
         for (const m of shown) {
           const d = !!found[m.key], t = MTYPE[m.type] || ['?','#888'];
           const ponr = PONR_MISSIONS.has(m.name.replace(/ \(.*\)$/,'').trim());
           if (ponr) {
             const offen = all.filter(o => o.i < m.i && !found[o.key]).length;
-            h += `<div class="ponr">🔒 PUNKT OHNE RÜCKKEHR – „${esc(m.de||m.name)}“<br><span style="font-weight:400">Alles darüber vorher erledigen und von Hand speichern!${offen?` Noch offen darüber: ${offen}.`:' Darüber ist alles erledigt ✓'}</span></div>`;
+            h += `<div class="ponr">🔒 ${T('PUNKT OHNE RÜCKKEHR','POINT OF NO RETURN')} – „${esc(m.de||m.name)}“<br><span style="font-weight:400">${T('Alles darüber vorher erledigen und von Hand speichern!','Finish everything above first and save manually!')}${offen?` ${T('Noch offen darüber:','Still open above:')} ${offen}.`:' '+T('Darüber ist alles erledigt ✓','Everything above is done ✓')}</span></div>`;
           }
           const sub = m.type !== 'main';
-          const desc = (window.MISSION_DESC||{})[m.name] || (window.MISSION_DESC||{})[m.name.replace(/ \(.*\)$/,'').trim()] || '';
+          const MD = EN && window.MISSION_DESC_EN || window.MISSION_DESC || {};
+          const desc = MD[m.name] || MD[m.name.replace(/ \(.*\)$/,'').trim()] || '';
           h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
             <div class="txt"><div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
             <div class="s"><span style="color:${t[1]}">${t[0]}</span>${dash(m.who)?' · 👤 '+esc(m.who):''}${dash(m.giver)?' · 📍 '+esc(m.giver):''}</div>
@@ -727,11 +753,11 @@ function renderKap(){
       const done = items.filter(missDone).length;
       h += `<div class="chap${cls}"><h2 data-tog="${c.n}"><div>${isOpen?'▾':'▸'} ${c.name}${tag}</div><span>${done} / ${items.length}</span></h2>`;
       if (isOpen) {
-        h += `<div class="lock">🔒 Spätestens vor: ${esc(c.lock)}</div>`;
+        h += `<div class="lock">🔒 ${T('Spätestens vor:','At the latest before:')} ${esc(c.lock)}</div>`;
         for (const x of items) {
           const d = missDone(x);
           h += `<div class="item${d?' found':''}" data-mx="${x.id}"><button class="chk">✓</button>
-            <div class="txt"><div class="t">${esc(x.t)}${x.u?'<span class="unsure">nicht sicher</span>':''}</div>
+            <div class="txt"><div class="t">${esc(x.t)}${x.u?`<span class="unsure">${T('nicht sicher','not confirmed')}</span>`:''}</div>
             <div class="s">${esc(x.w)}</div>${x.until?`<div class="until">⏰ ${esc(x.until)}</div>`:''}${x.m&&x.m[0]?picsHtml(x.m[0]):''}</div>
             ${x.m&&x.m.length&&byId[x.m[0]]?`<div class="act"><button class="go">🗺️</button><button class="web">🌐</button></div>`:''}</div>`;
         }
@@ -739,7 +765,7 @@ function renderKap(){
       h += '</div>';
     }
   }
-  h += `<div class="small">Quellen: powerpyx.com, games.gg, promptowy.com, game-checklists.com, vifieldguide.com (Stand 27.11.2026). Reihenfolge und Namen weichen je nach Quelle leicht ab.</div>`;
+  h += `<div class="small">${T('Quellen','Sources')}: powerpyx.com, games.gg, promptowy.com, game-checklists.com, vifieldguide.com (${T('Stand','as of')} 27.11.2026). ${T('Reihenfolge und Namen weichen je nach Quelle leicht ab.','Order and names differ slightly between sources.')}</div>`;
   const el = $('#vKap'), st = el.scrollTop;
   el.innerHTML = h; el.scrollTop = st;
   el.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { LS.set('chapter', +b.dataset.ch); kap.open = new Set([+b.dataset.ch]); updateKapBadge(); renderKap(); });
@@ -753,7 +779,8 @@ function mBase(n){ return n.replace(/ \(.*\)$/,'').trim(); }
 function linksHtml(m){
   const E = window.EXTRAS || {codes:[], autos:[]};
   const b = mBase(m.name), out = [];
-  for (const [id, lab] of ((window.MISSION_PLACES||{})[b]||[])) if (byId[id]) out.push(`<button data-jp="${id}">📍 ${esc(lab)}</button>`);
+  const PL = EN && window.MISSION_PLACE_LABEL_EN || {};
+  for (const [id, lab] of ((window.MISSION_PLACES||{})[b]||[])) if (byId[id]) out.push(`<button data-jp="${id}">📍 ${esc(PL[lab] || lab)}</button>`);
   for (const x of E.codes) if (x.ms && x.ms.includes(b)) out.push(`<button data-jx="codes|${x.id}">🔢 ${esc(x.code)}</button>`);
   for (const x of E.autos) if (x.ms && x.ms.includes(b)) out.push(`<button data-jx="autos|${x.id}">🚗 ${esc(x.t.split(' (')[0])}</button>`);
   return out.length ? `<div class="links">${out.join('')}</div>` : '';
@@ -764,30 +791,31 @@ function gotoExtra(tab, id){
   flashEl(document.querySelector(`#vExtra .item[data-xid="${CSS.escape(id)}"]`));
 }
 function gotoMission(base){
-  const m = MISSIONS.find(x => mBase(x.name) === base); if (!m) { toast('Mission nicht gefunden'); return; }
+  const m = MISSIONS.find(x => mBase(x.name) === base); if (!m) { toast(T('Mission nicht gefunden','Mission not found')); return; }
   kap.mode = 'mis'; kap.filter = 'all'; kap.openOnly = false; if (!kap.open) kap.open = new Set(); kap.open.add(m.ch);
   show('vKap'); flashEl(document.querySelector(`#vKap .item[data-ms="${CSS.escape(m.key)}"]`));
 }
 function missionBtns(x){
   if (!x.ms) return '';
-  return `<div class="links">${x.ms.map(b => { const m = MISSIONS.find(y => mBase(y.name) === b); return `<button data-jm="${esc(b)}">📜 ${esc(m ? (m.de || m.name) : b)}${m ? ' · ' + (m.ch ? 'Kap. ' + m.ch : 'Prolog') : ''}</button>`; }).join('')}</div>`;
+  return `<div class="links">${x.ms.map(b => { const m = MISSIONS.find(y => mBase(y.name) === b); return `<button data-jm="${esc(b)}">📜 ${esc(m ? (m.de || m.name) : b)}${m ? ' · ' + (m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')) : ''}</button>`; }).join('')}</div>`;
 }
 function stepsHtml(m){
   const S = window.MISSION_STEPS || {}, base = m.name.replace(/ \(.*\)$/,'').replace(/ \(Yago Quest.*$/,'').trim();
   const x = S[m.name] || S[base]; if (!x) return '';
   const n = (x.s||[]).length;
-  return `<details class="steps"><summary>▸ ${n ? n + ' Schritte' : 'Worum geht’s'}${x.c?' · Entscheidung':''}</summary>
+  return `<details class="steps"><summary>▸ ${n ? n + T(' Schritte', n === 1 ? ' step' : ' steps') : T('Worum geht’s','What it\'s about')}${x.c?' · '+T('Entscheidung','Choice'):''}${EN?' (DE)':''}</summary>
     ${x.i?`<div style="margin-top:4px">${esc(x.i)}</div>`:''}${n?`<ol>${x.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
-    ${x.c?`<div class="kap">⚖️ Entscheidung: ${esc(x.c)}</div>`:''}${x.t?`<div class="tip">${esc(x.t)}</div>`:''}</details>`;
+    ${x.c?`<div class="kap">⚖️ ${T('Entscheidung','Choice')}: ${esc(x.c)}</div>`:''}${x.t?`<div class="tip">${esc(x.t)}</div>`:''}</details>`;
 }
 /* ---------- Extras ---------- */
 const ex = { tab: LS.get('exTab','autos'), q:'', openOnly: false, fk: LS.get('exFk','') };
-function eur(n){ return n ? n.toLocaleString('de-DE') + ' $' : 'gratis'; }
+function eur(n){ return n ? (EN ? '$' + n.toLocaleString('en-US') : n.toLocaleString('de-DE') + ' $') : T('gratis','free'); }
 function renderExtra(){
   const E = window.EXTRAS; const el = $('#vExtra');
   if (!E) { el.innerHTML = '<div class="empty">Keine Extras geladen.</div>'; return; }
-  const tabs = [['autos','🚗 Gratis-Autos'],['codes','🔢 Codes'],['garagen','🏠 Garagen'],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen','🔫 Waffen'],['troph','🏆 Trophäen'],['fort','📊 Fortschritt']];
+  const tabs = [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['fort',T('📊 Fortschritt','📊 Progress')]];
   let h = `<div class="chips">${tabs.map(t=>`<button class="chip${ex.tab===t[0]?' on':''}" data-x="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+  if (EN) h += `<div class="c" style="margin:-2px 0 8px">🇩🇪 Extras texts are still in German. English is coming soon.</div>`;
   const done = id => !!found['x:'+id];
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
   const un = x => x.u ? '<span class="unsure">nicht sicher</span>' : '';
@@ -992,6 +1020,28 @@ $('#vKap').addEventListener('click', e => {
   else if (e.target.closest('.web')) openUrl(FAN_MAP + encodeURIComponent(x.m[0]));
 });
 
+/* ---------- Feste Texte und Sprachknopf ---------- */
+(function(){
+  const lb = $('#langBtn'); lb.textContent = EN ? '🇩🇪 Deutsch' : '🇬🇧 English'; lb.onclick = () => setLang(EN ? 'de' : 'en');
+  if (!EN) return;
+  document.documentElement.lang = 'en';
+  const NAV = {Liste:'List', Kapitel:'Chapters', Karte:'Map', Extras:'Extras', Daten:'Data'};
+  document.querySelectorAll('nav button').forEach(b => { for (const c of b.childNodes) if (c.nodeType === 3 && NAV[c.textContent.trim()]) c.textContent = NAV[c.textContent.trim()]; });
+  $('#backBtn').setAttribute('aria-label', 'Back');
+  $('#mfilter').textContent = '☰ What to show?';
+  $('#credit').textContent = 'Map: gtadb.org & contributors (CC BY 4.0) · Spots: gta6-maps.net';
+  $('#dlgNo').textContent = 'Cancel'; $('#dlgYes').textContent = 'Yes';
+  $('#vdel').textContent = '🗑 Delete own photo';
+  $('#viewer').lastElementChild.textContent = 'Tap to close';
+  $('#welcome').firstElementChild.innerHTML = `<h2>👋 Welcome to Leonida-Sammler</h2>
+<p>Check off everything you found in GTA 6: collectibles, missions, extras and trophies.</p>
+<p>New here? The guide explains everything in short steps. (The guide and the Extras are still in German, English is coming soon.)</p>
+<button class="btn main" id="wHelp">❓ Open the guide</button>
+<button class="btn" id="wGo">Let’s go</button>
+<label class="tog"><input type="checkbox" id="wOff">Don’t show again</label>
+<div class="small" style="margin-top:6px">You can always find the guide under “Data”.</div>`;
+})();
+
 /* ---------- Ansichten ---------- */
 let curView = 'vList';
 function show(v){
@@ -1035,15 +1085,15 @@ function renderCats(el){
     const [a,b] = countCat(c); f+=a; t+=b;
     const nNew = byCat[c].filter(m => newIds[m.id]).length;
     const EW = (window.EXTRAS || {}).waffen;
-    if (c === 'unique-weapons' && EW) { const wa = EW.filter(wDone).length; html += `<button class="cat${wa===EW.length?' done':''}" data-xjump="waffen">${catIcon(c,'ic')}<div class="n">🔫 Waffen</div>
-      <div class="c">${wa} / ${EW.length} · in Extras</div><div class="bar"><i style="width:${wa/EW.length*100}%"></i></div></button>`; continue; }
+    if (c === 'unique-weapons' && EW) { const wa = EW.filter(wDone).length; html += `<button class="cat${wa===EW.length?' done':''}" data-xjump="waffen">${catIcon(c,'ic')}<div class="n">🔫 ${T('Waffen','Weapons')}</div>
+      <div class="c">${wa} / ${EW.length} · ${T('in Extras','in Extras')}</div><div class="bar"><i style="width:${wa/EW.length*100}%"></i></div></button>`; continue; }
     html += `<button class="cat${a===b?' done':''}" data-cat="${c}">${catIcon(c,'ic')}<div class="n">${esc(catInfo(c)[1])}</div>
-      <div class="c">${a} / ${b}${a===b?' ✓':''}</div><div class="bar"><i style="width:${b?a/b*100:0}%"></i></div>${nNew?`<span class="badge">+${nNew} neu</span>`:''}</button>`;
+      <div class="c">${a} / ${b}${a===b?' ✓':''}</div><div class="bar"><i style="width:${b?a/b*100:0}%"></i></div>${nNew?`<span class="badge">+${nNew} ${T('neu','new')}</span>`:''}</button>`;
   }
   el.innerHTML = `
-    <input class="search" id="gq" type="search" placeholder="🔍 Alles durchsuchen (z. B. Vicki, Tresor, Nipper)">
+    <input class="search" id="gq" type="search" placeholder="${T('🔍 Alles durchsuchen (z. B. Vicki, Tresor, Nipper)','🔍 Search everything (e.g. Vicki, safe, Nipper)')}">
     <div class="chips">${GROUPS.map(g => `<button class="chip${g[0]===list.group?' on':''}" data-g="${g[0]}">${g[1]}</button>`).join('')}</div>
-    <div class="sum"><div class="big">${f} / ${t}</div><div class="c">${GROUPS.find(g=>g[0]===list.group)[1]} erledigt</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div></div>
+    <div class="sum"><div class="big">${f} / ${t}</div><div class="c">${T(GROUPS.find(g=>g[0]===list.group)[1] + ' erledigt', 'Done: ' + GROUPS.find(g=>g[0]===list.group)[1])}</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div></div>
     <div class="cats">${html}</div>`;
   el.querySelectorAll('.chip').forEach(b => b.onclick = () => { list.group=b.dataset.g; LS.set('group',list.group); renderList(); });
   el.querySelectorAll('.cat').forEach(b => b.onclick = () => { if (b.dataset.xjump) { ex.tab = b.dataset.xjump; ex.q = ''; LS.set('exTab', ex.tab); show('vExtra'); $('#vExtra').scrollTop = 0; return; } list.mode='items'; list.cat=b.dataset.cat; list.q=''; list.region=''; list.limit=300; renderList(); el.scrollTop=0; });
@@ -1051,24 +1101,24 @@ function renderCats(el){
   $('#gq').onsearch = $('#gq').onkeydown.bind(null,{key:'Enter',target:$('#gq')});
 }
 function altHtml(m){
-  return m._alt && m._alt.length ? `<div class="links">${m._alt.map((id, i) => `<button data-jp="${esc(id)}">📍 ${m.category === 'collectible-cards' ? 'Anderer möglicher Fundort' : 'Weiteres Exemplar'}${m._alt.length > 1 ? ' ' + (i + 2) : ''}</button>`).join('')}</div>` : '';
+  return m._alt && m._alt.length ? `<div class="links">${m._alt.map((id, i) => `<button data-jp="${esc(id)}">📍 ${m.category === 'collectible-cards' ? T('Anderer möglicher Fundort','Other possible spot') : T('Weiteres Exemplar','Another copy')}${m._alt.length > 1 ? ' ' + (i + 2) : ''}</button>`).join('')}</div>` : '';
 }
 function itemHtml(m){
   const reg = [REGIONS[m.region]||m.region, m.locality].filter(Boolean).join(' · ');
   const tip = TIPS[m.id];
   return `<div class="item${isFound(m.id)?' found':''}" data-id="${esc(m.id)}">
-    <button class="chk" aria-label="gefunden">✓</button>
-    <div class="txt"><div class="t">${esc(m._de||m.title)}${newIds[m.id]?'<span class="badge">NEU</span>':''}</div>${enLine(m)}
+    <button class="chk" aria-label="${T('gefunden','found')}">✓</button>
+    <div class="txt"><div class="t">${esc(m._de||m.title)}${newIds[m.id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
       <div class="s">${list.mode==='search'?esc(catInfo(m.category)[1])+' · ':''}${esc(reg)}</div>
       ${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
-    <div class="act"><button class="go" title="Auf meiner Karte">🗺️</button><button class="cam" title="Eigenes Foto">📷</button><button class="web" title="Fan-Karte im Browser">🌐</button></div></div>`;
+    <div class="act"><button class="go" title="${T('Auf meiner Karte','On my map')}">🗺️</button><button class="cam" title="${T('Eigenes Foto','Own photo')}">📷</button><button class="web" title="${T('Fan-Karte im Browser','Fan map in browser')}">🌐</button></div></div>`;
 }
 function renderItems(el){
   let items, title;
   if (list.mode==='search') {
     const q = list.q.toLowerCase();
     items = markers.filter(m => !m._dupOf && m._t.includes(q));
-    title = `Suche: „${esc(list.q)}“`;
+    title = T(`Suche: „${esc(list.q)}“`, `Search: "${esc(list.q)}"`);
   } else {
     items = byCat[list.cat] || [];
     title = esc(catInfo(list.cat)[1]);
@@ -1087,14 +1137,14 @@ function renderItems(el){
     if (isCards && m._set !== lastSet) { lastSet = m._set; body += `<div class="set">${esc(m._set)}<span>${setCount[m._set][0]} / ${setCount[m._set][1]}</span></div>`; }
     body += itemHtml(m); n++;
   }
-  if (shown.length > list.limit) body += `<button class="more" id="more">Weitere ${shown.length - list.limit} anzeigen</button>`;
-  if (!shown.length) body = `<div class="empty">${hideFound && items.length ? 'Alles gefunden oder ausgeblendet 🎉' : 'Nichts gefunden.'}</div>`;
+  if (shown.length > list.limit) body += `<button class="more" id="more">${T(`Weitere ${shown.length - list.limit} anzeigen`, `Show ${shown.length - list.limit} more`)}</button>`;
+  if (!shown.length) body = `<div class="empty">${hideFound && items.length ? T('Alles gefunden oder ausgeblendet 🎉','All found or hidden 🎉') : T('Nichts gefunden.','Nothing found.')}</div>`;
   el.innerHTML = `
-    <div class="sum"><div class="big">${title}</div><div class="c">${f} / ${t} gefunden</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div></div>
+    <div class="sum"><div class="big">${title}</div><div class="c">${f} / ${t} ${T('gefunden','found')}</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div></div>
     <div class="tools">
-      ${list.mode==='items'?`<input id="iq" type="search" placeholder="🔍 In der Liste suchen" value="${esc(list.q)}" style="flex:2;min-width:140px">`:''}
-      <select id="reg"><option value="">Alle Gebiete</option>${regs.map(r=>`<option value="${r}"${r===list.region?' selected':''}>${esc(REGIONS[r]||r)}</option>`).join('')}</select>
-      <label class="tog"><input type="checkbox" id="hf"${hideFound?' checked':''}>Gefundene ausblenden</label>
+      ${list.mode==='items'?`<input id="iq" type="search" placeholder="${T('🔍 In der Liste suchen','🔍 Search this list')}" value="${esc(list.q)}" style="flex:2;min-width:140px">`:''}
+      <select id="reg"><option value="">${T('Alle Gebiete','All areas')}</option>${regs.map(r=>`<option value="${r}"${r===list.region?' selected':''}>${esc(REGIONS[r]||r)}</option>`).join('')}</select>
+      <label class="tog"><input type="checkbox" id="hf"${hideFound?' checked':''}>${T('Gefundene ausblenden','Hide found')}</label>
     </div>${body}`;
   const iq = $('#iq');
   if (iq) iq.oninput = () => { list.q = iq.value; clearTimeout(renderItems.t); renderItems.t = setTimeout(() => { const p=iq.selectionStart; renderList(); const n2=$('#iq'); n2.focus(); n2.setSelectionRange(p,p); }, 250); };
@@ -1276,10 +1326,10 @@ function openPopup(id){
   const reg = [REGIONS[m.region]||m.region, m.locality].filter(Boolean).join(' · ');
   const f = isFound(id), tip = TIPS[id];
   const p = $('#popup');
-  p.innerHTML = `<button class="x">✕</button><div class="t">${esc(m._de||m.title)}${newIds[id]?'<span class="badge">NEU</span>':''}</div>${enLine(m)}
+  p.innerHTML = `<button class="x">✕</button><div class="t">${esc(m._de||m.title)}${newIds[id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
     <div class="small">${catIcon(m.category,'')} ${esc(catInfo(m.category)[1])} · ${esc(reg)}</div>
     ${kapHint(id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(id)}${picsHtml(id)}${srcHtml(id)}
-    <div class="row"><button class="${f?'':'ok'}" id="pf">${f?'↺ Doch nicht gefunden':'✓ Gefunden'}</button><button id="pc">📷 Foto</button><button id="pw">🌐 Fan-Karte</button><button id="pl">📋 Liste</button></div>`;
+    <div class="row"><button class="${f?'':'ok'}" id="pf">${f?T('↺ Doch nicht gefunden','↺ Not found after all'):T('✓ Gefunden','✓ Found')}</button><button id="pc">📷 ${T('Foto','Photo')}</button><button id="pw">🌐 ${T('Fan-Karte','Fan map')}</button><button id="pl">📋 ${T('Liste','List')}</button></div>`;
   p.querySelector('.small img') && (p.querySelector('.small img').style.cssText='width:16px;height:16px;vertical-align:-3px');
   p.style.display='block';
   p.querySelector('.x').onclick = closePopup;
@@ -1292,7 +1342,7 @@ function openPopup(id){
 function closePopup(){ $('#popup').style.display='none'; map.sel=null; drawMarkers(); }
 function focusOnMap(id){
   const m = byId[id]; if (!m) return;
-  if (!mapCats.has(m.category)) { mapCats.add(m.category); LS.set('mapCats',[...mapCats]); toast(`„${catInfo(m.category)[1]}“ wird jetzt auf der Karte gezeigt`); }
+  if (!mapCats.has(m.category)) { mapCats.add(m.category); LS.set('mapCats',[...mapCats]); toast(T(`„${catInfo(m.category)[1]}“ wird jetzt auf der Karte gezeigt`, `"${catInfo(m.category)[1]}" is now shown on the map`)); }
   map.hl = id;
   show('vMap');
   map.cx = m.x; map.cy = m.y; map.z = Math.max(map.z, 6);
@@ -1307,14 +1357,14 @@ window.addEventListener('resize', () => { if (curView==='vMap') mapResize(); });
 $('#mfilter').onclick = openPanel;
 function openPanel(){
   const p = $('#panel');
-  let h = `<label class="tog" style="font-size:15px;color:var(--text);margin:4px 0 6px"><input type="checkbox" id="phf"${hideFound?' checked':''}>Gefundene ausblenden</label>`;
+  let h = `<label class="tog" style="font-size:15px;color:var(--text);margin:4px 0 6px"><input type="checkbox" id="phf"${hideFound?' checked':''}>${T('Gefundene ausblenden','Hide found')}</label>`;
   for (const [g, gname] of GROUPS) {
     const cats = Object.keys(byCat).filter(c => catInfo(c)[0]===g).sort((a,b) => Object.keys(CATS).indexOf(a)-Object.keys(CATS).indexOf(b));
     if (!cats.length) continue;
-    h += `<h3>${gname}<span><button data-all="${g}">alle</button> · <button data-none="${g}">keine</button></span></h3>`;
+    h += `<h3>${gname}<span><button data-all="${g}">${T('alle','all')}</button> · <button data-none="${g}">${T('keine','none')}</button></span></h3>`;
     for (const c of cats) { const [a,b]=countCat(c); h += `<label class="fl"><input type="checkbox" data-c="${c}"${mapCats.has(c)?' checked':''}>${catIcon(c,'')}${esc(catInfo(c)[1])}<span class="c">${a}/${b}</span></label>`; }
   }
-  p.innerHTML = h + `<button class="pbtn" id="pclose">Fertig</button>`;
+  p.innerHTML = h + `<button class="pbtn" id="pclose">${T('Fertig','Done')}</button>`;
   p.style.display='block';
   p.querySelectorAll('input[data-c]').forEach(i => i.onchange = () => { i.checked ? mapCats.add(i.dataset.c) : mapCats.delete(i.dataset.c); LS.set('mapCats',[...mapCats]); });
   p.querySelectorAll('[data-all],[data-none]').forEach(b => b.onclick = () => {
@@ -1335,43 +1385,45 @@ function renderData(msg){
   const nf = Object.keys(found).filter(id => byId[id]).length;
   const added = lastAdded.filter(id => byId[id]);
   const H = (window.ANLEITUNG || []).filter(a => !a[2] || CLEAN);
-  const help = H.length ? `<div class="card" id="help"><h2>❓ Anleitung</h2><label class="tog" style="margin-bottom:8px"><input type="checkbox" id="wOn"${LS.get('welcomeOff', false)?'':' checked'}>Begrüßung beim Start zeigen</label>${H.map(a => `<details class="help"><summary>${esc(a[0])}</summary><ul>${a[1].map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}</div>` : '';
-  $('#vData').innerHTML = help + `
-  ${WEB ? `<div class="card"><h2>🔄 App aktualisieren</h2>
-    <p>Neue Fundorte, Missionen und Funktionen kommen mit neuen Versionen der App. Normalerweise lädt die App sie beim Öffnen von selbst.</p>
-    <p>App-Stand: <b>${esc(buildText())}</b><br>Fundorte: <b>${markers.length}</b> Punkte<br>Zuletzt geprüft: <b>${fmtDate(LS.get('lastCheck',0))}</b></p>
-    <button class="btn main" id="upd">${updating?'⏳ Suche …':'🔄 Nach neuer Version suchen'}</button>` : `<div class="card"><h2>🔄 Neue Fundorte holen</h2>
+  const langCard = `<div class="card"><h2>🌐 Sprache / Language</h2><div class="langrow"><button class="btn${EN?'':' main'}" data-lang="de">🇩🇪 Deutsch</button><button class="btn${EN?' main':''}" data-lang="en">🇬🇧 English</button></div>${EN?'<p class="small">Names, map, chapters and the missables list are in English. The guide, Extras and mission steps are still in German.</p>':''}</div>`;
+  const help = H.length ? `<div class="card" id="help"><h2>❓ ${T('Anleitung','Guide')}${EN?' (DE)':''}</h2><label class="tog" style="margin-bottom:8px"><input type="checkbox" id="wOn"${LS.get('welcomeOff', false)?'':' checked'}>${T('Begrüßung beim Start zeigen','Show welcome at start')}</label>${H.map(a => `<details class="help"><summary>${esc(a[0])}</summary><ul>${a[1].map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}</div>` : '';
+  $('#vData').innerHTML = langCard + help + `
+  ${WEB ? `<div class="card"><h2>🔄 ${T('App aktualisieren','Update the app')}</h2>
+    <p>${T('Neue Fundorte, Missionen und Funktionen kommen mit neuen Versionen der App. Normalerweise lädt die App sie beim Öffnen von selbst.','New spots, missions and features come with new versions of the app. Usually the app loads them by itself when you open it.')}</p>
+    <p>${T('App-Stand','App version')}: <b>${esc(buildText())}</b><br>${T('Fundorte','Spots')}: <b>${markers.length}</b>${T(' Punkte','')}<br>${T('Zuletzt geprüft','Last checked')}: <b>${fmtDate(LS.get('lastCheck',0))}</b></p>
+    <button class="btn main" id="upd">${updating?T('⏳ Suche …','⏳ Checking …'):T('🔄 Nach neuer Version suchen','🔄 Check for a new version')}</button>` : `<div class="card"><h2>🔄 Neue Fundorte holen</h2>
     <p>Die Liste kommt von der Fan-Karte gta6-maps.net. Dort tragen Spieler laufend neue Fundorte ein.</p>
     <p>Stand der Daten: <b>${markers.length}</b> Punkte<br>Zuletzt aktualisiert: <b>${fmtDate(LS.get('lastUpdate',0))}</b><br>Zuletzt geprüft: <b>${fmtDate(LS.get('lastCheck',0))}</b></p>
     <button class="btn main" id="upd">${updating?'⏳ Lade …':'Jetzt aktualisieren'}</button>
     <label class="tog" style="margin-top:8px"><input type="checkbox" id="auto"${auto?' checked':''}>Beim Start einmal am Tag selbst nachsehen</label>`}
-    <label class="tog" style="margin-top:8px"><input type="checkbox" id="showen"${showEn()?' checked':''}>Englische Originalnamen klein darunter zeigen</label>
+    <label class="tog" style="margin-top:8px"><input type="checkbox" id="showen"${showEn()?' checked':''}>${T('Englische Originalnamen klein darunter zeigen','Show German names in small print below')}</label>
     <div id="upMsg">${msg||''}</div>
-    ${added.length?`<div class="newl"><p>Zuletzt neu dazugekommen (${added.length}):</p>${added.slice(0,60).map(id=>`<button data-id="${esc(id)}">${catIcon(byId[id].category,'')} ${esc(byId[id]._de||byId[id].title)}</button>`).join('')}</div>`:''}
+    ${added.length?`<div class="newl"><p>${T('Zuletzt neu dazugekommen','Recently added')} (${added.length}):</p>${added.slice(0,60).map(id=>`<button data-id="${esc(id)}">${catIcon(byId[id].category,'')} ${esc(byId[id]._de||byId[id].title)}</button>`).join('')}</div>`:''}
   </div>
-  <div class="card"><h2>💾 Mein Fortschritt</h2>
-    <p>${nf} Punkte als gefunden markiert. Der Fortschritt bleibt nur auf diesem Handy gespeichert.</p>
-    <button class="btn main" id="plink">🔗 Fortschritt-Link</button>
-    <p class="small">Schick dir den Link (z. B. per WhatsApp oder Mail) und öffne ihn am anderen Gerät, PC oder Handy. Die Haken werden dort nach einer Rückfrage dazugenommen. Der Link enthält nur deine Haken und geht nicht über einen Server. Nicht öffentlich posten, sonst übernimmt jemand anderes deine Haken.</p>
-    <button class="btn" id="exp">Sichern / Teilen (Text)</button>
-    <textarea id="imp" placeholder="Gesicherten Text hier einfügen …"></textarea>
-    <button class="btn" id="impB">Einlesen</button>
-    <button class="btn warn" id="reset">Alles zurücksetzen</button>
-    ${LS.get('backupFound', null) ? `<button class="btn" id="restore">↩ Letzten Stand wiederherstellen (${fmtDate(LS.get('backupFound', {}).t)})</button>` : ''}
+  <div class="card"><h2>💾 ${T('Mein Fortschritt','My progress')}</h2>
+    <p>${T(`${nf} Punkte als gefunden markiert. Der Fortschritt bleibt nur auf diesem Handy gespeichert.`, `${nf} spots marked as found. Your progress is only stored on this device.`)}</p>
+    <button class="btn main" id="plink">🔗 ${T('Fortschritt-Link','Progress link')}</button>
+    <p class="small">${T('Schick dir den Link (z. B. per WhatsApp oder Mail) und öffne ihn am anderen Gerät, PC oder Handy. Die Haken werden dort nach einer Rückfrage dazugenommen. Der Link enthält nur deine Haken und geht nicht über einen Server. Nicht öffentlich posten, sonst übernimmt jemand anderes deine Haken.','Send yourself the link (e.g. by WhatsApp or mail) and open it on the other device, PC or phone. After a confirmation, the checkmarks are added there. The link only contains your checkmarks and does not go through a server. Do not post it publicly, or someone else takes over your checkmarks.')}</p>
+    <button class="btn" id="exp">${T('Sichern / Teilen (Text)','Back up / share (text)')}</button>
+    <textarea id="imp" placeholder="${T('Gesicherten Text hier einfügen …','Paste backup text here …')}"></textarea>
+    <button class="btn" id="impB">${T('Einlesen','Import')}</button>
+    <button class="btn warn" id="reset">${T('Alles zurücksetzen','Reset everything')}</button>
+    ${LS.get('backupFound', null) ? `<button class="btn" id="restore">↩ ${T('Letzten Stand wiederherstellen','Restore last state')} (${fmtDate(LS.get('backupFound', {}).t)})</button>` : ''}
   </div>
-  <div class="card"><h2>📷 Meine Fotos</h2>
-    <p>${myPicCount()} eigene Fotos. Bei jedem Fundort gibt es den Knopf 📷: Mach im Spiel einen Screenshot (z. B. mit der Share-Taste), hol ihn aufs Handy und wähle ihn aus. Die Fotos bleiben nur auf diesem Gerät.</p>
-    <p class="small">Mit „Fotos sichern“ entsteht eine Datei. Damit nimmst du die Fotos aufs neue Handy mit oder schickst sie für das gemeinsame Foto-Paket ein. Schick nur Fotos, die du selbst gemacht hast.</p>
-    <button class="btn" id="fsave">Fotos sichern (Datei)</button>
-    <button class="btn" id="fload">Fotos einlesen</button>
+  <div class="card"><h2>📷 ${T('Meine Fotos','My photos')}</h2>
+    <p>${T(`${myPicCount()} eigene Fotos. Bei jedem Fundort gibt es den Knopf 📷: Mach im Spiel einen Screenshot (z. B. mit der Share-Taste), hol ihn aufs Handy und wähle ihn aus. Die Fotos bleiben nur auf diesem Gerät.`, `${myPicCount()} own photos. Every spot has a 📷 button: take a screenshot in the game (e.g. with the Share button), get it onto your phone and pick it. Photos stay on this device only.`)}</p>
+    <p class="small">${T('Mit „Fotos sichern“ entsteht eine Datei. Damit nimmst du die Fotos aufs neue Handy mit oder schickst sie für das gemeinsame Foto-Paket ein. Schick nur Fotos, die du selbst gemacht hast.','"Back up photos" creates a file. Use it to move your photos to a new phone or to send them in for the shared photo pack. Only send photos you took yourself.')}</p>
+    <button class="btn" id="fsave">${T('Fotos sichern (Datei)','Back up photos (file)')}</button>
+    <button class="btn" id="fload">${T('Fotos einlesen','Import photos')}</button>
   </div>
   <div class="card small">
-    ${CLEAN ? `Inoffizielle, kostenlose Fan-App ohne Werbung. Nicht mit Rockstar Games oder Take-Two Interactive verbunden. Grand Theft Auto und GTA sind Marken von Take-Two Interactive.<br>` : ''}
-    Karte und Ortsdaten: <a href="#" data-u="https://map.gtadb.org">gtadb.org</a> und Mitwirkende, Lizenz <a href="#" data-u="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>.<br>
-    Fundort-Liste: <a href="#" data-u="https://gta6-maps.net">gta6-maps.net</a>. Tipps, Missions-Schritte und Fundort-Texte in eigenen Worten.<br>
-    ${CLEAN ? 'Fotos: eigene Screenshots der Spieler.' : 'Nur für den privaten Gebrauch. Kein offizielles Rockstar-Produkt.'}
-    <div class="legall">${window.IMPRESSUM ? '<a href="#" data-legal="impressum">Impressum</a>' : ''}<a href="#" data-legal="datenschutz">Datenschutz</a><a href="#" data-legal="hinweise">Hinweise und Haftung</a></div>
+    ${CLEAN ? T(`Inoffizielle, kostenlose Fan-App ohne Werbung. Nicht mit Rockstar Games oder Take-Two Interactive verbunden. Grand Theft Auto und GTA sind Marken von Take-Two Interactive.<br>`, `Unofficial, free fan app without ads. Not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto and GTA are trademarks of Take-Two Interactive.<br>`) : ''}
+    ${T('Karte und Ortsdaten','Map and location data')}: <a href="#" data-u="https://map.gtadb.org">gtadb.org</a> ${T('und Mitwirkende, Lizenz','and contributors, license')} <a href="#" data-u="https://creativecommons.org/licenses/by/4.0/${T('deed.de','')}">CC BY 4.0</a>.<br>
+    ${T('Fundort-Liste','Spot list')}: <a href="#" data-u="https://gta6-maps.net">gta6-maps.net</a>. ${T('Tipps, Missions-Schritte und Fundort-Texte in eigenen Worten.','Tips, mission steps and spot texts in our own words.')}<br>
+    ${CLEAN ? T('Fotos: eigene Screenshots der Spieler.','Photos: players\' own screenshots.') : 'Nur für den privaten Gebrauch. Kein offizielles Rockstar-Produkt.'}
+    <div class="legall">${window.IMPRESSUM ? '<a href="#" data-legal="impressum">Impressum</a>' : ''}<a href="#" data-legal="datenschutz">${T('Datenschutz','Privacy (DE)')}</a><a href="#" data-legal="hinweise">${T('Hinweise und Haftung','Notes and liability (DE)')}</a></div>
   </div>`;
+  $('#vData').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { if (b.dataset.lang !== LANG) setLang(b.dataset.lang); });
   $('#upd').onclick = () => startUpdate(false);
   $('#fsave').onclick = savePhotos;
   $('#plink').onclick = shareProgressLink;
@@ -1385,16 +1437,16 @@ function renderData(msg){
   $('#exp').onclick = () => {
     const txt = 'LEONIDA1:' + Object.keys(found).join(',');
     if (window.Android && Android.share) Android.share(txt);
-    else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('In die Zwischenablage kopiert'));
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast(T('In die Zwischenablage kopiert','Copied to clipboard')));
   };
   $('#impB').onclick = () => {
     const t = $('#imp').value.trim();
-    if (!t.startsWith('LEONIDA1:')) { toast('Das ist kein gesicherter Fortschritt'); return; }
+    if (!t.startsWith('LEONIDA1:')) { toast(T('Das ist kein gesicherter Fortschritt','This is not a progress backup')); return; }
     let n = 0; for (const id of t.slice(9).split(',')) if (id && !found[id]) { found[id] = Date.now(); n++; }
-    LS.set('found', found); updateHeader(); renderData(`✓ ${n} Punkte dazu übernommen.`);
+    LS.set('found', found); updateHeader(); renderData(T(`✓ ${n} Punkte dazu übernommen.`, `✓ ${n} spots added.`));
   };
-  $('#reset').onclick = () => ask('Wirklich <b>alle</b> Haken löschen?<br>Der alte Stand wird vorher gesichert und kann mit „Letzten Stand wiederherstellen“ zurückgeholt werden.', () => { LS.set('backupFound', {t: Date.now(), found}); found = {}; LS.set('found', found); updateHeader(); renderData('Alle Haken gelöscht. Der alte Stand ist gesichert.'); });
-  const rb = $('#restore'); if (rb) rb.onclick = () => { const b = LS.get('backupFound', null); if (!b) return; ask(`Stand vom ${fmtDate(b.t)} wiederherstellen?<br>Die jetzigen Haken werden dabei ersetzt.`, () => { found = b.found || {}; LS.set('found', found); updateHeader(); renderData('✓ Alter Stand wiederhergestellt.'); }); };
+  $('#reset').onclick = () => ask(T('Wirklich <b>alle</b> Haken löschen?<br>Der alte Stand wird vorher gesichert und kann mit „Letzten Stand wiederherstellen“ zurückgeholt werden.','Really delete <b>all</b> checkmarks?<br>The old state is backed up first and can be brought back with "Restore last state".'), () => { LS.set('backupFound', {t: Date.now(), found}); found = {}; LS.set('found', found); updateHeader(); renderData(T('Alle Haken gelöscht. Der alte Stand ist gesichert.','All checkmarks deleted. The old state is backed up.')); });
+  const rb = $('#restore'); if (rb) rb.onclick = () => { const b = LS.get('backupFound', null); if (!b) return; ask(T(`Stand vom ${fmtDate(b.t)} wiederherstellen?<br>Die jetzigen Haken werden dabei ersetzt.`, `Restore the state from ${fmtDate(b.t)}?<br>Your current checkmarks will be replaced.`), () => { found = b.found || {}; LS.set('found', found); updateHeader(); renderData(T('✓ Alter Stand wiederhergestellt.','✓ Old state restored.')); }); };
 }
 /* ---------- Fortschritt-Link: Haken gepackt im #-Teil der Adresse (wird nie an den Server geschickt) ---------- */
 const b64u = {
@@ -1416,30 +1468,30 @@ async function unpackProgress(p){
   return new TextDecoder().decode(bytes).split('\n').filter(Boolean);
 }
 async function shareProgressLink(){
-  const n = Object.keys(found).length; if (!n) { toast('Noch nichts abgehakt'); return; }
+  const n = Object.keys(found).length; if (!n) { toast(T('Noch nichts abgehakt','Nothing checked yet')); return; }
   const base = /^https?:/.test(location.protocol) && !location.hostname.match(/^(localhost|127\.)/) ? location.origin + location.pathname : 'https://lucyfreaze-addons.github.io/leonida/';
   const url = base + '#f=' + await packProgress();
-  const text = `Mein Leonida-Fortschritt (${n} Haken)`;
-  if (navigator.share) { try { await navigator.share({title: 'Leonida-Fortschritt', text, url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-  if (navigator.clipboard) { try { await navigator.clipboard.writeText(url); toast('🔗 Link kopiert, jetzt z. B. per Mail an dich schicken'); return; } catch (e) {} }
-  $('#imp').value = url; toast('Link steht im Textfeld, bitte kopieren');
+  const text = T(`Mein Leonida-Fortschritt (${n} Haken)`, `My Leonida progress (${n} checkmarks)`);
+  if (navigator.share) { try { await navigator.share({title: T('Leonida-Fortschritt','Leonida progress'), text, url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  if (navigator.clipboard) { try { await navigator.clipboard.writeText(url); toast(T('🔗 Link kopiert, jetzt z. B. per Mail an dich schicken','🔗 Link copied, now send it to yourself, e.g. by mail')); return; } catch (e) {} }
+  $('#imp').value = url; toast(T('Link steht im Textfeld, bitte kopieren','The link is in the text box, please copy it'));
 }
 async function takeProgressFromLink(){
   const h = location.hash; if (!h.startsWith('#f=')) return;
   history.replaceState(null, '', location.pathname + location.search);
   let ids;
-  try { ids = await unpackProgress(h.slice(3)); } catch (e) { toast('Der Fortschritt-Link ist kaputt oder unvollständig'); return; }
+  try { ids = await unpackProgress(h.slice(3)); } catch (e) { toast(T('Der Fortschritt-Link ist kaputt oder unvollständig','The progress link is broken or incomplete')); return; }
   const tps = ids.filter(x => x.startsWith('tp:')).map(x => { const p = x.split(':'); return [p[1], +p[2] || 0]; }).filter(([k, v]) => v > (+trProg[k] || 0));
   const mvs = ids.filter(x => x.startsWith('mv:')).map(x => { const p = x.slice(3), n = p.split(':')[0]; return [p.slice(n.length + 1), +n]; }).filter(([k]) => msMove[k] === undefined);
   ids = ids.filter(x => !x.startsWith('tp:') && !x.startsWith('mv:'));
   const neu = ids.filter(id => !found[id]);
-  if (!neu.length && !tps.length && !mvs.length) { toast('✓ Alles aus dem Link ist schon da'); return; }
-  ask(`Fortschritt aus dem Link übernehmen?<br><b>${neu.length}</b> neue Haken kommen dazu (${ids.length} im Link)${tps.length ? `<br><b>${tps.length}</b> Trophäen-Zähler werden erhöht` : ''}.<br>Deine bisherigen Haken bleiben.`, () => {
+  if (!neu.length && !tps.length && !mvs.length) { toast(T('✓ Alles aus dem Link ist schon da','✓ Everything from the link is already here')); return; }
+  ask(T(`Fortschritt aus dem Link übernehmen?<br><b>${neu.length}</b> neue Haken kommen dazu (${ids.length} im Link)${tps.length ? `<br><b>${tps.length}</b> Trophäen-Zähler werden erhöht` : ''}.<br>Deine bisherigen Haken bleiben.`, `Take over the progress from the link?<br><b>${neu.length}</b> new checkmarks will be added (${ids.length} in the link)${tps.length ? `<br><b>${tps.length}</b> trophy counters will be raised` : ''}.<br>Your existing checkmarks stay.`), () => {
     for (const [k, v] of tps) trProg[k] = v; if (tps.length) LS.set('trProg', trProg);
     for (const [k, n] of mvs) msMove[k] = n; if (mvs.length) LS.set('msMove', msMove);
     const t = Date.now(); for (const id of neu) found[id] = t;
     LS.set('found', found); updateHeader(); refreshViews(); if (curView === 'vMap') drawMarkers();
-    toast(`✓ ${neu.length} Haken übernommen${tps.length ? `, ${tps.length} Zähler` : ''}`);
+    toast(T(`✓ ${neu.length} Haken übernommen${tps.length ? `, ${tps.length} Zähler` : ''}`, `✓ ${neu.length} checkmarks added${tps.length ? `, ${tps.length} counters` : ''}`));
   });
 }
 window.addEventListener('hashchange', takeProgressFromLink);
@@ -1454,7 +1506,7 @@ function showWelcome(){
 /* ---------- Impressum, Datenschutz, Hinweise ---------- */
 function linkify(t){ return esc(t).replace(/https?:\/\/[^\s)]+/g, u => `<a href="#" data-u="${u}">${u.replace(/^https?:\/\//,'')}</a>`); }
 function showLegal(kind){
-  const L = $('#legal'); let h = '<button class="btn close" id="lclose">✕ Schließen</button>';
+  const L = $('#legal'); let h = `<button class="btn close" id="lclose">✕ ${T('Schließen','Close')}</button>`;
   if (kind === 'impressum') {
     const I = window.IMPRESSUM; if (!I) return;
     h += `<h1>Impressum</h1><p class="stand">Angaben gemäß § 18 Abs. 1 MStV</p><h3>Betreiber</h3><p>${esc(I.name)}<br>${(I.anschrift||[]).map(esc).join('<br>')}</p><h3>Kontakt</h3><p>E-Mail: ${esc(I.email)}</p><h3>Hinweis</h3><p>Leonida-Sammler ist ein privates, nicht-kommerzielles Fanprojekt ohne Werbung.</p>`;
@@ -1487,14 +1539,14 @@ function trValue(id){
   const auto = z[2] ? trAuto(z[2]) : 0, man = +trProg[id] || 0;
   return {ziel: z[0], unit: z[1], kind: z[2], auto, man, v: Math.min(z[0], Math.max(auto, man))};
 }
-const fmtN = n => n.toLocaleString('de-DE');
+const fmtN = n => n.toLocaleString(LOC);
 function progHtml(id){
   const p = trValue(id); if (!p) return '';
   const pct = Math.floor(p.v / p.ziel * 100);
   const step = p.ziel >= 10000 ? 10000 : 1;
-  return `<div class="tprog" data-tp="${id}"><div class="pbar"><i style="width:${pct}%"></i></div><div class="prow"><b>${fmtN(p.v)} / ${fmtN(p.ziel)}</b> ${esc(p.unit)} · ${pct} %${p.kind && p.auto >= p.man ? ` <span class="auto">· ${p.kind.startsWith('sum:') ? 'Summe der Zähler darunter' : 'automatisch aus deinen Haken'}</span>` : ''}</div>
-    <div class="prow">Mein Stand: <input type="number" inputmode="numeric" min="0" max="${p.ziel}" step="${step}" value="${p.man || ''}" placeholder="${p.kind ? fmtN(p.auto) : '0'}" data-tpin="${id}"><button data-tpplus="${id}" data-step="${step}">+${fmtN(step)}</button></div>
-    <div class="prow">oder Prozent (Spiel / PS App): <input class="pct" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="${pct}" data-tppct="${id}"> %</div></div>`;
+  return `<div class="tprog" data-tp="${id}"><div class="pbar"><i style="width:${pct}%"></i></div><div class="prow"><b>${fmtN(p.v)} / ${fmtN(p.ziel)}</b> ${esc(p.unit)} · ${pct} %${p.kind && p.auto >= p.man ? ` <span class="auto">· ${p.kind.startsWith('sum:') ? T('Summe der Zähler darunter','sum of the counters below') : T('automatisch aus deinen Haken','automatic from your checkmarks')}</span>` : ''}</div>
+    <div class="prow">${T('Mein Stand:','My count:')} <input type="number" inputmode="numeric" min="0" max="${p.ziel}" step="${step}" value="${p.man || ''}" placeholder="${p.kind ? fmtN(p.auto) : '0'}" data-tpin="${id}"><button data-tpplus="${id}" data-step="${step}">+${fmtN(step)}</button></div>
+    <div class="prow">${T('oder Prozent (Spiel / PS App):','or percent (game / PS App):')} <input class="pct" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="${pct}" data-tppct="${id}"> %</div></div>`;
 }
 function setTrProg(id, n){
   const z = ((window.EXTRAS || {}).trophaeenZiele || {})[id]; if (!z) return;
@@ -1504,9 +1556,9 @@ function setTrProg(id, n){
 }
 /* ---------- Web-Version: nach neuer App-Version suchen ---------- */
 const WEB = !window.Android && /^https?:/.test(location.protocol);
-function buildText(){ const b = window.BUILD; if (!b) return 'Entwicklerversion'; const d = new Date(b); return isNaN(d) ? b : fmtDate(d.getTime()); }
+function buildText(){ const b = window.BUILD; if (!b) return T('Entwicklerversion','developer version'); const d = new Date(b); return isNaN(d) ? b : fmtDate(d.getTime()); }
 async function checkWebUpdate(){
-  updating = true; if (curView === 'vData') renderData('Suche nach einer neuen Version …');
+  updating = true; if (curView === 'vData') renderData(T('Suche nach einer neuen Version …','Checking for a new version …'));
   try {
     const t = await (await fetch('flavor.js', {cache: 'no-store'})).text();
     const m = t.match(/BUILD = '([^']+)'/), neu = m && m[1];
@@ -1514,13 +1566,13 @@ async function checkWebUpdate(){
     const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
     if (reg) { try { await reg.update(); } catch (e) {} }
     if (neu && neu !== window.BUILD) {
-      toast('🔄 Neue Version gefunden, lade neu …');
+      toast(T('🔄 Neue Version gefunden, lade neu …','🔄 New version found, reloading …'));
       setTimeout(() => location.reload(), 600);
       return;
     }
-    updating = false; if (curView === 'vData') renderData(`✓ Du hast schon die neueste Version (${esc(buildText())}).`);
+    updating = false; if (curView === 'vData') renderData(T(`✓ Du hast schon die neueste Version (${esc(buildText())}).`, `✓ You already have the latest version (${esc(buildText())}).`));
   } catch (e) {
-    updating = false; if (curView === 'vData') renderData('❌ Keine Verbindung. Versuch es später nochmal.');
+    updating = false; if (curView === 'vData') renderData(T('❌ Keine Verbindung. Versuch es später nochmal.','❌ No connection. Please try again later.'));
   }
 }
 function startUpdate(silent){
@@ -1551,7 +1603,7 @@ window.onDataUpdate = function(ok, err){
 /* ---------- Start ---------- */
 loadRaw().then(txt => {
   try { applyData(txt); }
-  catch (e) { $('#vList').innerHTML = '<div class="empty">Daten konnten nicht geladen werden.</div>'; return; }
+  catch (e) { $('#vList').innerHTML = `<div class="empty">${T('Daten konnten nicht geladen werden.','Data could not be loaded.')}</div>`; return; }
   updateHeader(); renderList();
   initPhotos(); takeProgressFromLink();
   showWelcome(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); });
