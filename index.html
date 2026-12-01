@@ -55,6 +55,13 @@ nav button.on{color:var(--pink)}
 .tools select{flex:1;min-width:120px}
 .tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim)}
 .tog input{width:18px;height:18px;accent-color:var(--pink)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fk{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:left;color:var(--text)}
+.fk.on{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.fk .i{font-size:22px}.fk .n{font-weight:700;font-size:14px;margin-top:2px}.fk .p{font-size:12px;color:#cfc3e6;margin-top:2px}
+.fk .pbar{height:5px;background:#2a2238;border-radius:3px;overflow:hidden;margin-top:6px}.fk .pbar i{display:block;height:100%;background:linear-gradient(90deg,#ff4fa3,#ff9a3c)}
+.fz{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.fz .t{font-weight:700;font-size:14px}.fz .h{font-size:12px;color:#ffd27a;margin-top:2px}
 .set{margin:14px 0 6px;font-weight:700;color:var(--orange);display:flex;justify-content:space-between;font-size:14px}
 .set span{color:var(--dim);font-weight:400}
 .item{display:flex;gap:10px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px;margin-bottom:6px}
@@ -252,7 +259,7 @@ details.steps li{margin-bottom:3px}
 <script src="extras.js"></script>
 <script src="schritte.js"></script>
 <script src="missions_text.js"></script>
-<script src="missions_orte.js"></script><script src="schritte2.js"></script><script src="extras_medi.js"></script><script src="extras_cheats.js"></script><script src="extras_trophaeen.js"></script>
+<script src="missions_orte.js"></script><script src="schritte2.js"></script><script src="extras_medi.js"></script><script src="extras_cheats.js"></script><script src="extras_trophaeen.js"></script><script src="extras_fortschritt.js"></script>
 <script src="titel.js"></script>
 <script>
 'use strict';
@@ -753,12 +760,12 @@ function stepsHtml(m){
     ${x.c?`<div class="kap">⚖️ Entscheidung: ${esc(x.c)}</div>`:''}${x.t?`<div class="tip">${esc(x.t)}</div>`:''}</details>`;
 }
 /* ---------- Extras ---------- */
-const ex = { tab: LS.get('exTab','autos'), q:'', openOnly: false };
+const ex = { tab: LS.get('exTab','autos'), q:'', openOnly: false, fk: LS.get('exFk','') };
 function eur(n){ return n ? n.toLocaleString('de-DE') + ' $' : 'gratis'; }
 function renderExtra(){
   const E = window.EXTRAS; const el = $('#vExtra');
   if (!E) { el.innerHTML = '<div class="empty">Keine Extras geladen.</div>'; return; }
-  const tabs = [['autos','🚗 Gratis-Autos'],['codes','🔢 Codes'],['garagen','🏠 Garagen'],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['troph','🏆 Trophäen']];
+  const tabs = [['autos','🚗 Gratis-Autos'],['codes','🔢 Codes'],['garagen','🏠 Garagen'],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['troph','🏆 Trophäen'],['fort','📊 Fortschritt']];
   let h = `<div class="chips">${tabs.map(t=>`<button class="chip${ex.tab===t[0]?' on':''}" data-x="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   const done = id => !!found['x:'+id];
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
@@ -788,6 +795,19 @@ function renderExtra(){
     for (const g of frei) h += row(g.id, `<div class="t">${esc(g.t)}</div><div class="s">📍 ${esc(g.ort)}${g.platz?' · '+g.platz+' Platz'+(g.platz>1?'e':''):''}</div><div class="price">gratis</div><div class="fund">${esc(g.wie||'')}</div>`);
     h += `<div class="set">Unterkünfte (nicht kaufbar)<span></span></div>`;
     for (const u of E.unterkuenfte) h += `<div class="item"><div class="txt"><div class="t">${esc(u.t)}${un(u)}</div><div class="s">📍 ${esc(u.ort)}</div><div class="s">${esc(u.wie)}</div></div></div>`;
+  } else if (ex.tab === 'fort' && E.fortschritt) {
+    const F = E.fortschritt;
+    const kPct = k => { const zs = k[4].filter(z => !z[4] || !z[4].startsWith('sum:') ); if (!zs.length) return null; return Math.floor(zs.reduce((a, z) => { const p = trValue(z[0]); return a + p.v / p.ziel; }, 0) / zs.length * 100); };
+    h += `<div class="card lap"><div class="s">${esc(F.info)}</div></div><div class="fgrid">`;
+    for (const k of F.karten) { const p = kPct(k); h += `<button class="fk${ex.fk === k[0] ? ' on' : ''}" data-fk="${k[0]}"><div class="i">${k[1]}</div><div class="n">${esc(k[2])}</div><div class="p">${p === null ? 'ohne Zähler' : p + ' %'}</div>${p === null ? '' : `<div class="pbar"><i style="width:${p}%"></i></div>`}</button>`; }
+    h += `</div>`;
+    const k = F.karten.find(x => x[0] === ex.fk);
+    if (k) {
+      h += `<div class="set" id="fdet">${k[1]} ${esc(k[2])}<span>${kPct(k) === null ? '' : kPct(k) + ' %'}</span></div><div class="s">${esc(k[3])}</div>`;
+      if (k[0] === 'story') h += `<button class="btn" data-gokap="1" style="margin-top:8px">📜 Zum Reiter „Kapitel“</button>`;
+      for (const [id, name, , , auto, hint] of k[4]) h += `<div class="fz"><div class="t">${esc(name)}</div>${hint ? `<div class="h">${esc(hint)}</div>` : ''}${progHtml(id)}</div>`;
+    } else h += `<div class="c" style="margin-top:8px">👆 Tippe eine Karte an.</div>`;
+    h += `<div class="c" style="margin-top:8px">Zahlen nach gameta.gg und outputlag.com (Stand 01.12.2026). Im Spiel kann es nach Updates leicht anders sein.</div>`;
   } else if (ex.tab === 'troph' && E.trophaeen) {
     const T = E.trophaeen, all = T.gruppen.flatMap(g => g[1]);
     const ST = {P:['🏆','Platin'], G:['🥇','Gold'], S:['🥈','Silber'], B:['🥉','Bronze']};
@@ -857,6 +877,8 @@ $('#vExtra').addEventListener('click', e => {
   const tpp = e.target.closest('[data-tpplus]');
   if (tpp) { const id = tpp.dataset.tpplus, p = trValue(id); setTrProg(id, Math.max(p.man, p.auto) + (+tpp.dataset.step || 1)); renderExtra(); return; }
   if (e.target.closest('[data-tpin],[data-tppct]')) return;
+  const fk = e.target.closest('[data-fk]'); if (fk) { ex.fk = ex.fk === fk.dataset.fk ? '' : fk.dataset.fk; LS.set('exFk', ex.fk); renderExtra(); const d = $('#fdet'); if (d) d.scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
+  if (e.target.closest('[data-gokap]')) { show('vKap'); return; }
   const xt = e.target.closest('[data-xt]'); if (xt) { ex.tab = xt.dataset.xt; ex.q = ''; LS.set('exTab', ex.tab); renderExtra(); $('#vExtra').scrollTop = 0; return; }
   const ct = e.target.closest('[data-cat]'); if (ct) { list.mode = 'items'; list.cat = ct.dataset.cat; list.q = ''; list.region = ''; show('vList'); return; }
   const mk = e.target.closest('[data-mk]');
@@ -1367,6 +1389,8 @@ function trAuto(kind){
   if (kind === 'cards') { const sets = {}; for (const m of (byCat['collectible-cards'] || [])) { const k = m._set || ''; sets[k] = sets[k] || [0, 0]; sets[k][1]++; if (isFound(m.id)) sets[k][0]++; } return Object.values(sets).filter(x => x[1] && x[0] === x[1]).length; }
   if (kind === 'waink') return ['waink-landmarks','waink-curiosities','waink-sculptures'].reduce((a, c) => a + (byCat[c] || []).filter(m => isFound(m.id)).length, 0);
   if (kind === 'garagen' && E.garagen) return E.garagen.filter(g => g.art === 'kauf' && found['x:'+g.id]).length;
+  if (kind && kind.startsWith('cat:')) return (byCat[kind.slice(4)] || []).filter(m => isFound(m.id)).length;
+  if (kind && kind.startsWith('sum:')) return kind.slice(4).split('+').reduce((a, id) => a + ((trValue(id) || {}).v || 0), 0);
   if (kind === 'troph' && E.trophaeen) return E.trophaeen.gruppen.flatMap(g => g[1]).filter(t => t[0] !== 'platin' && found['x:tr-'+t[0]]).length;
   return 0;
 }
@@ -1380,9 +1404,9 @@ function progHtml(id){
   const p = trValue(id); if (!p) return '';
   const pct = Math.floor(p.v / p.ziel * 100);
   const step = p.ziel >= 10000 ? 10000 : 1;
-  return `<div class="tprog" data-tp="${id}"><div class="pbar"><i style="width:${pct}%"></i></div><div class="prow"><b>${fmtN(p.v)} / ${fmtN(p.ziel)}</b> ${esc(p.unit)} · ${pct} %${p.kind && p.auto >= p.man ? ' <span class="auto">· automatisch aus deinen Haken</span>' : ''}</div>
+  return `<div class="tprog" data-tp="${id}"><div class="pbar"><i style="width:${pct}%"></i></div><div class="prow"><b>${fmtN(p.v)} / ${fmtN(p.ziel)}</b> ${esc(p.unit)} · ${pct} %${p.kind && p.auto >= p.man ? ` <span class="auto">· ${p.kind.startsWith('sum:') ? 'Summe der Zähler darunter' : 'automatisch aus deinen Haken'}</span>` : ''}</div>
     <div class="prow">Mein Stand: <input type="number" inputmode="numeric" min="0" max="${p.ziel}" step="${step}" value="${p.man || ''}" placeholder="${p.kind ? fmtN(p.auto) : '0'}" data-tpin="${id}"><button data-tpplus="${id}" data-step="${step}">+${fmtN(step)}</button></div>
-    <div class="prow">oder Prozent aus der PS App: <input class="pct" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="${pct}" data-tppct="${id}"> %</div></div>`;
+    <div class="prow">oder Prozent (Spiel / PS App): <input class="pct" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="${pct}" data-tppct="${id}"> %</div></div>`;
 }
 function setTrProg(id, n){
   const z = ((window.EXTRAS || {}).trophaeenZiele || {})[id]; if (!z) return;
