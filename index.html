@@ -677,6 +677,7 @@ function canOwn(m){ return m && OWN_CATS.has(m.category); }
 function isOwned(id){ return !!found['own:'+id]; }
 function setOwned(id, v){ if (v) found['own:'+id] = Date.now(); else delete found['own:'+id]; LS.set('found', found); }
 function ownBtn(id){ const on = isOwned(id); return `<button class="ownb${on?' on':''}">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`; }
+function autoOwnKey(x){ return x.m && byId[x.m] ? 'own:' + x.m : 'own:x:' + x.id; }
 function countCat(cat){ const l = byCat[cat]||[]; let f=0; for (const m of l) if (found[m.id]) f++; return [f, l.length]; }
 function updateHeader(){
   let f=0, t=0;
@@ -845,7 +846,7 @@ function renderExtra(){
   const none = (de, en) => `<div class="empty">${T(de, en)}</div>`;
   if (ex.tab === 'autos') {
     const l = E.autos; const f = l.filter(x=>done(x.id)).length;
-    h += `<div class="sum"><div class="big">${f} / ${l.length}</div><div class="c">${T('kostenlose Fahrzeuge geholt','free vehicles collected')}</div></div>`;
+    h += `<div class="sum"><div class="big">${f} / ${l.length}</div><div class="c">${T('kostenlose Fahrzeuge geholt','free vehicles collected')} · 🔑 ${l.filter(x => found[autoOwnKey(x)]).length} ${T('in Besitz','owned')}</div></div>`;
     const OTHER = T('Sonstige','Other'), kls = E.klassen || [OTHER];
     h += `<div class="chips">${['Alle'].concat(kls.filter(k=>l.some(x=>x.kl===k))).map(k=>`<button class="chip${(ex.kl||'Alle')===k?' on':''}" data-kl="${esc(k)}">${esc(k === 'Alle' ? T('Alle','All') : k)}</button>`).join('')}</div>`;
     h += sbox(T('Auto oder Ort suchen (z. B. Penumbra, Key Lento, Boot)','Search car or place (e.g. Penumbra, Key Lento, boat)'));
@@ -855,7 +856,7 @@ function renderExtra(){
       const g0 = l.filter(x => (x.kl||OTHER) === k);
       const g = g0.filter(x => hit(x.t, x.ort, x.wie, x.hinweis, x.liste ? x.liste.titel + ' ' + x.liste.z.join(' ') : '', k)); if (!g.length) continue; hits += g.length;
       h += `<div class="set">${esc(k)}<span>${g0.filter(x=>done(x.id)).length} / ${g0.length}</span></div>`;
-      for (const x of g) h += row(x.id, `<div class="t">${esc(x.t)}${un(x)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="fund">${esc(x.wie)}</div>${x.liste?`<div class="fund xl"><b>${esc(x.liste.titel)}</b><ul>${x.liste.z.map(z=>`<li>${esc(z)}</li>`).join('')}</ul></div>`:''}${missionBtns(x)}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}${x.m?picsHtml(x.m):''}`, x.m);
+      for (const x of g) h += row(x.id, `<div class="t">${esc(x.t)}${un(x)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="fund">${esc(x.wie)}</div>${x.liste?`<div class="fund xl"><b>${esc(x.liste.titel)}</b><ul>${x.liste.z.map(z=>`<li>${esc(z)}</li>`).join('')}</ul></div>`:''}${(()=>{ const ok = autoOwnKey(x), on = !!found[ok]; return `<button class="ownb${on?' on':''}" data-own="${esc(ok)}" data-ox="${esc(x.id)}" data-om="${esc(x.m||'')}">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`; })()}${missionBtns(x)}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}${x.m?picsHtml(x.m):''}`, x.m);
     }
     if (sq && !hits) h += none('Kein Auto gefunden.','No car found.');
   } else if (ex.tab === 'codes') {
@@ -1001,6 +1002,12 @@ $('#vExtra').addEventListener('click', e => {
   if (e.target.closest('[data-gokap]')) { show('vKap'); return; }
   const xt = e.target.closest('[data-xt]'); if (xt) { ex.tab = xt.dataset.xt; ex.q = ''; LS.set('exTab', ex.tab); renderExtra(); $('#vExtra').scrollTop = 0; return; }
   const ct = e.target.closest('[data-cat]'); if (ct) { list.mode = 'items'; list.cat = ct.dataset.cat; list.q = ''; list.region = ''; show('vList'); return; }
+  const ob = e.target.closest('[data-own]');
+  if (ob) {
+    const k = ob.dataset.own, v = !found[k];
+    if (v) { found[k] = Date.now(); found['x:'+ob.dataset.ox] = found['x:'+ob.dataset.ox] || Date.now(); if (ob.dataset.om && byId[ob.dataset.om]) found[ob.dataset.om] = found[ob.dataset.om] || Date.now(); } else delete found[k];
+    LS.set('found', found); updateHeader(); renderExtra(); drawMarkers(); return;
+  }
   const mk = e.target.closest('[data-mk]');
   if (mk) {
     const k = 'x:' + mk.dataset.mk; if (found[k]) delete found[k]; else found[k] = Date.now();
