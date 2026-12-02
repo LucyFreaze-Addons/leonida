@@ -133,6 +133,12 @@ nav button{position:relative}
 nav .nb{position:absolute;top:4px;left:calc(50% + 6px);background:var(--pink);color:#fff;font-size:10px;border-radius:8px;padding:0 5px;min-width:16px}
 .pics{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .pics img.own{border-color:#4ade80}
+.gvgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:4px 0 10px}
+.gvc{position:relative;aspect-ratio:16/9;border-radius:7px;border:1px solid var(--line);background:var(--bg3);padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut,#999);font-size:13px}
+.gvc img{width:100%;height:100%;object-fit:cover;display:block}
+.gvc b{position:absolute;left:4px;top:2px;font-size:12px;color:#fff;text-shadow:0 0 3px #000}
+.gvc.miss{opacity:.55;border-style:dashed}
+.gvc.ok{border-color:#4ade80;box-shadow:0 0 0 1px #4ade80}
 .act button.cam{font-size:16px}
 .srcl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .srcl button{font-size:12px;padding:5px 9px;border-radius:999px;background:#2a2238;color:#e6d9ff;border:1px solid #4a3d66}
@@ -871,17 +877,22 @@ function renderExtra(){
     const tot = C.reduce((a, c) => a + c[3], 0);
     h += `<div class="sum"><div class="big">${V.filter(r=>done(gid(r))).length} / ${tot}</div><div class="c">${T('Fahrzeuge entdeckt, wie im Spiel unter Fortschritt → Fahrzeuge','vehicles discovered, like in game under Progress → Vehicles')} · ${T('bekannt','known')}: ${V.length}</div></div>`;
     h += `<div class="tip">${T('Haken = im Spiel entdeckt. Die Zahlen hinter jeder Gruppe sind die Gesamtzahl aus dem Spiel. Fahrzeuge, die noch niemand entdeckt hat, kennen wir noch nicht. Fotos: eigene PS5-Screenshots.','Tick = discovered in game. The number after each group is the total from the game. Vehicles nobody has discovered yet are still unknown to us. Photos: own PS5 screenshots.')}</div>`;
+    const missTxt = C.map(c => { const have = new Set(V.filter(r => r[2] === c[0]).map(r => r[6])); const m = []; for (let i = 1; i <= c[3]; i++) if (!have.has(i)) m.push(i); if (!m.length) return ''; const rows = {}; for (const i of m) (rows[Math.ceil(i / 3)] = rows[Math.ceil(i / 3)] || []).push(i); return `<li><b>${EN ? c[2] : c[1]}</b> (${T('fehlen','missing')} ${m.length} ${T('von','of')} ${c[3]}): ${Object.entries(rows).map(([z, l]) => `${T('Reihe','Row')} ${z}: ${l.join(', ')}`).join(' · ')}</li>`; }).join('');
+    if (missTxt) h += `<details class="tip"><summary>📋 ${T('Was fehlt noch? (Plätze wie im Spiel, 3 pro Reihe)','What is still missing? (slots like in game, 3 per row)')}</summary><ul style="margin:6px 0 0 18px;padding:0">${missTxt}</ul></details>`;
     h += sbox(T('Fahrzeug suchen (z. B. Bison, Oldtimer, Tuner)','Search vehicle (e.g. Bison, vintage, tuner)'));
     let hits = 0;
     for (const c of C) {
       const g0 = V.filter(r => r[2] === c[0]).sort((a, b) => a[6] - b[6]);
       const g = g0.filter(r => hit(r[1], r[3], r[4], r[5], c[1], c[2], tx(r[3]), tx(r[4]))); if (!g.length && sq) continue; hits += g.length;
       h += `<div class="set">${EN ? c[2] : c[1]}<span>${g0.filter(r=>done(gid(r))).length} / ${c[3]}</span></div>`;
+      if (!sq) {
+        const bySlot = {}; for (const r of g0) bySlot[r[6]] = r;
+        h += `<div class="gvgrid">${Array.from({length: c[3]}, (_, i) => { const r = bySlot[i + 1]; return r ? `<button class="gvc${done(gid(r)) ? ' ok' : ''}" data-gvj="${esc(gid(r))}" title="${esc(r[1])}"><img loading="lazy" src="fahrzeuge/${esc(r[0])}.jpg" alt=""><b>${i + 1}</b></button>` : `<div class="gvc miss"><b>${i + 1}</b>🔒</div>`; }).join('')}</div>`;
+      }
       for (const r of g) {
         const info = [r[3] && `${T('Stil','Style')}: ${esc(tx(r[3]))}`, r[4] && `${T('Ära','Era')}: ${esc(tx(r[4]))}`, r[5] && `🔧 ${esc(tx(r[5]))}`].filter(Boolean).join(' · ');
         h += row(gid(r), `<div class="t">${esc(r[1])}</div><div class="s">${T('Platz','Slot')} ${r[6]} / ${c[3]}${info ? ' · ' + info : ''}</div><div class="pics"><img loading="lazy" src="fahrzeuge/${esc(r[0])}.jpg" alt="${esc(r[1])}" data-big="fahrzeuge/${esc(r[0])}.jpg"></div>`);
       }
-      if (!sq && c[3] > g0.length) h += `<div class="empty" style="padding:6px 12px;text-align:left">🔒 ${T(`Noch ${c[3] - g0.length} weitere im Spiel, die wir noch nicht kennen.`, `${c[3] - g0.length} more in the game that we don't know yet.`)}</div>`;
     }
     if (sq && !hits) h += none('Kein Fahrzeug gefunden.','No vehicle found.');
   } else if (ex.tab === 'fzg' && window.FAHRZEUGE) {
@@ -1048,6 +1059,7 @@ $('#vExtra').addEventListener('click', e => {
   const tpp = e.target.closest('[data-tpplus]');
   if (tpp) { const id = tpp.dataset.tpplus, p = trValue(id); setTrProg(id, Math.max(p.man, p.auto) + (+tpp.dataset.step || 1)); renderExtra(); return; }
   if (e.target.closest('[data-tpin],[data-tppct]')) return;
+  const gvj = e.target.closest('[data-gvj]'); if (gvj) { const it = $('#vExtra').querySelector(`[data-xid="${gvj.dataset.gvj}"]`); if (it) it.scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
   const fcb = e.target.closest('[data-fc]'); if (fcb) { ex.fc = fcb.dataset.fc; renderExtra(); return; }
   const wf = e.target.closest('[data-wf]'); if (wf) { ex.wf = wf.dataset.wf; renderExtra(); return; }
   const jpx = e.target.closest('[data-jp]'); if (jpx) { focusOnMap(jpx.dataset.jp); return; }
