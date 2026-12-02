@@ -75,6 +75,7 @@ nav button.on{color:var(--pink)}
 .txt .s{color:var(--dim);font-size:12px;margin-top:1px}
 .fund{margin-top:5px;font-size:13px;color:#e6dcf7;background:#1c2440;border-left:3px solid var(--cyan);padding:5px 7px;border-radius:6px}
 .xl ul{margin:4px 0 0;padding-left:18px}.xl li{margin:2px 0}
+.ownb{margin-top:6px;font-size:13px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--text);cursor:pointer}.ownb.on{background:#1b5e20;border-color:#43a047;color:#fff}
 .tip{margin-top:5px;font-size:13px;background:#3a1f10;border-left:3px solid var(--orange);padding:5px 7px;border-radius:6px}
 .desc{margin-top:5px;font-size:12px;color:#cfc3e6;font-style:italic}
 .act{display:flex;flex-direction:column;gap:4px}
@@ -670,6 +671,12 @@ function setFound(id, v){
   LS.set('found', found); LS.set('newIds', newIds);
   updateHeader();
 }
+/* Fahrzeuge: zusätzlich „In Besitz“ (erkundet = gefahren, Besitz = in der Garage). Gespeichert als found['own:'+id]. */
+const OWN_CATS = new Set(['standout-vehicles','vehicle-spawns']);
+function canOwn(m){ return m && OWN_CATS.has(m.category); }
+function isOwned(id){ return !!found['own:'+id]; }
+function setOwned(id, v){ if (v) found['own:'+id] = Date.now(); else delete found['own:'+id]; LS.set('found', found); }
+function ownBtn(id){ const on = isOwned(id); return `<button class="ownb${on?' on':''}">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`; }
 function countCat(cat){ const l = byCat[cat]||[]; let f=0; for (const m of l) if (found[m.id]) f++; return [f, l.length]; }
 function updateHeader(){
   let f=0, t=0;
@@ -1124,7 +1131,7 @@ function itemHtml(m){
     <button class="chk" aria-label="${T('gefunden','found')}">✓</button>
     <div class="txt"><div class="t">${esc(m._de||m.title)}${newIds[m.id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
       <div class="s">${list.mode==='search'?esc(catInfo(m.category)[1])+' · ':''}${esc(reg)}</div>
-      ${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
+      ${canOwn(m)?ownBtn(m.id):''}${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
     <div class="act"><button class="go" title="${T('Auf meiner Karte','On my map')}">🗺️</button><button class="cam" title="${T('Eigenes Foto','Own photo')}">📷</button><button class="web" title="${T('Fan-Karte im Browser','Fan map in browser')}">🌐</button></div></div>`;
 }
 function renderItems(el){
@@ -1154,7 +1161,7 @@ function renderItems(el){
   if (shown.length > list.limit) body += `<button class="more" id="more">${T(`Weitere ${shown.length - list.limit} anzeigen`, `Show ${shown.length - list.limit} more`)}</button>`;
   if (!shown.length) body = `<div class="empty">${hideFound && items.length ? T('Alles gefunden oder ausgeblendet 🎉','All found or hidden 🎉') : T('Nichts gefunden.','Nothing found.')}</div>`;
   el.innerHTML = `
-    <div class="sum"><div class="big">${title}</div><div class="c">${f} / ${t} ${T('gefunden','found')}</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div></div>
+    <div class="sum"><div class="big">${title}</div><div class="c">${f} / ${t} ${T('gefunden','found')}${(()=>{ const own = items.filter(m => canOwn(m) && isOwned(m.id)).length; return items.some(canOwn) ? ` · 🔑 ${own} ${T('in Besitz','owned')}` : ''; })()}</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div></div>
     <div class="tools">
       <button id="lback" class="lback" title="${T('Zurück zur Übersicht','Back to overview')}">${list.mode==='search'?'✕':'←'}</button>
       <input id="iq" type="search" placeholder="${list.mode==='search'?T('🔍 Neue Suche (alles)','🔍 New search (everything)'):T('🔍 In der Liste suchen','🔍 Search this list')}" value="${esc(list.q)}" style="flex:2;min-width:140px">
@@ -1173,6 +1180,7 @@ $('#vList').addEventListener('click', e => {
   const it = e.target.closest('.item'); if (!it) return;
   const id = it.dataset.id;
   const jp = e.target.closest('[data-jp]'); if (jp) { focusOnMap(jp.dataset.jp); return; }
+  if (e.target.closest('.ownb')) { const v = !isOwned(id); setOwned(id, v); if (v && !isFound(id)) { setFound(id, true); it.classList.add('found'); } const b = e.target.closest('.ownb'); b.outerHTML = ownBtn(id); return; }
   if (e.target.closest('.chk')) {
     const v = !isFound(id); setFound(id, v); it.classList.toggle('found', v);
     const b = it.querySelector('.badge'); if (b) b.remove();
@@ -1345,11 +1353,12 @@ function openPopup(id){
   p.innerHTML = `<button class="x">✕</button><div class="t">${esc(m._de||m.title)}${newIds[id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
     <div class="small">${catIcon(m.category,'')} ${esc(catInfo(m.category)[1])} · ${esc(reg)}</div>
     ${kapHint(id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(id)}${picsHtml(id)}${srcHtml(id)}
-    <div class="row"><button class="${f?'':'ok'}" id="pf">${f?T('↺ Doch nicht gefunden','↺ Not found after all'):T('✓ Gefunden','✓ Found')}</button><button id="pc">📷 ${T('Foto','Photo')}</button><button id="pw">🌐 ${T('Fan-Karte','Fan map')}</button><button id="pl">📋 ${T('Liste','List')}</button></div>`;
+    <div class="row"><button class="${f?'':'ok'}" id="pf">${f?T('↺ Doch nicht gefunden','↺ Not found after all'):T('✓ Gefunden','✓ Found')}</button><button id="pc">📷 ${T('Foto','Photo')}</button><button id="pw">🌐 ${T('Fan-Karte','Fan map')}</button><button id="pl">📋 ${T('Liste','List')}</button></div>${canOwn(m)?`<div class="row"><button id="po"${isOwned(id)?' class="ok"':''}>${isOwned(id)?'🔑 ✓ '+T('In Besitz','Owned'):'🔑 '+T('Als „In Besitz“ markieren','Mark as owned')}</button></div>`:''}`;
   p.querySelector('.small img') && (p.querySelector('.small img').style.cssText='width:16px;height:16px;vertical-align:-3px');
   p.style.display='block';
   p.querySelector('.x').onclick = closePopup;
   $('#pf').onclick = () => { setFound(id, !isFound(id)); openPopup(id); drawMarkers(); };
+  const po = $('#po'); if (po) po.onclick = () => { const v = !isOwned(id); setOwned(id, v); if (v && !isFound(id)) setFound(id, true); openPopup(id); drawMarkers(); };
   $('#pc').onclick = () => pickPhoto(id);
   $('#pw').onclick = () => openUrl(FAN_MAP + encodeURIComponent(id));
   $('#pl').onclick = () => { closePopup(); list.mode='items'; list.cat=m.category; list.q=''; list.region=''; list.limit=100000; list.scrollTo=id; show('vList'); };
