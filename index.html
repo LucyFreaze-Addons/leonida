@@ -677,6 +677,8 @@ function canOwn(m){ return m && OWN_CATS.has(m.category); }
 function isOwned(id){ return !!found['own:'+id]; }
 function setOwned(id, v){ if (v) found['own:'+id] = Date.now(); else delete found['own:'+id]; LS.set('found', found); }
 function ownBtn(id){ const on = isOwned(id); return `<button class="ownb${on?' on':''}">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`; }
+function autoM(id){ const a = ((window.EXTRAS || {}).autos || []).find(x => x.id === id); return a && a.m && byId[a.m] ? a.m : null; }
+function autoOfMarker(mid){ return ((window.EXTRAS || {}).autos || []).find(x => x.m === mid) || null; }
 function autoOwnKey(x){ return x.m && byId[x.m] ? 'own:' + x.m : 'own:x:' + x.id; }
 function countCat(cat){ const l = byCat[cat]||[]; let f=0; for (const m of l) if (found[m.id]) f++; return [f, l.length]; }
 function updateHeader(){
@@ -837,7 +839,7 @@ function renderExtra(){
   if (!E) { el.innerHTML = `<div class="empty">${T('Keine Extras geladen.','No extras loaded.')}</div>`; return; }
   const tabs = [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['fort',T('📊 Fortschritt','📊 Progress')]];
   let h = `<div class="chips">${tabs.map(t=>`<button class="chip${ex.tab===t[0]?' on':''}" data-x="${t[0]}">${t[1]}</button>`).join('')}</div>`;
-  const done = id => !!found['x:'+id];
+  const done = id => !!found['x:'+id] || (() => { const m = autoM(id); return m ? isFound(m) : false; })();
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
   const un = x => x.u ? `<span class="unsure">${T('nicht sicher','not confirmed')}</span>` : '';
   const sqn = t => String(t || '').toLowerCase().replace(/[’']/g, '');
@@ -1017,7 +1019,7 @@ $('#vExtra').addEventListener('click', e => {
   }
   const it = e.target.closest('.item'); if (!it || !it.dataset.xid) return;
   if (it.dataset.wm && e.target.closest('.chk')) { setFound(it.dataset.wm, !isFound(it.dataset.wm)); drawMarkers(); renderExtra(); return; }
-  if (e.target.closest('.chk')) { const k = 'x:' + it.dataset.xid; if (found[k]) delete found[k]; else found[k] = Date.now(); LS.set('found', found); renderExtra(); }
+  if (e.target.closest('.chk')) { const k = 'x:' + it.dataset.xid, am = autoM(it.dataset.xid), v = !(found[k] || (am && isFound(am))); if (v) found[k] = Date.now(); else delete found[k]; LS.set('found', found); if (am) { setFound(am, v); drawMarkers(); } renderExtra(); }
   else if (e.target.closest('.go')) focusOnMap(e.target.closest('.go').dataset.m);
 });
 $('#vKap').addEventListener('change', e => {
@@ -1116,7 +1118,7 @@ function renderCats(el){
     if (c === 'unique-weapons' && EW) { const wa = EW.filter(wDone).length; html += `<button class="cat${wa===EW.length?' done':''}" data-xjump="waffen">${catIcon(c,'ic')}<div class="n">🔫 ${T('Waffen','Weapons')}</div>
       <div class="c">${wa} / ${EW.length} · ${T('in Extras','in Extras')}</div><div class="bar"><i style="width:${wa/EW.length*100}%"></i></div></button>`; continue; }
     html += `<button class="cat${a===b?' done':''}" data-cat="${c}">${catIcon(c,'ic')}<div class="n">${esc(catInfo(c)[1])}</div>
-      <div class="c">${a} / ${b}${a===b?' ✓':''}</div><div class="bar"><i style="width:${b?a/b*100:0}%"></i></div>${nNew?`<span class="badge">+${nNew} ${T('neu','new')}</span>`:''}</button>`;
+      <div class="c">${a} / ${b}${a===b?' ✓':''}${OWN_CATS.has(c)?` · 🔑 ${(byCat[c]||[]).filter(m => isOwned(m.id)).length}`:''}</div><div class="bar"><i style="width:${b?a/b*100:0}%"></i></div>${nNew?`<span class="badge">+${nNew} ${T('neu','new')}</span>`:''}</button>`;
   }
   el.innerHTML = `
     <input class="search" id="gq" type="search" placeholder="${T('🔍 Alles durchsuchen (z. B. Vicki, Tresor, Nipper)','🔍 Search everything (e.g. Vicki, safe, Nipper)')}">
@@ -1138,7 +1140,7 @@ function itemHtml(m){
     <button class="chk" aria-label="${T('gefunden','found')}">✓</button>
     <div class="txt"><div class="t">${esc(m._de||m.title)}${newIds[m.id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
       <div class="s">${list.mode==='search'?esc(catInfo(m.category)[1])+' · ':''}${esc(reg)}</div>
-      ${canOwn(m)?ownBtn(m.id):''}${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
+      ${canOwn(m)?ownBtn(m.id):''}${autoOfMarker(m.id)?`<button class="ownb" data-xjump="autos" data-xq="${esc(autoOfMarker(m.id).t)}">🆓 ${T('Gratis-Auto: Anleitung','Free car: guide')}</button>`:''}${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
     <div class="act"><button class="go" title="${T('Auf meiner Karte','On my map')}">🗺️</button><button class="cam" title="${T('Eigenes Foto','Own photo')}">📷</button><button class="web" title="${T('Fan-Karte im Browser','Fan map in browser')}">🌐</button></div></div>`;
 }
 function renderItems(el){
@@ -1187,6 +1189,7 @@ $('#vList').addEventListener('click', e => {
   const it = e.target.closest('.item'); if (!it) return;
   const id = it.dataset.id;
   const jp = e.target.closest('[data-jp]'); if (jp) { focusOnMap(jp.dataset.jp); return; }
+  const xj = e.target.closest('[data-xjump]'); if (xj) { ex.tab = 'autos'; ex.q = (xj.dataset.xq || '').split(' (')[0]; ex.kl = 'Alle'; LS.set('exTab', 'autos'); show('vExtra'); $('#vExtra').scrollTop = 0; return; }
   if (e.target.closest('.ownb')) { const v = !isOwned(id); setOwned(id, v); if (v && !isFound(id)) { setFound(id, true); it.classList.add('found'); } const b = e.target.closest('.ownb'); b.outerHTML = ownBtn(id); return; }
   if (e.target.closest('.chk')) {
     const v = !isFound(id); setFound(id, v); it.classList.toggle('found', v);
