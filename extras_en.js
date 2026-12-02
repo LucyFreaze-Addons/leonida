@@ -21,6 +21,7 @@ autos: [
  {id:'penumbra-shirley', t:'Shirley’s Maibatsu Penumbra (pink)', ort:'Key Lento', wie:'Chapter 1: Shirley’s jobs "Get Shirley’s Rum" and "Steal the Scooter". Drive it straight into the garage.', hinweis:'⚠️ Missable: gone from "Tourist Trap".'},
  {id:'devils-rope', t:'Devil’s Rope Gauntlet (muscle car)', ort:'Hog Stars garage (Final Chapter), Ambrosia', wie:'Expect a fight. No tracker, registering $8,500.', u:1},
  {id:'caracara', t:'Truth & Justice Caracara', ort:'Kolt & Associates garage, Port Gellhorn', wie:'No tracker, registering $5,550.', u:1},
+ {id:'bison-sheriff', t:'Bravado Bison (sheriff pick-up)', ort:'Gator Shack by Richardson Hunting Supplies, Mariana County (near Big Pine): parking spot across the highway', wie:'Break in as usual, no tracker. Register at the first garage ($8,250), then tune it at the off-road tuning shop.', hinweis:'Not always there. Otherwise save in the gun store, reload the game and check again until it spawns. Rockstar may still patch this.', m:'gator-shack-bison'},
  {id:'driveshaft', t:'DriveShaft Gauntlet ("Dom’s Charger", rusty ’69 with supercharger)', ort:'Behind Sid Thompson’s house, Grayson', wie:'No tracker, no key cloner needed.', u:1},
  {id:'pixel-elegy', t:'Pixel Elegy (street racer)', ort:'Capri, yellow container at the back of a construction site', wie:'Push the portable toilet and crate away with a vehicle, open with the angle grinder (Chapter 3).', u:1},
  {id:'sentinel', t:'’85 Sentinel (red convertible)', ort:'Vice City, Southside', wie:'Appears at the start of Chapter 3, more drive around Southside. Registering $6,000.', u:1},
@@ -135,7 +136,7 @@ window.EXTRAS.klassen = ['Hypercars','Sports cars','Tuners & drift','Muscle cars
     'penumbra-ff':'Tuners & drift','penumbra-shirley':'Tuners & drift','drifter-elegy':'Tuners & drift','pixel-elegy':'Tuners & drift','gtaplus-elegy':'Tuners & drift',
     'turbo-ruiner':'Muscle cars','firebug':'Muscle cars','gin-tulip':'Muscle cars','vamos':'Muscle cars','devils-rope':'Muscle cars','driveshaft':'Muscle cars',
     'sentinel':'Classics','stanier':'Classics',
-    'toros':'SUVs, off-roaders & pick-ups','applesauce':'SUVs, off-roaders & pick-ups','crawler-nancy':'SUVs, off-roaders & pick-ups','caracara':'SUVs, off-roaders & pick-ups','ult-buggy':'SUVs, off-roaders & pick-ups',
+    'toros':'SUVs, off-roaders & pick-ups','applesauce':'SUVs, off-roaders & pick-ups','crawler-nancy':'SUVs, off-roaders & pick-ups','caracara':'SUVs, off-roaders & pick-ups','bison-sheriff':'SUVs, off-roaders & pick-ups','ult-buggy':'SUVs, off-roaders & pick-ups',
     'ridgway':'Tanks','rhino':'Tanks'
   };
   for (const a of window.EXTRAS.autos) a.kl = K[a.id] || 'Other';

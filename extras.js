@@ -21,6 +21,7 @@ autos: [
  {id:'penumbra-shirley', t:'Shirleys Maibatsu Penumbra (rosa)', ort:'Key Lento', wie:'Kapitel 1: Shirleys Aufträge „Get Shirley’s Rum“ und „Steal the Scooter“. Gleich in die Garage fahren.', hinweis:'⚠️ Verpassbar: weg ab „Tourist Trap“.'},
  {id:'devils-rope', t:'Devil’s Rope Gauntlet (Muscle-Car)', ort:'Garage der Hog Stars (Final Chapter), Ambrosia', wie:'Mit Kampf rechnen. Kein Peilsender, Anmelden 8.500 $.', u:1},
  {id:'caracara', t:'Truth & Justice Caracara', ort:'Garage von Kolt & Associates, Port Gellhorn', wie:'Kein Peilsender, Anmelden 5.550 $.', u:1},
+ {id:'bison-sheriff', t:'Bravado Bison (Sheriff-Pick-up)', ort:'Gator Shack bei Richardson Hunting Supplies, Mariana County (bei Big Pine): Parkplatz auf der anderen Seite der Schnellstraße', wie:'Aufbrechen geht ganz normal, kein Peilsender. In der ersten Werkstatt anmelden (8.250 $), danach in der Offroad-Tuning-Werkstatt tunen.', hinweis:'Steht nicht immer da. Sonst im Waffenladen speichern, Spiel neu laden und wieder nachsehen, bis er dasteht. Kann Rockstar noch ändern.', m:'gator-shack-bison'},
  {id:'driveshaft', t:'DriveShaft Gauntlet („Doms Charger“, rostiger ’69 mit Kompressor)', ort:'Hinter Sid Thompsons Haus, Grayson', wie:'Kein Peilsender, kein Schlüsselkloner nötig.', u:1},
  {id:'pixel-elegy', t:'Pixel Elegy (Straßenrenner)', ort:'Capri, gelber Container hinten auf einer Baustelle', wie:'Dixi-Klo und Kiste mit einem Fahrzeug wegschieben, mit dem Trennschleifer öffnen (Kapitel 3).', u:1},
  {id:'sentinel', t:'’85 Sentinel (rotes Cabrio)', ort:'Vice City, Southside', wie:'Kommt zu Beginn von Kapitel 3 vor, weitere fahren in Southside. Anmelden 6.000 $.', u:1},
@@ -135,7 +136,7 @@ window.EXTRAS.klassen = ['Hypercars','Sportwagen','Tuner & Drift','Muscle-Cars',
     'penumbra-ff':'Tuner & Drift','penumbra-shirley':'Tuner & Drift','drifter-elegy':'Tuner & Drift','pixel-elegy':'Tuner & Drift','gtaplus-elegy':'Tuner & Drift',
     'turbo-ruiner':'Muscle-Cars','firebug':'Muscle-Cars','gin-tulip':'Muscle-Cars','vamos':'Muscle-Cars','devils-rope':'Muscle-Cars','driveshaft':'Muscle-Cars',
     'sentinel':'Klassiker','stanier':'Klassiker',
-    'toros':'SUVs, Geländewagen & Pick-ups','applesauce':'SUVs, Geländewagen & Pick-ups','crawler-nancy':'SUVs, Geländewagen & Pick-ups','caracara':'SUVs, Geländewagen & Pick-ups','ult-buggy':'SUVs, Geländewagen & Pick-ups',
+    'toros':'SUVs, Geländewagen & Pick-ups','applesauce':'SUVs, Geländewagen & Pick-ups','crawler-nancy':'SUVs, Geländewagen & Pick-ups','caracara':'SUVs, Geländewagen & Pick-ups','bison-sheriff':'SUVs, Geländewagen & Pick-ups','ult-buggy':'SUVs, Geländewagen & Pick-ups',
     'ridgway':'Panzer','rhino':'Panzer'
   };
   for (const a of window.EXTRAS.autos) a.kl = K[a.id] || 'Sonstige';
