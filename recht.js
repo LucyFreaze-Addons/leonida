@@ -9,10 +9,11 @@ window.IMPRESSUM = {
 window.RECHT = {
   datenschutz: {
     titel: 'Datenschutzerklärung',
-    stand: 'Stand: 30. November 2026',
+    stand: 'Stand: 2. Dezember 2026',
     teile: [
       ['Kurz gesagt', [
-        'Die App sammelt keine Daten über dich. Es gibt kein Konto, keine Cookies, kein Tracking, keine Werbung und keine Statistik.',
+        'Die App sammelt keine Daten über dich. Es gibt kein Konto, keine Cookies, keine Werbung und kein Tracking über andere Seiten.',
+        'Ein anonymer Besucherzähler (GoatCounter) zählt nur, wie oft die App geöffnet wird. Du kannst ihn unter „Daten“ abschalten.',
         'Deine Haken, Einstellungen und eigenen Fotos bleiben auf deinem Gerät. Wir bekommen sie nicht.'
       ]],
       ['1. Verantwortlich', [
@@ -24,25 +25,34 @@ window.RECHT = {
         'Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren, funktionierenden Seite). Dabei können Daten in die USA übertragen werden. GitHub stützt sich dafür nach eigenen Angaben auf das EU-US Data Privacy Framework und Standardvertragsklauseln.',
         'Mehr dazu in der Datenschutzerklärung von GitHub: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement'
       ]],
-      ['3. Speicher auf deinem Gerät', [
+      ['3. Anonymer Besucherzähler (GoatCounter)', [
+        'Um zu sehen, wie oft die App genutzt wird, verwenden wir GoatCounter, einen Dienst von Martin Tournoij, Irland (goatcounter.com). Die Daten liegen auf Servern der Hetzner Online GmbH in Finnland und Deutschland.',
+        'Beim Öffnen der App wird einmal übermittelt: die aufgerufene Seite und Sprache (z. B. /leonida/de), die Seite, von der du kommst (z. B. YouTube), Browser und System, Bildschirmbreite und das Land (aus der IP-Adresse ermittelt).',
+        'GoatCounter speichert keine IP-Adressen, setzt keine Cookies und legt nichts auf deinem Gerät ab. Es werden nur Gesamtzahlen pro Stunde oder Tag gespeichert, die sich keiner Person zuordnen lassen. Um doppelte Besuche zu erkennen, hält GoatCounter IP und Browserkennung bis zu 8 Stunden nur im Arbeitsspeicher. Es gibt keine Weitergabe an Dritte.',
+        'Deine Haken, Einstellungen und Fotos werden nie gesendet.',
+        'Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, die Reichweite der kostenlosen App anonym zu messen).',
+        'Abschalten: unter „Daten“ → „Besucherzähler“ den Haken entfernen. Dann wird ab dem nächsten Start nichts mehr gezählt. Werbe- oder Inhaltsblocker verhindern den Zähler ebenfalls.',
+        'Mehr dazu: https://www.goatcounter.com/help/privacy'
+      ]],
+      ['4. Speicher auf deinem Gerät', [
         'Damit die App funktioniert, speichert sie im Browser auf deinem Gerät: deine Haken und Einstellungen (localStorage), deine eigenen Fotos (IndexedDB) und die App-Dateien samt Kartenteilen für die Nutzung ohne Internet (Service Worker, Cache).',
         'Diese Daten verlassen dein Gerät nicht. Das Speichern ist für die von dir gewünschte Funktion unbedingt nötig (§ 25 Abs. 2 Nr. 2 TDDDG).',
         'Löschen: in den Browser-Einstellungen die Website-Daten dieser Seite löschen oder die App vom Home-Bildschirm entfernen. Danach sind Haken und Fotos weg.'
       ]],
-      ['4. Fortschritt-Link und Sicherungen', [
+      ['5. Fortschritt-Link und Sicherungen', [
         'Der Fortschritt-Link enthält deine Haken im Teil nach dem #. Dieser Teil wird beim Öffnen nicht an GitHub oder einen anderen Server geschickt.',
         'Ob und wie du den Link oder eine Sicherung (Text oder Fotodatei) weitergibst, entscheidest du. Beim Versand per WhatsApp, Mail usw. gelten die Datenschutzbestimmungen dieser Dienste.'
       ]],
-      ['5. Eigene Fotos und Foto-Paket', [
+      ['6. Eigene Fotos und Foto-Paket', [
         'Fotos, die du über 📷 hinzufügst, bleiben auf deinem Gerät.',
         'Schickst du uns freiwillig eine Fotosicherung für das gemeinsame Foto-Paket, nutzen wir die Fotos nur dafür. Sie werden dann in der App veröffentlicht. Schick nur Screenshots, die du selbst gemacht hast und auf denen keine Personen oder persönlichen Daten zu sehen sind. Auf Wunsch entfernen wir dein Foto wieder.',
         'Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit widerrufen.'
       ]],
-      ['6. Links zu anderen Seiten', [
+      ['7. Links zu anderen Seiten', [
         'Die App enthält Links, z. B. zu gta6-maps.net, Fextralife, MeowDB, gtadb.org und Creative Commons. Erst wenn du einen Link antippst, öffnet sich die fremde Seite. Ab dann gilt deren Datenschutz.',
         'Die Karte lädt alle Kartenteile von GitHub, nicht von fremden Servern.'
       ]],
-      ['7. Deine Rechte', [
+      ['8. Deine Rechte', [
         'Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Da wir selbst keine Daten über dich speichern, betrifft das vor allem eingesandte Fotos.',
         'Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. bei der Behörde deines Bundeslandes.'
       ]]

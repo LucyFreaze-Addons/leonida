@@ -50,6 +50,7 @@ window.ANLEITUNG = [
   ]],
   ['🔒 Data and privacy', [
     'Checkmarks and photos are stored only on your device. There is no account and no server.',
+    'An anonymous visitor counter only counts how often the app is opened (no cookies). Switch off under Data → Visitor counter.',
     'Deleting the browser data also deletes the checkmarks. So send yourself a progress link every now and then.',
     '"Reset everything" first backs up the old state. "Restore last state" brings it back.'
   ]]

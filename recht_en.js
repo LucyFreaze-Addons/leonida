@@ -9,11 +9,12 @@ window.IMPRESSUM = {
 window.RECHT = {
   datenschutz: {
     titel: 'Privacy Policy',
-    stand: 'As of: November 30, 2026',
+    stand: 'As of: December 2, 2026',
     teile: [
       ['In short', [
         'This is a translation for convenience. The German version is legally binding.',
-        'The app does not collect any data about you. There is no account, no cookies, no tracking, no advertising and no statistics.',
+        'The app does not collect any data about you. There is no account, no cookies, no advertising and no cross-site tracking.',
+        'An anonymous visitor counter (GoatCounter) only counts how often the app is opened. You can switch it off under "Data".',
         'Your checkmarks, settings and own photos stay on your device. We do not receive them.'
       ]],
       ['1. Controller', [
@@ -25,25 +26,34 @@ window.RECHT = {
         'The legal basis is Art. 6(1)(f) GDPR (legitimate interest in a secure, working site). Data may be transferred to the USA in the process. According to its own statements, GitHub relies on the EU-US Data Privacy Framework and standard contractual clauses for this.',
         'More on this in GitHub\'s privacy statement: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement'
       ]],
-      ['3. Storage on your device', [
+      ['3. Anonymous visitor counter (GoatCounter)', [
+        'To see how often the app is used, we use GoatCounter, a service of Martin Tournoij, Ireland (goatcounter.com). The data is stored on servers of Hetzner Online GmbH in Finland and Germany.',
+        'When you open the app, the following is sent once: the page and language (e.g. /leonida/en), the page you came from (e.g. YouTube), browser and system, screen width and the country (derived from the IP address).',
+        'GoatCounter does not store IP addresses, does not set cookies and does not store anything on your device. Only totals per hour or day are stored, which cannot be linked to a person. To detect repeat visits, GoatCounter keeps IP and browser identifier in memory only, for up to 8 hours. Nothing is shared with third parties.',
+        'Your checkmarks, settings and photos are never sent.',
+        'The legal basis is Art. 6(1)(f) GDPR (legitimate interest in anonymously measuring the reach of the free app).',
+        'Switch off: under "Data" → "Visitor counter", untick the box. From the next start nothing is counted. Ad or content blockers also block the counter.',
+        'More: https://www.goatcounter.com/help/privacy'
+      ]],
+      ['4. Storage on your device', [
         'For the app to work, it stores in the browser on your device: your checkmarks and settings (localStorage), your own photos (IndexedDB) and the app files including map tiles for use without internet (service worker, cache).',
         'This data does not leave your device. The storage is strictly necessary for the function you requested (Section 25(2) No. 2 TDDDG).',
         'Deletion: delete the website data of this site in the browser settings or remove the app from the home screen. After that, checkmarks and photos are gone.'
       ]],
-      ['4. Progress link and backups', [
+      ['5. Progress link and backups', [
         'The progress link contains your checkmarks in the part after the #. This part is not sent to GitHub or any other server when the link is opened.',
         'Whether and how you pass on the link or a backup (text or photo file) is your decision. When sending via WhatsApp, mail, etc., the privacy policies of these services apply.'
       ]],
-      ['5. Own photos and photo pack', [
+      ['6. Own photos and photo pack', [
         'Photos you add via 📷 stay on your device.',
         'If you voluntarily send us a photo backup for the shared photo pack, we use the photos only for that purpose. They are then published in the app. Only send screenshots that you took yourself and that do not show any people or personal data. On request, we will remove your photo again.',
         'The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time.'
       ]],
-      ['6. Links to other sites', [
+      ['7. Links to other sites', [
         'The app contains links, e.g. to gta6-maps.net, Fextralife, MeowDB, gtadb.org and Creative Commons. The external site only opens when you tap a link. From then on, its privacy policy applies.',
         'The map loads all map tiles from GitHub, not from external servers.'
       ]],
-      ['7. Your rights', [
+      ['8. Your rights', [
         'You have the right of access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR). Since we ourselves do not store any data about you, this mainly concerns submitted photos.',
         'You can lodge a complaint with a data protection supervisory authority, e.g. the authority of your federal state.'
       ]]

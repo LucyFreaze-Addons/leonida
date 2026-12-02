@@ -288,6 +288,15 @@ const EN = LANG === 'en';
 const T = (de, en) => EN ? en : de;
 const LOC = EN ? 'en-US' : 'de-DE';
 function setLang(l){ try { localStorage.setItem('ls_lang', JSON.stringify(l)); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.toString()); }
+/* Anonymer Besucherzähler (GoatCounter, ohne Cookies). Nur online auf GitHub Pages, abschaltbar unter Daten. */
+(function(){
+  try { if (JSON.parse(localStorage.getItem('ls_noStat')) === true) return; } catch (e) {}
+  if (!/github\.io$/.test(location.hostname)) return;
+  window.goatcounter = { path: '/leonida/' + LANG };
+  const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = 'https://leonida-sammler.goatcounter.com/count';
+  document.head.appendChild(s);
+})();
 const FAN_MAP = 'https://gta6-maps.net/?m=';
 const REMOTE_TILES = 'https://gta6-maps.net/tiles/leonida/game/day-6e89934c/';
 const LOCAL_MAX_Z = 7; // alle Kartenteile kommen aus der App selbst (kein fremder Server)
@@ -1392,7 +1401,8 @@ function renderData(msg){
   const nf = Object.keys(found).filter(id => byId[id]).length;
   const added = lastAdded.filter(id => byId[id]);
   const H = (window.ANLEITUNG || []).filter(a => !a[2] || CLEAN);
-  const langCard = `<div class="card"><h2>🌐 Sprache / Language</h2><div class="langrow"><button class="btn${EN?'':' main'}" data-lang="de">🇩🇪 Deutsch</button><button class="btn${EN?' main':''}" data-lang="en">🇬🇧 English</button></div></div>`;
+  const langCard = `<div class="card"><h2>🌐 Sprache / Language</h2><div class="langrow"><button class="btn${EN?'':' main'}" data-lang="de">🇩🇪 Deutsch</button><button class="btn${EN?' main':''}" data-lang="en">🇬🇧 English</button></div></div>
+  <div class="card"><h2>📊 ${T('Besucherzähler','Visitor counter')}</h2><label class="tog"><input type="checkbox" id="statOn"${LS.get('noStat', false)?'':' checked'}>${T('Meinen Besuch anonym mitzählen','Count my visit anonymously')}</label><p class="small">${T('Zählt nur, wie oft die App geöffnet wird (ohne Cookies, ohne IP-Speicherung). Deine Haken und Fotos werden nie gesendet. Mehr unter Datenschutz.','Only counts how often the app is opened (no cookies, no IP storage). Your checkmarks and photos are never sent. More under Privacy.')}</p></div>`;
   const help = H.length ? `<div class="card" id="help"><h2>❓ ${T('Anleitung','Guide')}</h2><label class="tog" style="margin-bottom:8px"><input type="checkbox" id="wOn"${LS.get('welcomeOff', false)?'':' checked'}>${T('Begrüßung beim Start zeigen','Show welcome at start')}</label>${H.map(a => `<details class="help"><summary>${esc(a[0])}</summary><ul>${a[1].map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}</div>` : '';
   $('#vData').innerHTML = langCard + help + `
   ${WEB ? `<div class="card"><h2>🔄 ${T('App aktualisieren','Update the app')}</h2>
@@ -1430,6 +1440,7 @@ function renderData(msg){
     ${CLEAN ? T('Fotos: eigene Screenshots der Spieler.','Photos: players\' own screenshots.') : 'Nur für den privaten Gebrauch. Kein offizielles Rockstar-Produkt.'}
     <div class="legall">${window.IMPRESSUM ? '<a href="#" data-legal="impressum">Impressum</a>' : ''}<a href="#" data-legal="datenschutz">${T('Datenschutz','Privacy')}</a><a href="#" data-legal="hinweise">${T('Hinweise und Haftung','Notes and liability')}</a></div>
   </div>`;
+  $('#statOn').onchange = e => { LS.set('noStat', !e.target.checked); toast(e.target.checked ? T('Zähler an','Counter on') : T('Zähler aus, ab dem nächsten Start','Counter off from next start')); };
   $('#vData').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { if (b.dataset.lang !== LANG) setLang(b.dataset.lang); });
   $('#upd').onclick = () => startUpdate(false);
   $('#fsave').onclick = savePhotos;
