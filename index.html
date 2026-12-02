@@ -74,6 +74,7 @@ nav button.on{color:var(--pink)}
 .txt .t{font-weight:600;word-wrap:break-word}
 .txt .s{color:var(--dim);font-size:12px;margin-top:1px}
 .fund{margin-top:5px;font-size:13px;color:#e6dcf7;background:#1c2440;border-left:3px solid var(--cyan);padding:5px 7px;border-radius:6px}
+.xl ul{margin:4px 0 0;padding-left:18px}.xl li{margin:2px 0}
 .tip{margin-top:5px;font-size:13px;background:#3a1f10;border-left:3px solid var(--orange);padding:5px 7px;border-radius:6px}
 .desc{margin-top:5px;font-size:12px;color:#cfc3e6;font-style:italic}
 .act{display:flex;flex-direction:column;gap:4px}
@@ -389,7 +390,7 @@ const CRAB = 'Krabben-Labor: Der Safe hat den Code 0072, darin steht der Türcod
 const PW = 'Peewees-Werbetafel: ab Kapitel 2. Mit WAiNK scannen, jeder Scan gibt einen Buchstaben von Mr. Enigma. Alle 4 ergeben BELVILLE: dann in der Peewees-Filiale in Belville mit der Filialleitung reden. Belohnung: Kappe und T-Shirt „Mr. Enigma x Peewees“ für beide Figuren. Zählt zu den 100 WAiNK-Scans. ';
 // Eigene Tipps auf Deutsch (aus Fan-Seiten zusammengetragen)
 const TIPS = {
- 'gator-shack-bison':'Im Spiel heißt das Auto „Bison 1800“ (Sheriff-Pick-up). Kein Peilsender, Anmelden 8.250 $. Steht er nicht da: im Waffenladen speichern und neu laden. Mehr unter Extras → Gratis-Autos.',
+ 'gator-shack-bison':'Im Spiel heißt das Auto „Bison 1800“ (Sheriff-Pick-up). Kein Peilsender, Anmelden 8.250 $. Steht er nicht da: im Waffenladen speichern und neu laden. Sirene/Blaulicht: L3 drücken. Mehr unter Extras → Gratis-Autos.',
  'donnie-s-h-and-l-38':'⚠️ VERPASSBAR: Kapitel 1, Mission „Don Gone“. Den Kofferraum von Donnies rotem Blista öffnen, bevor das Auto zerstört wird.',
  'assassin-pistol':'Pistole mit Schalldämpfer. Wrack „Derelict Spy Vessel“ an der Südspitze der Permit Keys: oben draufklettern und die versteckte Luke im Boden öffnen.',
  'drug-mule-kz-59':'Unter Wasser beim gesunkenen Schnellboot vor den Riquezas Keys. Treibende Drogenpakete zeigen die Stelle.',
@@ -836,9 +837,9 @@ function renderExtra(){
     for (const k of kls) {
       if (ex.kl && ex.kl !== 'Alle' && ex.kl !== k) continue;
       const g0 = l.filter(x => (x.kl||OTHER) === k);
-      const g = g0.filter(x => hit(x.t, x.ort, x.wie, x.hinweis, k)); if (!g.length) continue; hits += g.length;
+      const g = g0.filter(x => hit(x.t, x.ort, x.wie, x.hinweis, x.liste ? x.liste.titel + ' ' + x.liste.z.join(' ') : '', k)); if (!g.length) continue; hits += g.length;
       h += `<div class="set">${esc(k)}<span>${g0.filter(x=>done(x.id)).length} / ${g0.length}</span></div>`;
-      for (const x of g) h += row(x.id, `<div class="t">${esc(x.t)}${un(x)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="fund">${esc(x.wie)}</div>${missionBtns(x)}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}${x.m?picsHtml(x.m):''}`, x.m);
+      for (const x of g) h += row(x.id, `<div class="t">${esc(x.t)}${un(x)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="fund">${esc(x.wie)}</div>${x.liste?`<div class="fund xl"><b>${esc(x.liste.titel)}</b><ul>${x.liste.z.map(z=>`<li>${esc(z)}</li>`).join('')}</ul></div>`:''}${missionBtns(x)}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}${x.m?picsHtml(x.m):''}`, x.m);
     }
     if (sq && !hits) h += none('Kein Auto gefunden.','No car found.');
   } else if (ex.tab === 'codes') {

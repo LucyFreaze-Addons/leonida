@@ -94,7 +94,7 @@ Object.assign(window.EN, {
     'fire-stations':'Fire Stations'
   },
   tips: {
-    'gator-shack-bison':'In game the car is called "Bison 1800" (sheriff pick-up). No tracker, registration $8,250. If it is not there: save in the gun store and reload. More under Extras → Free cars.',
+    'gator-shack-bison':'In game the car is called "Bison 1800" (sheriff pick-up). No tracker, registration $8,250. If it is not there: save in the gun store and reload. Siren/lights: press L3. More under Extras → Free cars.',
     'donnie-s-h-and-l-38':'⚠️ MISSABLE: Chapter 1, mission "Don Gone". Open the trunk of Donnie\'s red Blista before the car is destroyed.',
     'assassin-pistol':'Suppressed pistol. "Derelict Spy Vessel" wreck at the southern tip of the Permit Keys: climb on top and open the hidden hatch in the floor.',
     'drug-mule-kz-59':'Underwater at the sunken speedboat off the Riquezas Keys. Floating drug packages mark the spot.',
