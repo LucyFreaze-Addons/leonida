@@ -270,7 +270,7 @@ function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '')
 <script>LJS("extras")</script>
 <script src="schritte.js"></script>
 <script src="missions_text.js"></script>
-<script src="missions_orte.js"></script><script src="schritte2.js"></script><script>LJS("extras_medi")</script><script>LJS("extras_cheats")</script><script>LJS("extras_trophaeen")</script><script>LJS("extras_fortschritt")</script><script src="extras_waffen.js"></script>
+<script src="missions_orte.js"></script><script src="schritte2.js"></script><script>LJS("extras_medi")</script><script>LJS("extras_cheats")</script><script>LJS("extras_trophaeen")</script><script>LJS("extras_fortschritt")</script><script src="extras_waffen.js"></script><script src="extras_fahrzeuge.js"></script>
 <script src="en_daten.js"></script><script src="fundorte_en.js"></script><script src="missions_en.js"></script><script src="schritte_en.js"></script><script src="schritte2_en.js"></script><script src="waffen_en.js"></script>
 <script src="titel.js"></script>
 <script>
@@ -677,6 +677,10 @@ function canOwn(m){ return m && OWN_CATS.has(m.category); }
 function isOwned(id){ return !!found['own:'+id]; }
 function setOwned(id, v){ if (v) found['own:'+id] = Date.now(); else delete found['own:'+id]; LS.set('found', found); }
 function ownBtn(id){ const on = isOwned(id); return `<button class="ownb${on?' on':''}">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`; }
+/* Fahrzeugklassen (gtabase-Kürzel) mit deutschen Suchwörtern */
+const FZK = {S:['Supersportwagen','Super','super supersport hypercar'],s:['Sportwagen','Sports','sport sportwagen'],m:['Muscle-Cars','Muscle','muscle oldtimer'],c:['Coupés','Coupes','coupe auto'],d:['Limousinen','Sedans','limousine auto pkw'],u:['SUVs','SUVs','suv geländewagen jeep'],P:['Pick-ups','Pickups','pickup pick-up pritsche'],o:['Gelände','Off-Road','offroad gelände buggy'],M:['Motorräder','Motorcycles','motorrad bike roller chopper'],C:['Fahrräder','Cycles','fahrrad rad bmx'],v:['Transporter','Vans','van transporter kleinbus'],U:['Nutzfahrzeuge','Utility','nutzfahrzeug arbeit'],k:['Lkw','Commercial','lkw laster lastwagen truck'],i:['Baufahrzeuge','Industrial','baustelle baufahrzeug bagger'],r:['Öffentlicher Verkehr','Service','öffentlich verkehr'],e:['Einsatzfahrzeuge','Emergency','einsatz blaulicht'],x:['Militär','Military','militär armee'],b:['Boote','Boats','boot schiff wasser'],h:['Hubschrauber','Helicopters','hubschrauber heli helikopter'],p:['Flugzeuge','Planes','flugzeug flieger']};
+const FZW = [[/police|pursuit|interceptor|ghost/i,'polizei polizeiauto streife sheriff cop'],[/taxi/i,'taxi'],[/ambulance/i,'krankenwagen rettungswagen notarzt'],[/air ambulance/i,'rettungshubschrauber'],[/lifeguard/i,'rettungsschwimmer strandwache'],[/pumper/i,'feuerwehr löschfahrzeug'],[/rhino|tank/i,'panzer'],[/apc/i,'schützenpanzer'],[/fishing/i,'fischerboot angeln'],[/train|metrorail|metromule|amloco/i,'zug bahn eisenbahn'],[/bus|shuttle/i,'bus'],[/tow truck/i,'abschleppwagen'],[/excavator/i,'bagger'],[/bulldozer/i,'planierraupe'],[/dump/i,'muldenkipper kipper'],[/taco/i,'imbisswagen foodtruck'],[/blimp/i,'luftschiff zeppelin'],[/fieldmaster|furrow/i,'traktor landwirtschaft'],[/news/i,'nachrichten presse'],[/lazer/i,'kampfjet jet'],[/cargobob/i,'transporthubschrauber'],[/stockade/i,'geldtransporter'],[/riot/i,'swat panzerwagen'],[/monster/i,'monstertruck'],[/airboat/i,'sumpfboot propellerboot'],[/lurssen|coral ocean/i,'yacht jacht'],[/pontoon/i,'ponton'],[/golfer|caddy/i,'golfwagen golf'],[/sea cab/i,'wassertaxi']];
+function fzText(r){ const k = r[3].split('').map(c => FZK[c] ? FZK[c].join(' ') : '').join(' '); const w = FZW.filter(x => x[0].test(r[1])).map(x => x[1]).join(' '); return [r[1], r[1].replace(/['’]/g,''), r[2], r[4], k, w, r[2] === 'Seashark' ? 'jetski' : ''].join(' '); }
 function autoM(id){ const a = ((window.EXTRAS || {}).autos || []).find(x => x.id === id); return a && a.m && byId[a.m] ? a.m : null; }
 function autoOfMarker(mid){ return ((window.EXTRAS || {}).autos || []).find(x => x.m === mid) || null; }
 function autoOwnKey(x){ return x.m && byId[x.m] ? 'own:' + x.m : 'own:x:' + x.id; }
@@ -837,7 +841,7 @@ function eur(n){ return n ? (EN ? '$' + n.toLocaleString('en-US') : n.toLocaleSt
 function renderExtra(){
   const E = window.EXTRAS; const el = $('#vExtra');
   if (!E) { el.innerHTML = `<div class="empty">${T('Keine Extras geladen.','No extras loaded.')}</div>`; return; }
-  const tabs = [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['fort',T('📊 Fortschritt','📊 Progress')]];
+  const tabs = [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['fort',T('📊 Fortschritt','📊 Progress')]];
   let h = `<div class="chips">${tabs.map(t=>`<button class="chip${ex.tab===t[0]?' on':''}" data-x="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   const done = id => !!found['x:'+id] || (() => { const m = autoM(id); return m ? isFound(m) : false; })();
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
@@ -861,6 +865,29 @@ function renderExtra(){
       for (const x of g) h += row(x.id, `<div class="t">${esc(x.t)}${un(x)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="fund">${esc(x.wie)}</div>${x.liste?`<div class="fund xl"><b>${esc(x.liste.titel)}</b><ul>${x.liste.z.map(z=>`<li>${esc(z)}</li>`).join('')}</ul></div>`:''}${(()=>{ const ok = autoOwnKey(x), on = !!found[ok]; return `<button class="ownb${on?' on':''}" data-own="${esc(ok)}" data-ox="${esc(x.id)}" data-om="${esc(x.m||'')}">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`; })()}${missionBtns(x)}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}${x.m?picsHtml(x.m):''}`, x.m);
     }
     if (sq && !hits) h += none('Kein Auto gefunden.','No car found.');
+  } else if (ex.tab === 'fzg' && window.FAHRZEUGE) {
+    const F = window.FAHRZEUGE, fc = ex.fc || 'Alle';
+    const own = r => !!found['own:x:' + r[0]];
+    h += `<div class="sum"><div class="big">${F.filter(r=>done(r[0])).length} / ${F.length}</div><div class="c">${T('Fahrzeuge erkundet','vehicles explored')} · 🔑 ${F.filter(own).length} ${T('in Besitz','owned')}</div></div>`;
+    const ks = Object.keys(FZK).filter(k => F.some(r => r[3].includes(k)));
+    h += `<div class="chips">${['Alle'].concat(ks).map(k=>`<button class="chip${fc===k?' on':''}" data-fc="${k}">${k==='Alle'?T('Alle','All'):FZK[k][EN?1:0]}</button>`).join('')}</div>`;
+    h += sbox(T('Fahrzeug suchen, auch deutsch (z. B. Polizei, Boot, Taxi, Motorrad, Bison)','Search vehicle (e.g. police, boat, taxi, Bison)'));
+    let hits = 0;
+    for (const k of ks) {
+      if (fc !== 'Alle' && fc !== k) continue;
+      const g0 = F.filter(r => r[3][0] === k || (fc === k && r[3].includes(k)));
+      const g = g0.filter(r => hit(fzText(r))); if (!g.length) continue; hits += g.length;
+      h += `<div class="set">${FZK[k][EN?1:0]}<span>${g0.filter(r=>done(r[0])).length} / ${g0.length}</span></div>`;
+      for (const r of g) {
+        const [id, n, mf, , set, reg, cost, tr, ac] = r, on = own(r);
+        const info = [reg === 'y' ? `📝 ${T('Anmeldbar','Can be registered')}${cost ? ': ' + Number(cost).toLocaleString(EN ? 'en-US' : 'de-DE') + ' $' : ''}` : reg === 'n' ? `📝 ${T('Nicht anmeldbar','Cannot be registered')}` : '',
+          tr ? `📡 ${T('Peilsender','Tracker')}: ${({n:T('keiner','none'),s:T('normal','standard'),a:T('erweitert','advanced'),m:T('Militär','military')})[tr]}` : '',
+          ac ? `🔐 ${ac === 'c' ? T('Ohne Schlüssel (Key Cloner nötig)','Keyless (Key Cloner needed)') : T('Mit Schlüssel','Key')}` : ''].filter(Boolean).join(' · ');
+        h += row(id, `<div class="t">${esc(n)}</div><div class="s">${esc([mf, r[3].split('').map(c => FZK[c] ? FZK[c][EN?1:0] : c).join(' / ')].filter(Boolean).join(' · '))}</div>${set ? `<div class="s">⭐ Standout-Set: ${esc(set)}</div>` : ''}${info ? `<div class="s">${info}</div>` : ''}<button class="ownb${on?' on':''}" data-own="own:x:${esc(id)}" data-ox="${esc(id)}" data-om="">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`);
+      }
+    }
+    if (sq && !hits) h += none('Kein Fahrzeug gefunden.','No vehicle found.');
+    h += `<div class="c" style="margin-top:8px">${T('Hier stehen alle Fahrzeuge aus der Liste von gtabase.com (Stand 02.12.2026), die in der App noch keinen eigenen Kartenpunkt haben. Die meisten fahren einfach im Verkehr herum. Standout-Fahrzeuge mit festem Fundort findest du unter Liste → Standout-Fahrzeuge. Haken = gefahren (erkundet), 🔑 = in Besitz.','All vehicles from the gtabase.com list (as of 12/02/2026) that have no map spot in the app yet. Most of them just drive around in traffic. Standout vehicles with a fixed spot are under List → Standout Vehicles. Checkmark = driven (explored), 🔑 = owned.')}</div>`;
   } else if (ex.tab === 'codes') {
     const q = ex.q.toLowerCase();
     const l = E.codes.filter(x => !q || (x.code+' '+x.t+' '+(x.ort||'')+' '+(x.mis||'')).toLowerCase().includes(q));
@@ -1002,6 +1029,7 @@ $('#vExtra').addEventListener('click', e => {
   const tpp = e.target.closest('[data-tpplus]');
   if (tpp) { const id = tpp.dataset.tpplus, p = trValue(id); setTrProg(id, Math.max(p.man, p.auto) + (+tpp.dataset.step || 1)); renderExtra(); return; }
   if (e.target.closest('[data-tpin],[data-tppct]')) return;
+  const fcb = e.target.closest('[data-fc]'); if (fcb) { ex.fc = fcb.dataset.fc; renderExtra(); return; }
   const wf = e.target.closest('[data-wf]'); if (wf) { ex.wf = wf.dataset.wf; renderExtra(); return; }
   const jpx = e.target.closest('[data-jp]'); if (jpx) { focusOnMap(jpx.dataset.jp); return; }
   const fk = e.target.closest('[data-fk]'); if (fk) { ex.fk = ex.fk === fk.dataset.fk ? '' : fk.dataset.fk; LS.set('exFk', ex.fk); renderExtra(); const d = $('#fdet'); if (d) d.scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
@@ -1173,6 +1201,10 @@ function renderItems(el, partial){
   }
   if (shown.length > list.limit) body += `<button class="more" id="more">${T(`Weitere ${shown.length - list.limit} anzeigen`, `Show ${shown.length - list.limit} more`)}</button>`;
   if (!shown.length) body = `<div class="empty">${hideFound && items.length ? T('Alles gefunden oder ausgeblendet 🎉','All found or hidden 🎉') : T('Nichts gefunden.','Nothing found.')}</div>`;
+  { const fq = list.mode === 'search' ? list.q : (OWN_CATS.has(list.cat) || list.cat === 'vehicle-requests') ? list.q : '';
+    const fw = fq.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
+    const fn = fw.length && window.FAHRZEUGE ? window.FAHRZEUGE.filter(r => { const t = fzText(r).toLowerCase().replace(/[’']/g, ''); return fw.every(w => t.includes(w)); }).length : 0;
+    if (fn) body = `<button class="ownb" data-fzq="${esc(fq.trim())}">🚙 ${T(`${fn} Fahrzeug${fn>1?'e':''} ohne Kartenpunkt: unter Extras → Alle Fahrzeuge`, `${fn} vehicle${fn>1?'s':''} without map spot: Extras → All vehicles`)}</button>` + (shown.length ? body : ''); }
   const sumHtml = `<div class="big">${title}</div><div class="c">${f} / ${t} ${T('gefunden','found')}${(()=>{ const own = items.filter(m => canOwn(m) && isOwned(m.id)).length; return items.some(canOwn) ? ` · 🔑 ${own} ${T('in Besitz','owned')}` : ''; })()}</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div>`;
   const regHtml = `<option value="">${T('Alle Gebiete','All areas')}</option>${regs.map(r=>`<option value="${r}"${r===list.region?' selected':''}>${esc(REGIONS[r]||r)}</option>`).join('')}`;
   const bindMore = () => { const more = $('#more'); if (more) more.onclick = () => { list.limit += 300; const s=el.scrollTop; renderList(); el.scrollTop=s; }; };
@@ -1195,6 +1227,7 @@ function renderItems(el, partial){
   if (list.scrollTo) { const it = el.querySelector(`.item[data-id="${CSS.escape(list.scrollTo)}"]`); if (it) { it.scrollIntoView({block:'center'}); it.classList.add('flash'); } list.scrollTo=null; }
 }
 $('#vList').addEventListener('click', e => {
+  const fzb = e.target.closest('[data-fzq]'); if (fzb) { ex.tab = 'fzg'; ex.q = fzb.dataset.fzq; ex.fc = 'Alle'; LS.set('exTab', 'fzg'); show('vExtra'); $('#vExtra').scrollTop = 0; return; }
   const it = e.target.closest('.item'); if (!it) return;
   const id = it.dataset.id;
   const jp = e.target.closest('[data-jp]'); if (jp) { focusOnMap(jp.dataset.jp); return; }
