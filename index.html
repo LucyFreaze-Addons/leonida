@@ -299,7 +299,6 @@ function setLang(l){ try { localStorage.setItem('ls_lang', JSON.stringify(l)); }
   document.head.appendChild(s);
 })();
 const FAN_MAP = 'https://gta6-maps.net/?m=';
-const REMOTE_TILES = 'https://gta6-maps.net/tiles/leonida/game/day-6e89934c/';
 const LOCAL_MAX_Z = 7; // alle Kartenteile kommen aus der App selbst (kein fremder Server)
 const TILE_BOUNDS = {minX:-12032, maxX:5120, minY:-10240, maxY:12032};
 const HOME = {minX:-9632, minY:-8322, maxX:2789.9, maxY:9415};
@@ -503,7 +502,7 @@ function kapHint(id){
 function picsHtml(id){
   const own = (myPics[id]||[]).map(p => ({u:p.d, k:p.k}));
   const pack = ((window.PACK_PHOTOS||{})[id]||[]).map(f => ({u:'fotos_eigen/' + f}));
-  const ext = CLEAN ? [] : ((window.CARD_IMGS||{})[id]||[]).slice(0,2).map(f => 'cards/' + f).concat((window.LOCAL_PHOTOS||{})[id]||[], ((window.PHOTOS||{})[id]||[]).map(p => p[0])).map(u => ({u}));
+  const ext = CLEAN ? [] : ((window.CARD_IMGS||{})[id]||[]).slice(0,2).map(f => 'cards/' + f).concat((window.LOCAL_PHOTOS||{})[id]||[]).map(u => ({u})); // MeowDB-Fotos nur noch als Link (quellen_links.js), nie eingebettet
   const l = own.concat(pack, ext).slice(0, 4);
   if (!l.length) return '';
   return `<div class="pics">${l.map(x => x.k ? `<img class="own" src="${x.u}" alt="${T('Eigenes Foto','Own photo')}" data-big="${x.u}" data-own="${esc(x.k)}">` : `<img loading="lazy" src="${esc(x.u)}" alt="Foto" data-big="${esc(x.u)}" onerror="this.remove()">`).join('')}</div>`;
@@ -1268,7 +1267,7 @@ function clampMap(){
   map.cx = Math.min(TILE_BOUNDS.maxX, Math.max(TILE_BOUNDS.minX, map.cx));
   map.cy = Math.min(TILE_BOUNDS.maxY, Math.max(TILE_BOUNDS.minY, map.cy));
 }
-function tileUrl(z,x,y){ return z <= LOCAL_MAX_Z ? `tiles/${z}/${x}/${y}.jpg` : `${REMOTE_TILES}${z}/${x}/${y}.jpg`; }
+function tileUrl(z,x,y){ return `tiles/${Math.min(z,LOCAL_MAX_Z)}/${x}/${y}.jpg`; }
 function layerTiles(z, want){
   const S = 32768 / Math.pow(2, z), s = k();
   const x0 = Math.max(Math.floor((TILE_BOUNDS.minX+16384)/S), Math.floor((map.cx - map.W/2/s + 16384)/S));
