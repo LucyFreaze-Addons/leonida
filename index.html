@@ -52,6 +52,7 @@ nav button.on{color:var(--pink)}
 .badge{background:var(--yellow);color:#201000;font-size:10px;font-weight:700;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px}
 .cat .badge{position:absolute;top:8px;right:8px}
 .tools{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.lback{flex:0 0 auto;min-width:40px;height:38px;border-radius:10px;border:1px solid var(--line,#444);background:var(--bg2);color:var(--text);font-size:18px;cursor:pointer}
 .tools select{flex:1;min-width:120px}
 .tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim)}
 .tog input{width:18px;height:18px;accent-color:var(--pink)}
@@ -388,6 +389,7 @@ const CRAB = 'Krabben-Labor: Der Safe hat den Code 0072, darin steht der Türcod
 const PW = 'Peewees-Werbetafel: ab Kapitel 2. Mit WAiNK scannen, jeder Scan gibt einen Buchstaben von Mr. Enigma. Alle 4 ergeben BELVILLE: dann in der Peewees-Filiale in Belville mit der Filialleitung reden. Belohnung: Kappe und T-Shirt „Mr. Enigma x Peewees“ für beide Figuren. Zählt zu den 100 WAiNK-Scans. ';
 // Eigene Tipps auf Deutsch (aus Fan-Seiten zusammengetragen)
 const TIPS = {
+ 'gator-shack-bison':'Im Spiel heißt das Auto „Bison 1800“ (Sheriff-Pick-up). Kein Peilsender, Anmelden 8.250 $. Steht er nicht da: im Waffenladen speichern und neu laden. Mehr unter Extras → Gratis-Autos.',
  'donnie-s-h-and-l-38':'⚠️ VERPASSBAR: Kapitel 1, Mission „Don Gone“. Den Kofferraum von Donnies rotem Blista öffnen, bevor das Auto zerstört wird.',
  'assassin-pistol':'Pistole mit Schalldämpfer. Wrack „Derelict Spy Vessel“ an der Südspitze der Permit Keys: oben draufklettern und die versteckte Luke im Boden öffnen.',
  'drug-mule-kz-59':'Unter Wasser beim gesunkenen Schnellboot vor den Riquezas Keys. Treibende Drogenpakete zeigen die Stelle.',
@@ -1144,12 +1146,14 @@ function renderItems(el){
   el.innerHTML = `
     <div class="sum"><div class="big">${title}</div><div class="c">${f} / ${t} ${T('gefunden','found')}</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div></div>
     <div class="tools">
-      ${list.mode==='items'?`<input id="iq" type="search" placeholder="${T('🔍 In der Liste suchen','🔍 Search this list')}" value="${esc(list.q)}" style="flex:2;min-width:140px">`:''}
+      <button id="lback" class="lback" title="${T('Zurück zur Übersicht','Back to overview')}">${list.mode==='search'?'✕':'←'}</button>
+      <input id="iq" type="search" placeholder="${list.mode==='search'?T('🔍 Neue Suche (alles)','🔍 New search (everything)'):T('🔍 In der Liste suchen','🔍 Search this list')}" value="${esc(list.q)}" style="flex:2;min-width:140px">
       <select id="reg"><option value="">${T('Alle Gebiete','All areas')}</option>${regs.map(r=>`<option value="${r}"${r===list.region?' selected':''}>${esc(REGIONS[r]||r)}</option>`).join('')}</select>
       <label class="tog"><input type="checkbox" id="hf"${hideFound?' checked':''}>${T('Gefundene ausblenden','Hide found')}</label>
     </div>${body}`;
   const iq = $('#iq');
-  if (iq) iq.oninput = () => { list.q = iq.value; clearTimeout(renderItems.t); renderItems.t = setTimeout(() => { const p=iq.selectionStart; renderList(); const n2=$('#iq'); n2.focus(); n2.setSelectionRange(p,p); }, 250); };
+  $('#lback').onclick = () => { list.mode='cats'; list.q=''; renderList(); el.scrollTop=0; };
+  if (iq) iq.oninput = () => { if (list.mode==='search' && !iq.value.trim()) { clearTimeout(renderItems.t); list.mode='cats'; list.q=''; renderList(); el.scrollTop=0; const g=$('#gq'); if (g) { g.value=''; g.focus(); } return; } list.q = list.mode==='search' ? iq.value.trim() || list.q : iq.value; clearTimeout(renderItems.t); renderItems.t = setTimeout(() => { const p=iq.selectionStart; renderList(); const n2=$('#iq'); n2.focus(); n2.setSelectionRange(p,p); }, 250); };
   $('#reg').onchange = e => { list.region = e.target.value; renderList(); };
   $('#hf').onchange = e => { hideFound = e.target.checked; LS.set('hideFound',hideFound); renderList(); drawMarkers(); };
   const more = $('#more'); if (more) more.onclick = () => { list.limit += 300; const s=el.scrollTop; renderList(); el.scrollTop=s; };
