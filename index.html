@@ -875,23 +875,23 @@ function renderExtra(){
     const GVE = {Modern:'Modern',Klassiker:'Classic',Oldtimer:'Vintage',Aktuell:'Current',Kompaktwagen:'Compact',Sportwagen:'Sports car',Cabrio:'Convertible','Muscle-Car':'Muscle car','Pick-up':'Pickup',Kombi:'Estate',Luxuswagen:'Luxury','Geländewagen':'Off-roader',Gewerbe:'Commercial',Wohnmobil:'Camper',Minivan:'Minivan',PKW:'Passenger',Tuner:'Tuner',Offroad:'Off-road',Lowrider:'Lowrider'};
     const tx = v => EN ? String(v).replace(/[A-Za-zÄÖÜäöü-]+/g, w => GVE[w] || w).replace(/(\d0)er/, "$1s") : v;
     const tot = C.reduce((a, c) => a + c[3], 0);
-    h += `<div class="sum"><div class="big">${V.filter(r=>done(gid(r))).length} / ${tot}</div><div class="c">${T('Fahrzeuge entdeckt, wie im Spiel unter Fortschritt → Fahrzeuge','vehicles discovered, like in game under Progress → Vehicles')} · ${T('bekannt','known')}: ${V.length}</div></div>`;
-    h += `<div class="tip">${T('Haken = im Spiel entdeckt. Die Zahlen hinter jeder Gruppe sind die Gesamtzahl aus dem Spiel. Fahrzeuge, die noch niemand entdeckt hat, kennen wir noch nicht. Fotos: eigene PS5-Screenshots.','Tick = discovered in game. The number after each group is the total from the game. Vehicles nobody has discovered yet are still unknown to us. Photos: own PS5 screenshots.')}</div>`;
+    h += `<div class="sum"><div class="big">${V.length} / ${tot}</div><div class="c">${T('Fahrzeuge erfasst, wie im Spiel unter Fortschritt → Fahrzeuge','vehicles listed, like in game under Progress → Vehicles')}</div></div>`;
+    h += `<div class="tip">${T('So sieht die Fahrzeug-Sammlung im Spiel aus (Pause → Fortschritt → Fahrzeuge). Die Zahl hinter jeder Gruppe ist die Gesamtzahl aus dem Spiel. Plätze mit 🔒 sind noch nicht erfasst, sie kommen nach und nach dazu. Fotos: eigene PS5-Screenshots.','This is the vehicle collection as shown in game (Pause → Progress → Vehicles). The number after each group is the total from the game. Slots with 🔒 are not listed yet, they are added bit by bit. Photos: own PS5 screenshots.')}</div>`;
     const missTxt = C.map(c => { const have = new Set(V.filter(r => r[2] === c[0]).map(r => r[6])); const m = []; for (let i = 1; i <= c[3]; i++) if (!have.has(i)) m.push(i); if (!m.length) return ''; const rows = {}; for (const i of m) (rows[Math.ceil(i / 3)] = rows[Math.ceil(i / 3)] || []).push(i); return `<li><b>${EN ? c[2] : c[1]}</b> (${T('fehlen','missing')} ${m.length} ${T('von','of')} ${c[3]}): ${Object.entries(rows).map(([z, l]) => `${T('Reihe','Row')} ${z}: ${l.join(', ')}`).join(' · ')}</li>`; }).join('');
-    if (missTxt) h += `<details class="tip"><summary>📋 ${T('Was fehlt noch? (Plätze wie im Spiel, 3 pro Reihe)','What is still missing? (slots like in game, 3 per row)')}</summary><ul style="margin:6px 0 0 18px;padding:0">${missTxt}</ul></details>`;
+    if (missTxt) h += `<details class="tip"><summary>📋 ${T('Noch nicht erfasst (Plätze wie im Spiel, 3 pro Reihe)','Not listed yet (slots like in game, 3 per row)')}</summary><ul style="margin:6px 0 0 18px;padding:0">${missTxt}</ul></details>`;
     h += sbox(T('Fahrzeug suchen (z. B. Bison, Oldtimer, Tuner)','Search vehicle (e.g. Bison, vintage, tuner)'));
     let hits = 0;
     for (const c of C) {
       const g0 = V.filter(r => r[2] === c[0]).sort((a, b) => a[6] - b[6]);
       const g = g0.filter(r => hit(r[1], r[3], r[4], r[5], c[1], c[2], tx(r[3]), tx(r[4]))); if (!g.length && sq) continue; hits += g.length;
-      h += `<div class="set">${EN ? c[2] : c[1]}<span>${g0.filter(r=>done(gid(r))).length} / ${c[3]}</span></div>`;
+      h += `<div class="set">${EN ? c[2] : c[1]}<span>${g0.length} / ${c[3]}</span></div>`;
       if (!sq) {
         const bySlot = {}; for (const r of g0) bySlot[r[6]] = r;
-        h += `<div class="gvgrid">${Array.from({length: c[3]}, (_, i) => { const r = bySlot[i + 1]; return r ? `<button class="gvc${done(gid(r)) ? ' ok' : ''}" data-gvj="${esc(gid(r))}" title="${esc(r[1])}"><img loading="lazy" src="fahrzeuge/${esc(r[0])}.jpg" alt=""><b>${i + 1}</b></button>` : `<div class="gvc miss"><b>${i + 1}</b>🔒</div>`; }).join('')}</div>`;
+        h += `<div class="gvgrid">${Array.from({length: c[3]}, (_, i) => { const r = bySlot[i + 1]; return r ? `<button class="gvc" data-gvj="${esc(gid(r))}" title="${esc(r[1])}"><img loading="lazy" src="fahrzeuge/${esc(r[0])}.jpg" alt=""><b>${i + 1}</b></button>` : `<div class="gvc miss"><b>${i + 1}</b>🔒</div>`; }).join('')}</div>`;
       }
       for (const r of g) {
         const info = [r[3] && `${T('Stil','Style')}: ${esc(tx(r[3]))}`, r[4] && `${T('Ära','Era')}: ${esc(tx(r[4]))}`, r[5] && `🔧 ${esc(tx(r[5]))}`].filter(Boolean).join(' · ');
-        h += row(gid(r), `<div class="t">${esc(r[1])}</div><div class="s">${T('Platz','Slot')} ${r[6]} / ${c[3]}${info ? ' · ' + info : ''}</div><div class="pics"><img loading="lazy" src="fahrzeuge/${esc(r[0])}.jpg" alt="${esc(r[1])}" data-big="fahrzeuge/${esc(r[0])}.jpg"></div>`);
+        h += `<div class="item" data-xid="${esc(gid(r))}"><div class="txt"><div class="t">${esc(r[1])}</div><div class="s">${T('Platz','Slot')} ${r[6]} / ${c[3]}${info ? ' · ' + info : ''}</div><div class="pics"><img loading="lazy" src="fahrzeuge/${esc(r[0])}.jpg" alt="${esc(r[1])}" data-big="fahrzeuge/${esc(r[0])}.jpg"></div></div></div>`;
       }
     }
     if (sq && !hits) h += none('Kein Fahrzeug gefunden.','No vehicle found.');
