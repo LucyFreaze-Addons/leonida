@@ -843,7 +843,7 @@ function renderExtra(){
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
   const un = x => x.u ? `<span class="unsure">${T('nicht sicher','not confirmed')}</span>` : '';
   const sqn = t => String(t || '').toLowerCase().replace(/[’']/g, '');
-  const sq = sqn(ex.q).trim(), hit = (...a) => !sq || sqn(a.join(' ')).includes(sq);
+  const sq = sqn(ex.q).trim(), sqw = sq.split(/\s+/).filter(Boolean), hit = (...a) => { if (!sqw.length) return true; const t = sqn(a.join(' ')); return sqw.every(w => t.includes(w)); };
   const sbox = ph => `<input class="search" id="xq" type="search" placeholder="🔍 ${ph}" value="${esc(ex.q)}">`;
   const none = (de, en) => `<div class="empty">${T(de, en)}</div>`;
   if (ex.tab === 'autos') {
@@ -982,10 +982,14 @@ function renderExtra(){
     h += row(id, `<div class="t">${T('Erledigt: Growler und Garage geholt','Done: got the Growler and the garage')}</div>`, L.m);
     h += `<div class="c">${T('Bisher ist nur dieser eine Laptop mit Passwort bekannt. Weitere Computer-Codes stehen unter „Codes“ (z. B. CLEAVES im Krabbenlabor).','So far only this one laptop with a password is known. More computer codes are under "Codes" (e.g. CLEAVES in the crab lab).')}</div>`;
   }
-  const st = el.scrollTop; el.innerHTML = h; el.scrollTop = st;
+  const st = el.scrollTop, oldQ = document.activeElement && document.activeElement.id === 'xq' ? document.activeElement : null;
+  el.innerHTML = h;
+  /* Beim Tippen das alte Suchfeld behalten (Handy-Tastatur, Leerzeichen, Cursor) */
+  if (oldQ) { const nq = el.querySelector('#xq'); if (nq) { nq.replaceWith(oldQ); oldQ.focus(); } }
+  el.scrollTop = st;
   el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { ex.tab = b.dataset.x; ex.q = ''; LS.set('exTab', ex.tab); renderExtra(); el.scrollTop = 0; });
   el.querySelectorAll('[data-kl]').forEach(b => b.onclick = () => { ex.kl = b.dataset.kl; renderExtra(); });
-  const xq = $('#xq'); if (xq) xq.oninput = () => { ex.q = xq.value; clearTimeout(renderExtra.t); renderExtra.t = setTimeout(() => { const p = xq.selectionStart; renderExtra(); const n = $('#xq'); n.focus(); n.setSelectionRange(p,p); }, 250); };
+  const xq = $('#xq'); if (xq) xq.oninput = () => { ex.q = xq.value; clearTimeout(renderExtra.t); renderExtra.t = setTimeout(() => renderExtra(), 250); };
 }
 $('#vExtra').addEventListener('change', e => {
   const pc = e.target.closest('[data-tppct]');
@@ -1143,18 +1147,18 @@ function itemHtml(m){
       ${canOwn(m)?ownBtn(m.id):''}${autoOfMarker(m.id)?`<button class="ownb" data-xjump="autos" data-xq="${esc(autoOfMarker(m.id).t)}">🆓 ${T('Gratis-Auto: Anleitung','Free car: guide')}</button>`:''}${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
     <div class="act"><button class="go" title="${T('Auf meiner Karte','On my map')}">🗺️</button><button class="cam" title="${T('Eigenes Foto','Own photo')}">📷</button><button class="web" title="${T('Fan-Karte im Browser','Fan map in browser')}">🌐</button></div></div>`;
 }
-function renderItems(el){
+function renderItems(el, partial){
   let items, title;
   if (list.mode==='search') {
-    const q = list.q.toLowerCase();
-    items = markers.filter(m => !m._dupOf && m._t.includes(q));
-    title = T(`Suche: „${esc(list.q)}“`, `Search: "${esc(list.q)}"`);
+    const ws = list.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    items = markers.filter(m => !m._dupOf && ws.every(w => m._t.includes(w)));
+    title = T(`Suche: „${esc(list.q.trim())}“`, `Search: "${esc(list.q.trim())}"`);
   } else {
     items = byCat[list.cat] || [];
     title = esc(catInfo(list.cat)[1]);
   }
-  const q = list.mode==='items' ? list.q.toLowerCase() : '';
-  let shown = items.filter(m => (!hideFound || !isFound(m.id)) && (!list.region || m.region===list.region) && (!q || m._t.includes(q)));
+  const qw = list.mode==='items' ? list.q.trim().toLowerCase().split(/\s+/).filter(Boolean) : [];
+  let shown = items.filter(m => (!hideFound || !isFound(m.id)) && (!list.region || m.region===list.region) && qw.every(w => m._t.includes(w)));
   const isCards = list.mode==='items' && list.cat==='collectible-cards';
   if (isCards) shown = shown.slice().sort((a,b) => a._set.localeCompare(b._set) || a.title.localeCompare(b.title));
   const regs = [...new Set(items.map(m=>m.region))];
@@ -1169,20 +1173,25 @@ function renderItems(el){
   }
   if (shown.length > list.limit) body += `<button class="more" id="more">${T(`Weitere ${shown.length - list.limit} anzeigen`, `Show ${shown.length - list.limit} more`)}</button>`;
   if (!shown.length) body = `<div class="empty">${hideFound && items.length ? T('Alles gefunden oder ausgeblendet 🎉','All found or hidden 🎉') : T('Nichts gefunden.','Nothing found.')}</div>`;
+  const sumHtml = `<div class="big">${title}</div><div class="c">${f} / ${t} ${T('gefunden','found')}${(()=>{ const own = items.filter(m => canOwn(m) && isOwned(m.id)).length; return items.some(canOwn) ? ` · 🔑 ${own} ${T('in Besitz','owned')}` : ''; })()}</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div>`;
+  const regHtml = `<option value="">${T('Alle Gebiete','All areas')}</option>${regs.map(r=>`<option value="${r}"${r===list.region?' selected':''}>${esc(REGIONS[r]||r)}</option>`).join('')}`;
+  const bindMore = () => { const more = $('#more'); if (more) more.onclick = () => { list.limit += 300; const s=el.scrollTop; renderList(); el.scrollTop=s; }; };
+  /* Beim Tippen nur Ergebnisse neu zeichnen, das Suchfeld bleibt stehen (Handy-Tastatur, Leerzeichen, Cursor) */
+  if (partial && $('#ibody')) { $('#isum').innerHTML = sumHtml; $('#reg').innerHTML = regHtml; $('#ibody').innerHTML = body; bindMore(); return; }
   el.innerHTML = `
-    <div class="sum"><div class="big">${title}</div><div class="c">${f} / ${t} ${T('gefunden','found')}${(()=>{ const own = items.filter(m => canOwn(m) && isOwned(m.id)).length; return items.some(canOwn) ? ` · 🔑 ${own} ${T('in Besitz','owned')}` : ''; })()}</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div></div>
+    <div class="sum" id="isum">${sumHtml}</div>
     <div class="tools">
       <button id="lback" class="lback" title="${T('Zurück zur Übersicht','Back to overview')}">${list.mode==='search'?'✕':'←'}</button>
       <input id="iq" type="search" placeholder="${list.mode==='search'?T('🔍 Neue Suche (alles)','🔍 New search (everything)'):T('🔍 In der Liste suchen','🔍 Search this list')}" value="${esc(list.q)}" style="flex:2;min-width:140px">
-      <select id="reg"><option value="">${T('Alle Gebiete','All areas')}</option>${regs.map(r=>`<option value="${r}"${r===list.region?' selected':''}>${esc(REGIONS[r]||r)}</option>`).join('')}</select>
+      <select id="reg">${regHtml}</select>
       <label class="tog"><input type="checkbox" id="hf"${hideFound?' checked':''}>${T('Gefundene ausblenden','Hide found')}</label>
-    </div>${body}`;
+    </div><div id="ibody">${body}</div>`;
   const iq = $('#iq');
   $('#lback').onclick = () => { list.mode='cats'; list.q=''; renderList(); el.scrollTop=0; };
-  if (iq) iq.oninput = () => { if (list.mode==='search' && !iq.value.trim()) { clearTimeout(renderItems.t); list.mode='cats'; list.q=''; renderList(); el.scrollTop=0; const g=$('#gq'); if (g) { g.value=''; g.focus(); } return; } list.q = list.mode==='search' ? iq.value.trim() || list.q : iq.value; clearTimeout(renderItems.t); renderItems.t = setTimeout(() => { const p=iq.selectionStart; renderList(); const n2=$('#iq'); n2.focus(); n2.setSelectionRange(p,p); }, 250); };
+  if (iq) iq.oninput = () => { if (list.mode==='search' && !iq.value.trim()) { clearTimeout(renderItems.t); list.mode='cats'; list.q=''; renderList(); el.scrollTop=0; const g=$('#gq'); if (g) { g.value=''; g.focus(); } return; } list.q = iq.value; clearTimeout(renderItems.t); renderItems.t = setTimeout(() => renderItems(el, true), 250); };
   $('#reg').onchange = e => { list.region = e.target.value; renderList(); };
   $('#hf').onchange = e => { hideFound = e.target.checked; LS.set('hideFound',hideFound); renderList(); drawMarkers(); };
-  const more = $('#more'); if (more) more.onclick = () => { list.limit += 300; const s=el.scrollTop; renderList(); el.scrollTop=s; };
+  bindMore();
   if (list.scrollTo) { const it = el.querySelector(`.item[data-id="${CSS.escape(list.scrollTo)}"]`); if (it) { it.scrollIntoView({block:'center'}); it.classList.add('flash'); } list.scrollTo=null; }
 }
 $('#vList').addEventListener('click', e => {
