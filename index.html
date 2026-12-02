@@ -270,7 +270,7 @@ function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '')
 <script>LJS("extras")</script>
 <script src="schritte.js"></script>
 <script src="missions_text.js"></script>
-<script src="missions_orte.js"></script><script src="schritte2.js"></script><script>LJS("extras_medi")</script><script>LJS("extras_cheats")</script><script>LJS("extras_trophaeen")</script><script>LJS("extras_fortschritt")</script><script src="extras_waffen.js"></script><script src="extras_fahrzeuge.js"></script>
+<script src="missions_orte.js"></script><script src="schritte2.js"></script><script>LJS("extras_medi")</script><script>LJS("extras_cheats")</script><script>LJS("extras_trophaeen")</script><script>LJS("extras_fortschritt")</script><script src="extras_waffen.js"></script><script src="extras_fahrzeuge.js"></script><script src="fahrzeuge_spiel.js"></script>
 <script src="en_daten.js"></script><script src="fundorte_en.js"></script><script src="missions_en.js"></script><script src="schritte_en.js"></script><script src="schritte2_en.js"></script><script src="waffen_en.js"></script>
 <script src="titel.js"></script>
 <script>
@@ -840,7 +840,7 @@ function eur(n){ return n ? (EN ? '$' + n.toLocaleString('en-US') : n.toLocaleSt
 function renderExtra(){
   const E = window.EXTRAS; const el = $('#vExtra');
   if (!E) { el.innerHTML = `<div class="empty">${T('Keine Extras geladen.','No extras loaded.')}</div>`; return; }
-  const tabs = [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['fort',T('📊 Fortschritt','📊 Progress')]];
+  const tabs = [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['fort',T('📊 Fortschritt','📊 Progress')]];
   let h = `<div class="chips">${tabs.map(t=>`<button class="chip${ex.tab===t[0]?' on':''}" data-x="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   const done = id => !!found['x:'+id] || (() => { const m = autoM(id); return m ? isFound(m) : false; })();
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
@@ -864,6 +864,26 @@ function renderExtra(){
       for (const x of g) h += row(x.id, `<div class="t">${esc(x.t)}${un(x)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="fund">${esc(x.wie)}</div>${x.liste?`<div class="fund xl"><b>${esc(x.liste.titel)}</b><ul>${x.liste.z.map(z=>`<li>${esc(z)}</li>`).join('')}</ul></div>`:''}${(()=>{ const ok = autoOwnKey(x), on = !!found[ok]; return `<button class="ownb${on?' on':''}" data-own="${esc(ok)}" data-ox="${esc(x.id)}" data-om="${esc(x.m||'')}">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`; })()}${missionBtns(x)}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}${x.m?picsHtml(x.m):''}`, x.m);
     }
     if (sq && !hits) h += none('Kein Auto gefunden.','No car found.');
+  } else if (ex.tab === 'gfz' && window.GAME_VEH) {
+    const C = window.GAME_VEH_CATS, V = window.GAME_VEH, gid = r => 'gv-' + r[0];
+    const GVE = {Modern:'Modern',Klassiker:'Classic',Oldtimer:'Vintage',Aktuell:'Current',Kompaktwagen:'Compact',Sportwagen:'Sports car',Cabrio:'Convertible','Muscle-Car':'Muscle car','Pick-up':'Pickup',Kombi:'Estate',Luxuswagen:'Luxury','Geländewagen':'Off-roader',Gewerbe:'Commercial',Wohnmobil:'Camper',Minivan:'Minivan',PKW:'Passenger',Tuner:'Tuner',Offroad:'Off-road',Lowrider:'Lowrider'};
+    const tx = v => EN ? String(v).replace(/[A-Za-zÄÖÜäöü-]+/g, w => GVE[w] || w).replace(/(\d0)er/, "$1s") : v;
+    const tot = C.reduce((a, c) => a + c[3], 0);
+    h += `<div class="sum"><div class="big">${V.filter(r=>done(gid(r))).length} / ${tot}</div><div class="c">${T('Fahrzeuge entdeckt, wie im Spiel unter Fortschritt → Fahrzeuge','vehicles discovered, like in game under Progress → Vehicles')} · ${T('bekannt','known')}: ${V.length}</div></div>`;
+    h += `<div class="tip">${T('Haken = im Spiel entdeckt. Die Zahlen hinter jeder Gruppe sind die Gesamtzahl aus dem Spiel. Fahrzeuge, die noch niemand entdeckt hat, kennen wir noch nicht. Fotos: eigene PS5-Screenshots.','Tick = discovered in game. The number after each group is the total from the game. Vehicles nobody has discovered yet are still unknown to us. Photos: own PS5 screenshots.')}</div>`;
+    h += sbox(T('Fahrzeug suchen (z. B. Bison, Oldtimer, Tuner)','Search vehicle (e.g. Bison, vintage, tuner)'));
+    let hits = 0;
+    for (const c of C) {
+      const g0 = V.filter(r => r[2] === c[0]).sort((a, b) => a[6] - b[6]);
+      const g = g0.filter(r => hit(r[1], r[3], r[4], r[5], c[1], c[2], tx(r[3]), tx(r[4]))); if (!g.length && sq) continue; hits += g.length;
+      h += `<div class="set">${EN ? c[2] : c[1]}<span>${g0.filter(r=>done(gid(r))).length} / ${c[3]}</span></div>`;
+      for (const r of g) {
+        const info = [r[3] && `${T('Stil','Style')}: ${esc(tx(r[3]))}`, r[4] && `${T('Ära','Era')}: ${esc(tx(r[4]))}`, r[5] && `🔧 ${esc(tx(r[5]))}`].filter(Boolean).join(' · ');
+        h += row(gid(r), `<div class="t">${esc(r[1])}</div><div class="s">${T('Platz','Slot')} ${r[6]} / ${c[3]}${info ? ' · ' + info : ''}</div><div class="pics"><img loading="lazy" src="fahrzeuge/${esc(r[0])}.jpg" alt="${esc(r[1])}" data-big="fahrzeuge/${esc(r[0])}.jpg"></div>`);
+      }
+      if (!sq && c[3] > g0.length) h += `<div class="empty" style="padding:6px 12px;text-align:left">🔒 ${T(`Noch ${c[3] - g0.length} weitere im Spiel, die wir noch nicht kennen.`, `${c[3] - g0.length} more in the game that we don't know yet.`)}</div>`;
+    }
+    if (sq && !hits) h += none('Kein Fahrzeug gefunden.','No vehicle found.');
   } else if (ex.tab === 'fzg' && window.FAHRZEUGE) {
     const F = window.FAHRZEUGE, fc = ex.fc || 'Alle';
     const own = r => !!found['own:x:' + r[0]];
