@@ -1,2 +1,2 @@
 window.FLAVOR = 'web';
-window.BUILD = '2026-12-02T07:46';
+window.BUILD = '2026-12-02T09:32';

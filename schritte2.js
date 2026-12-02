@@ -704,3 +704,58 @@ Object.assign(window.MISSION_STEPS, {
 Object.assign(window.MISSION_PLACES, {
 'Find the Lost Drugs':[['donnie','Verkauf: Donnies Wohnwagen']]
 });
+
+/* Wymans Projektautos (eigene Zusammenfassung nach giga.de, gamestar.de, jessirocks.tv und videogameschronicle.com, Stand 02.12.2026) */
+Object.assign(window.MISSION_STEPS, {
+'Find Transgressors':{s:[
+  'Wyman lernt man in Kapitel 2 am Starlet Motel in Port Gellhorn kennen. Nach „Thrillbillies“ schreibt er: erst seinen ’67 Dominator Buggy in der Paradise Garage (Watson Bay) abholen.',
+  'Etwas Spielzeit später kommt seine SMS zum ’67 Transgressor. Drei Wracks in Port Gellhorn finden, Reihenfolge egal. Die Wracks fahren nicht, man muss sie nur finden.',
+  'Bei jedem Wrack aussteigen und mit der WAiNK-App scannen (Handy, dann Scannen). Jeder Scan schickt Wyman den Ort und bringt 50 $.',
+  'Teil 1: Wohnwagensiedlung in der Mitte der Stadt (Prairie Court, hinter McCarthy’s Obst- und Gemüsestand). Am Wohnwagen mit dem Hausschwein vorbei, das Wrack steht im Schatten auf einer Betonplatte.',
+  'Teil 2: Norden der Stadt, nahe Kolt & Associates. Blaues Haus mit grün-weißer Sonnenblumen-Deko, das Wrack steht im offenen Schuppen hinter dem Pick-up in der Einfahrt.',
+  'Teil 3: Südrand der Stadt. Neben dem Motorradladen den Feldweg in die kleine Wohnwagensiedlung, hinter dem kleinen Haus mit dem Wohnmobil davor am Holzzaun.',
+  'Nach allen drei Scans auf Wymans Nachricht warten und die Restaurierung bezahlen (1.500 $ per BuckMe-Anfrage).',
+  'Das Auto bei Wyman abholen (Schrottplatz mit dem W auf der Karte) und in einer freien Garage anmelden.'],
+  t:'Laut zwei Quellen gehört die Wyman-Reihe zur Ultimate Edition. Danach folgen Riata, Mamba GT und Kit Car. Die Teile stehen in der Liste „Oldtimer-Teile“ mit Haken.'},
+"Wyman's '70 Riata":{s:[
+  'Nach dem Transgressor meldet sich Wyman nach etwas Spielzeit wieder: drei Wracks eines ’70 Riata in den Leonida Keys.',
+  'Teil 1: Key Lento, hinter der Polizeiwache am Sunbelt Highway. Hochgebautes Haus über einer Einfahrt, neben einem Jetski auf dem Anhänger.',
+  'Teil 2 und 3: weiter im Westen und Süden der Keys, jeweils unter einem Haus am Wasser oder an einer alten Tankstelle mit offener Werkstatt. Am besten über die Kartenknöpfe hinfahren.',
+  'Jedes Wrack mit WAiNK scannen (je 50 $), dann 1.500 $ für die Restaurierung zahlen und bei Wyman abholen.'],
+  t:'Die Quellen nummerieren die Wracks unterschiedlich. Die Kartenpunkte stimmen, die Nummer ist egal.'},
+"Wyman's '64 Mamba GT":{s:[
+  'Nach dem Riata kommt der ’64 Mamba GT: vier Wracks.',
+  'Teil 1: Kelly County, Garage eines Bauernhauses nördlich vom Leonida State Prison.',
+  'Teil 2: Ambrosia, Gasse hinter den Läden, Garagentor neben einem grünen Wohnwagen.',
+  'Teil 3: Kaputte Brücke nördlich von Moreau, Richtung Grenze. Das Wrack liegt unten in der Schlucht unter den Trümmern.',
+  'Teil 4: Thrillbilly Mud Club, im Teich halb unter Wasser.',
+  'Alle vier mit WAiNK scannen (je 50 $), 1.500 $ zahlen und bei Wyman abholen.'],
+  t:'Teil 4 liegt im Wasser: nah ranfahren oder hinwaten, dann scannen.'},
+'Find Kit Cars':{s:[
+  'Startet erst, wenn Transgressor, Riata und Mamba GT fertig sind. Wyman schreibt, dass er fünf Reynolds Kit Cars sucht.',
+  'Teil 1: Vice City, Salton, nahe Pawn City. Willie’s Service Center (orange-blau, unter der Hochstraße): Tore sind zu, durch die Seitentür einbrechen (Alarm geht los).',
+  'Teil 2: Casanova Island (Rialto Islands). Auf der nördlichen Straße bis zum leeren Grundstück, beim Haus daneben das Tor zur Einfahrt öffnen.',
+  'Teil 3: Wild Hog Point westlich von Port Gellhorn. Bis zum Ende der Landebahn, rechts auf den Sandweg, zwischen alten Containern steht der SCOOP-Container. Er geht nur mit dem Trennschleifer auf (gibt es in Kapitel 3 bei „Meet the Heders“).',
+  'Teil 4: Watson Bay, Seabell Avenue beim Pay ’n’ Spray und Poppers. Hinter der Werkstatt links herum, vor den geschlossenen Rolltoren bei Reifen und grüner Tonne.',
+  'Teil 5: Capri, Nordwestspitze. Gegenüber der weiß-braunen Villa die Einfahrt runter zur holzverkleideten Garage, Tür oder Tor aufbrechen.',
+  'Alle fünf mit WAiNK scannen (je 50 $), 1.500 $ zahlen und das Kit Car bei Wyman abholen.'],
+  t:'Ohne Trennschleifer kommt man an Teil 3 nicht ran. Die Quellen beschreiben Teil 1 und 4 leicht anders, die Kartenpunkte stimmen.'},
+"Wyman's Born Free Deviant":{s:[
+  'Wenn alle vier Projektautos fertig sind, meldet sich Wyman nach etwas Spielzeit mit einem Dankeschön: einem Schyster Deviant.',
+  'Die BuckMe-Anfrage bezahlen (je nach Quelle 1.000 bis 1.500 $).',
+  'Zum markierten Schrottplatz fahren und mit dem Scheunentor neben der Garage interagieren. Dann kommt die Zwischensequenz und das Auto gehört dir.'],
+  t:'Das Auto heißt „Born Free Deviant“. Danach in einer freien Garage anmelden.'}
+});
+Object.assign(window.MISSION_DESC, {
+'Find Transgressors':'Wyman will einen ’67 Transgressor aufbauen. Du suchst die Wracks in Port Gellhorn und scannst sie.',
+"Wyman's '70 Riata":'Wymans nächstes Projekt: drei Riata-Wracks in den Keys finden und scannen.',
+"Wyman's '64 Mamba GT":'Wymans drittes Projekt: vier Mamba-GT-Wracks quer durch Kelly County und Ambrosia.',
+'Find Kit Cars':'Wymans letztes Projekt: fünf Reynolds-Kit-Car-Wracks, eins davon in einem verschlossenen SCOOP-Container.',
+"Wyman's Born Free Deviant":'Als Dank für alle Projektautos bekommst du von Wyman einen Born Free Deviant.'
+});
+Object.assign(window.MISSION_PLACES, {
+'Find Transgressors':[['starlet-motel','Wyman: Starlet Motel'],['paradise-garage','Paradise Garage (Buggy)'],['67-transgressor-part-1-3','Wrack 1'],['67-transgressor-part-2-3','Wrack 2'],['67-transgressor-part-3-3','Wrack 3']],
+"Wyman's '70 Riata":[['70-riata-part-1-3','Wrack 1'],['70-riata-part-2-3','Wrack 2'],['70-riata-part-3-3','Wrack 3']],
+"Wyman's '64 Mamba GT":[['64-mamba-gt-part-1-4','Wrack 1'],['64-mamba-gt-part-2-4','Wrack 2'],['64-mamba-gt-part-3-4','Wrack 3'],['64-mamba-gt-part-4-4','Wrack 4']],
+'Find Kit Cars':[['reynolds-kit-car-part-1-5','Wrack 1'],['reynolds-kit-car-part-2-5','Wrack 2'],['reynolds-kit-car-part-3-5','Wrack 3 (SCOOP-Container)'],['reynolds-kit-car-part-4-5','Wrack 4'],['reynolds-kit-car-part-5-5','Wrack 5']]
+});

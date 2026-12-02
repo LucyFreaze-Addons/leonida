@@ -147,6 +147,11 @@ window.MISSIONS_RAW = `
 3|-|Capri Cops (By Invitation Only)|sf|-|-|🕵️ Geheim: in Capri verhaften lassen. Schrotflinte im Kofferraum nicht vergessen
 3|-|President Russo's Bunkers|sf|-|José Bermudez|🕵️ Geheim: Denkmal in Downtown. Belohnung: Panzer, Pistole, Sturmgewehr
 3|-|Project Rumba (Brainwashing)|sf|-|José Bermudez|🕵️ Nach den Bunkern. Belohnung: mehr Fokus, Tattoo, Pistole
+3|-|Find Transgressors (Finde Transgressors)|sf|-|Wyman|Wyman-Projektauto 1: drei Wracks des ’67 Transgressor in Port Gellhorn mit WAiNK scannen
+3|-|Wyman's '70 Riata (Find Cars for Wyman)|sf|-|Wyman|Wyman-Projektauto 2: drei Riata-Wracks in den Leonida Keys scannen
+3|-|Wyman's '64 Mamba GT (Find Cars for Wyman)|sf|-|Wyman|Wyman-Projektauto 3: vier Mamba-GT-Wracks in Kelly County und Ambrosia scannen
+3|-|Find Kit Cars (Finde Kit Cars)|sf|-|Wyman|Wyman-Projektauto 4: fünf Kit-Car-Wracks. Für eins braucht man den Trennschleifer aus „Meet the Heders“
+3|-|Wyman's Born Free Deviant|sf|-|Wyman|Wymans Dankeschön nach allen vier Projektautos
 3|73|The Cartel Heist (Start the Heist)|main|-|Raul|Banküberfall, Flucht mit dem Bus. 🔒 Danach ist die Bayside-Wohnung weg
 4|74|Ocean Beach|main|-|Rauls Anruf|-
 4|75|Another Life|main|-|-|-
@@ -218,6 +223,7 @@ window.MISSIONS_DE = {
  'UFO Abduction':'UFO-Entführung',"Peewees' Billboards":'Peewees-Werbetafeln (Mr. Enigma)','Defeat Satan':'Besiege Satan','Manhunt':'Menschenjagd (Hyde Island)','Mushroom Trip':'Pilztrip',
  'Capri Cops':'Capri Cops (Nur auf Einladung)',"President Russo's Bunkers":'Präsident Russos Bunker','Project Rumba':'Projekt Rumba (Gehirnwäsche)',
  'Help Kirk Find Mr. Mangrove':'Hilf Kirk, Mr. Mangrove zu finden',
+ 'Find Transgressors':'Finde Transgressors',"Wyman's '70 Riata":'Wymans ’70 Riata',"Wyman's '64 Mamba GT":'Wymans ’64 Mamba GT','Find Kit Cars':'Finde Kit Cars',"Wyman's Born Free Deviant":'Wymans Born Free Deviant',
  'Prologue':'Prolog','Gone Fishing':'Angeltour','Gear Up':'Zu den Waffen','Lab Fees':'Laborgebühren','Just a Scratch':'Nur ein Kratzer',
  'Unwanted Attention':'Unerwünschte Aufmerksamkeit','Pipework':'Rohre verlegen',"Get Shirley's Rum":'Hol Shirleys Rum','Steal the Scooter':'Den Roller stehlen',
  'Hey Arnold!':'Hey, Arnold!','Island Dreams':'Island Dreams','Feng Shui':'Feng Shui','Pick up Groceries & Drop Off Groceries':'Besorge Lebensmittel',
