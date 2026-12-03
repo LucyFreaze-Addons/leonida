@@ -738,7 +738,7 @@ const MISSIONS = (window.MISSIONS_RAW||'').trim().split('\n').filter(l => l && !
   const H = EN && window.MISSION_HINT_EN || {};
   return {key:'ms:'+ch+'|'+name, ch:+ch, nr, name, de: EN ? '' : (DE[name] || DE[base] || ''), type, who, giver, note: H[name] || H[base] || note, i};
 });
-const kap = { mode: LS.get('kapMode','mis'), filter: LS.get('kapFilter','all'), open: null, openOnly: LS.get('kapOpenOnly', false) };
+const kap = { mode: LS.get('kapMode','mis'), filter: LS.get('kapFilter','all'), open: null, openOnly: LS.get('kapOpenOnly', false), steps: LS.get('kapSteps',''), jump: true };
 function kapOpen(n){ return MISS.filter(x => x.ch===n && !missDone(x)).length + MISSIONS.filter(m => m.ch===n && m.type==='timed' && !found[m.key]).length; }
 function updateKapBadge(){
   const n = kapOpen(LS.get('chapter',1)), b = $('#kapBadge');
@@ -747,7 +747,7 @@ function updateKapBadge(){
 function dash(s){ return s && s !== '-' ? s : ''; }
 function renderKap(){
   const cur = LS.get('chapter', 1);
-  if (!kap.open) kap.open = new Set([cur]);
+  if (!kap.open) { kap.open = new Set([cur]); const sm = kap.steps && MISSIONS.find(m => m.key === kap.steps); if (sm && !found[sm.key]) kap.open.add(mCh(sm)); }
   let h = `<div class="sum"><div class="c">${T('Wir sind gerade in:','We are currently in:')}</div>
     <div class="chips" style="margin-top:6px">${CHAPTERS.map(c => `<button class="chip${c.n===cur?' on':''}" data-ch="${c.n}">${c.n?T('Kap. ','Ch. ')+c.n:T('Prolog','Prologue')}</button>`).join('')}</div>
     <div class="chips">${[['mis',T('📜 Missionen','📜 Missions')],['miss',T('⚠️ Nicht verpassen','⚠️ Don\'t miss')]].map(m => `<button class="chip${kap.mode===m[0]?' on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>`;
@@ -811,6 +811,7 @@ function renderKap(){
   h += `<div class="small">${T('Quellen','Sources')}: powerpyx.com, games.gg, promptowy.com, game-checklists.com, vifieldguide.com (${T('Stand','as of')} 27.11.2026). ${T('Reihenfolge und Namen weichen je nach Quelle leicht ab.','Order and names differ slightly between sources.')}</div>`;
   const el = $('#vKap'), st = el.scrollTop;
   el.innerHTML = h; el.scrollTop = st;
+  if (kap.jump && kap.steps && kap.mode === 'mis' && curView === 'vKap') { kap.jump = false; const d = el.querySelector(`details.steps[open]`); if (d) d.closest('.item').scrollIntoView({block:'start'}); }
   el.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { LS.set('chapter', +b.dataset.ch); kap.open = new Set([+b.dataset.ch]); updateKapBadge(); renderKap(); });
   el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { kap.mode = b.dataset.mode; LS.set('kapMode', kap.mode); renderKap(); });
   el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { kap.filter = b.dataset.f; LS.set('kapFilter', kap.filter); renderKap(); });
@@ -846,7 +847,7 @@ function stepsHtml(m){
   const S = EN && window.MISSION_STEPS_EN || window.MISSION_STEPS || {}, base = m.name.replace(/ \(.*\)$/,'').replace(/ \(Yago Quest.*$/,'').trim();
   const x = S[m.name] || S[base]; if (!x) return '';
   const n = (x.s||[]).length;
-  return `<details class="steps"><summary>▸ ${n ? n + T(' Schritte', n === 1 ? ' step' : ' steps') : T('Worum geht’s','What it\'s about')}${x.c?' · '+T('Entscheidung','Choice'):''}</summary>
+  return `<details class="steps" data-st="${esc(m.key)}"${kap.steps === m.key ? ' open' : ''}><summary>▸ ${n ? n + T(' Schritte', n === 1 ? ' step' : ' steps') : T('Worum geht’s','What it\'s about')}${x.c?' · '+T('Entscheidung','Choice'):''}</summary>
     ${x.i?`<div style="margin-top:4px">${esc(x.i)}</div>`:''}${n?`<ol>${x.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
     ${x.c?`<div class="kap">⚖️ ${T('Entscheidung','Choice')}: ${esc(x.c)}</div>`:''}${x.t?`<div class="tip">${esc(x.t)}</div>`:''}</details>`;
 }
@@ -1108,6 +1109,12 @@ $('#vKap').addEventListener('change', e => {
   LS.set('msMove', msMove); renderKap(); updateKapBadge();
   toast(n === m.ch ? T('✓ Zurück in Kapitel ','✓ Back in chapter ') + m.ch : T(`✓ Verschoben nach ${n === 9 ? '„Jederzeit“' : 'Kapitel ' + n}`, `✓ Moved to ${n === 9 ? '"Anytime"' : 'chapter ' + n}`));
 });
+$('#vKap').addEventListener('toggle', e => {
+  const d = e.target; if (!d.matches || !d.matches('details.steps')) return;
+  if (d.open) { kap.steps = d.dataset.st; $('#vKap').querySelectorAll('details.steps[open]').forEach(o => { if (o !== d) o.open = false; }); }
+  else if (kap.steps === d.dataset.st) kap.steps = '';
+  LS.set('kapSteps', kap.steps);
+}, true);
 $('#vKap').addEventListener('click', e => {
   if (e.target.closest('[data-mv]')) return;
   const jp = e.target.closest('[data-jp]'); if (jp) { focusOnMap(jp.dataset.jp); return; }
@@ -1116,7 +1123,7 @@ $('#vKap').addEventListener('click', e => {
   if (it.dataset.ms) {
     if (!e.target.closest('.chk')) return;
     const k2 = it.dataset.ms;
-    if (found[k2]) delete found[k2]; else found[k2] = Date.now();
+    if (found[k2]) delete found[k2]; else { found[k2] = Date.now(); if (kap.steps === k2) { kap.steps = ''; LS.set('kapSteps', ''); } }
     LS.set('found', found); renderKap(); return;
   }
   const x = MISS.find(y => y.id===it.dataset.mx); if (!x) return;
