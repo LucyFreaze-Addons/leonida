@@ -95,7 +95,7 @@ Object.assign(window.EN, {
     'fire-stations':'Fire Stations'
   },
   tips: {
-    'vapid-caracara-4x4':'Tested ourselves: with a winch from the mod shop it is ideal for towing ATMs and safes. With a snorkel it even swims through water. More under Extras → Make money.',
+    'vapid-caracara-4x4':'Pickup: at a mod shop (Bodywork → Towing) it gets a winch, so you can rip out ATMs. That it drives through water with a snorkel is a player tip, not confirmed yet. Guide under Extras → Make money.',
     'benefactor-schafter-v12':'Free spawn spot from the vehicle list, not the car from the mission. For the mission "Car Service" (chapter 3, Lucia) the green Schafter V12 is at Slator Towing Inc in Salton, under the carport behind the office building.',
     'apollo-aggregates-money':'Make money: clear out the hall once (about $20,000). Since the 11/30 update the cocaine no longer comes back and the van trick no longer works (tested ourselves on 12/03). All steps under Extras → Make money.',
     'gator-shack-bison':'In game the car is called "Bison 1800" (sheriff pick-up). No tracker, registration $8,250. If it is not there: save in the gun store and reload. Siren/lights: press L2, press repeatedly to switch the sound. More under Extras → Free cars.',
