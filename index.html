@@ -857,7 +857,7 @@ function eur(n){ return n ? (EN ? '$' + n.toLocaleString('en-US') : n.toLocaleSt
 function renderExtra(){
   const E = window.EXTRAS; const el = $('#vExtra');
   if (!E) { el.innerHTML = `<div class="empty">${T('Keine Extras geladen.','No extras loaded.')}</div>`; return; }
-  const tabs = [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['radio','📻 Radio'],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['fort',T('📊 Fortschritt','📊 Progress')]];
+  const tabs = [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['fort',T('📊 Fortschritt','📊 Progress')]];
   let h = `<div class="chips">${tabs.map(t=>`<button class="chip${ex.tab===t[0]?' on':''}" data-x="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   const done = id => !!found['x:'+id] || (() => { const m = autoM(id); return m ? isFound(m) : false; })();
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
@@ -937,8 +937,8 @@ function renderExtra(){
   } else if (ex.tab === 'geld' && E.geld) {
     h += `<div class="tip">${esc(E.geldInfo)}</div>`;
     h += sbox(T('Suchen (z. B. Van, Kokain, Tyrone)','Search (e.g. van, cocaine, Tyrone)'));
-    const l = E.geld.filter(x => hit(x.t, x.ort, x.geld, x.hinweis, x.s.join(' ')));
-    for (const x of l) h += row(x.id, `<div class="t">${esc(x.t)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="price">💰 ${esc(x.geld)}</div><div class="fund xl"><ol style="margin:4px 0 0 18px;padding:0">${x.s.map(z=>`<li>${esc(z)}</li>`).join('')}</ol></div>${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}<div class="c">${T('Quelle','Source')}: ${esc(x.q)}</div>`, x.m);
+    const l = E.geld.filter(x => hit(x.t, x.ort, x.geld, x.hinweis, x.wann || '', x.s.join(' ')));
+    for (const x of l) h += row(x.id, `<div class="t">${esc(x.t)}</div>${x.wann?`<div class="s"><span style="color:${x.v==='1'?'#ffd54f':'#4ade80'}">${x.v==='1'?'1× '+T('einmalig','one-time'):'🔁 '+T('immer wieder','repeatable')}</span> · 📅 ${esc(x.wann)}</div>`:''}<div class="s">📍 ${esc(x.ort)}</div><div class="price">💰 ${esc(x.geld)}</div><div class="fund xl"><ol style="margin:4px 0 0 18px;padding:0">${x.s.map(z=>`<li>${esc(z)}</li>`).join('')}</ol></div>${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}<div class="c">${T('Quelle','Source')}: ${esc(x.q)}</div>`, x.m);
     if (sq && !l.length) h += none('Nichts gefunden.','Nothing found.');
   } else if (ex.tab === 'radio' && E.radio) {
     h += `<div class="tip">${esc(E.radioInfo)}</div>`;
@@ -947,6 +947,13 @@ function renderExtra(){
     for (const x of l) h += row(x.id, `<div class="t">${x.geheim ? '🔒 ' : '📻 '}${esc(x.t)} <span class="small">${esc(x.f)}</span></div><div class="s">🎵 ${esc(x.g)}</div>${x.mo ? `<div class="c">🎙️ ${esc(x.mo)}</div>` : ''}${x.wie ? `<div class="tip">${esc(x.wie)}</div>` : ''}`, x.m);
     if (sq && !l.length) h += none('Nichts gefunden.','Nothing found.');
     h += `<div class="small">${T('Quellen','Sources')}: ${esc(E.radioQ)}</div>`;
+  } else if (ex.tab === 'stats' && E.stats) {
+    h += `<div class="tip">${esc(E.statsInfo)}</div>`;
+    h += sbox(T('Suchen (z. B. Ausdauer, Fokus, Kapitel 2)','Search (e.g. stamina, focus, chapter 2)'));
+    const VB = {w:['🔁',T('immer wieder','repeatable'),'#4ade80'], '1':['1×',T('einmalig','one-time'),'#ffd54f'], x:['⚠️',T('verpassbar','missable'),'#ff6b8b']};
+    const l = E.stats.filter(x => hit(x.t, x.stat, x.wer, x.wann, x.hinweis, x.s.join(' ')));
+    for (const x of l) { const b = VB[x.v] || VB.w; h += row(x.id, `<div class="t">${esc(x.t)}</div><div class="s"><span style="color:${b[2]}">${b[0]} ${b[1]}</span> · 📅 ${esc(x.wann)}</div><div class="price">💪 ${esc(x.stat)}</div><div class="c">👤 ${esc(x.wer)}</div><div class="fund xl"><ol style="margin:4px 0 0 18px;padding:0">${x.s.map(z=>`<li>${esc(z)}</li>`).join('')}</ol></div>${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}<div class="c">${T('Quelle','Source')}: ${esc(x.q)}</div>`, x.m); }
+    if (sq && !l.length) h += none('Nichts gefunden.','Nothing found.');
   } else if (ex.tab === 'garagen') {
     const kauf0 = E.garagen.filter(g=>g.art==='kauf'), gh = g => hit(g.t, g.ort, g.wie, g.hinweis);
     const kauf = kauf0.filter(gh), frei = E.garagen.filter(g=>g.art!=='kauf').filter(gh), unt = E.unterkuenfte.filter(gh);
