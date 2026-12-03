@@ -846,7 +846,7 @@ function eur(n){ return n ? (EN ? '$' + n.toLocaleString('en-US') : n.toLocaleSt
 function renderExtra(){
   const E = window.EXTRAS; const el = $('#vExtra');
   if (!E) { el.innerHTML = `<div class="empty">${T('Keine Extras geladen.','No extras loaded.')}</div>`; return; }
-  const tabs = [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['fort',T('📊 Fortschritt','📊 Progress')]];
+  const tabs = [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['fort',T('📊 Fortschritt','📊 Progress')]];
   let h = `<div class="chips">${tabs.map(t=>`<button class="chip${ex.tab===t[0]?' on':''}" data-x="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   const done = id => !!found['x:'+id] || (() => { const m = autoM(id); return m ? isFound(m) : false; })();
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
@@ -923,6 +923,12 @@ function renderExtra(){
     const l = E.codes.filter(x => !q || (x.code+' '+x.t+' '+(x.ort||'')+' '+(x.mis||'')).toLowerCase().includes(q));
     h += `<input class="search" id="xq" type="search" placeholder="${T('🔍 Code oder Ort suchen','🔍 Search code or place')}" value="${esc(ex.q)}"><div class="c" style="margin-bottom:8px">${E.codes.length} Codes. ${T('Codes von Läden, Banken und Pfandhäusern sind bei jedem Überfall neu und fehlen deshalb.','Codes of stores, banks and pawn shops change with every robbery, so they are not listed.')}</div>`;
     for (const x of l) h += row(x.id, `<div class="s">${esc(x.typ)} · ${esc(x.ort||'')}</div><div class="codebig">${esc(x.code)}</div><div class="t">${esc(x.t)}${un(x)}</div>${x.clue?`<div class="s">🔎 ${esc(x.clue)}</div>`:''}${x.inhalt?`<div class="s">🎁 ${esc(x.inhalt)}</div>`:''}${x.ms?missionBtns(x):(x.mis?`<div class="s">📜 ${esc(x.mis)}</div>`:'')}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}`);
+  } else if (ex.tab === 'geld' && E.geld) {
+    h += `<div class="tip">${esc(E.geldInfo)}</div>`;
+    h += sbox(T('Suchen (z. B. Van, Kokain, Tyrone)','Search (e.g. van, cocaine, Tyrone)'));
+    const l = E.geld.filter(x => hit(x.t, x.ort, x.geld, x.hinweis, x.s.join(' ')));
+    for (const x of l) h += row(x.id, `<div class="t">${esc(x.t)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="price">💰 ${esc(x.geld)}</div><div class="fund xl"><ol style="margin:4px 0 0 18px;padding:0">${x.s.map(z=>`<li>${esc(z)}</li>`).join('')}</ol></div>${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}<div class="c">${T('Quelle','Source')}: ${esc(x.q)}</div>`, x.m);
+    if (sq && !l.length) h += none('Nichts gefunden.','Nothing found.');
   } else if (ex.tab === 'garagen') {
     const kauf0 = E.garagen.filter(g=>g.art==='kauf'), gh = g => hit(g.t, g.ort, g.wie, g.hinweis);
     const kauf = kauf0.filter(gh), frei = E.garagen.filter(g=>g.art!=='kauf').filter(gh), unt = E.unterkuenfte.filter(gh);

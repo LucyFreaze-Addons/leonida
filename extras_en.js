@@ -86,6 +86,25 @@ codes: [
  {id:'c0612', typ:'Computer', code:'President Russo · 0612', t:'Login in the brainwashing program', ort:'IAA secret base', u:1},
  {id:'c1234', typ:'Door', code:'1, 2, 3, 4 in changing order', t:'UFO bunker at South Point airfield', ort:'South Point', hinweis:'No fixed code.', u:1}
 ],
+geld: [
+ {id:'gm-apollo', t:'Apollo Aggregates: clear out the warehouse', ort:'Apollo Aggregates on Calderone Ave east of Hamlet (South Vice-Dale County): long red hall next to three big water basins (map button)', geld:'About $20,000 the first time, then about $8,600 per run', s:[
+  'Park your own car with a big trunk right in front of the hall.',
+  'Break open the grey side door next to the Apollo trailer. The guards inside are already dead.',
+  'Grab everything: crate outside, weapons, bag of marked bills, cocaine in both vans, offices with cash and a safe (the Leroy Rook card is in there).',
+  'Put full bags in the trunk and keep collecting.',
+  'Sell to a fence: Brian (storage unit, after "Lab Fees") or Donnie (trailer, pays more for cocaine but takes nothing after "Swamped"). The money comes later: wait for the message and pick it up at the mailbox by Jason\'s house.'],
+  hinweis:'Repeatable: the cocaine in the vans comes back after a while or after saving and loading. Marked bills, office cash, the card and the bodies are one-time only.', m:'vice-city-narcos-card-leroy-rook', q:'4fansites.de, 11/21/2026'},
+ {id:'gm-vantrick', t:'Van trick: refill the vans by switching characters', ort:'Same hall: Apollo Aggregates east of Hamlet (map button)', geld:'According to GameStar up to $165,000 per load at Tyrone (tested in chapter 3)', s:[
+  'Only from chapter 2, Jason and Lucia must both be playable. It does not work in chapter 1.',
+  'Drive there in your own van or truck (room for 10 bags) and park in front of the red hall next to the blue teddy bear van.',
+  'Take the cocaine from the teddy bear van outside and the one inside, put it in your trunk.',
+  'Walk a few steps away, tell your partner to split up and wait about two minutes until they are far enough away.',
+  'Switch character (D-pad right + R1) and switch right back: the vans are full again.',
+  'Repeat until your trunk is full. Then fill the white van in front of the hall the same way with 10 bags. Your character carries 2 more bags, 22 in total.',
+  'Drive the white van to Tyrone in Vice City and call your own car over with the ScooterBros app. Tyrone pays at once, other fences pay later and less.'],
+  hinweis:'More money with the van: the more trunks are full, the more each trip pays. So fill both vans and go to Tyrone, who pays the most. It is a glitch, Rockstar may remove it with an update. The loot in the hall itself does not come back, only the loot in the vans.', m:'vice-city-narcos-card-leroy-rook', q:'gamestar.de, 11/25/2026'}
+],
+geldInfo: 'Repeatable ways to make money. Careful: at the end of chapter 1 you lose most of your cash, only the family savings account (BuckMe) stays. Info from gaming magazines, not checked by us yet.',
 garagen: [
  {id:'g-mitchell', t:'Mitchell Auto Center', ort:'Kelly County, east of Port Gellhorn', preis:4000, art:'kauf'},
  {id:'g-persistence', t:'Persistence Road Garage', ort:'Belville, Leonard County', preis:7600, art:'kauf'},
