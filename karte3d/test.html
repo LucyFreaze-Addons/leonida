@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Karte3D Test</title>
+<style>
+  html, body { margin:0; height:100%; overflow:hidden; background:#2e8cac; font:14px/1.3 system-ui, sans-serif; color:#fff; }
+  #karte { position:fixed; inset:0; }
+  #flach { position:absolute; inset:0; width:100%; height:100%; touch-action:none; display:block; }
+  #k3d { position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .45s; }
+  #k3d.an { opacity:1; pointer-events:auto; }
+  .leiste { position:fixed; top:calc(env(safe-area-inset-top) + 10px); right:10px; display:flex; gap:8px; z-index:5; }
+  button { font:inherit; color:#fff; background:rgba(16,24,34,.85); border:1px solid rgba(255,255,255,.2); border-radius:12px; height:42px; padding:0 14px; }
+  button.an { border-color:#f9a825; color:#f9a825; }
+  #info { position:fixed; left:10px; top:calc(env(safe-area-inset-top) + 10px); z-index:5; background:rgba(16,24,34,.85); border-radius:10px; padding:6px 10px; font-size:12px; max-width:55vw; }
+  #wahl { position:fixed; left:10px; right:10px; bottom:calc(env(safe-area-inset-bottom) + 34px); z-index:6; background:rgba(16,24,34,.92); border-radius:12px; padding:10px 12px; display:none; }
+</style>
+</head>
+<body>
+<div id="karte"><canvas id="flach"></canvas><div id="k3d"></div></div>
+<div id="info">Zoom –</div>
+<div class="leiste"><button id="b3d" class="an">3D an</button><button id="bWeb">Web-Modus</button></div>
+<div id="wahl"></div>
+<script type="module">
+import Karte3D from './karte3d.js';
+
+const TILE_BOUNDS = { minX: -12032, maxX: 5120, minY: -10240, maxY: 12032 };
+const Z3D = 6;                         // ab hier geht die flache Karte in 3D ueber
+const cv = document.getElementById('flach'), ctx = cv.getContext('2d');
+const k3d = document.getElementById('k3d');
+const q = new URLSearchParams(location.search);
+const map = { cx: +(q.get('x') ?? -1820), cy: +(q.get('y') ?? -2896), z: +(q.get('z') ?? 4.5), W: 0, H: 0 };
+let an3d = true, web = q.has('web'), in3d = false;
+const imgs = new Map();
+let markers = [];
+fetch('../data/markers.json').then(r => r.json()).then(d => { markers = q.get('punkte') === '0' ? d.markers.filter(m => m.category === 'money-spots') : d.markers; zeichne(); if (in3d && Karte3D.offen) Karte3D.setMarkers(markers); });
+
+function farbe(cat) {            // Testfarben (die App nimmt ihre CATS-Farben)
+  let h = 0; for (const c of cat) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return cat === 'money-spots' ? '#f9a825' : `hsl(${h % 360} 70% 50%)`;
+}
+function hsl2hex(c) { const d = document.createElement('div'); d.style.color = c; document.body.appendChild(d); const m = getComputedStyle(d).color.match(/\d+/g); d.remove(); return '#' + m.slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join(''); }
+
+function k() { return 256 * Math.pow(2, map.z) / 32768; }
+function groesse() {
+  const dpr = devicePixelRatio || 1;
+  map.W = innerWidth; map.H = innerHeight;
+  cv.width = map.W * dpr; cv.height = map.H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  zeichne();
+}
+function zeichne() {
+  document.getElementById('info').textContent = `Zoom ${map.z.toFixed(2)} · ${in3d ? '3D' : 'flach'}${web ? ' · Web' : ''}`;
+  if (in3d) return;
+  ctx.fillStyle = '#2e8cac'; ctx.fillRect(0, 0, map.W, map.H);
+  const tz = Math.max(2, Math.min(7, Math.round(map.z))), S = 32768 / Math.pow(2, tz), s = k();
+  const x0 = Math.floor((map.cx - map.W / 2 / s + 16384) / S), x1 = Math.floor((map.cx + map.W / 2 / s + 16384) / S);
+  const y0 = Math.floor((16384 - (map.cy + map.H / 2 / s)) / S), y1 = Math.floor((16384 - (map.cy - map.H / 2 / s)) / S);
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+    const key = `${tz}/${x}/${y}`;
+    let im = imgs.get(key);
+    if (!im) { im = new Image(); im.onload = zeichne; im.src = `../tiles/${key}.jpg`; imgs.set(key, im); }
+    if (!im.complete || !im.naturalWidth) continue;
+    const sx = map.W / 2 + (-16384 + x * S - map.cx) * s, sy = map.H / 2 - (16384 - y * S - map.cy) * s;
+    ctx.drawImage(im, Math.floor(sx), Math.floor(sy), Math.ceil(S * s + 1), Math.ceil(S * s + 1));
+  }
+  if (map.z > 4) for (const m of markers) {
+    const sx = map.W / 2 + (m.x - map.cx) * s, sy = map.H / 2 - (m.y - map.cy) * s;
+    if (sx < -10 || sy < -10 || sx > map.W + 10 || sy > map.H + 10) continue;
+    ctx.fillStyle = farbe(m.category); ctx.beginPath(); ctx.arc(sx, sy, 4, 0, 7); ctx.fill();
+  }
+}
+function zoomUm(fak, px, py) {
+  const s0 = k(), wx = map.cx + (px - map.W / 2) / s0, wy = map.cy - (py - map.H / 2) / s0;
+  map.z = Math.max(2, Math.min(7.6, map.z + Math.log2(fak)));
+  const s1 = k(); map.cx = wx - (px - map.W / 2) / s1; map.cy = wy + (py - map.H / 2) / s1;
+  pruefe3d();
+  zeichne();
+}
+// Maus und Finger auf der flachen Karte
+cv.addEventListener('wheel', e => { e.preventDefault(); zoomUm(Math.pow(2, -e.deltaY / 400), e.clientX, e.clientY); }, { passive: false });
+const ptr = new Map(); let last = null;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); last = null; });
+cv.addEventListener('pointermove', e => {
+  if (!ptr.has(e.pointerId)) return;
+  const alt = ptr.get(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptr.size === 1) { const s = k(); map.cx -= (e.clientX - alt.x) / s; map.cy += (e.clientY - alt.y) / s; zeichne(); }
+  else if (ptr.size === 2) {
+    const [a, b] = [...ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (last) zoomUm(d / last, (a.x + b.x) / 2, (a.y + b.y) / 2);
+    last = d;
+  }
+});
+const weg = e => { ptr.delete(e.pointerId); last = null; };
+cv.addEventListener('pointerup', weg); cv.addEventListener('pointercancel', weg);
+
+// Uebergang flach <-> 3D
+function pruefe3d() {
+  if (an3d && !in3d && map.z >= Z3D) oeffne3d();
+}
+async function oeffne3d() {
+  in3d = true;
+  const farben = {};
+  await Karte3D.open(k3d, { x: map.cx, y: map.cy, zoom: map.z, rot: 0 }, markers, {
+    tileUrl: (z, x, y) => `../tiles/${z}/${x}/${y}.jpg`,
+    iconUrl: cat => cat === 'money-spots' ? '../icons/money-spot.webp' : (web ? null : null),
+    color: cat => farben[cat] || (farben[cat] = hsl2hex(farbe(cat))),
+    ownIconsOnly: web,
+    onPick: id => { const m = markers.find(m => m.id === id); const w = document.getElementById('wahl'); w.textContent = '📍 ' + (m ? m.title : id); w.style.display = 'block'; },
+    onLeave: v => { map.cx = v.x; map.cy = v.y; map.z = Math.min(v.zoom, Z3D - 0.6); schliesse3d(); },
+  });
+  Karte3D.setMarkers(markers);      // falls die Punkte erst waehrend des Oeffnens kamen
+  k3d.classList.add('an');
+  zeichne();
+}
+function schliesse3d() {
+  in3d = false;
+  zeichne();
+  k3d.classList.remove('an');
+  setTimeout(() => { if (!in3d) Karte3D.close(); }, 450);
+}
+document.getElementById('b3d').onclick = (e) => {
+  an3d = !an3d; e.currentTarget.classList.toggle('an', an3d); e.currentTarget.textContent = an3d ? '3D an' : '3D aus';
+  if (!an3d && in3d) { const v = Karte3D.getView(); map.cx = v.x; map.cy = v.y; map.z = v.zoom; schliesse3d(); }
+  else pruefe3d();
+};
+document.getElementById('bWeb').onclick = (e) => { web = !web; e.currentTarget.classList.toggle('an', web); if (in3d) { Karte3D.close(); in3d = false; oeffne3d(); } zeichne(); };
+document.getElementById('wahl').onclick = (e) => { e.currentTarget.style.display = 'none'; };
+setInterval(() => { if (in3d && Karte3D.offen) { const v = Karte3D.getView(); document.getElementById('info').textContent = `Zoom ${v.zoom.toFixed(2)} · Neigung ${v.tilt.toFixed(0)}° · 3D${web ? ' · Web' : ''}`; } }, 300);
+addEventListener('resize', groesse);
+groesse();
+pruefe3d();
+window.__test = { map, Karte3D };
+</script>
+</body>
+</html>

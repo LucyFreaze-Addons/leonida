@@ -88,7 +88,10 @@ nav button.on{color:var(--pink)}
 #tiles img{position:absolute;user-select:none;-webkit-user-drag:none;pointer-events:none;image-rendering:auto}
 #mk{position:absolute;inset:0;pointer-events:none;z-index:1}
 .mbtn{position:absolute;right:10px;width:44px;height:44px;border-radius:12px;background:#1f1830ee;border:1px solid var(--line);font-size:20px;z-index:5}
-#zin{top:10px}#zout{top:60px}#zhome{top:110px}
+#zin{top:10px}#zout{top:60px}#zhome{top:110px}#z3d{top:160px;font-size:14px;font-weight:700}#z3d.on{color:#ffd54f;border-color:#ffd54f}
+#map3d{position:absolute;inset:0;z-index:3;display:none;touch-action:none}#map3d.on{display:block}
+#map3d.on~#credit{bottom:30px}
+#m3dload{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5;background:#1f1830ee;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13px;display:none;pointer-events:none}
 #mfilter{position:absolute;left:10px;top:10px;z-index:5;padding:10px 14px;border-radius:12px;background:#1f1830ee;border:1px solid var(--line);font-size:14px}
 #credit{position:absolute;left:4px;bottom:2px;font-size:9px;color:#fffc;text-shadow:0 0 3px #000;z-index:4;pointer-events:none}
 #popup{position:absolute;left:10px;right:10px;bottom:10px;z-index:6;background:#1f1830f5;border:1px solid var(--line);border-radius:14px;padding:12px;display:none;max-height:55%;overflow:auto}
@@ -225,10 +228,13 @@ details.steps li{margin-bottom:3px}
     <section id="vList" class="view on"></section>
     <section id="vMap" class="view">
       <div id="map"><div id="tiles"></div><canvas id="mk"></canvas></div>
+      <div id="map3d"></div>
+      <div id="m3dload">⏳ 3D</div>
       <button id="mfilter">☰ Was zeigen?</button>
       <button class="mbtn" id="zin">＋</button>
       <button class="mbtn" id="zout">－</button>
       <button class="mbtn" id="zhome">⌂</button>
+      <button class="mbtn" id="z3d">3D</button>
       <div id="credit">Karte: gtadb.org &amp; Mitwirkende (CC BY 4.0) · Punkte: gta6-maps.net</div>
       <div id="popup"></div>
       <div id="panel"></div>
@@ -1147,10 +1153,11 @@ $('#vKap').addEventListener('click', e => {
 /* ---------- Ansichten ---------- */
 let curView = 'vList';
 function show(v){
+  if (v !== 'vMap' && typeof M3D !== 'undefined' && M3D.open) { const w = window.Karte3D.getView(); leave3D(w); M3D.resume = w.zoom; }
   curView = v;
   document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id===v));
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v===v));
-  if (v==='vMap') { mapResize(); }
+  if (v==='vMap') { if (typeof M3D !== 'undefined' && M3D.resume) { map.z = M3D.resume; M3D.resume = 0; } mapResize(); }
   if (v==='vData') renderData();
   if (v==='vKap') renderKap();
   if (v==='vExtra') renderExtra();
@@ -1340,6 +1347,7 @@ function renderMap(){
   if (tz > 4) layerTiles(tz, want);            // Details
   for (const [key, img] of tileImgs) if (!want.has(key)) { img.remove(); tileImgs.delete(key); }
   drawMarkers();
+  if (typeof check3D === 'function') check3D();
 }
 function visibleMarkers(){
   const out = [];
@@ -1347,6 +1355,7 @@ function visibleMarkers(){
   return out;
 }
 function drawMarkers(){
+  if (typeof sync3D === 'function') sync3D();
   if (!map.W || curView!=='vMap') return;
   ctx.clearRect(0,0,map.W,map.H);
   const r = map.z < 3.5 ? 3.5 : map.z < 5 ? 5.5 : 8;
@@ -1465,9 +1474,61 @@ function focusOnMap(id){
   map.cx = m.x; map.cy = m.y; map.z = Math.max(map.z, 6);
   renderMap(); openPopup(id);
 }
-$('#zin').onclick = () => zoomAt(1, map.W/2, map.H/2);
-$('#zout').onclick = () => zoomAt(-1, map.W/2, map.H/2);
-$('#zhome').onclick = () => { fitHome(); map.hl=null; renderMap(); };
+/* ---------- 3D-Ansicht (nachgebaut aus der Karte, karte3d/) ---------- */
+const M3D = { on: LS.get('map3d', true), open: false, busy: false, mod: null, sig: '', t: 0 };
+const ZOOM_3D = 6;
+function m3dBtn(){ $('#z3d').classList.toggle('on', !!M3D.on); }
+function m3dMarkers(){ return visibleMarkers().map(m => ({id: m.id, x: m.x, y: m.y, category: m.category})); }
+async function enter3D(){
+  if (M3D.open || M3D.busy || !M3D.on || curView !== 'vMap') return;
+  M3D.busy = true; $('#m3dload').style.display = 'block';
+  try {
+    M3D.mod = M3D.mod || await import('./karte3d/karte3d.js');
+    const K = window.Karte3D, el = $('#map3d');
+    el.classList.add('on');
+    await K.open(el, {x: map.cx, y: map.cy, zoom: map.z, rot: 0}, m3dMarkers(), {
+      iconUrl: cat => { const c = catInfo(cat); return c[3] ? `icons/${c[3]}.webp` : null; },
+      color: cat => catInfo(cat)[2],
+      ownIconsOnly: CLEAN,
+      onPick: id => openPopup(id),
+      onLeave: v => leave3D(v),
+      tileUrl: (z, x, y) => tileUrl(z, x, y),
+      leaveZoom: 5.5
+    });
+    M3D.open = true; M3D.sig = '';
+  } catch (e) {
+    console.error('3D', e); $('#map3d').classList.remove('on'); M3D.on = false; m3dBtn();
+    toast(T('3D-Ansicht geht auf diesem Gerät leider nicht.', '3D view does not work on this device.'));
+  }
+  M3D.busy = false; $('#m3dload').style.display = 'none';
+}
+function leave3D(v){
+  if (!M3D.open) return;
+  v = v || window.Karte3D.getView();
+  try { window.Karte3D.close(); } catch (e) {}
+  M3D.open = false; $('#map3d').classList.remove('on');
+  if (v) { map.cx = v.x; map.cy = v.y; map.z = Math.min(v.zoom, ZOOM_3D - 0.6); }
+  renderMap();
+}
+function check3D(){ if (M3D.on && !M3D.open && curView === 'vMap' && map.z >= ZOOM_3D) enter3D(); }
+function sync3D(){
+  if (!M3D.open) return;
+  clearTimeout(M3D.t);
+  M3D.t = setTimeout(() => { const l = m3dMarkers(), sg = l.length + '|' + l.map(m => m.id).join(',').length + '|' + hideFound; if (sg !== M3D.sig) { M3D.sig = sg; window.Karte3D.setMarkers(l); } }, 250);
+}
+$('#z3d').onclick = () => {
+  M3D.on = !M3D.on; LS.set('map3d', M3D.on); m3dBtn();
+  if (M3D.on) { toast(T('3D an: ab Zoomstufe 6 wird die Karte plastisch.', '3D on: from zoom level 6 the map turns 3D.')); if (map.z < ZOOM_3D) zoomAt(ZOOM_3D - map.z, map.W/2, map.H/2); else check3D(); }
+  else leave3D();
+};
+m3dBtn();
+function zoomBtn(d){
+  if (M3D.open) { const v = window.Karte3D.getView(); window.Karte3D.setView({zoom: v.zoom + d}); }
+  else zoomAt(d, map.W/2, map.H/2);
+}
+$('#zin').onclick = () => zoomBtn(1);
+$('#zout').onclick = () => zoomBtn(-1);
+$('#zhome').onclick = () => { leave3D(); fitHome(); map.hl=null; renderMap(); };
 window.addEventListener('resize', () => { if (curView==='vMap') mapResize(); });
 
 // Filter: was auf der Karte
