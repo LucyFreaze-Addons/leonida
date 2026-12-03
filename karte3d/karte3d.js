@@ -98,32 +98,94 @@ function zusammen(teile) {
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   return g;
 }
-/* drei Baumarten, Fuss auf y = 0, Hoehe 1: 0 Laubbaum, 1 Kiefer, 2 Palme */
+/* unregelmaessige Kugel mit weicher Schattierung (Ikosaeder, Normalen vom Mittelpunkt aus) */
+function klumpen(r, cx, cy, cz, sy = 1, saat = 1) {
+  const g = new THREE.IcosahedronGeometry(1, 0), P = g.attributes.position, N = g.attributes.normal;
+  for (let i = 0; i < P.count; i++) {
+    const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+    const h = Math.sin(x * 12.9898 * saat + y * 78.233 + z * 37.719) * 43758.5453;
+    const j = 1 + ((h - Math.floor(h)) - 0.5) * 0.28;            // gleiche Ecke -> gleicher Versatz
+    P.setXYZ(i, cx + x * r * j, cy + y * r * j * sy, cz + z * r * j);
+    N.setXYZ(i, x, y * 0.8 + 0.25, z);
+  }
+  g.normalizeNormals();
+  return g;
+}
+/* Baumarten, Fuss auf y = 0, Hoehe ~1: 0 Laubbaum, 1 Kiefer, 2 Palme, 3 Busch */
 let BAEUME = null;
 function baumFormen() {
   if (BAEUME) return BAEUME;
-  const stamm = (r0, r1, h, s = 5) => new THREE.CylinderGeometry(r0, r1, h, s, 1, true).translate(0, h / 2, 0);
-  // Laubbaum: Stamm + runde Krone aus zwei Kugeln
-  const k1 = new THREE.IcosahedronGeometry(0.37, 0).scale(1, 0.85, 1).translate(0, 0.64, 0);
-  const laub = zusammen([[stamm(0.045, 0.06, 0.4, 4), '#6b4a2e'], [k1, '#4c8a36']]);
-  // Kiefer: Stamm + zwei Kegel
-  const c1 = new THREE.ConeGeometry(0.3, 0.5, 6, 1, true).translate(0, 0.42, 0);
-  const c2 = new THREE.ConeGeometry(0.21, 0.42, 6, 1, true).translate(0, 0.79, 0);
-  const kiefer = zusammen([[stamm(0.035, 0.05, 0.25, 3), '#5b3f28'], [c1, '#2f6536'], [c2, '#3a7440']]);
-  // Palme: schlanker, leicht schraeger Stamm + 7 haengende Wedel
-  const st = stamm(0.022, 0.04, 0.86, 4); st.rotateZ(0.08);
-  const teile = [[st, '#9a8460']];
-  const top = new THREE.Vector3(-0.07, 0.85, 0);
-  for (let k = 0; k < 6; k++) {
-    const w = new THREE.PlaneGeometry(0.46, 0.11, 2, 1).translate(0.23, 0, 0);
-    const P = w.attributes.position;
-    for (let i = 0; i < P.count; i++) { const x = P.getX(i); P.setY(i, P.getY(i) * (1 - x * 1.4)); P.setZ(i, -x * x * 0.9); }  // spitz + haengend
-    w.rotateX(-Math.PI / 2); w.computeVertexNormals();
-    w.rotateZ(0.25).rotateY(k * 2 * Math.PI / 6 + 0.3).translate(top.x, top.y, top.z);
-    teile.push([w, k % 2 ? '#5f9a3c' : '#4f8a34']);
+  const stamm = (r0, r1, h, s = 4) => new THREE.CylinderGeometry(r0, r1, h, s, 1, true).translate(0, h / 2, 0);
+  // Laubbaum: kurzer brauner Stamm, Krone aus drei sich ueberlappenden Klumpen
+  const laub = zusammen([
+    [stamm(0.04, 0.06, 0.42), '#6b4a2e'],
+    [klumpen(0.32, 0, 0.6, 0, 0.9, 1), '#4a8636'],
+    [klumpen(0.25, 0.17, 0.72, 0.09, 0.9, 2), '#5a963e'],
+    [klumpen(0.23, -0.15, 0.78, -0.1, 0.85, 3), '#52903a'],
+  ]);
+  // Kiefer: drei gestufte Kegel
+  const kegel = (r, h, y) => new THREE.ConeGeometry(r, h, 6, 1, true).translate(0, y + h / 2, 0);
+  const kiefer = zusammen([[stamm(0.035, 0.05, 0.22, 3), '#5b3f28'],
+    [kegel(0.3, 0.38, 0.16), '#2c6034'], [kegel(0.23, 0.34, 0.4), '#33693a'], [kegel(0.15, 0.3, 0.64), '#3a7440']]);
+  // Palme: schlanker, gebogener Stamm aus 4 Stuecken, oben 7 haengende Wedel
+  const teile = [], biege = (t) => 0.16 * t * t;          // seitliche Biegung nach Hoehe
+  const H = 0.86, NS = 4;
+  for (let k = 0; k < NS; k++) {
+    const t0 = k / NS, t1 = (k + 1) / NS, r0 = 0.04 - t0 * 0.018, r1 = 0.04 - t1 * 0.018;
+    const st = new THREE.CylinderGeometry(r1, r0, H / NS, 4, 1, true);
+    const neig = Math.atan2(biege(t1) - biege(t0), H / NS);
+    st.rotateZ(-neig).translate(biege((t0 + t1) / 2), H * (t0 + t1) / 2, 0);
+    teile.push([st, k % 2 ? '#9a8460' : '#8c7754']);
+  }
+  const kopf = new THREE.Vector3(biege(1), H, 0);
+  teile.push([klumpen(0.045, kopf.x, kopf.y - 0.02, 0, 1, 4), '#5a4630']);
+  for (let k = 0; k < 7; k++) {
+    const w = new THREE.PlaneGeometry(1, 1, 4, 1), P = w.attributes.position;
+    for (let i = 0; i < P.count; i++) {
+      const t = P.getX(i) + 0.5, seite = P.getY(i);            // t 0..1 entlang des Wedels
+      const breite = 0.075 * Math.sin(Math.PI * Math.min(1, t * 1.15)) + 0.008;
+      const L = 0.5 + (k % 3) * 0.05;
+      P.setXYZ(i, t * L, 0.13 * Math.sin(t * 2.2) - 0.42 * t * t * t, seite * breite * 2);
+    }
+    w.computeVertexNormals();
+    w.rotateY(k * 2 * Math.PI / 7 + (k % 2) * 0.2).translate(kopf.x, kopf.y, kopf.z);
+    teile.push([w, k % 2 ? '#5f9a3c' : '#4c8834']);
   }
   const palme = zusammen(teile);
-  return (BAEUME = [laub, kiefer, palme]);
+  // Busch: niedrig und breit (Sumpf)
+  const busch = zusammen([[klumpen(0.5, 0, 0.35, 0, 0.65, 5), '#4f7a34'], [klumpen(0.36, 0.3, 0.3, 0.15, 0.6, 6), '#5c8738']]);
+  // einfache Formen fuer die Ferne (gleiche Groesse und Farbe, viel weniger Dreiecke)
+  const laubF = zusammen([[stamm(0.05, 0.06, 0.42, 3), '#6b4a2e'], [klumpen(0.36, 0, 0.66, 0, 0.9, 1), '#4e8a38']]);
+  const kieferF = zusammen([[new THREE.ConeGeometry(0.3, 0.85, 5, 1, true).translate(0, 0.575, 0), '#306637']]);
+  const palmeF = zusammen([[stamm(0.03, 0.04, 0.86, 3).rotateZ(-0.08).translate(0.03, 0, 0), '#9a8460'],
+    [new THREE.ConeGeometry(0.3, 0.18, 6, 1, true).rotateX(Math.PI).translate(0.08, 0.8, 0), '#4f8a34']]);
+  const buschF = zusammen([[klumpen(0.5, 0, 0.35, 0, 0.65, 5), '#527d35']]);
+  BAEUME = [laub, kiefer, palme, busch];
+  BAEUME.fern = [laubF, kieferF, palmeF, buschF];
+  return BAEUME;
+}
+/* gemeinsame Baum-Materialien mit leichtem Wiegen im Wind (nur im Vertex-Shader, kostet kaum etwas) */
+const WIND = { value: 0 };
+let BAUM_MATS = null;
+function baumMaterialien() {
+  if (BAUM_MATS) return BAUM_MATS;
+  const staerke = [0.035, 0.025, 0.06, 0.015];
+  return (BAUM_MATS = staerke.map((st, art) => {
+    const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: art === 2 ? THREE.DoubleSide : THREE.FrontSide });
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uZeit = WIND;
+      sh.vertexShader = 'uniform float uZeit;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        #ifdef USE_INSTANCING
+          vec2 ip = vec2(instanceMatrix[3][0], instanceMatrix[3][2]);
+          float wb = sin(uZeit * 1.4 + ip.x * 0.045 + ip.y * 0.031) + 0.4 * sin(uZeit * 2.3 + ip.x * 0.11);
+          float hy = max(transformed.y, 0.0);
+          transformed.x += wb * ${st.toFixed(3)} * hy * hy;
+          transformed.z += wb * ${(st * 0.5).toFixed(3)} * hy * hy;
+        #endif`);
+    };
+    m.customProgramCacheKey = () => 'baum-wind-' + art;
+    return m;
+  }));
 }
 /* Hubschrauber-Landeplatz: eigenes Zeichen (Kreis mit grossem H) */
 let HELI_GEO = null, HELI_TEX = null;
@@ -140,7 +202,8 @@ function heliForm() {
   HELI_TEX.anisotropy = 4;
   return (HELI_GEO = new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2));
 }
-const geteilt = (geo) => geo === KASTEN || geo === HELI_GEO || (BAEUME && BAEUME.includes(geo));
+const geteilt = (geo) => geo === KASTEN || geo === HELI_GEO || (BAEUME && (BAEUME.includes(geo) || BAEUME.fern.includes(geo)));
+const geteiltMat = (m) => !!(BAUM_MATS && BAUM_MATS.includes(m));
 let GITTER_INDEX = null;
 function gitterIndex(n) {        // Dreiecke fuer ein n x n Punktgitter
   if (GITTER_INDEX) return GITTER_INDEX;
@@ -487,7 +550,7 @@ function baueStueck(a, c, buf) {
   }
   // erhoehte Schnellstrasse
   if (nb) {
-    const m = new THREE.InstancedMesh(kastenGeo(), new THREE.MeshLambertMaterial({ color: 0xebe4c8, vertexColors: true }), nb);
+    const m = new THREE.InstancedMesh(kastenGeo(), c.bahnMat = bodenMaterial([x0, y0, CH]), nb);
     for (let k = 0; k < nb; k++) {
       const gx = bahn[4 * k] * 2, gy = bahn[4 * k + 1] * 2, gw = bahn[4 * k + 2] * 2, gd = bahn[4 * k + 3] * 2;
       const lx = gx + gw / 2, ly = gy + gd / 2;
@@ -503,12 +566,12 @@ function baueStueck(a, c, buf) {
   // Baeume: je Art ein InstancedMesh (Laubbaum, Kiefer, Palme)
   c.baeume = [];
   if (nt) {
-    const formen = baumFormen(), zahl = [0, 0, 0];
-    for (let k = 0; k < nt; k++) zahl[Math.min(2, bauT[k])]++;
-    const SK = [[0.95, 1, 0.95], [0.62, 1.2, 0.62], [1.05, 1.35, 1.05]];
+    const formen = baumFormen(), mats = baumMaterialien(), zahl = [0, 0, 0, 0];
+    for (let k = 0; k < nt; k++) zahl[Math.min(3, bauT[k])]++;
+    const SK = [[1, 1, 1], [0.62, 1.2, 0.62], [1.05, 1.3, 1.05], [1.5, 1, 1.5]];
     const meshes = zahl.map((n, art) => {
       if (!n) return null;
-      const m = new THREE.InstancedMesh(formen[art], new THREE.MeshLambertMaterial({ vertexColors: true, side: art === 2 ? THREE.DoubleSide : THREE.FrontSide }), n);
+      const m = new THREE.InstancedMesh(formen[art], mats[art], n);
       m.count = 0;
       return m;
     });
@@ -516,12 +579,12 @@ function baueStueck(a, c, buf) {
     const folge = Array.from({ length: nt }, (_, k) => k);
     for (let k = nt - 1; k > 0; k--) { const r = ((k * 2654435761 + c.i * 97 + c.j) >>> 0) % (k + 1); [folge[k], folge[r]] = [folge[r], folge[k]]; }
     for (const k of folge) {
-      const art = Math.min(2, bauT[k]), m = meshes[art];
+      const art = Math.min(3, bauT[k]), m = meshes[art];
       const lx = bau[2 * k] / 2, ly = bau[2 * k + 1] / 2;
       const r1 = ((k * 2654435761) >>> 0) / 4294967296, r2 = ((k * 2246822519 + 7) >>> 0) / 4294967296;
-      const s = bauS[k] * (0.8 + r2 * 0.45), sk = SK[art];
+      const s = bauS[k] * (0.75 + r2 * 0.55), sk = SK[art];
       dummy.position.set(x0 + lx, Math.max(0.2, hoehe(lx, ly)) * VEX - 0.3, -(y0 - ly));
-      dummy.scale.set(s * sk[0], s * sk[1], s * sk[2]);
+      dummy.scale.set(s * sk[0] * (0.9 + r1 * 0.2), s * sk[1], s * sk[2] * (1.1 - r1 * 0.2));
       dummy.rotation.set(0, r1 * 6.283, 0);
       dummy.updateMatrix();
       m.setMatrixAt(m.count, dummy.matrix);
@@ -530,7 +593,14 @@ function baueStueck(a, c, buf) {
       m.setColorAt(m.count, farbe);
       m.count++;
     }
-    for (const m of meshes) if (m) { m.computeBoundingSphere(); m.userData.voll = m.count; c.baeume.push(m); grp.add(m); }
+    for (const [art, m] of meshes.entries()) if (m) {
+      m.computeBoundingSphere(); m.userData.voll = m.count; c.baeume.push(m); grp.add(m);
+      // Fern-Form teilt sich Lage und Farbe mit der nahen Form
+      const f = new THREE.InstancedMesh(formen.fern[art], mats[art], 1);
+      f.instanceMatrix = m.instanceMatrix; f.instanceColor = m.instanceColor; f.count = m.count;
+      f.boundingSphere = m.boundingSphere; f.userData.voll = m.count; f.userData.fern = true; f.visible = false;
+      c.baeume.push(f); grp.add(f);
+    }
   }
   a.welt.add(grp);
   helisImStueck(a, c, true);
@@ -554,19 +624,46 @@ async function texturSetzen(a, c, stufe) {
   tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
   const alt = c.mat.map;
   c.mat.map = tex; c.mat.needsUpdate = true;
+  if (c.bahnMat) { c.bahnMat.map = tex; c.bahnMat.needsUpdate = true; }
   if (alt) alt.dispose();
   c.stufe = stufe;
 }
 
 /* Gelaende-Material: Gruen der Karte kraeftiger und waermer machen */
-function bodenMaterial() {
-  const m = new THREE.MeshLambertMaterial({ color: 0xffffff });
+/* bahnUV = [x0, y0, Seitenlaenge]: Kloetze der erhoehten Schnellstrasse nehmen die Kartentextur von oben (Fahrspuren) */
+function bodenMaterial(bahnUV) {
+  const m = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: !!bahnUV });
   m.onBeforeCompile = (sh) => {
-    sh.vertexShader = 'varying float vHoehe;\n' + sh.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\n  vHoehe = (modelMatrix * vec4(transformed, 1.0)).y;');
+    let vs = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+        vHoehe = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).y;
+      #else
+        vHoehe = (modelMatrix * vec4(transformed, 1.0)).y;
+      #endif`);
+    if (bahnUV) {
+      sh.uniforms.uBahn = { value: new THREE.Vector3(...bahnUV) };
+      vs = 'uniform vec3 uBahn;\n' + vs.replace('#include <uv_vertex>', `#include <uv_vertex>
+        #if defined(USE_MAP) && defined(USE_INSTANCING)
+          vec4 wpU = modelMatrix * instanceMatrix * vec4(position, 1.0);
+          vMapUv = vec2((wpU.x - uBahn.x) / uBahn.z, 1.0 - (uBahn.y + wpU.z) / uBahn.z);
+        #endif`);
+    }
+    sh.vertexShader = 'varying float vHoehe;\n' + vs;
     sh.fragmentShader = 'varying float vHoehe;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
       {
         vec3 c = diffuseColor.rgb;
+        // Asphalt: Kartenfarben grob in sRGB beurteilen
+        vec3 s = pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
+        float hell = (s.r + s.g + s.b) / 3.0, satt0 = max(s.r, max(s.g, s.b)) - min(s.r, min(s.g, s.b));
+        // Schnellstrasse: hell und leicht warm (Sand ist dunkler und gelber, Strassen sind blaeulich)
+        float bahn = smoothstep(0.735, 0.765, hell) * smoothstep(-0.012, 0.008, s.r - s.b) * (1.0 - smoothstep(0.13, 0.17, s.r - s.b));
+        float rand = smoothstep(0.14, 0.2, s.r - s.b) * smoothstep(0.72, 0.76, hell) * smoothstep(0.0, 0.03, s.r - s.g);
+        float weg = (1.0 - smoothstep(0.05, 0.08, satt0)) * smoothstep(0.77, 0.8, hell) * (1.0 - smoothstep(0.0, 0.03, s.r - s.b));
+        float linie = smoothstep(0.84, 0.88, hell) * bahn;
+        vec3 asphalt = mix(vec3(0.07, 0.075, 0.085), vec3(0.15, 0.155, 0.16), linie);
+        c = mix(c, asphalt, bahn);
+        c = mix(c, vec3(0.36, 0.36, 0.34), rand * (1.0 - bahn));          // hellerer Rand
+        c = mix(c, vec3(0.2, 0.205, 0.215), weg * (1.0 - bahn));        // normale Strassen etwas dunkler
         float gruen = smoothstep(0.0, 0.035, c.g - c.b) * smoothstep(0.02, 0.06, c.g - c.r);
         vec3 satt = vec3(c.r * 0.78, c.g * 1.13, c.b * 0.62);
         c = mix(c, satt, gruen);
@@ -578,7 +675,7 @@ function bodenMaterial() {
         diffuseColor.rgb = mix(c, w, wasser * 0.88);
       }`);
   };
-  m.customProgramCacheKey = () => 'boden-gruen-wasser';
+  m.customProgramCacheKey = () => 'boden-gruen-wasser-asphalt' + (bahnUV ? '-bahn' : '');
   return m;
 }
 
@@ -590,7 +687,7 @@ function stueckWeg(a, key) {
   a.welt.remove(c.grp);
   c.grp.traverse(o => {
     if (o.geometry && !geteilt(o.geometry)) o.geometry.dispose();
-    if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); }
+    if (o.material && !geteiltMat(o.material)) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); }
   });
   c.mat = null;
 }
@@ -629,8 +726,8 @@ function stueckeAktualisieren(a) {
     const d = Math.hypot(mx - fx, -my - fz);
     if (d > radius + 1000 && !c.laedt) stueckWeg(a, key);
     else if (c.baeume) { const e = Math.hypot(mx - t.x, -my - t.z), v = e < 900 + dist * 0.3 && dist < 2400;
-      const teil = e < 600 + dist * 0.15 ? 1 : 0.35;          // in der Ferne nur jeder dritte Baum
-      for (const m of c.baeume) { m.visible = v; m.count = Math.ceil(m.userData.voll * teil); } }
+      const nah = e < 550 + dist * 0.12;                       // nah: schoene Form, fern: einfache Form, nur jeder zweite
+      for (const m of c.baeume) { m.visible = v && (nah !== !!m.userData.fern); m.count = Math.ceil(m.userData.voll * (nah ? 1 : 0.5)); } }
   }
   a.laden.style.opacity = a.laeuft ? 1 : 0;
 }
@@ -802,6 +899,7 @@ function schritt(a, dt, t) {
   } else {
     a.controls.update();
   }
+  WIND.value = t;
   const cam = a.camera.position, tg = a.controls.target;
   off.subVectors(cam, tg);
   const dist = off.length();
@@ -847,7 +945,7 @@ function close() {
   for (const key of [...a.chunks.keys()]) stueckWeg(a, key);
   a.scene.traverse(o => {
     if (o.geometry && !geteilt(o.geometry)) o.geometry.dispose();
-    if (o.material) { if (o.material.map && o.material.map !== HELI_TEX && !Object.values(BILDER).includes(o.material.map)) o.material.map.dispose(); o.material.dispose(); }
+    if (o.material && !geteiltMat(o.material)) { if (o.material.map && o.material.map !== HELI_TEX && !Object.values(BILDER).includes(o.material.map)) o.material.map.dispose(); o.material.dispose(); }
   });
   a.controls.dispose();
   a.renderer.dispose();
