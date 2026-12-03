@@ -1493,7 +1493,8 @@ async function enter3D(){
       onPick: id => openPopup(id),
       onLeave: v => leave3D(v),
       tileUrl: (z, x, y) => tileUrl(z, x, y),
-      leaveZoom: 5.5
+      leaveZoom: 5.5,
+      lang: EN ? 'en' : 'de'
     });
     M3D.open = true; M3D.sig = '';
   } catch (e) {

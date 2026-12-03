@@ -107,6 +107,7 @@ async function oeffne3d() {
     iconUrl: cat => cat === 'money-spots' ? '../icons/money-spot.webp' : (web ? null : null),
     color: cat => farben[cat] || (farben[cat] = hsl2hex(farbe(cat))),
     ownIconsOnly: web,
+    lang: q.get('lang') || 'de',
     onPick: id => { const m = markers.find(m => m.id === id); const w = document.getElementById('wahl'); w.textContent = '📍 ' + (m ? m.title : id); w.style.display = 'block'; },
     onLeave: v => { map.cx = v.x; map.cy = v.y; map.z = Math.min(v.zoom, Z3D - 0.6); schliesse3d(); },
   });

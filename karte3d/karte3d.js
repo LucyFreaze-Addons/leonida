@@ -19,7 +19,8 @@
  *         ownIconsOnly  -> true: nur icons/money-spot.webp als Bild, sonst farbige Punkte
  *         tileUrl(z,x,y)-> URL einer Kachel, Standard 'tiles/z/x/y.jpg' (relativ zur Seite)
  *         leaveZoom     -> Standard 5.5
- *         tilt          -> Neigung nach dem Oeffnen in Grad, Standard 50
+ *         tilt          -> Neigung nach dem Oeffnen in Grad, Standard 65 (beim Hineinzoomen bis 75)
+ *         lang          -> 'de' (Standard) oder 'en' fuer den Hinweistext
  *       }
  *   Karte3D.setView({x, y, zoom, rot, tilt}, sofort)
  *   Karte3D.getView()        -> {x, y, zoom, rot, tilt}
@@ -34,10 +35,12 @@ const BASIS = new URL('./', import.meta.url).href;
 const DATEN = BASIS + 'daten/';
 const VEX = 1.5;               // Gelaende-Hoehen leicht uebertrieben
 const LAND = 0.6;
-const HIMMEL = 0x9fc3d3;
+const DUNST = 0xc8dbe4;          // Horizont / Nebel
+const HIMMEL_OBEN = 0x5f9fd0;    // Himmel oben
 const HINWEIS = 'Nachgebaute Ansicht, keine echten Spieldaten · Karte: <a href="https://gtadb.org" target="_blank" rel="noopener">gtadb.org</a> (CC BY 4.0)';
+const HINWEIS_EN = 'Rebuilt view, no real game data · Map: <a href="https://gtadb.org" target="_blank" rel="noopener">gtadb.org</a> (CC BY 4.0)';
 
-let IDX = null, GROB = null, IDX_SET = null;
+let IDX = null, GROB = null, IDX_SET = null, LANDE = [];
 async function ladeIndex() {
   if (IDX) return;
   const [i, g] = await Promise.all([
@@ -46,6 +49,7 @@ async function ladeIndex() {
   ]);
   IDX = i; GROB = new Int16Array(g);
   IDX_SET = new Set(i.stuecke.map(([a, b]) => a + '_' + b));
+  LANDE = await fetch(DATEN + 'landeplaetze.json').then(r => r.ok ? r.json() : []).catch(() => []);
 }
 
 function grobHoehe(wx, wy) {     // Meter, bilinear aus dem groben Gitter
@@ -62,7 +66,7 @@ function bildLaden(url) {
 }
 
 /* ------------------------------------------------------------------ geteilte Formen */
-let KASTEN = null, BAUM = null, WELLEN = null;
+let KASTEN = null;
 function kastenGeo() {
   if (KASTEN) return KASTEN;
   const g = new THREE.BoxGeometry(1, 1, 1);
@@ -77,31 +81,66 @@ function kastenGeo() {
   g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
   return (KASTEN = g);
 }
-function baumGeo() {             // schlanker Kegel mit 6 Seiten, Fuss auf y = 0
-  if (BAUM) return BAUM;
-  const g = new THREE.ConeGeometry(0.5, 1, 6, 1, false);
-  g.translate(0, 0.5, 0);
-  g.deleteAttribute('uv');
-  return (BAUM = g);
-}
-function wellenTextur() {
-  if (WELLEN) return WELLEN;
-  const n = 128, cv = document.createElement('canvas'); cv.width = cv.height = n;
-  const ctx = cv.getContext('2d'), img = ctx.createImageData(n, n), h = new Float32Array(n * n);
-  for (let k = 0; k < 14; k++) {
-    const fx = (1 + (k * 7) % 5) * 2 * Math.PI / n, fy = (1 + (k * 3) % 4) * 2 * Math.PI / n, ph = k * 1.7;
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) h[y * n + x] += Math.sin(x * fx * (k % 2 ? 1 : -1) + y * fy + ph) / (1 + k * 0.3);
+/* einfache Teile zu einer Form zusammenfuegen (ohne Index, mit Farbe je Teil) */
+function zusammen(teile) {
+  const pos = [], nor = [], col = [], f = new THREE.Color();
+  for (const [g0, hex] of teile) {
+    const g = g0.index ? g0.toNonIndexed() : g0;
+    f.set(hex);                                   // sRGB -> linear
+    const P = g.attributes.position, N = g.attributes.normal;
+    for (let i = 0; i < P.count; i++) {
+      pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(N.getX(i), N.getY(i), N.getZ(i)); col.push(f.r, f.g, f.b);
+    }
   }
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    const dx = h[y * n + (x + 1) % n] - h[y * n + (x + n - 1) % n], dy = h[((y + 1) % n) * n + x] - h[((y + n - 1) % n) * n + x];
-    const i = (y * n + x) * 4;
-    img.data[i] = 128 + dx * 40; img.data[i + 1] = 128 + dy * 40; img.data[i + 2] = 255; img.data[i + 3] = 255;
-  }
-  ctx.putImageData(img, 0, 0);
-  const t = new THREE.CanvasTexture(cv);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  return (WELLEN = t);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  return g;
 }
+/* drei Baumarten, Fuss auf y = 0, Hoehe 1: 0 Laubbaum, 1 Kiefer, 2 Palme */
+let BAEUME = null;
+function baumFormen() {
+  if (BAEUME) return BAEUME;
+  const stamm = (r0, r1, h, s = 5) => new THREE.CylinderGeometry(r0, r1, h, s, 1, true).translate(0, h / 2, 0);
+  // Laubbaum: Stamm + runde Krone aus zwei Kugeln
+  const k1 = new THREE.IcosahedronGeometry(0.37, 0).scale(1, 0.85, 1).translate(0, 0.64, 0);
+  const laub = zusammen([[stamm(0.045, 0.06, 0.4, 4), '#6b4a2e'], [k1, '#4c8a36']]);
+  // Kiefer: Stamm + zwei Kegel
+  const c1 = new THREE.ConeGeometry(0.3, 0.5, 6, 1, true).translate(0, 0.42, 0);
+  const c2 = new THREE.ConeGeometry(0.21, 0.42, 6, 1, true).translate(0, 0.79, 0);
+  const kiefer = zusammen([[stamm(0.035, 0.05, 0.25, 3), '#5b3f28'], [c1, '#2f6536'], [c2, '#3a7440']]);
+  // Palme: schlanker, leicht schraeger Stamm + 7 haengende Wedel
+  const st = stamm(0.022, 0.04, 0.86, 4); st.rotateZ(0.08);
+  const teile = [[st, '#9a8460']];
+  const top = new THREE.Vector3(-0.07, 0.85, 0);
+  for (let k = 0; k < 6; k++) {
+    const w = new THREE.PlaneGeometry(0.46, 0.11, 2, 1).translate(0.23, 0, 0);
+    const P = w.attributes.position;
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i); P.setY(i, P.getY(i) * (1 - x * 1.4)); P.setZ(i, -x * x * 0.9); }  // spitz + haengend
+    w.rotateX(-Math.PI / 2); w.computeVertexNormals();
+    w.rotateZ(0.25).rotateY(k * 2 * Math.PI / 6 + 0.3).translate(top.x, top.y, top.z);
+    teile.push([w, k % 2 ? '#5f9a3c' : '#4f8a34']);
+  }
+  const palme = zusammen(teile);
+  return (BAEUME = [laub, kiefer, palme]);
+}
+/* Hubschrauber-Landeplatz: eigenes Zeichen (Kreis mit grossem H) */
+let HELI_GEO = null, HELI_TEX = null;
+function heliForm() {
+  if (HELI_GEO) return HELI_GEO;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#3b4148'; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill();
+  g.lineWidth = 12; g.strokeStyle = '#f2c230'; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.stroke();
+  g.fillStyle = '#ffffff';
+  g.fillRect(78, 62, 26, 132); g.fillRect(152, 62, 26, 132); g.fillRect(100, 114, 56, 26);
+  HELI_TEX = new THREE.CanvasTexture(cv);
+  HELI_TEX.colorSpace = THREE.SRGBColorSpace;
+  HELI_TEX.anisotropy = 4;
+  return (HELI_GEO = new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2));
+}
+const geteilt = (geo) => geo === KASTEN || geo === HELI_GEO || (BAEUME && BAEUME.includes(geo));
 let GITTER_INDEX = null;
 function gitterIndex(n) {        // Dreiecke fuer ein n x n Punktgitter
   if (GITTER_INDEX) return GITTER_INDEX;
@@ -128,22 +167,23 @@ function zoomFuerDist(d, hoehePx, fov) {
 async function open(container, view = {}, markers = [], opts = {}) {
   if (A) close();
   await ladeIndex();
-  const o = Object.assign({ leaveZoom: 5.5, tilt: 50, tileUrl: (z, x, y) => `tiles/${z}/${x}/${y}.jpg`,
-    iconUrl: () => null, color: () => '#888888', onPick: null, onLeave: null, ownIconsOnly: false }, opts);
-  const a = A = { container, o, chunks: new Map(), laeuft: 0, aus: false };
+  const o = Object.assign({ leaveZoom: 5.5, tilt: 65, tileUrl: (z, x, y) => `tiles/${z}/${x}/${y}.jpg`,
+    iconUrl: () => null, color: () => '#888888', onPick: null, onLeave: null, ownIconsOnly: false, lang: 'de' }, opts);
+  const en = String(o.lang).toLowerCase().startsWith('en');
+  const a = A = { container, o, chunks: new Map(), laeuft: 0, aus: false, manuell: false };
 
   // DOM
   const wrap = document.createElement('div');
   wrap.className = 'karte3d';
-  wrap.style.cssText = 'position:absolute;inset:0;overflow:hidden;touch-action:none;background:#' + HIMMEL.toString(16);
+  wrap.style.cssText = 'position:absolute;inset:0;overflow:hidden;touch-action:none;background:#' + DUNST.toString(16);
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none';
   const hinweis = document.createElement('div');
-  hinweis.innerHTML = HINWEIS;
+  hinweis.innerHTML = en ? HINWEIS_EN : HINWEIS;
   hinweis.style.cssText = 'position:absolute;left:0;right:0;bottom:0;padding:4px 8px calc(env(safe-area-inset-bottom) + 4px);font:11px/1.3 system-ui,sans-serif;color:#fff;text-align:center;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55));pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)';
   hinweis.querySelector('a').style.cssText = 'color:#ffd27a;pointer-events:auto';
   const laden = document.createElement('div');
-  laden.textContent = '3D wird geladen …';
+  laden.textContent = en ? 'Loading 3D …' : '3D wird geladen …';
   laden.style.cssText = 'position:absolute;left:50%;top:12px;transform:translateX(-50%);font:12px system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:999px;pointer-events:none;transition:opacity .4s';
   wrap.append(canvas, hinweis, laden);
   if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
@@ -155,26 +195,28 @@ async function open(container, view = {}, markers = [], opts = {}) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = a.scene = new THREE.Scene();
-  scene.background = new THREE.Color(HIMMEL);
-  scene.fog = new THREE.Fog(HIMMEL, 4000, 9000);
-  const camera = a.camera = new THREE.PerspectiveCamera(50, 1, 2, 30000);
+  scene.background = new THREE.Color(DUNST);
+  scene.fog = new THREE.Fog(DUNST, 4000, 9000);
+  const camera = a.camera = new THREE.PerspectiveCamera(50, 1, 2, 40000);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c4bc, 0.78));
   const sonne = new THREE.DirectionalLight(0xfff3e0, 0.62);
   sonne.position.set(-0.5, 1, -0.45).multiplyScalar(1000);     // aus Nordwesten wie die Kartenschattierung
   scene.add(sonne);
 
-  // Wasser
-  const wellen = wellenTextur();
-  wellen.repeat.set(650, 800);
-  wellen.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const wasser = new THREE.Mesh(new THREE.PlaneGeometry(26000, 32000),
-    new THREE.MeshPhongMaterial({ color: 0x2f9cc0, transparent: true, opacity: 0.38, shininess: 110, specular: 0xcfeeff,
-      normalMap: wellen, normalScale: new THREE.Vector2(0.12, 0.12), depthWrite: false }));
+  // Himmel: Kuppel mit Verlauf (Dunst am Horizont, Blau oben), folgt der Kamera
+  a.himmel = himmelKuppel();
+  scene.add(a.himmel);
+
+  // Wasser: ruhig und glatt, leichter Glanz
+  const wasser = new THREE.Mesh(new THREE.PlaneGeometry(90000, 90000),
+    new THREE.MeshPhongMaterial({ color: 0x3aa8c8, transparent: true, opacity: 0.3, shininess: 70, specular: 0x6f8c99, depthWrite: false }));
   wasser.rotation.x = -Math.PI / 2;
   wasser.position.set((IDX.minX + IDX.minX + IDX.nx * IDX.chunk) / 2, 0.05, -(IDX.maxY + IDX.maxY - IDX.ny * IDX.chunk) / 2);
   wasser.renderOrder = 2;
   scene.add(wasser);
-  a.wellen = wellen;
+
+  // Hubschrauber-Landeplaetze (fest zur Landschaft, unabhaengig vom Punktfilter)
+  landeplaetze(a);
 
   // Hintergrund-Landschaft (grob, Zoom-3-Bild), damit nie etwas leer ist
   hintergrund(a);
@@ -189,7 +231,7 @@ async function open(container, view = {}, markers = [], opts = {}) {
   controls.dampingFactor = 0.1;
   controls.screenSpacePanning = false;
   controls.zoomToCursor = true;
-  controls.maxPolarAngle = 1.35;
+  controls.maxPolarAngle = THREE.MathUtils.degToRad(80);
   controls.touches = { ONE: -1, TWO: -1 };
   controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
   controls.addEventListener('change', () => klemme(a));
@@ -234,9 +276,20 @@ function groesse(a) {
   a.controls.maxDistance = distFuerZoom(a.o.leaveZoom - 0.5, h, a.camera.fov);
 }
 
+/* Gelaendehoehe in Szenen-Einheiten (geladenes Stueck, sonst grobes Gitter), Wasser = 0 */
+function gelaendeY(a, x, z) {
+  const wx = x, wy = -z;
+  const i = Math.floor((wx - IDX.minX) / IDX.chunk), j = Math.floor((IDX.maxY - wy) / IDX.chunk);
+  const c = a.chunks.get(i + '_' + j);
+  const m = c && c.hoehe ? c.hoehe(wx - (IDX.minX + i * IDX.chunk), (IDX.maxY - j * IDX.chunk) - wy) : grobHoehe(wx, wy);
+  return Math.max(0, m) * VEX;
+}
+
 function klemme(a) {
   const t = a.controls.target, cam = a.camera.position;
-  cam.y -= t.y; t.y = 0;
+  // Drehpunkt liegt auf dem Gelaende (sonst kreist die Kamera um einen Punkt im Berg)
+  const ty = gelaendeY(a, t.x, t.z);
+  cam.y += ty - t.y; t.y = ty;
   const x0 = IDX.minX + 200, x1 = IDX.minX + IDX.nx * IDX.chunk - 200;
   const z0 = -IDX.maxY + 200, z1 = -(IDX.maxY - IDX.ny * IDX.chunk) - 200;
   const nx = Math.max(x0, Math.min(x1, t.x)), nz = Math.max(z0, Math.min(z1, t.z));
@@ -253,7 +306,7 @@ function setView(v = {}, sofort = true) {
 }
 function wendeAn(a, v) {
   const h = a.container.clientHeight || 600;
-  a.controls.target.set(v.x, 0, -v.y);
+  a.controls.target.set(v.x, gelaendeY(a, v.x, -v.y), -v.y);
   sph.set(distFuerZoom(v.zoom, h, a.camera.fov), Math.max(0.001, THREE.MathUtils.degToRad(v.tilt || 0)), v.rot || 0);
   off.setFromSpherical(sph);
   a.camera.position.copy(a.controls.target).add(off);
@@ -267,7 +320,62 @@ function getView() {
     rot: sph.theta, tilt: THREE.MathUtils.radToDeg(sph.phi) };
 }
 
+/* ------------------------------------------------------------------ Himmel */
+function himmelKuppel() {
+  const m = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
+    uniforms: { oben: { value: new THREE.Color(HIMMEL_OBEN) }, unten: { value: new THREE.Color(DUNST) } },
+    vertexShader: 'varying vec3 vR; void main(){ vR = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    // Farben direkt als sRGB ausgeben, damit der Horizont genau die Nebelfarbe trifft
+    fragmentShader: 'uniform vec3 oben; uniform vec3 unten; varying vec3 vR; vec3 s(vec3 c){ return pow(c, vec3(1.0/2.2)); }\n' +
+      'void main(){ float h = normalize(vR).y; gl_FragColor = vec4(mix(s(unten), s(oben), smoothstep(0.0, 0.2, h)), 1.0); }',
+  });
+  const k = new THREE.Mesh(new THREE.SphereGeometry(20000, 24, 12), m);
+  k.renderOrder = -10; k.frustumCulled = false;
+  return k;
+}
+
+/* ------------------------------------------------------------------ Landeplaetze */
+function landeplaetze(a) {
+  const n = LANDE.length;
+  if (!n) return;
+  const m = new THREE.InstancedMesh(heliForm(), new THREE.MeshLambertMaterial({ map: HELI_TEX, transparent: true, alphaTest: 0.5,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), n);
+  m.frustumCulled = false;
+  m.renderOrder = 3;
+  a.helis = m;
+  for (let k = 0; k < n; k++) heliSetzen(a, k, null);
+  a.scene.add(m);
+}
+const R_HELI = 11;
+function heliSetzen(a, k, c) {      // c = geladenes Stueck (Hoehen) oder null = verstecken
+  const d = new THREE.Object3D(), [x, y, dach, bx, by] = LANDE[k];
+  if (!c) d.scale.setScalar(0);
+  else {
+    const x0 = IDX.minX + c.i * IDX.chunk, y0 = IDX.maxY - c.j * IDX.chunk;
+    const nah = bx !== undefined && Math.hypot(bx - x, by - y) < 14;
+    const px = nah ? (x + bx) / 2 : x, py = nah ? (y + by) / 2 : y;
+    const basis = Math.max(LAND, c.hoehe(px - x0, y0 - py)) * VEX;
+    d.position.set(px, basis + (dach > 0 ? dach + 0.3 : 0.5), -py);
+    d.scale.setScalar(R_HELI);
+  }
+  d.updateMatrix();
+  a.helis.setMatrixAt(k, d.matrix);
+  a.helis.instanceMatrix.needsUpdate = true;
+}
+function helisImStueck(a, c, an) {
+  if (!a.helis) return;
+  const x0 = IDX.minX + c.i * IDX.chunk, y1 = IDX.maxY - c.j * IDX.chunk;
+  LANDE.forEach(([x, y], k) => { if (x >= x0 && x < x0 + IDX.chunk && y <= y1 && y > y1 - IDX.chunk) heliSetzen(a, k, an ? c : null); });
+}
+
 /* ------------------------------------------------------------------ Hintergrund */
+function grobMin(i, j) {          // kleinste Hoehe im Umkreis +-2 Punkte (Meter)
+  const g = IDX.grob; let m = 1e9;
+  for (let y = Math.max(0, j - 2); y <= Math.min(g.h - 1, j + 2); y++)
+    for (let x = Math.max(0, i - 2); x <= Math.min(g.w - 1, i + 2); x++) m = Math.min(m, GROB[y * g.w + x] / 10);
+  return m;
+}
 async function hintergrund(a) {
   // nur jeder 2. Punkt des groben Gitters (128 Einheiten), das reicht fuer die Ferne
   const g = IDX.grob, sp = 2, w = Math.floor((g.w - 1) / sp) + 1, h = Math.floor((g.h - 1) / sp) + 1, st = g.step * sp;
@@ -275,7 +383,7 @@ async function hintergrund(a) {
   geo.rotateX(-Math.PI / 2);
   const p = geo.attributes.position;
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++)
-    { const hh = GROB[(j * sp) * g.w + i * sp] / 10; p.setY(j * w + i, (hh > 0 ? hh * 0.55 : Math.max(-12, hh)) * VEX - 3); }   // unter dem feinen Gelaende
+    { p.setY(j * w + i, Math.max(-12, grobMin(i * sp, j * sp)) * VEX - 4); }   // unter dem feinen Gelaende
   geo.translate(IDX.minX + (w - 1) * st / 2, 0, -(IDX.maxY - (h - 1) * st / 2));
   geo.computeVertexNormals();
   const z = 3, S = 32768 / 8;
@@ -320,6 +428,7 @@ async function stueckLaden(a, i, j, stufe) {
 
 function baueStueck(a, c, buf) {
   const N = IDX.cv + 1, ST = IDX.step, CH = IDX.chunk;
+  const magie = String.fromCharCode(...new Uint8Array(buf, 0, 4));
   const kopf = new Uint32Array(buf.slice(4, 20));
   const [ng, nb, nt] = kopf;
   let o = 20;
@@ -329,7 +438,8 @@ function baueStueck(a, c, buf) {
   const bau = new Uint16Array(buf.slice(o, o + nt * 4)); o += nt * 4;
   const gebA = new Uint8Array(buf.slice(o, o + ng * 4)); o += ng * 4;
   const bahnH = new Uint8Array(buf.slice(o, o + nb)); o += nb;
-  const bauS = new Uint8Array(buf.slice(o, o + nt));
+  const bauS = new Uint8Array(buf.slice(o, o + nt)); o += nt;
+  const bauT = magie === 'K3D2' ? new Uint8Array(buf.slice(o, o + nt)) : new Uint8Array(nt);
   const x0 = IDX.minX + c.i * CH, y0 = IDX.maxY - c.j * CH;
   c.hs = hs;
   const hoehe = (lx, ly) => {   // lokale Einheiten -> Meter
@@ -390,25 +500,40 @@ function baueStueck(a, c, buf) {
     m.computeBoundingSphere();
     grp.add(m);
   }
-  // Baeume
+  // Baeume: je Art ein InstancedMesh (Laubbaum, Kiefer, Palme)
+  c.baeume = [];
   if (nt) {
-    const m = new THREE.InstancedMesh(baumGeo(), new THREE.MeshLambertMaterial({ color: 0xffffff }), nt);
-    for (let k = 0; k < nt; k++) {
-      const lx = bau[2 * k] / 2, ly = bau[2 * k + 1] / 2, s = bauS[k];
+    const formen = baumFormen(), zahl = [0, 0, 0];
+    for (let k = 0; k < nt; k++) zahl[Math.min(2, bauT[k])]++;
+    const SK = [[0.95, 1, 0.95], [0.62, 1.2, 0.62], [1.05, 1.35, 1.05]];
+    const meshes = zahl.map((n, art) => {
+      if (!n) return null;
+      const m = new THREE.InstancedMesh(formen[art], new THREE.MeshLambertMaterial({ vertexColors: true, side: art === 2 ? THREE.DoubleSide : THREE.FrontSide }), n);
+      m.count = 0;
+      return m;
+    });
+    // gemischte Reihenfolge: weiter weg wird nur ein Teil gezeigt (m.count), der bleibt gleichmaessig verteilt
+    const folge = Array.from({ length: nt }, (_, k) => k);
+    for (let k = nt - 1; k > 0; k--) { const r = ((k * 2654435761 + c.i * 97 + c.j) >>> 0) % (k + 1); [folge[k], folge[r]] = [folge[r], folge[k]]; }
+    for (const k of folge) {
+      const art = Math.min(2, bauT[k]), m = meshes[art];
+      const lx = bau[2 * k] / 2, ly = bau[2 * k + 1] / 2;
+      const r1 = ((k * 2654435761) >>> 0) / 4294967296, r2 = ((k * 2246822519 + 7) >>> 0) / 4294967296;
+      const s = bauS[k] * (0.8 + r2 * 0.45), sk = SK[art];
       dummy.position.set(x0 + lx, Math.max(0.2, hoehe(lx, ly)) * VEX - 0.3, -(y0 - ly));
-      dummy.scale.set(s * 0.55, s, s * 0.55);
-      dummy.rotation.y = k;
+      dummy.scale.set(s * sk[0], s * sk[1], s * sk[2]);
+      dummy.rotation.set(0, r1 * 6.283, 0);
       dummy.updateMatrix();
-      m.setMatrixAt(k, dummy.matrix);
-      const r = ((k * 2654435761) >>> 0) / 4294967296;
-      farbe.setRGB(0.16 + r * 0.08, 0.36 + r * 0.12, 0.17 + r * 0.05, THREE.SRGBColorSpace);
-      m.setColorAt(k, farbe);
+      m.setMatrixAt(m.count, dummy.matrix);
+      const l = 0.78 + r1 * 0.42;                        // Helligkeit und Ton leicht verschieden
+      farbe.setRGB(l * (0.9 + r2 * 0.22), l, l * (0.86 + (1 - r2) * 0.14));
+      m.setColorAt(m.count, farbe);
+      m.count++;
     }
-    m.computeBoundingSphere();
-    c.baeume = m;
-    grp.add(m);
+    for (const m of meshes) if (m) { m.computeBoundingSphere(); m.userData.voll = m.count; c.baeume.push(m); grp.add(m); }
   }
   a.welt.add(grp);
+  helisImStueck(a, c, true);
 }
 
 async function texturSetzen(a, c, stufe) {
@@ -437,15 +562,23 @@ async function texturSetzen(a, c, stufe) {
 function bodenMaterial() {
   const m = new THREE.MeshLambertMaterial({ color: 0xffffff });
   m.onBeforeCompile = (sh) => {
-    sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+    sh.vertexShader = 'varying float vHoehe;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n  vHoehe = (modelMatrix * vec4(transformed, 1.0)).y;');
+    sh.fragmentShader = 'varying float vHoehe;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
       {
         vec3 c = diffuseColor.rgb;
         float gruen = smoothstep(0.0, 0.035, c.g - c.b) * smoothstep(0.02, 0.06, c.g - c.r);
         vec3 satt = vec3(c.r * 0.78, c.g * 1.13, c.b * 0.62);
-        diffuseColor.rgb = mix(c, satt, gruen);
+        c = mix(c, satt, gruen);
+        // Wasser: Kartenfarbe durch einen weichen Verlauf nach der Tiefe ersetzen (keine Stufen)
+        float wasser = smoothstep(0.1, 0.18, c.g - c.r) * smoothstep(0.02, 0.08, c.b - c.g) * smoothstep(0.6, -0.6, vHoehe);
+        float tief = smoothstep(0.5, 14.0, -vHoehe / ${VEX.toFixed(2)});
+        vec3 flachW = vec3(0.10, 0.50, 0.58), tiefW = vec3(0.012, 0.13, 0.26);
+        vec3 w = mix(flachW, tiefW, tief);
+        diffuseColor.rgb = mix(c, w, wasser * 0.88);
       }`);
   };
-  m.customProgramCacheKey = () => 'boden-gruen';
+  m.customProgramCacheKey = () => 'boden-gruen-wasser';
   return m;
 }
 
@@ -453,9 +586,10 @@ function stueckWeg(a, key) {
   const c = a.chunks.get(key);
   a.chunks.delete(key);
   if (!c || !c.grp) return;
+  helisImStueck(a, c, false);
   a.welt.remove(c.grp);
   c.grp.traverse(o => {
-    if (o.geometry && o.geometry !== KASTEN && o.geometry !== BAUM) o.geometry.dispose();
+    if (o.geometry && !geteilt(o.geometry)) o.geometry.dispose();
     if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); }
   });
   c.mat = null;
@@ -466,8 +600,8 @@ function stueckeAktualisieren(a) {
   const dist = off.length();
   const t = a.controls.target;
   // Blickpunkt etwas nach vorn schieben, wenn die Kamera geneigt ist
-  const vor = new THREE.Vector3(-off.x, 0, -off.z);
-  const fx = t.x + (vor.lengthSq() ? vor.normalize().x * dist * 0.5 : 0), fz = t.z + (vor.lengthSq() ? vor.z * dist * 0.5 : 0);
+  const vor = new THREE.Vector3(-off.x, 0, -off.z), weit = dist * (0.25 + 0.75 * Math.hypot(off.x, off.z) / Math.max(dist, 1));
+  const fx = t.x + (vor.lengthSq() ? vor.normalize().x * weit : 0), fz = t.z + (vor.lengthSq() ? vor.z * weit : 0);
   const radius = a.halt ? dist * 0.9 + 400 : Math.max(1300, Math.min(2800, dist * 1.2 + 500));
   const nahStufe = 900 + dist * 0.35;
   const wunsch = [];
@@ -494,7 +628,9 @@ function stueckeAktualisieren(a) {
     const [mx, my] = stueckMitte(c.i, c.j);
     const d = Math.hypot(mx - fx, -my - fz);
     if (d > radius + 1000 && !c.laedt) stueckWeg(a, key);
-    else if (c.baeume) c.baeume.visible = Math.hypot(mx - t.x, -my - t.z) < 1500 + dist * 0.3 && dist < 2600;
+    else if (c.baeume) { const e = Math.hypot(mx - t.x, -my - t.z), v = e < 900 + dist * 0.3 && dist < 2400;
+      const teil = e < 600 + dist * 0.15 ? 1 : 0.35;          // in der Ferne nur jeder dritte Baum
+      for (const m of c.baeume) { m.visible = v; m.count = Math.ceil(m.userData.voll * teil); } }
   }
   a.laden.style.opacity = a.laeuft ? 1 : 0;
 }
@@ -561,6 +697,7 @@ function touchSteuerung(a) {
     const r = canvas.getBoundingClientRect();
     ndc.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
     rc.setFromCamera(ndc, camera);
+    ebene.constant = -controls.target.y;
     const p = new THREE.Vector3();
     return rc.ray.intersectPlane(ebene, p) && p.distanceTo(controls.target) < 12000 ? p : null;
   };
@@ -603,7 +740,7 @@ function touchSteuerung(a) {
       geste.modus = gleich && Math.abs(z.d - geste.start.d) < 25 ? 'neigen' : 'karte';
       geste.anker = bodenBei(z.mx, z.my);
     }
-    if (geste.modus === 'neigen') kugel(s => { s.phi -= (z.my - L.my) * 0.005; });
+    if (geste.modus === 'neigen') { a.manuell = true; kugel(s => { s.phi -= (z.my - L.my) * 0.005; }); }
     else {
       let dw = z.w - L.w;
       if (dw > Math.PI) dw -= 2 * Math.PI; else if (dw < -Math.PI) dw += 2 * Math.PI;
@@ -621,7 +758,11 @@ function touchSteuerung(a) {
   canvas.addEventListener('pointercancel', up);
   // Mausrad / Ziehen bricht einen laufenden Flug ab
   canvas.addEventListener('wheel', () => { if (a.flug && !a.flug.fest) a.flug = null; }, { passive: true });
-  canvas.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch' && a.flug && !a.flug.fest) a.flug = null; });
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') return;
+    if (e.button === 2) a.manuell = true;      // rechte Maustaste = selbst neigen/drehen
+    if (a.flug && !a.flug.fest) a.flug = null;
+  });
 }
 
 function tippen(a) {
@@ -661,11 +802,27 @@ function schritt(a, dt, t) {
   } else {
     a.controls.update();
   }
-  a.wellen.offset.set(t * 0.004, t * 0.0025);
-  // Punktgroesse nach Zoom
-  off.subVectors(a.camera.position, a.controls.target);
+  const cam = a.camera.position, tg = a.controls.target;
+  off.subVectors(cam, tg);
   const dist = off.length();
   const z = zoomFuerDist(dist, a.container.clientHeight || 600, a.camera.fov);
+  // beim Hineinzoomen von selbst flacher blicken (65 -> 75 Grad), solange nicht selbst geneigt
+  if (!a.flug && !a.halt && !a.aus && !a.manuell) {
+    sph.setFromVector3(off);
+    const ziel = THREE.MathUtils.degToRad(Math.max(65, Math.min(75, 65 + (z - 6.2) * 8)));
+    if (Math.abs(ziel - sph.phi) > 0.002) {
+      sph.phi += (ziel - sph.phi) * Math.min(1, dt * 2.5);
+      off.setFromSpherical(sph); cam.copy(tg).add(off); a.camera.lookAt(tg);
+    }
+  }
+  // Kamera nie im Berg
+  const boden = gelaendeY(a, cam.x, cam.z) + 15;
+  if (cam.y < boden) { cam.y = boden; a.camera.lookAt(tg); }
+  // Himmel folgt der Kamera, Dunst nach Abstand
+  a.himmel.position.copy(cam);
+  a.scene.fog.near = dist * 0.9 + 700;
+  a.scene.fog.far = a.scene.fog.near + 3600 + dist * 0.8;
+  // Punktgroesse nach Zoom
   const ps = Math.max(10, Math.min(24, 10 + (z - 5.5) * 7));
   for (const o of a.punkte.children) if (o.isPoints) o.material.size = o.material.userData.gross ? ps * 1.6 + 6 : ps;
   // zurueck zur flachen Karte
@@ -689,8 +846,8 @@ function close() {
   a.ro.disconnect();
   for (const key of [...a.chunks.keys()]) stueckWeg(a, key);
   a.scene.traverse(o => {
-    if (o.geometry && o.geometry !== KASTEN && o.geometry !== BAUM) o.geometry.dispose();
-    if (o.material) { if (o.material.map && o.material.map !== WELLEN && !Object.values(BILDER).includes(o.material.map)) o.material.map.dispose(); o.material.dispose(); }
+    if (o.geometry && !geteilt(o.geometry)) o.geometry.dispose();
+    if (o.material) { if (o.material.map && o.material.map !== HELI_TEX && !Object.values(BILDER).includes(o.material.map)) o.material.map.dispose(); o.material.dispose(); }
   });
   a.controls.dispose();
   a.renderer.dispose();
