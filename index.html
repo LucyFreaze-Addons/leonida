@@ -413,7 +413,7 @@ const PW = 'Peewees-Werbetafel: ab Kapitel 2. Mit WAiNK scannen, jeder Scan gibt
 // Eigene Tipps auf Deutsch (aus Fan-Seiten zusammengetragen)
 const TIPS = {
  'benefactor-schafter-v12':'Freier Fundort aus der Fahrzeugliste, nicht der Wagen aus der Mission. Für die Mission „Fahrdienst“ (Kapitel 3, Lucia) steht der grüne Schafter V12 bei Slator Towing Inc in Salton, unter dem Carport hinter dem Bürogebäude.',
- 'apollo-aggregates-money':'Geld machen: Halle ausräumen (erstes Mal rund 20.000 $, danach Kokain in den Transportern immer wieder) und ab Kapitel 2 der Van-Trick mit Figurenwechsel (laut GameStar bis zu 165.000 $ pro Fuhre bei Tyrone). Alle Schritte unter Extras → Geld machen.',
+ 'apollo-aggregates-money':'Geld machen: Halle einmal ausräumen (rund 20.000 $). Das Kokain kommt seit dem Update vom 30.11. nicht mehr wieder, auch der Van-Trick geht nicht mehr (selbst getestet am 03.12.). Alle Schritte unter Extras → Geld machen.',
  'gator-shack-bison':'Im Spiel heißt das Auto „Bison 1800“ (Sheriff-Pick-up). Kein Peilsender, Anmelden 8.250 $. Steht er nicht da: im Waffenladen speichern und neu laden. Sirene/Blaulicht: L2 drücken, mehrmals drücken wechselt den Ton. Mehr unter Extras → Gratis-Autos.',
  'donnie-s-h-and-l-38':'⚠️ VERPASSBAR: Kapitel 1, Mission „Don Gone“. Den Kofferraum von Donnies rotem Blista öffnen, bevor das Auto zerstört wird.',
  'assassin-pistol':'Pistole mit Schalldämpfer. Wrack „Derelict Spy Vessel“ an der Südspitze der Permit Keys: oben draufklettern und die versteckte Luke im Boden öffnen.',
@@ -938,7 +938,7 @@ function renderExtra(){
     h += `<div class="tip">${esc(E.geldInfo)}</div>`;
     h += sbox(T('Suchen (z. B. Van, Kokain, Tyrone)','Search (e.g. van, cocaine, Tyrone)'));
     const l = E.geld.filter(x => hit(x.t, x.ort, x.geld, x.hinweis, x.wann || '', x.s.join(' ')));
-    for (const x of l) h += row(x.id, `<div class="t">${esc(x.t)}</div>${x.wann?`<div class="s"><span style="color:${x.v==='1'?'#ffd54f':'#4ade80'}">${x.v==='1'?'1× '+T('einmalig','one-time'):'🔁 '+T('immer wieder','repeatable')}</span> · 📅 ${esc(x.wann)}</div>`:''}<div class="s">📍 ${esc(x.ort)}</div><div class="price">💰 ${esc(x.geld)}</div><div class="fund xl"><ol style="margin:4px 0 0 18px;padding:0">${x.s.map(z=>`<li>${esc(z)}</li>`).join('')}</ol></div>${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}<div class="c">${T('Quelle','Source')}: ${esc(x.q)}</div>`, x.m);
+    for (const x of l) h += row(x.id, `<div class="t">${esc(x.t)}</div>${x.wann?`<div class="s"><span style="color:${x.v==='aus'?'#ff6b8b':x.v==='1'?'#ffd54f':'#4ade80'}">${x.v==='aus'?'❌ '+T('geht nicht mehr','no longer works'):x.v==='1'?'1× '+T('einmalig','one-time'):'🔁 '+T('immer wieder','repeatable')}</span> · 📅 ${esc(x.wann)}</div>`:''}<div class="s">📍 ${esc(x.ort)}</div><div class="price">💰 ${esc(x.geld)}</div><div class="fund xl"><ol style="margin:4px 0 0 18px;padding:0">${x.s.map(z=>`<li>${esc(z)}</li>`).join('')}</ol></div>${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}<div class="c">${T('Quelle','Source')}: ${esc(x.q)}</div>`, x.m);
     if (sq && !l.length) h += none('Nichts gefunden.','Nothing found.');
   } else if (ex.tab === 'radio' && E.radio) {
     h += `<div class="tip">${esc(E.radioInfo)}</div>`;

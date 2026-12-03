@@ -96,7 +96,7 @@ Object.assign(window.EN, {
   },
   tips: {
     'benefactor-schafter-v12':'Free spawn spot from the vehicle list, not the car from the mission. For the mission "Car Service" (chapter 3, Lucia) the green Schafter V12 is at Slator Towing Inc in Salton, under the carport behind the office building.',
-    'apollo-aggregates-money':'Make money: clear out the hall (about $20,000 the first time, then the cocaine in the vans again and again) and from chapter 2 the van trick with character switching (according to GameStar up to $165,000 per load at Tyrone). All steps under Extras → Make money.',
+    'apollo-aggregates-money':'Make money: clear out the hall once (about $20,000). Since the 11/30 update the cocaine no longer comes back and the van trick no longer works (tested ourselves on 12/03). All steps under Extras → Make money.',
     'gator-shack-bison':'In game the car is called "Bison 1800" (sheriff pick-up). No tracker, registration $8,250. If it is not there: save in the gun store and reload. Siren/lights: press L2, press repeatedly to switch the sound. More under Extras → Free cars.',
     'donnie-s-h-and-l-38':'⚠️ MISSABLE: Chapter 1, mission "Don Gone". Open the trunk of Donnie\'s red Blista before the car is destroyed.',
     'assassin-pistol':'Suppressed pistol. "Derelict Spy Vessel" wreck at the southern tip of the Permit Keys: climb on top and open the hidden hatch in the floor.',
