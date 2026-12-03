@@ -210,3 +210,55 @@ window.MISSION_LINKS = {
 ]
 ]
 };
+
+/* Eigene Screenshots (Randys Liste im Spiel, 03.12.2026) */
+window.MISSION_PICS = {
+"Randy: Ascot Paragon": [
+"fotos_eigen/randy-01-ascot-paragon.jpg"
+],
+"Randy: Grotti Itali RSX": [
+"fotos_eigen/randy-02-grotti-itali-rsx.jpg"
+],
+"Randy: Pegassi Tempesta": [
+"fotos_eigen/randy-03-pegassi-tempesta.jpg"
+],
+"Randy: Pegassi Toros": [
+"fotos_eigen/randy-04-pegassi-toros.jpg"
+],
+"Randy: Bravado Gauntlet Hellfire": [
+"fotos_eigen/randy-05-bravado-gauntlet-hellfire.jpg"
+],
+"Randy: Piccia Furia": [
+"fotos_eigen/randy-06-piccia-furia.jpg"
+],
+"Randy: Pfister Growler": [
+"fotos_eigen/randy-07-pfister-growler.jpg"
+],
+"Randy: Buckingham Windsor Drop": [
+"fotos_eigen/randy-08-buckingham-windsor-drop.jpg"
+],
+"Randy: Pegassi '96 Infernus": [
+"fotos_eigen/randy-09-pegassi-96-infernus.jpg"
+],
+"Randy: Gallivanter Baller ST-D": [
+"fotos_eigen/randy-10-gallivanter-baller-st-d.jpg"
+],
+"Randy: Ocelot Jugular": [
+"fotos_eigen/randy-11-ocelot-jugular.jpg"
+],
+"Randy: Benefactor Dubsta": [
+"fotos_eigen/randy-12-benefactor-dubsta.jpg"
+],
+"Randy: Pegassi Vitello": [
+"fotos_eigen/randy-13-pegassi-vitello.jpg"
+],
+"Randy: Buckingham Jubilee": [
+"fotos_eigen/randy-14-buckingham-jubilee.jpg"
+],
+"Randy: Bravado Banshee": [
+"fotos_eigen/randy-15-bravado-banshee.jpg"
+],
+"Clonin' Keys, Makin' GS": [
+"fotos_eigen/randy-16-zorrusso.jpg"
+]
+};

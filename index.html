@@ -831,7 +831,8 @@ function linksHtml(m){
   for (const x of E.codes) if (x.ms && x.ms.includes(b)) out.push(`<button data-jx="codes|${x.id}">🔢 ${esc(x.code)}</button>`);
   for (const x of E.autos) if (x.ms && x.ms.includes(b)) out.push(`<button data-jx="autos|${x.id}">🚗 ${esc(x.t.split(' (')[0])}</button>`);
   for (const [n,u] of ((window.MISSION_LINKS||{})[b]||[])) out.push(`<button data-src="${esc(u)}">🖼️ ${T('Fotos bei','Photos at')} ${esc(n)}</button>`);
-  return out.length ? `<div class="links">${out.join('')}</div>` : '';
+  const mp = ((window.MISSION_PICS||{})[b]||[]).map(u => `<img loading="lazy" src="${esc(u)}" alt="${T('Eigenes Foto','Own photo')}" data-big="${esc(u)}">`).join('');
+  return (out.length ? `<div class="links">${out.join('')}</div>` : '') + (mp ? `<div class="pics">${mp}</div>` : '');
 }
 function flashEl(el){ if (!el) return; el.scrollIntoView({block:'center'}); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2500); }
 function gotoExtra(tab, id){

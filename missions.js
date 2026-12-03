@@ -100,25 +100,22 @@ window.MISSIONS_RAW = `
 3|59|Crosstown Traffic (Meet Raul / Meet Karim)|main|Lucia / Jason|Raul / Karim|Mit der U-Bahn zurück zum Boot, je Figur anders
 3|60|Credit Check (Meet Raul's Crew)|main|-|Raul|Rauls Basis, Fleeca-Reihe
 3|61|Clonin' Keys, Makin' GS (Steal the Zorrusso for Randy)|main|-|Randy|Zorrusso-Autos, Bonus für pünktliche Lieferung
-3|-|Randy's Wish List (Car Locations)|sf|-|Randy|18 Autos laut GamePro (andere Quelle: 15). Tipp: Partner ins Auto setzen, Ziel Randy wählen, Figur wechseln, die KI fährt es heil hin. Nach allem kauft Randy auch Autos mit Peilsender, Sonderlack um 20.000 $
-3|-|Randy: Buckingham Windsor Drop|car|-|Randy|Peacock Estates, vor fast jeder Villa (vor allem Südhalbinsel), auch in anderen reichen Vierteln. Das Cabrio zählt auch.
-3|-|Randy: Grotti Itali RSX|car|-|Randy|Peacock Estates (gleicher Parkplatz wie der Windsor, Einfahrten), Starfish Island. Seltener, mit dem Scanner prüfen. Brennt nach 2–3 Unfällen.
-3|-|Randy: Ascot Paragon|car|-|Randy|Fast überall in den Peacock Estates, vor allem Südhalbinsel. Sicher: „Bienenkönigin“-Paragon in Waning Sands, große Villa etwas abseits, übers Tor, steht vor der Garage.
-3|-|Randy: Buckingham Jubilee|car|-|Randy|Peacock Estates oder Capri, seltener als der Windsor. Sicher: pinke „Prinzessin“-Jubilee auf Catalan Island (Rialto Islands, Nordosten), zweites Haus der Straße, übers Tor, in der Garage.
-3|-|Randy: Piccia Furia|car|-|Randy|Starfish Island, mehrfach gefunden. Eine Sonderlack-Furia steht vor der nordöstlichen Villa auf Starfish Island.
-3|-|Randy: Pegassi Vitello|car|-|Randy|Meist Starfish Island, auch Capri und Peacock Estates. Sicher: „Dantes Vitello“ in der Garage der westlichen Villa auf Starfish Island (Wache). Andere Quelle: Villa im Süden von Waning Sands, Leckerli für den Hund.
-3|-|Randy: Benefactor Dubsta|car|-|Randy|Vor allem Capri, vor Häusern und auf Parkplätzen. Auf dem großen Parkplatz im Süden steht immer einer.
-3|-|Randy: Bravado Gauntlet Hellfire|car|-|Randy|Fährt in Capri herum oder steht auf dem Parkplatz im Süden, auch auf vielen anderen Parkplätzen.
-3|-|Randy: Gallivanter Baller ST-D|car|-|Randy|Capri, in jeder zweiten Einfahrt, auch auf Parkplätzen. Sieht unauffällig aus, der Scanner hilft.
-3|-|Randy: Pfister Neon|car|-|Randy|Capri, auf fast jedem zweiten Parkplatz oder auf der Straße. Sehr häufig.
-3|-|Randy: Pfister Growler|car|-|Randy|Capri, wie der Neon. Sieht dem Neon ähnlich, also scannen. Leichter Weg laut GamePro: Rätsel in Jasons und Lucias Wohnung (Kapitel 3, Gratis-Auto).
-3|-|Randy: Pegassi Toros|car|-|Randy|Kein fester Ort, Einfahrten in Luxusvierteln. Bester Ort: erste Villa an der Nordstraße in Capri, dort stehen meist sechs Luxusautos.
-3|-|Randy: Pegassi '96 Infernus|car|-|Randy|Randys Auftrag: Polizei-Parkhaus in Crosstown, nicht durchs Tor, hinten mit dem Aufzug fast bis oben (7. Stock). Sonst selten in Garagen von Luxusvierteln.
-3|-|Randy: Grotti Carbonizzare|car|-|Randy|Gern am Wasser (Nordküste von Capri, Ocean Beach). Sicher: Hotel in Tequesta beim Tech Point Shop, unter der Unterführung.
-3|-|Randy: Übermacht Cypher|car|-|Randy|Selten auf der Straße. Sicher: Übermacht-Autohaus in Southside, im Showroom oder auf dem Parkplatz davor.
-3|-|Randy: Pegassi Tempesta|car|-|Randy|Sehr selten in Luxusvierteln. Sicher: Parkhaus nordöstlich von Washington Island, grünes Gebäude, rechte Rampe hoch, rechts schauen (manchmal in Gold).
-3|-|Randy: Ocelot Jugular|car|-|Randy|Kaum in freier Wildbahn. Fest: Villen im Norden von Belville, in einer Garage. Garage aufbrechen, Passanten rufen oft die Polizei.
-3|-|Randy: Bravado Banshee|car|-|Randy|Sehr selten. Sicher: Autohaus „Sunrise Premium“ in Southside, nördlich vom Übermacht-Autohaus, im Showroom. Manchmal leer, dann später wiederkommen.
+3|-|Randy's Wish List (Car Locations)|sf|-|Randy|16 Autos auf Randys Liste im Spiel (selbst gesehen, Nr. 16 ist der Zorrusso). GamePro nennt dazu Pfister Neon, Grotti Carbonizzare und Übermacht Cypher, die stehen nicht auf der Liste im Spiel. Tipp: Partner ins Auto setzen, Ziel Randy wählen, Figur wechseln, die KI fährt es heil hin. Nach allem kauft Randy auch Autos mit Peilsender, Sonderlack um 20.000 $
+3|-|Randy: Ascot Paragon|car|-|Randy|Nr. 1/16 auf Randys Liste im Spiel. Fast überall in den Peacock Estates, vor allem Südhalbinsel. Sicher: „Bienenkönigin“-Paragon in Waning Sands, große Villa etwas abseits, übers Tor, steht vor der Garage.
+3|-|Randy: Grotti Itali RSX|car|-|Randy|Nr. 2/16 auf Randys Liste im Spiel. Peacock Estates (gleicher Parkplatz wie der Windsor, Einfahrten), Starfish Island. Seltener, mit dem Scanner prüfen. Brennt nach 2–3 Unfällen.
+3|-|Randy: Pegassi Tempesta|car|-|Randy|Nr. 3/16 auf Randys Liste im Spiel. Sehr selten in Luxusvierteln. Sicher: Parkhaus nordöstlich von Washington Island, grünes Gebäude, rechte Rampe hoch, rechts schauen (manchmal in Gold).
+3|-|Randy: Pegassi Toros|car|-|Randy|Nr. 4/16 auf Randys Liste im Spiel. Kein fester Ort, Einfahrten in Luxusvierteln. Bester Ort: erste Villa an der Nordstraße in Capri, dort stehen meist sechs Luxusautos.
+3|-|Randy: Bravado Gauntlet Hellfire|car|-|Randy|Nr. 5/16 auf Randys Liste im Spiel. Fährt in Capri herum oder steht auf dem Parkplatz im Süden, auch auf vielen anderen Parkplätzen.
+3|-|Randy: Piccia Furia|car|-|Randy|Nr. 6/16 auf Randys Liste im Spiel. Starfish Island, mehrfach gefunden. Eine Sonderlack-Furia steht vor der nordöstlichen Villa auf Starfish Island.
+3|-|Randy: Pfister Growler|car|-|Randy|Nr. 7/16 auf Randys Liste im Spiel. Capri, wie der Neon. Sieht dem Neon ähnlich, also scannen. Leichter Weg laut GamePro: Rätsel in Jasons und Lucias Wohnung (Kapitel 3, Gratis-Auto).
+3|-|Randy: Buckingham Windsor Drop|car|-|Randy|Nr. 8/16 auf Randys Liste im Spiel. Peacock Estates, vor fast jeder Villa (vor allem Südhalbinsel), auch in anderen reichen Vierteln. Das Cabrio zählt auch.
+3|-|Randy: Pegassi '96 Infernus|car|-|Randy|Nr. 9/16 auf Randys Liste im Spiel. Randys Auftrag: Polizei-Parkhaus in Crosstown, nicht durchs Tor, hinten mit dem Aufzug fast bis oben (7. Stock). Sonst selten in Garagen von Luxusvierteln.
+3|-|Randy: Gallivanter Baller ST-D|car|-|Randy|Nr. 10/16 auf Randys Liste im Spiel. Capri, in jeder zweiten Einfahrt, auch auf Parkplätzen. Sieht unauffällig aus, der Scanner hilft.
+3|-|Randy: Ocelot Jugular|car|-|Randy|Nr. 11/16 auf Randys Liste im Spiel. Kaum in freier Wildbahn. Fest: Villen im Norden von Belville, in einer Garage. Garage aufbrechen, Passanten rufen oft die Polizei.
+3|-|Randy: Benefactor Dubsta|car|-|Randy|Nr. 12/16 auf Randys Liste im Spiel. Vor allem Capri, vor Häusern und auf Parkplätzen. Auf dem großen Parkplatz im Süden steht immer einer.
+3|-|Randy: Pegassi Vitello|car|-|Randy|Nr. 13/16 auf Randys Liste im Spiel. Meist Starfish Island, auch Capri und Peacock Estates. Sicher: „Dantes Vitello“ in der Garage der westlichen Villa auf Starfish Island (Wache). Andere Quelle: Villa im Süden von Waning Sands, Leckerli für den Hund.
+3|-|Randy: Buckingham Jubilee|car|-|Randy|Nr. 14/16 auf Randys Liste im Spiel. Peacock Estates oder Capri, seltener als der Windsor. Sicher: pinke „Prinzessin“-Jubilee auf Catalan Island (Rialto Islands, Nordosten), zweites Haus der Straße, übers Tor, in der Garage.
+3|-|Randy: Bravado Banshee|car|-|Randy|Nr. 15/16 auf Randys Liste im Spiel. Sehr selten. Sicher: Autohaus „Sunrise Premium“ in Southside, nördlich vom Übermacht-Autohaus, im Showroom. Manchmal leer, dann später wiederkommen.
 3|-|Randy: Invetero Coquette D10|car|-|Randy|Nicht auf der Liste: Randy fragt zwischendurch danach.
 3|-|Dale Mamba (Steal the Declasse Mamba GT)|sf|-|Randy|-
 3|-|Mansion Thrax (Steal the Truffade Thrax)|sf|-|Randy|-
