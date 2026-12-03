@@ -1673,10 +1673,24 @@ async function packProgress(){
   return 'u' + b64u.enc(raw);
 }
 async function unpackProgress(p){
-  let bytes = b64u.dec(p.slice(1));
-  if (p[0] === 'z') bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
-  else if (p[0] !== 'u') throw new Error('unbekanntes Format');
-  return new TextDecoder().decode(bytes).split('\n').filter(Boolean);
+  // Nachrichten-Apps hängen Zeichen an, kodieren um oder brechen Zeilen: nur gültige Zeichen behalten
+  try { p = decodeURIComponent(p); } catch (e) {}
+  p = p.trim(); const kind = p[0]; p = p.slice(1).replace(/[^A-Za-z0-9_-]/g, '');
+  if (p.length % 4 === 1) p = p.slice(0, -1);
+  let bytes = b64u.dec(p), cut = false;
+  if (kind === 'z') {
+    // Stück für Stück entpacken: ist der Link abgeschnitten, bleibt alles bis zur Bruchstelle erhalten
+    const rd = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts = [];
+    try { for (;;) { const r = await rd.read(); if (r.done) break; parts.push(r.value); } } catch (e) { cut = true; }
+    let n = 0; for (const x of parts) n += x.length;
+    bytes = new Uint8Array(n); n = 0; for (const x of parts) { bytes.set(x, n); n += x.length; }
+  } else if (kind !== 'u') throw new Error('unbekanntes Format');
+  const lines = new TextDecoder().decode(bytes).split('\n');
+  if (cut) lines.pop(); // letzte Zeile kann halb sein
+  const ids = lines.filter(Boolean);
+  if (!ids.length) throw new Error('leer');
+  ids.cut = cut;
+  return ids;
 }
 async function shareProgressLink(){
   const n = Object.keys(found).length; if (!n) { toast(T('Noch nichts abgehakt','Nothing checked yet')); return; }
@@ -1691,13 +1705,14 @@ async function takeProgressFromLink(){
   const h = location.hash; if (!h.startsWith('#f=')) return;
   history.replaceState(null, '', location.pathname + location.search);
   let ids;
-  try { ids = await unpackProgress(h.slice(3)); } catch (e) { toast(T('Der Fortschritt-Link ist kaputt oder unvollständig','The progress link is broken or incomplete')); return; }
+  try { ids = await unpackProgress(h.slice(3)); } catch (e) { toast(T('Der Fortschritt-Link ist kaputt oder unvollständig. Bitte den Link neu erstellen und als Ganzes schicken.','The progress link is broken or incomplete. Please create a new link and send it in one piece.')); return; }
+  const linkCut = !!ids.cut;
   const tps = ids.filter(x => x.startsWith('tp:')).map(x => { const p = x.split(':'); return [p[1], +p[2] || 0]; }).filter(([k, v]) => v > (+trProg[k] || 0));
   const mvs = ids.filter(x => x.startsWith('mv:')).map(x => { const p = x.slice(3), n = p.split(':')[0]; return [p.slice(n.length + 1), +n]; }).filter(([k]) => msMove[k] === undefined);
   ids = ids.filter(x => !x.startsWith('tp:') && !x.startsWith('mv:'));
   const neu = ids.filter(id => !found[id]);
   if (!neu.length && !tps.length && !mvs.length) { toast(T('✓ Alles aus dem Link ist schon da','✓ Everything from the link is already here')); return; }
-  ask(T(`Fortschritt aus dem Link übernehmen?<br><b>${neu.length}</b> neue Haken kommen dazu (${ids.length} im Link)${tps.length ? `<br><b>${tps.length}</b> Trophäen-Zähler werden erhöht` : ''}.<br>Deine bisherigen Haken bleiben.`, `Take over the progress from the link?<br><b>${neu.length}</b> new checkmarks will be added (${ids.length} in the link)${tps.length ? `<br><b>${tps.length}</b> trophy counters will be raised` : ''}.<br>Your existing checkmarks stay.`), () => {
+  ask(T(`Fortschritt aus dem Link übernehmen?<br><b>${neu.length}</b> neue Haken kommen dazu (${ids.length} im Link)${tps.length ? `<br><b>${tps.length}</b> Trophäen-Zähler werden erhöht` : ''}.<br>Deine bisherigen Haken bleiben.${linkCut ? '<br>⚠️ Der Link war abgeschnitten, ein paar Haken vom Ende fehlen vielleicht.' : ''}`, `Take over the progress from the link?<br><b>${neu.length}</b> new checkmarks will be added (${ids.length} in the link)${tps.length ? `<br><b>${tps.length}</b> trophy counters will be raised` : ''}.<br>Your existing checkmarks stay.${linkCut ? '<br>⚠️ The link was cut off, a few checkmarks from the end may be missing.' : ''}`), () => {
     for (const [k, v] of tps) trProg[k] = v; if (tps.length) LS.set('trProg', trProg);
     for (const [k, n] of mvs) msMove[k] = n; if (mvs.length) LS.set('msMove', msMove);
     const t = Date.now(); for (const id of neu) found[id] = t;
