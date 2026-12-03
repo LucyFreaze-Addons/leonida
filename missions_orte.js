@@ -1,6 +1,25 @@
 /* Schauplätze der Missionen: [Kartenpunkt-ID, Beschriftung]. Nur Orte, die als Punkt auf der Fan-Karte existieren.
    „ungefähr“ = Punkt liegt in der Nähe, nicht genau am Startpunkt. Schlüssel = englischer Missionsname ohne Klammerzusatz. */
 window.MISSION_PLACES = {
+"Randy: Buckingham Windsor Drop":[["buckingham-windsor-drop", "Fundort"], ["buckingham-windsor-cabrio", "Cabrio"]],
+"Randy: Grotti Itali RSX":[["grotti-itali-rsx", "Fundort"], ["grotti-itali-rsx-black-and-white", "Schwarz-Weiß"]],
+"Randy: Ascot Paragon":[["ascot-paragon-randy-s-request", "Randys Auftrag (Suchgebiet)"], ["ascot-queen-bee-paragon", "Bienenkönigin (Waning Sands)"], ["ascot-paragon", "Fundort"]],
+"Randy: Buckingham Jubilee":[["princess-jubilee", "Prinzessin (Garage)"], ["buckingham-diamond-jubilee", "Diamond Jubilee"], ["buckingham-jubilee-dealership", "Autohaus"]],
+"Randy: Piccia Furia":[["piccia-furia-randy-s-request", "Randys Auftrag (Suchgebiet)"], ["piccia-furia", "Fundort"], ["cheetah-pounce-plate", "Sonderlack"]],
+"Randy: Pegassi Vitello":[["pegassi-vitello-randy-s-request", "Randys Auftrag (Suchgebiet)"], ["pegassi-dante-s-vitello", "Dantes Vitello"], ["pegassi-vitello-155", "Fundort"]],
+"Randy: Benefactor Dubsta":[["benefactor-dubsta-randy-s-request", "Randys Auftrag (Suchgebiet)"], ["benefactor-dubsta", "Fundort"]],
+"Randy: Bravado Gauntlet Hellfire":[["bravado-gauntlet-hellfire-randy-s-request", "Randys Auftrag (Suchgebiet)"], ["bravado-gauntlet-hellfire-118", "Fundort"], ["bravado-gauntlet-hellfire-modified", "Getunt"]],
+"Randy: Gallivanter Baller ST-D":[["gallivanter-baller-st-d", "Fundort"], ["gallivanter-big-shot-baller-std", "Sonderlack"]],
+"Randy: Pfister Neon":[["pfister-neon", "Fundort"]],
+"Randy: Pfister Growler":[["pfister-growler-vanessa-s", "Vanessas Growler"], ["pfister-bubblegum-growler", "Sonderlack"]],
+"Randy: Pegassi Toros":[["pegassi-toros-072", "Fundort 1"], ["pegassi-toros-160", "Fundort 2"], ["pegassi-toros-114", "Fundort 3"]],
+"Randy: Pegassi '96 Infernus":[["pegassi-96-infernus-randy-s-request", "Polizei-Parkhaus"], ["pegassi-infernus-purple", "Fundort"]],
+"Randy: Grotti Carbonizzare":[["grotti-carbonizzare", "Fundort"]],
+"Randy: Übermacht Cypher":[["ubermacht-cypher-track-livery", "Fundort"], ["ubermacht-bareback-cypher", "Sonderlack"], ["ubermacht-pop-art-cypher", "Pop-Art"]],
+"Randy: Pegassi Tempesta":[["pegassi-tempesta-randy-s-request", "Randys Auftrag (Suchgebiet)"], ["pegassi-tempesta-007", "Fundort 1"], ["pegassi-tempesta-gold", "Gold"]],
+"Randy: Ocelot Jugular":[["ocelot-jugular", "Fundort"], ["ocelot-bloodless-jugular", "Sonderlack"]],
+"Randy: Bravado Banshee":[["bravado-banshee-randy-s-request", "Randys Auftrag (Suchgebiet)"], ["bravado-banshee-076", "Fundort"]],
+"Randy: Invetero Coquette D10":[["invetero-coquette-d10-randy-s-request", "Randys Auftrag (Suchgebiet)"], ["invetero-coquette-d10-graffiti", "Graffiti"]],
 'Gone Fishing':[['brian-s-boat-works-and-marina','Start: Brians Jachthafen'],['safe-kingfishers-camp','Lager der Kingfishers']],
 'Lab Fees':[['brian','Ziel: Brian’s Lockup']],
 'Just a Scratch':[['coastal-auto-care-clothing','Coastal Auto Care']],
@@ -72,4 +91,122 @@ window.MISSION_PLACES = {
 'Bird in the Hand':[['mile-zero-air-station','Mile Zero Air Station']],
 'Operation Savage Glory':[['coast-guard-base-helipad','Küstenwache (ungefähr)']],
 'The Final Flush':[['non-flusher-movement-meeting-frank-s-waffle','Frank’s Waffles']]
+};
+
+/* Fotos/Fundort-Bilder nur als Link (GamePro, Artikel vom 02.12.2026), nie eingebettet */
+window.MISSION_LINKS = {
+"Randy: Buckingham Windsor Drop": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite2.html"
+]
+],
+"Randy: Grotti Itali RSX": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite3.html"
+]
+],
+"Randy: Ascot Paragon": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite4.html"
+]
+],
+"Randy: Buckingham Jubilee": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite5.html"
+]
+],
+"Randy: Piccia Furia": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite6.html"
+]
+],
+"Randy: Pegassi Vitello": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite7.html"
+]
+],
+"Randy: Benefactor Dubsta": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite8.html"
+]
+],
+"Randy: Bravado Gauntlet Hellfire": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite9.html"
+]
+],
+"Randy: Gallivanter Baller ST-D": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite10.html"
+]
+],
+"Randy: Pfister Neon": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite11.html"
+]
+],
+"Randy: Pfister Growler": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite11.html"
+]
+],
+"Randy: Pegassi Toros": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite12.html"
+]
+],
+"Randy: Pegassi '96 Infernus": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite13.html"
+]
+],
+"Randy: Grotti Carbonizzare": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite14.html"
+]
+],
+"Randy: Übermacht Cypher": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite15.html"
+]
+],
+"Randy: Pegassi Tempesta": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite16.html"
+]
+],
+"Randy: Ocelot Jugular": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite17.html"
+]
+],
+"Randy: Bravado Banshee": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857,seite18.html"
+]
+],
+"Randy's Wish List": [
+[
+"GamePro",
+"https://www.gamepro.de/artikel/gta-6-randy,3463857.html"
+]
+]
 };

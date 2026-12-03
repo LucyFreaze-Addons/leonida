@@ -190,6 +190,7 @@ details.steps li{margin-bottom:3px}
 .item.sub{margin-left:26px;padding:7px 9px;border-left:3px solid var(--line);border-radius:10px;background:#1a1428}
 .item.sub .chk{width:26px;height:26px;font-size:14px;border-radius:8px}
 .item.sub .t{font-size:14px}
+.item.sub.car{margin-left:52px}
 .mdesc{color:#cfc3e6;font-size:13px;margin-top:3px}
 .mvrow{font-size:12.5px;margin-top:4px;color:#cfc3e6;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .mvrow select{padding:3px 6px;border-radius:8px;border:1px solid #4a3d66;background:#1b1528;color:#fff;font-size:12.5px}
@@ -733,7 +734,7 @@ function mWann(m){
 /* Nebenmissionen auf ein späteres Kapitel verschieben (nur Planung, Haken bleibt gleich) */
 let msMove = LS.get('msMove', {});
 function mCh(m){ const n = msMove[m.key]; return n === undefined || !mLater(m) ? m.ch : n; }
-const MTYPE = {main:[T('Haupt','Main'),'#3fd6e0'], opt:['Optional','#4ade80'], sf:['Strangers & Freaks','#c792ff'], timed:[T('⏳ Sanduhr','⏳ Timed'),'#ff4fa3']};
+const MTYPE = {main:[T('Haupt','Main'),'#3fd6e0'], car:[T('🚗 Randys Wunschliste','🚗 Randy’s wish list'),'#f9a825'], opt:['Optional','#4ade80'], sf:['Strangers & Freaks','#c792ff'], timed:[T('⏳ Sanduhr','⏳ Timed'),'#ff4fa3']};
 const MISSIONS = (window.MISSIONS_RAW||'').trim().split('\n').filter(l => l && !l.startsWith('#')).map((l,i) => {
   const [ch,nr,name,type,who,giver,note] = l.split('|');
   const DE = window.MISSIONS_DE || {}, base = name.replace(/ \(.*\)$/,'').trim();
@@ -786,7 +787,7 @@ function renderKap(){
           const sub = m.type !== 'main';
           const MD = EN && window.MISSION_DESC_EN || window.MISSION_DESC || {};
           const desc = MD[m.name] || MD[m.name.replace(/ \(.*\)$/,'').trim()] || '';
-          h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
+          h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
             <div class="txt"><div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
             <div class="s"><span style="color:${t[1]}">${t[0]}</span>${dash(m.who)?' · 👤 '+esc(m.who):''}${dash(m.giver)?' · 📍 '+esc(m.giver):''}</div>
             ${mWann(m)}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
@@ -829,6 +830,7 @@ function linksHtml(m){
   for (const [id, lab] of ((window.MISSION_PLACES||{})[b]||[])) if (byId[id]) out.push(`<button data-jp="${id}">📍 ${esc(PL[lab] || lab)}</button>`);
   for (const x of E.codes) if (x.ms && x.ms.includes(b)) out.push(`<button data-jx="codes|${x.id}">🔢 ${esc(x.code)}</button>`);
   for (const x of E.autos) if (x.ms && x.ms.includes(b)) out.push(`<button data-jx="autos|${x.id}">🚗 ${esc(x.t.split(' (')[0])}</button>`);
+  for (const [n,u] of ((window.MISSION_LINKS||{})[b]||[])) out.push(`<button data-src="${esc(u)}">🖼️ ${T('Fotos bei','Photos at')} ${esc(n)}</button>`);
   return out.length ? `<div class="links">${out.join('')}</div>` : '';
 }
 function flashEl(el){ if (!el) return; el.scrollIntoView({block:'center'}); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2500); }
