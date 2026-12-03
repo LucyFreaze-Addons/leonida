@@ -23,7 +23,10 @@
 <div class="leiste"><button id="b3d" class="an">3D an</button><button id="bWeb">Web-Modus</button></div>
 <div id="wahl"></div>
 <script type="module">
-import Karte3D from './karte3d.js';
+// nur Testseite: immer frische Dateien laden (Modul und Daten)
+const f0 = window.fetch.bind(window);
+window.fetch = (u, o = {}) => f0(u, Object.assign({ cache: 'no-cache' }, o));
+const Karte3D = (await import('./karte3d.js?v=' + Date.now())).default;
 
 const TILE_BOUNDS = { minX: -12032, maxX: 5120, minY: -10240, maxY: 12032 };
 const Z3D = 6;                         // ab hier geht die flache Karte in 3D ueber

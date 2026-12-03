@@ -1485,7 +1485,7 @@ async function enter3D(){
   if (M3D.open || M3D.busy || !M3D.on || curView !== 'vMap') return;
   M3D.busy = true; $('#m3dload').style.display = 'block';
   try {
-    M3D.mod = M3D.mod || await import('./karte3d/karte3d.js');
+    M3D.mod = M3D.mod || await import('./karte3d/karte3d.js?v=' + encodeURIComponent(window.BUILD || ''));
     const K = window.Karte3D, el = $('#map3d');
     el.classList.add('on');
     await K.open(el, {x: map.cx, y: map.cy, zoom: map.z, rot: 0}, m3dMarkers(), {

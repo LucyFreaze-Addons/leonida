@@ -204,7 +204,7 @@ function heliForm() {
   return (HELI_GEO = new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2));
 }
 const geteilt = (geo) => geo === KASTEN || geo === HELI_GEO || (BAEUME && (BAEUME.includes(geo) || BAEUME.fern.includes(geo)));
-const geteiltMat = (m) => !!(BAUM_MATS && BAUM_MATS.includes(m)) || m === GEB_MAT || m === RING_MAT;
+const geteiltMat = (m) => !!(BAUM_MATS && BAUM_MATS.includes(m)) || m === GEB_MAT || m === RING_MAT || m === BAHN_MAT;
 let GITTER_INDEX = null;
 function gitterIndex(n) {        // Dreiecke fuer ein n x n Punktgitter
   if (GITTER_INDEX) return GITTER_INDEX;
@@ -540,10 +540,18 @@ function gebaeudeGeo(S, A, ng, x0, y0, hoehe) {
   g.computeVertexNormals();
   return g;
 }
+/* Bruecken der Schnellstrasse: sauberer Asphalt in einer Farbe, heller Randstein oben an den Seiten */
+let BAHN_MAT = null;
+function bahnMaterial() {
+  return BAHN_MAT || (BAHN_MAT = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide,
+    polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }));
+}
+const ASPHALT = new THREE.Color('#4a4d53'), WAND = new THREE.Color('#7a7d82'), KANTE = new THREE.Color('#d4d2cb');
 function bahnGeo(S, nb, x0, y0, CH, hoehe) {
-  const pos = [], col = [], uv = [];
+  const pos = [], col = [], tp = [], tuv = [];
   let o = 0;
-  const P = (lx, y, ly, k) => { pos.push(x0 + lx, y, -(y0 - ly)); col.push(k, k, k); uv.push(lx / CH, 1 - ly / CH); };
+  const P = (lx, y, ly, f) => { pos.push(x0 + lx, y, -(y0 - ly)); col.push(f.r, f.g, f.b); };
+  const T = (lx, y, ly) => { tp.push(x0 + lx, y, -(y0 - ly)); tuv.push(lx / CH, 1 - ly / CH); };
   for (let b = 0; b < nb; b++) {
     let ringe; [ringe, o] = leseRinge(S, o, 3);
     for (const r of ringe) for (const q of r) {
@@ -551,19 +559,25 @@ function bahnGeo(S, nb, x0, y0, CH, hoehe) {
       q.y = Math.max(LAND, hoehe(q.lx, q.ly)) * VEX + q[2] / 10;   // Fahrbahn-Oberkante
     }
     const alle = ringe.flat();
-    for (const t of dreiecke(ringe)) for (const k of t) P(alle[k].lx, alle[k].y, alle[k].ly, 1);
-    for (const r of ringe) for (let i = 0; i < r.length; i++) {      // Seiten 1,3 m
+    for (const t of dreiecke(ringe)) for (const k of t) T(alle[k].lx, alle[k].y + 0.15, alle[k].ly);
+    for (const r of ringe) for (let i = 0; i < r.length; i++) {      // Seiten 1,5 m, oben heller Randstein 0,45 m
       const p = r[i], q = r[(i + 1) % r.length];
-      P(p.lx, p.y - 1.3, p.ly, 0.55); P(q.lx, q.y - 1.3, q.ly, 0.55); P(q.lx, q.y, q.ly, 0.75);
-      P(p.lx, p.y - 1.3, p.ly, 0.55); P(q.lx, q.y, q.ly, 0.75); P(p.lx, p.y, p.ly, 0.75);
+      const pu = p.y - 1.5, qu = q.y - 1.5, pk = p.y - 0.3, qk = q.y - 0.3, po = p.y + 0.15, qo = q.y + 0.15;
+      P(p.lx, pu, p.ly, WAND); P(q.lx, qu, q.ly, WAND); P(q.lx, qk, q.ly, WAND);
+      P(p.lx, pu, p.ly, WAND); P(q.lx, qk, q.ly, WAND); P(p.lx, pk, p.ly, WAND);
+      P(p.lx, pk, p.ly, KANTE); P(q.lx, qk, q.ly, KANTE); P(q.lx, qo, q.ly, KANTE);
+      P(p.lx, pk, p.ly, KANTE); P(q.lx, qo, q.ly, KANTE); P(p.lx, po, p.ly, KANTE);
     }
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.computeVertexNormals();
-  return g;
+  const d = new THREE.BufferGeometry();
+  d.setAttribute('position', new THREE.Float32BufferAttribute(tp, 3));
+  d.setAttribute('uv', new THREE.Float32BufferAttribute(tuv, 2));
+  d.computeVertexNormals();
+  return [d, g];
 }
 
 function baueStueck(a, c, buf) {
@@ -615,10 +629,10 @@ function baueStueck(a, c, buf) {
   }
   // erhoehte Schnellstrasse: glatte Flaeche mit Hoehe je Punkt (sanfte Rampen), Kartentextur oben
   if (nb) {
-    const g = bahnGeo(bahnS, nb, x0, y0, CH, hoehe);
-    c.bahnMat = bodenMaterial(true);
+    const [oben, seiten] = bahnGeo(bahnS, nb, x0, y0, CH, hoehe);
+    c.bahnMat = bodenMaterial(false, true);
     c.bahnMat.polygonOffset = true; c.bahnMat.polygonOffsetFactor = -1; c.bahnMat.polygonOffsetUnits = -2;
-    grp.add(new THREE.Mesh(g, c.bahnMat));
+    grp.add(new THREE.Mesh(oben, c.bahnMat), new THREE.Mesh(seiten, bahnMaterial()));
   }
   // Baeume: je Art ein InstancedMesh (Laubbaum, Kiefer, Palme)
   c.baeume = [];
@@ -688,8 +702,8 @@ async function texturSetzen(a, c, stufe) {
 
 /* Gelaende-Material: Gruen der Karte kraeftiger und waermer machen */
 /* farbig = true: mit Vertex-Farben (Seiten der erhoehten Schnellstrasse dunkler) */
-function bodenMaterial(farbig) {
-  const m = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: !!farbig, side: farbig ? THREE.DoubleSide : THREE.FrontSide });
+function bodenMaterial(farbig, deck) {
+  const m = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: !!farbig, side: (farbig || deck) ? THREE.DoubleSide : THREE.FrontSide });
   m.onBeforeCompile = (sh) => {
     const vs = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
         vHoehe = (modelMatrix * vec4(transformed, 1.0)).y;`);
@@ -702,6 +716,7 @@ function bodenMaterial(farbig) {
         float hell = (s.r + s.g + s.b) / 3.0, satt0 = max(s.r, max(s.g, s.b)) - min(s.r, min(s.g, s.b));
         // Schnellstrasse: hell und leicht warm (Sand ist dunkler und gelber, Strassen sind blaeulich)
         float bahn = smoothstep(0.735, 0.765, hell) * smoothstep(-0.012, 0.008, s.r - s.b) * (1.0 - smoothstep(0.13, 0.17, s.r - s.b));
+        ${deck ? 'bahn = 1.0;' : ''}
         float rand = smoothstep(0.14, 0.2, s.r - s.b) * smoothstep(0.72, 0.76, hell) * smoothstep(0.0, 0.03, s.r - s.g);
         float weg = (1.0 - smoothstep(0.05, 0.08, satt0)) * smoothstep(0.77, 0.8, hell) * (1.0 - smoothstep(0.0, 0.03, s.r - s.b));
         float linie = smoothstep(0.84, 0.88, hell) * bahn;
@@ -720,7 +735,7 @@ function bodenMaterial(farbig) {
         diffuseColor.rgb = mix(c, w, wasser * 0.88);
       }`);
   };
-  m.customProgramCacheKey = () => 'boden-gruen-wasser-asphalt' + (farbig ? '-farbig' : '');
+  m.customProgramCacheKey = () => 'boden-gruen-wasser-asphalt' + (farbig ? '-farbig' : '') + (deck ? '-deck' : '');
   return m;
 }
 
