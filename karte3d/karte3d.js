@@ -25,6 +25,7 @@
  *   Karte3D.setView({x, y, zoom, rot, tilt}, sofort)
  *   Karte3D.getView()        -> {x, y, zoom, rot, tilt}
  *   Karte3D.setMarkers(markers)
+ *   Karte3D.setHighlight(ids)  -> pinker Ring um diese Punkte (leer = keiner), auch opts.highlight
  *   Karte3D.close()
  *   Ereignis am Container: 'karte3d-leave' (detail = view), wie onLeave.
  */
@@ -203,7 +204,7 @@ function heliForm() {
   return (HELI_GEO = new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2));
 }
 const geteilt = (geo) => geo === KASTEN || geo === HELI_GEO || (BAEUME && (BAEUME.includes(geo) || BAEUME.fern.includes(geo)));
-const geteiltMat = (m) => !!(BAUM_MATS && BAUM_MATS.includes(m));
+const geteiltMat = (m) => !!(BAUM_MATS && BAUM_MATS.includes(m)) || m === GEB_MAT || m === RING_MAT;
 let GITTER_INDEX = null;
 function gitterIndex(n) {        // Dreiecke fuer ein n x n Punktgitter
   if (GITTER_INDEX) return GITTER_INDEX;
@@ -305,6 +306,7 @@ async function open(container, view = {}, markers = [], opts = {}) {
   a.ro.observe(container);
   groesse(a);
 
+  if (o.highlight) a.hlIds = [].concat(o.highlight);
   setMarkers(markers);
   setView(Object.assign({ tilt: 0 }, view), true);
   // erst die sichtbaren Stuecke laden (von oben sieht 3D dann genau wie die flache Karte aus),
@@ -489,20 +491,94 @@ async function stueckLaden(a, i, j, stufe) {
   finally { a.laeuft--; c.laedt = false; }
 }
 
+/* Ringe aus einem int16-Strom lesen: L Ringe, je n Punkte zu je `k` Werten */
+function leseRinge(S, o, k) {
+  const L = S[o++], ringe = [];
+  for (let r = 0; r < L; r++) {
+    const n = S[o++], pts = [];
+    for (let i = 0; i < n; i++, o += k) pts.push(S.subarray(o, o + k));
+    ringe.push(pts);
+  }
+  return [ringe, o];
+}
+function dreiecke(ringe) {         // Ohr-Schneiden (three.js) mit Loechern
+  const aussen = ringe[0].map(q => new THREE.Vector2(q[0], q[1]));
+  const loecher = ringe.slice(1).map(r => r.map(q => new THREE.Vector2(q[0], q[1])));
+  try { return THREE.ShapeUtils.triangulateShape(aussen, loecher); } catch (_) { return []; }
+}
+let GEB_MAT = null;
+function gebaeudeMaterial() {
+  return GEB_MAT || (GEB_MAT = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+}
+function gebaeudeGeo(S, A, ng, x0, y0, hoehe) {
+  const pos = [], col = [], f = new THREE.Color();
+  let o = 0;
+  for (let b = 0; b < ng; b++) {
+    let ringe; [ringe, o] = leseRinge(S, o, 2);
+    for (const r of ringe) for (const q of r) { q.lx = q[0] / 4; q.ly = q[1] / 4; }
+    const au = ringe[0];
+    let mx = 0, my = 0; for (const q of au) { mx += q.lx; my += q.ly; } mx /= au.length; my /= au.length;
+    const unten = Math.max(LAND, hoehe(mx, my)) * VEX - 1.5, oben = unten + 1.5 + A[4 * b];
+    f.setRGB(A[4 * b + 1] / 255, A[4 * b + 2] / 255, A[4 * b + 3] / 255, THREE.SRGBColorSpace).offsetHSL(0, -0.02, 0.16);
+    const P = (lx, y, ly, k) => { pos.push(x0 + lx, y, -(y0 - ly)); col.push(f.r * k, f.g * k, f.b * k); };
+    // Waende: unten Schatten, oben eine helle Dachkante (0,9 m)
+    const kante = oben - 0.9;
+    for (const r of ringe) for (let i = 0; i < r.length; i++) {
+      const p = r[i], q = r[(i + 1) % r.length];
+      P(p.lx, unten, p.ly, 0.5); P(q.lx, unten, q.ly, 0.5); P(q.lx, kante, q.ly, 0.78);
+      P(p.lx, unten, p.ly, 0.5); P(q.lx, kante, q.ly, 0.78); P(p.lx, kante, p.ly, 0.78);
+      P(p.lx, kante, p.ly, 1.12); P(q.lx, kante, q.ly, 1.12); P(q.lx, oben, q.ly, 1.12);
+      P(p.lx, kante, p.ly, 1.12); P(q.lx, oben, q.ly, 1.12); P(p.lx, oben, p.ly, 1.12);
+    }
+    // Dach
+    const alle = ringe.flat();
+    for (const t of dreiecke(ringe)) for (const k of t) P(alle[k].lx, oben, alle[k].ly, 1.02);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  return g;
+}
+function bahnGeo(S, nb, x0, y0, CH, hoehe) {
+  const pos = [], col = [], uv = [];
+  let o = 0;
+  const P = (lx, y, ly, k) => { pos.push(x0 + lx, y, -(y0 - ly)); col.push(k, k, k); uv.push(lx / CH, 1 - ly / CH); };
+  for (let b = 0; b < nb; b++) {
+    let ringe; [ringe, o] = leseRinge(S, o, 3);
+    for (const r of ringe) for (const q of r) {
+      q.lx = q[0] / 4; q.ly = q[1] / 4;
+      q.y = Math.max(LAND, hoehe(q.lx, q.ly)) * VEX + q[2] / 10;   // Fahrbahn-Oberkante
+    }
+    const alle = ringe.flat();
+    for (const t of dreiecke(ringe)) for (const k of t) P(alle[k].lx, alle[k].y, alle[k].ly, 1);
+    for (const r of ringe) for (let i = 0; i < r.length; i++) {      // Seiten 1,3 m
+      const p = r[i], q = r[(i + 1) % r.length];
+      P(p.lx, p.y - 1.3, p.ly, 0.55); P(q.lx, q.y - 1.3, q.ly, 0.55); P(q.lx, q.y, q.ly, 0.75);
+      P(p.lx, p.y - 1.3, p.ly, 0.55); P(q.lx, q.y, q.ly, 0.75); P(p.lx, p.y, p.ly, 0.75);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.computeVertexNormals();
+  return g;
+}
+
 function baueStueck(a, c, buf) {
   const N = IDX.cv + 1, ST = IDX.step, CH = IDX.chunk;
-  const magie = String.fromCharCode(...new Uint8Array(buf, 0, 4));
-  const kopf = new Uint32Array(buf.slice(4, 20));
-  const [ng, nb, nt] = kopf;
-  let o = 20;
+  // Format K3D3: Kopf 6 x uint32, Hoehen, Gebaeude-Umrisse, Schnellstrassen-Flaechen, Baeume
+  const kopf = new Uint32Array(buf.slice(4, 28));
+  const [ng, nb, nt, lg, lb] = kopf;
+  let o = 28;
   const hs = new Int16Array(buf.slice(o, o + N * N * 2)); o += N * N * 2;
-  const geb = new Int16Array(buf.slice(o, o + ng * 8)); o += ng * 8;
-  const bahn = new Uint16Array(buf.slice(o, o + nb * 8)); o += nb * 8;
+  const gebS = new Int16Array(buf.slice(o, o + lg * 2)); o += lg * 2;
+  const bahnS = new Int16Array(buf.slice(o, o + lb * 2)); o += lb * 2;
   const bau = new Uint16Array(buf.slice(o, o + nt * 4)); o += nt * 4;
   const gebA = new Uint8Array(buf.slice(o, o + ng * 4)); o += ng * 4;
-  const bahnH = new Uint8Array(buf.slice(o, o + nb)); o += nb;
   const bauS = new Uint8Array(buf.slice(o, o + nt)); o += nt;
-  const bauT = magie === 'K3D2' ? new Uint8Array(buf.slice(o, o + nt)) : new Uint8Array(nt);
+  const bauT = new Uint8Array(buf.slice(o, o + nt));
   const x0 = IDX.minX + c.i * CH, y0 = IDX.maxY - c.j * CH;
   c.hs = hs;
   const hoehe = (lx, ly) => {   // lokale Einheiten -> Meter
@@ -531,37 +607,18 @@ function baueStueck(a, c, buf) {
   grp.add(c.boden);
 
   const dummy = new THREE.Object3D(), farbe = new THREE.Color();
-  // Gebaeude
+  // Gebaeude: glatte Umrisse, flaches Dach, Waende unten etwas dunkler
   if (ng) {
-    const m = new THREE.InstancedMesh(kastenGeo(), new THREE.MeshLambertMaterial({ vertexColors: true }), ng);
-    for (let k = 0; k < ng; k++) {
-      const gx = geb[4 * k] * 2, gy = geb[4 * k + 1] * 2, gw = geb[4 * k + 2] * 2, gd = geb[4 * k + 3] * 2;
-      const lx = gx + gw / 2, ly = gy + gd / 2;
-      const basis = Math.max(LAND, hoehe(lx, ly)) * VEX;
-      dummy.position.set(x0 + lx, basis - 1.5, -(y0 - ly));
-      dummy.scale.set(gw, gebA[4 * k] + 1.5, gd);
-      dummy.updateMatrix();
-      m.setMatrixAt(k, dummy.matrix);
-      farbe.setRGB(gebA[4 * k + 1] / 255, gebA[4 * k + 2] / 255, gebA[4 * k + 3] / 255, THREE.SRGBColorSpace).offsetHSL(0, -0.02, 0.16);
-      m.setColorAt(k, farbe);
-    }
-    m.computeBoundingSphere();
-    grp.add(m);
+    const g = gebaeudeGeo(gebS, gebA, ng, x0, y0, hoehe);
+    c.gebaeude = new THREE.Mesh(g, gebaeudeMaterial());
+    grp.add(c.gebaeude);
   }
-  // erhoehte Schnellstrasse
+  // erhoehte Schnellstrasse: glatte Flaeche mit Hoehe je Punkt (sanfte Rampen), Kartentextur oben
   if (nb) {
-    const m = new THREE.InstancedMesh(kastenGeo(), c.bahnMat = bodenMaterial([x0, y0, CH]), nb);
-    for (let k = 0; k < nb; k++) {
-      const gx = bahn[4 * k] * 2, gy = bahn[4 * k + 1] * 2, gw = bahn[4 * k + 2] * 2, gd = bahn[4 * k + 3] * 2;
-      const lx = gx + gw / 2, ly = gy + gd / 2;
-      const e = bahnH[k] * 0.5, basis = Math.max(LAND, hoehe(lx, ly)) * VEX;
-      dummy.position.set(x0 + lx, basis + e - 1.3, -(y0 - ly));
-      dummy.scale.set(gw + 0.5, 1.3, gd + 0.5);
-      dummy.updateMatrix();
-      m.setMatrixAt(k, dummy.matrix);
-    }
-    m.computeBoundingSphere();
-    grp.add(m);
+    const g = bahnGeo(bahnS, nb, x0, y0, CH, hoehe);
+    c.bahnMat = bodenMaterial(true);
+    c.bahnMat.polygonOffset = true; c.bahnMat.polygonOffsetFactor = -1; c.bahnMat.polygonOffsetUnits = -2;
+    grp.add(new THREE.Mesh(g, c.bahnMat));
   }
   // Baeume: je Art ein InstancedMesh (Laubbaum, Kiefer, Palme)
   c.baeume = [];
@@ -630,24 +687,12 @@ async function texturSetzen(a, c, stufe) {
 }
 
 /* Gelaende-Material: Gruen der Karte kraeftiger und waermer machen */
-/* bahnUV = [x0, y0, Seitenlaenge]: Kloetze der erhoehten Schnellstrasse nehmen die Kartentextur von oben (Fahrspuren) */
-function bodenMaterial(bahnUV) {
-  const m = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: !!bahnUV });
+/* farbig = true: mit Vertex-Farben (Seiten der erhoehten Schnellstrasse dunkler) */
+function bodenMaterial(farbig) {
+  const m = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: !!farbig, side: farbig ? THREE.DoubleSide : THREE.FrontSide });
   m.onBeforeCompile = (sh) => {
-    let vs = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-      #ifdef USE_INSTANCING
-        vHoehe = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).y;
-      #else
-        vHoehe = (modelMatrix * vec4(transformed, 1.0)).y;
-      #endif`);
-    if (bahnUV) {
-      sh.uniforms.uBahn = { value: new THREE.Vector3(...bahnUV) };
-      vs = 'uniform vec3 uBahn;\n' + vs.replace('#include <uv_vertex>', `#include <uv_vertex>
-        #if defined(USE_MAP) && defined(USE_INSTANCING)
-          vec4 wpU = modelMatrix * instanceMatrix * vec4(position, 1.0);
-          vMapUv = vec2((wpU.x - uBahn.x) / uBahn.z, 1.0 - (uBahn.y + wpU.z) / uBahn.z);
-        #endif`);
-    }
+    const vs = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        vHoehe = (modelMatrix * vec4(transformed, 1.0)).y;`);
     sh.vertexShader = 'varying float vHoehe;\n' + vs;
     sh.fragmentShader = 'varying float vHoehe;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
       {
@@ -675,7 +720,7 @@ function bodenMaterial(bahnUV) {
         diffuseColor.rgb = mix(c, w, wasser * 0.88);
       }`);
   };
-  m.customProgramCacheKey = () => 'boden-gruen-wasser-asphalt' + (bahnUV ? '-bahn' : '');
+  m.customProgramCacheKey = () => 'boden-gruen-wasser-asphalt' + (farbig ? '-farbig' : '');
   return m;
 }
 
@@ -759,7 +804,7 @@ function setMarkers(markers = []) {
       const yb = Math.max(0, grobHoehe(m.x, m.y)) * VEX, y = yb + (geld ? 55 : 38);
       arr.push(m.x, y, -m.y);
       stiele.push(m.x, yb, -m.y, m.x, y, -m.y);
-      a.liste.push({ id: m.id, v: new THREE.Vector3(m.x, y, -m.y), gross: geld });
+      a.liste.push({ id: m.id, v: new THREE.Vector3(m.x, y, -m.y), yb, gross: geld });
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
@@ -784,6 +829,46 @@ function setMarkers(markers = []) {
     a.punkte.add(l);
     a.stiele = l;
   }
+  if (a.hlIds && a.hlIds.length) setHighlight(a.hlIds);
+}
+
+/* ------------------------------------------------------------------ Markierung (wie der Ring der flachen Karte) */
+let RING_TEX = null, RING_MAT = null, BODENRING_TEX = null;
+function ringBild(boden) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const g = cv.getContext('2d');
+  if (boden) { g.fillStyle = 'rgba(255,79,163,0.28)'; g.beginPath(); g.arc(64, 64, 50, 0, 7); g.fill(); }
+  g.lineWidth = 11; g.strokeStyle = '#ff4fa3'; g.beginPath(); g.arc(64, 64, 47, 0, 7); g.stroke();
+  g.lineWidth = 5; g.strokeStyle = '#ffffff'; g.beginPath(); g.arc(64, 64, 58.5, 0, 7); g.stroke();
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function setHighlight(ids = []) {
+  const a = A; if (!a) return;
+  a.hlIds = (Array.isArray(ids) ? ids : [ids]).filter(v => v != null && v !== '');
+  if (a.ringe) { a.scene.remove(a.ringe); a.ringe.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material !== RING_MAT) o.material.dispose(); }); a.ringe = null; }
+  if (!a.hlIds.length || !a.liste) return;
+  const wahl = a.liste.filter(it => a.hlIds.includes(it.id));
+  if (!wahl.length) return;
+  RING_TEX = RING_TEX || ringBild(false);
+  BODENRING_TEX = BODENRING_TEX || ringBild(true);
+  const grp = a.ringe = new THREE.Group();
+  // 1) Ring um das Symbol: immer gleich gross am Bildschirm, auch schraeg gut zu sehen
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(wahl.flatMap(it => [it.v.x, it.v.y, it.v.z]), 3));
+  const pm = new THREE.PointsMaterial({ size: 64, sizeAttenuation: false, map: RING_TEX, transparent: true, depthTest: false, depthWrite: false });
+  const pkt = new THREE.Points(g, pm); pkt.renderOrder = 12; pkt.frustumCulled = false;
+  grp.add(pkt); a.ringPunkt = pkt;
+  // 2) Ring am Boden: flach auf dem Gelaende, waechst mit dem Abstand
+  RING_MAT = RING_MAT || new THREE.MeshBasicMaterial({ map: BODENRING_TEX, transparent: true, depthWrite: false, fog: false,
+    polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 });
+  const rg = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+  a.bodenRinge = wahl.map(it => {
+    const m = new THREE.Mesh(rg, RING_MAT);
+    m.position.set(it.v.x, it.yb + 0.6, it.v.z); m.renderOrder = 4;
+    grp.add(m); return m;
+  });
+  a.scene.add(grp);
 }
 
 /* ------------------------------------------------------------------ Bedienung */
@@ -920,6 +1005,12 @@ function schritt(a, dt, t) {
   a.himmel.position.copy(cam);
   a.scene.fog.near = dist * 0.9 + 700;
   a.scene.fog.far = a.scene.fog.near + 3600 + dist * 0.8;
+  // Markierung pulsiert leicht
+  if (a.ringe) {
+    const puls = 1 + 0.14 * Math.sin(t * 5);
+    a.ringPunkt.material.size = 64 * puls;
+    for (const m of a.bodenRinge) m.scale.setScalar(Math.max(40, dist * 0.11) * puls);
+  }
   // Punktgroesse nach Zoom
   const ps = Math.max(10, Math.min(24, 10 + (z - 5.5) * 7));
   for (const o of a.punkte.children) if (o.isPoints) o.material.size = o.material.userData.gross ? ps * 1.6 + 6 : ps;
@@ -952,7 +1043,7 @@ function close() {
   a.wrap.remove();
 }
 
-const api = { open, setView, getView, setMarkers, close, get offen() { return !!A; }, _intern: () => A };
+const api = { open, setView, getView, setMarkers, setHighlight, close, get offen() { return !!A; }, _intern: () => A };
 window.Karte3D = api;
 export default api;
-export { open, setView, getView, setMarkers, close };
+export { open, setView, getView, setMarkers, setHighlight, close };

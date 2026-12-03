@@ -1479,6 +1479,7 @@ function focusOnMap(id){
 const M3D = { on: LS.get('map3d', true), open: false, busy: false, mod: null, sig: '', t: 0 };
 const ZOOM_3D = 6;
 function m3dBtn(){ $('#z3d').classList.toggle('on', !!M3D.on); }
+function m3dHl(){ return [...new Set([map.hl, map.sel].filter(Boolean))]; }
 function m3dMarkers(){ return visibleMarkers().map(m => ({id: m.id, x: m.x, y: m.y, category: m.category})); }
 async function enter3D(){
   if (M3D.open || M3D.busy || !M3D.on || curView !== 'vMap') return;
@@ -1495,9 +1496,10 @@ async function enter3D(){
       onLeave: v => leave3D(v),
       tileUrl: (z, x, y) => tileUrl(z, x, y),
       leaveZoom: 5.5,
+      highlight: m3dHl(),
       lang: EN ? 'en' : 'de'
     });
-    M3D.open = true; M3D.sig = '';
+    M3D.open = true; M3D.sig = ''; M3D.hsig = m3dHl().join(',');
   } catch (e) {
     console.error('3D', e); $('#map3d').classList.remove('on'); M3D.on = false; m3dBtn();
     toast(T('3D-Ansicht geht auf diesem Gerät leider nicht.', '3D view does not work on this device.'));
@@ -1515,6 +1517,7 @@ function leave3D(v){
 function check3D(){ if (M3D.on && !M3D.open && curView === 'vMap' && map.z >= ZOOM_3D) enter3D(); }
 function sync3D(){
   if (!M3D.open) return;
+  const hs = m3dHl().join(','); if (hs !== M3D.hsig) { M3D.hsig = hs; window.Karte3D.setHighlight(m3dHl()); }
   clearTimeout(M3D.t);
   M3D.t = setTimeout(() => { const l = m3dMarkers(), sg = l.length + '|' + l.map(m => m.id).join(',').length + '|' + hideFound; if (sg !== M3D.sig) { M3D.sig = sg; window.Karte3D.setMarkers(l); } }, 250);
 }
