@@ -76,6 +76,8 @@ window.MISSION_DESC = {
 'Welcome to Vice City':'Jason und Lucia kommen in Vice City an und suchen Jasons alten Freund Dre’Quan.',
 "Dealer's Choice":'Boobie meint, Jason schulde ihm etwas für die Wohnung, und schickt ihn mit Dre’Quan zu einem Drogendeal.',
 'Meet the Heders':'Doppel-Date mit Brian und Lori Heder.',
+'Find Halifax':'Halifax ist mit der Statue verschwunden – im Laden nach Spuren suchen und ihn im Motel finden.',
+'Speak with Evelyn':'Evelyn weiß, wo Halifax steckt – ihn schnappen und an die Beute kommen.',
 'Dubious Provenance':'Die Statue kommt in einen Antiquitätenladen auf Capri – was ist sie wirklich wert?',
 'Mami Knows Best':'Lucia trifft ihre Mutter Mia, die gerade eine eigene Immobilienfirma gegründet hat.',
 'Get Your Wheels':'In Vice City ein Auto besorgen.',

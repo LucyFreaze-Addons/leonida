@@ -1,5 +1,7 @@
 /* English mission texts (translated from missions.js, missions_text.js, missions_orte.js, schritte2.js) */
 window.MISSION_HINT_EN = {
+"Find Halifax (Dubious Provenance part 2)": "Only comes after some in-game time (play other missions or sleep), Halifax does not get in touch by himself",
+"Speak with Evelyn (Dubious Provenance part 3)": "Evelyn gets in touch (text with location), then the chase and the storage unit",
 "Randy: Buckingham Windsor Drop":"No. 8/16 on Randy's list in game. Peacock Estates, in front of almost every villa (mainly the southern peninsula), also other rich areas. The convertible counts too.",
 "Randy: Grotti Itali RSX":"No. 2/16 on Randy's list in game. Peacock Estates (same spot as the Windsor, driveways), Starfish Island. Rarer, check with the scanner. Catches fire after 2–3 crashes.",
 "Randy: Ascot Paragon":"No. 1/16 on Randy's list in game. Almost everywhere in Peacock Estates, mainly the southern peninsula. Guaranteed: Queen Bee Paragon in Waning Sands, big villa set apart, over the gate, in front of the garage.",
@@ -176,6 +178,8 @@ window.MISSION_HINT_EN = {
 "Help Kirk Find Mr. Mangrove": "Kirk 3, after his tree-figure search, nights only. Shooting Mr. Mangrove gives $10,000"
 };
 window.MISSION_DESC_EN = {
+"Find Halifax": "Halifax vanished with the statue – search the shop for clues and find him at the motel.",
+"Speak with Evelyn": "Evelyn knows where Halifax is – catch him and get the loot.",
 "Prologue": "Lucia is in prison and talks to a counselor about her arrest and an earlier release.",
 "Gone Fishing": "A smuggling run with Cal and Donnie goes wrong – Jason has to go right into Kingfishers territory in Pelican Valley.",
 "Gear Up": "Jason picks up a new long gun at the Ammu-Nation in Key Lento.",

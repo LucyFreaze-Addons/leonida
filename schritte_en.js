@@ -376,6 +376,31 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 ],
 "c": "Pure or cut product."
 },
+"Find Halifax": {
+"s": [
+"After the statue, let some in-game time pass (play other missions or sleep). Halifax does not get in touch, so go back to Evelyn Andrews' antique shop in Capri.",
+"Wait until Evelyn leaves the shop.",
+"Quiet way: as Lucia go round the back, up the stairs onto the lower roof and through the window above the air conditioner, then let Jason in. Loud way: break the front door.",
+"Search the desk drawer in the north corner: a binder with credit cards and a diary about motel meetings.",
+"Leave when Evelyn comes back.",
+"Go to the motel next door (Sweetbay Inn). A resident points to the upstairs room on the west side (room 111 per one source).",
+"Knock, then decide: trust Halifax or not."
+],
+"c": "Trust Halifax or not.",
+"t": "Sources disagree: PowerPyx and VGC say you must trust him for part 3. GTABase, GTABoss and KeenGamer say it continues either way. To be safe, trust him and save first."
+},
+"Speak with Evelyn": {
+"s": [
+"Evelyn gets in touch (text with location) or talk to her at the shop. She sends you to Maryam's house in northwest Capri.",
+"Halifax flees by boat: as Jason chase him on the jet ski and jump aboard.",
+"After the boat crash follow him on foot; when he takes a golf cart, grab the bike nearby.",
+"As Lucia shoot him in the leg (Focus) or tackle him.",
+"Walk up and call Jason on Lucia's phone. Halifax leads you to a storage unit.",
+"Finally: shoot or spare Halifax."
+],
+"c": "Shoot or spare.",
+"t": "Loot: about $2,500 in jewelry and cash (Yasmani buys the jewelry for $2,460), the statue comes back and a Vapid '32 Hustler (Moses pays $6,420, registering costs $21,900). Sparing gives the same loot. No mission replay, save first."
+},
 "Dubious Provenance": {
 "s": [
 "Find the statue in the Evelyn Andrews antique shop in Capri.",

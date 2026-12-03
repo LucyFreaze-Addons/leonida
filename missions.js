@@ -84,6 +84,8 @@ window.MISSIONS_RAW = `
 3|45|Dealer's Choice (Go See Dre'Quan)|main|Jason|Dre'Quan|Entscheidung: gestreckt oder rein
 3|46|Meet the Heders (Meet Brian & Lori)|main|-|Brian & Lori|Doppel-Date
 3|47|Dubious Provenance (Visit the Antique Store)|main|-|Antiquitätenladen|⚠️ Halifax die Statue gleich geben, sonst fallen Teil 2 und 3 weg
+3|-|Find Halifax (Dubious Provenance part 2)|part|Jason / Lucia|Antiquitätenladen|Kommt erst nach etwas Spielzeit (andere Missionen spielen oder schlafen), Halifax meldet sich nicht von selbst
+3|-|Speak with Evelyn (Dubious Provenance part 3)|part|Jason / Lucia|Evelyn|Evelyn meldet sich (SMS mit Standort), danach Verfolgung und Lagerabteil
 3|48|Mami Knows Best (Catch Up With Mia)|main|Lucia|Mia|Lucias Familie
 3|-|Get Your Wheels|opt|-|-|-
 3|49|Tyrone|main|Jason|Tyrone|Mit Tyrone über einen Job reden
@@ -258,7 +260,7 @@ window.MISSIONS_DE = {
  'Afternoon Delight':'Afternoon Delight','Checking Out':'Check-out',"Gellhorn's Missing Tourists":'Gellhorns vermisste Touristen','Missing Person':'Vermisste Person',
  'Steal Vehicles for Moses':'Fahrzeuge für Moses stehlen',"Collect Moses' Gift":'Hol Moses’ Geschenk ab',"Bret's Hunting Decks":'Brets Jagdkarten',
  'The Impaler':'Der Pfähler','Hometown Heroes':'Helden der Heimat',
- 'Welcome to Vice City':'Welcome to Vice City',"Dealer's Choice":'Dealerempfehlung','Dubious Provenance':'Dubiose Herkunft','Mami Knows Best':'Mami weiß es am besten',
+ 'Welcome to Vice City':'Welcome to Vice City',"Dealer's Choice":'Dealerempfehlung','Dubious Provenance':'Dubiose Herkunft','Find Halifax':'Finde Halifax','Speak with Evelyn':'Sprich mit Evelyn','Mami Knows Best':'Mami weiß es am besten',
  'Get Your Wheels':'Hol dir deinen fahrbaren Untersatz','Join a Street Race':'Mach bei einem Straßenrennen mit','Here, Kitty Kitty':'Hier, Katzi, Katzi!',
  'Send Money to Lorena':'Schick Lorena Geld','Encrypted Hard Drive':'Verschlüsselte Festplatte','Boobie Time':'Boobie Time','Buddy?':'Kumpel?',
  'Meet the Heders':'Triff die Heders',"Yasmani's Jewelry Jobs":'Yasmanis Schmuckjobs','Bumper to Bumper':'Stoßstange an Stoßstange','Car Service':'Fahrdienst',

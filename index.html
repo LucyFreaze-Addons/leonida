@@ -734,7 +734,7 @@ function mWann(m){
 /* Nebenmissionen auf ein späteres Kapitel verschieben (nur Planung, Haken bleibt gleich) */
 let msMove = LS.get('msMove', {});
 function mCh(m){ const n = msMove[m.key]; return n === undefined || !mLater(m) ? m.ch : n; }
-const MTYPE = {main:[T('Haupt','Main'),'#3fd6e0'], car:[T('🚗 Randys Wunschliste','🚗 Randy’s wish list'),'#f9a825'], opt:['Optional','#4ade80'], sf:['Strangers & Freaks','#c792ff'], timed:[T('⏳ Sanduhr','⏳ Timed'),'#ff4fa3']};
+const MTYPE = {main:[T('Haupt','Main'),'#3fd6e0'], part:[T('Teil der Hauptmission','Part of main mission'),'#3fd6e0'], car:[T('🚗 Randys Wunschliste','🚗 Randy’s wish list'),'#f9a825'], opt:['Optional','#4ade80'], sf:['Strangers & Freaks','#c792ff'], timed:[T('⏳ Sanduhr','⏳ Timed'),'#ff4fa3']};
 const MISSIONS = (window.MISSIONS_RAW||'').trim().split('\n').filter(l => l && !l.startsWith('#')).map((l,i) => {
   const [ch,nr,name,type,who,giver,note] = l.split('|');
   const DE = window.MISSIONS_DE || {}, base = name.replace(/ \(.*\)$/,'').trim();
