@@ -1,6 +1,6 @@
 /* English mission texts (translated from missions.js, missions_text.js, missions_orte.js, schritte2.js) */
 window.MISSION_HINT_EN = {
-"Find Halifax (Dubious Provenance part 2)": "Only comes after some in-game time (play other missions or sleep), Halifax does not get in touch by himself",
+"Find Halifax (Dubious Provenance part 2)": "✅ Steps tested in game (12/03). Only comes after some in-game time (play other missions or sleep), Halifax does not get in touch by himself",
 "Speak with Evelyn (Dubious Provenance part 3)": "Evelyn gets in touch (text with location), then the chase and the storage unit",
 "Randy: Buckingham Windsor Drop":"No. 8/16 on Randy's list in game. Peacock Estates, in front of almost every villa (mainly the southern peninsula), also other rich areas. The convertible counts too.",
 "Randy: Grotti Itali RSX":"No. 2/16 on Randy's list in game. Peacock Estates (same spot as the Windsor, driveways), Starfish Island. Rarer, check with the scanner. Catches fire after 2–3 crashes.",
