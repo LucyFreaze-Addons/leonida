@@ -54,6 +54,7 @@ Object.assign(window.EN, {
     'kitty-litter-labs':'Kitty Litter Labs',
     'towable-atms':'Towable ATMs',
     'fences':'Fences',
+    'money-spots':'Make money',
     'landmarks':'Landmarks',
     'safehouses':'Safehouses',
     'garages':'Garages',
@@ -94,6 +95,7 @@ Object.assign(window.EN, {
     'fire-stations':'Fire Stations'
   },
   tips: {
+    'apollo-aggregates-money':'Make money: clear out the hall (about $20,000 the first time, then the cocaine in the vans again and again) and from chapter 2 the van trick with character switching (according to GameStar up to $165,000 per load at Tyrone). All steps under Extras → Make money.',
     'gator-shack-bison':'In game the car is called "Bison 1800" (sheriff pick-up). No tracker, registration $8,250. If it is not there: save in the gun store and reload. Siren/lights: press L3. More under Extras → Free cars.',
     'donnie-s-h-and-l-38':'⚠️ MISSABLE: Chapter 1, mission "Don Gone". Open the trunk of Donnie\'s red Blista before the car is destroyed.',
     'assassin-pistol':'Suppressed pistol. "Derelict Spy Vessel" wreck at the southern tip of the Permit Keys: climb on top and open the hidden hatch in the floor.',

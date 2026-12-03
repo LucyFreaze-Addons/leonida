@@ -93,7 +93,7 @@ geld: [
   'Alles einsammeln: Kiste draußen, Waffen, Tasche mit markierten Scheinen, Kokain in den beiden Transportern, Büros mit Bargeld und Tresor (dort liegt die Sammelkarte Leroy Rook).',
   'Volle Taschen in den Kofferraum legen und weitersammeln.',
   'Beim Hehler verkaufen: Brian (Lagerraum, nach „Laborgebühren“) oder Donnie (Wohnwagen, zahlt mehr für Kokain, nimmt nach „Unter aller Sau“ aber nichts mehr). Das Geld kommt später, Nachricht abwarten und am Briefkasten bei Jasons Haus abholen.'],
-  hinweis:'Wiederholbar: Das Kokain in den Transportern kommt nach einer Weile oder nach Speichern und Laden wieder. Markierte Scheine, Büro-Bargeld, Sammelkarte und die Toten gibt es nur einmal.', m:'vice-city-narcos-card-leroy-rook', q:'4fansites.de, 21.11.2026'},
+  hinweis:'Wiederholbar: Das Kokain in den Transportern kommt nach einer Weile oder nach Speichern und Laden wieder. Markierte Scheine, Büro-Bargeld, Sammelkarte und die Toten gibt es nur einmal.', m:'apollo-aggregates-money', q:'4fansites.de, 21.11.2026'},
  {id:'gm-vantrick', t:'Van-Trick: Vans durch Figurenwechsel wieder füllen', ort:'Gleiche Halle: Apollo Aggregates östlich von Hamlet (Kartenknopf)', geld:'Laut GameStar bis zu 165.000 $ pro Fuhre bei Tyrone (in Kapitel 3 getestet)', s:[
   'Geht erst ab Kapitel 2, Jason und Lucia müssen beide spielbar sein. In Kapitel 1 klappt es nicht.',
   'Mit einem eigenen Van oder Truck (Platz für 10 Taschen) hinfahren und vor der roten Halle neben dem blauen Teddybär-Van parken.',
@@ -102,7 +102,7 @@ geld: [
   'Figur wechseln (Steuerkreuz rechts + R1) und sofort zurückwechseln: Die Vans sind wieder voll.',
   'Wiederholen, bis der Kofferraum voll ist. Dann den weißen Van vor der Halle genauso mit 10 Taschen füllen. 2 weitere Taschen trägt die Figur selbst, zusammen 22.',
   'Mit dem weißen Van zu Tyrone in Vice City fahren, das eigene Auto per ScooterBros-App nachholen. Tyrone zahlt sofort, die anderen Hehler später und weniger.'],
-  hinweis:'Mehr Geld mit dem Van: Je mehr Kofferräume voll sind, desto mehr pro Fahrt. Darum beide Vans füllen und zu Tyrone, der am meisten zahlt. Es ist ein Glitch, Rockstar kann ihn mit einem Update entfernen. Die Beute in der Halle selbst kommt nicht wieder, nur die in den Vans.', m:'vice-city-narcos-card-leroy-rook', q:'gamestar.de, 25.11.2026'}
+  hinweis:'Mehr Geld mit dem Van: Je mehr Kofferräume voll sind, desto mehr pro Fahrt. Darum beide Vans füllen und zu Tyrone, der am meisten zahlt. Es ist ein Glitch, Rockstar kann ihn mit einem Update entfernen. Die Beute in der Halle selbst kommt nicht wieder, nur die in den Vans.', m:'apollo-aggregates-money', q:'gamestar.de, 25.11.2026'}
 ],
 geldInfo: 'Wiederholbare Wege, an Geld zu kommen. Achtung: Am Ende von Kapitel 1 geht der Großteil vom Bargeld verloren, nur das Familiensparkonto (BuckMe) bleibt. Angaben aus Spielezeitschriften, noch nicht selbst geprüft.',
 garagen: [

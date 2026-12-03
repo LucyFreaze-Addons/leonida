@@ -360,6 +360,7 @@ const CATS = {
  'kitty-litter-labs':['r','Katzenstreu-Labore','#7b1fa2',null],
  'towable-atms':['r','Abschleppbare Geldautomaten','#2e7d32','towable-atm'],
  'fences':['r','Hehler','#424242','fence'],
+ 'money-spots':['r','Geld machen','#f9a825','money-spot'],
  'landmarks':['o','Sehenswürdigkeiten','#1e88e5',null],
  'safehouses':['o','Unterschlüpfe','#00897b','safehouse'],
  'garages':['o','Garagen','#00695c','garage'],
@@ -405,6 +406,7 @@ const CRAB = 'Krabben-Labor: Der Safe hat den Code 0072, darin steht der Türcod
 const PW = 'Peewees-Werbetafel: ab Kapitel 2. Mit WAiNK scannen, jeder Scan gibt einen Buchstaben von Mr. Enigma. Alle 4 ergeben BELVILLE: dann in der Peewees-Filiale in Belville mit der Filialleitung reden. Belohnung: Kappe und T-Shirt „Mr. Enigma x Peewees“ für beide Figuren. Zählt zu den 100 WAiNK-Scans. ';
 // Eigene Tipps auf Deutsch (aus Fan-Seiten zusammengetragen)
 const TIPS = {
+ 'apollo-aggregates-money':'Geld machen: Halle ausräumen (erstes Mal rund 20.000 $, danach Kokain in den Transportern immer wieder) und ab Kapitel 2 der Van-Trick mit Figurenwechsel (laut GameStar bis zu 165.000 $ pro Fuhre bei Tyrone). Alle Schritte unter Extras → Geld machen.',
  'gator-shack-bison':'Im Spiel heißt das Auto „Bison 1800“ (Sheriff-Pick-up). Kein Peilsender, Anmelden 8.250 $. Steht er nicht da: im Waffenladen speichern und neu laden. Sirene/Blaulicht: L3 drücken. Mehr unter Extras → Gratis-Autos.',
  'donnie-s-h-and-l-38':'⚠️ VERPASSBAR: Kapitel 1, Mission „Don Gone“. Den Kofferraum von Donnies rotem Blista öffnen, bevor das Auto zerstört wird.',
  'assassin-pistol':'Pistole mit Schalldämpfer. Wrack „Derelict Spy Vessel“ an der Südspitze der Permit Keys: oben draufklettern und die versteckte Luke im Boden öffnen.',
@@ -590,7 +592,8 @@ let markers = [], byId = {}, byCat = {}, altByCat = {};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function catInfo(id){ const c = CATS[id] || ['c', id.replace(/-/g,' '), '#888888', null]; return CLEAN && c[3] ? [c[0], c[1], c[2], null] : c; }
+const OWN_ICONS = {'money-spot':1}; // selbst gezeichnete Symbole, auch in der Web-Version
+function catInfo(id){ const c = CATS[id] || ['c', id.replace(/-/g,' '), '#888888', null]; return CLEAN && c[3] && !OWN_ICONS[c[3]] ? [c[0], c[1], c[2], null] : c; }
 function catIcon(id, cls){
   const c = catInfo(id);
   return c[3] ? `<img class="${cls||''}" src="icons/${c[3]}.webp" alt="">` : `<span class="${cls||''} dot" style="background:${c[2]}"></span>`;

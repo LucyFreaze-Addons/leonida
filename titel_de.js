@@ -2,7 +2,7 @@
 window.TITLE_DE = Object.assign(window.TITLE_DE || {}, {
  // Nebenaktivitäten, Beutekisten
  'Beach Volleyball':'Beachvolleyball','Car Meet':'Autotreffen','Sebring Circle Car Meet':'Autotreffen am Sebring Circle','Tennis Court':'Tennisplatz','Tennis Courts':'Tennisplätze','Tennis Stadium':'Tennisstadion',
- 'Black Loot Box':'Schwarze Beutekiste','Cash Box':'Geldkassette','Lockbox':'Geldkassette','Loot box':'Beutekiste','Two buried boxes':'Zwei vergrabene Kisten','Yellow Loot Boxes':'Gelbe Beutekisten',
+ 'Apollo Aggregates: warehouse loot & van trick':'Apollo Aggregates: Lager-Beute & Van-Trick','Black Loot Box':'Schwarze Beutekiste','Cash Box':'Geldkassette','Lockbox':'Geldkassette','Loot box':'Beutekiste','Two buried boxes':'Zwei vergrabene Kisten','Yellow Loot Boxes':'Gelbe Beutekisten',
  // Easter Eggs
  '"Help me, help you, help me"':'„Help me, help you, help me“','#NoFlushers':'#NoFlushers','#NoFlushers Flyer':'#NoFlushers-Flyer','#NoFlushers Poster':'#NoFlushers-Plakat',
  '#NoFlushers QR Code':'#NoFlushers-QR-Code','#NoFlushers QR Code Flyer':'#NoFlushers-Flyer mit QR-Code','Abandoned Semi-Submersible':'Verlassenes Halbtaucher-U-Boot',
