@@ -42,7 +42,7 @@ codes: [
  {id:'c1680', typ:'Safe', code:'1680', t:'Casa de Empeño (back room)', ort:'Vice City', clue:'Job card from Yasmani', inhalt:'Buffalo skull necklace', mis:'Yasmani’s Jewelry Jobs (Ch. 3)', hinweis:'Only valid during the job, later robberies have new codes.'},
  {id:'c6815', typ:'Safe', code:'6815', t:'Richardson Jewelry & Diamonds (middle room)', ort:'Vice City', clue:'Job card from Yasmani', inhalt:'Diamond ring', mis:'Yasmani’s Jewelry Jobs (Ch. 3)'},
  {id:'c0104', typ:'Safe', code:'0104', t:'Donovan Banks & Co. (back room)', ort:'Vice City', clue:'Job card and note in the office. Type the leading zero too!', inhalt:'Amethyst necklace', mis:'Yasmani’s Jewelry Jobs (Ch. 3)'},
- {id:'c2404', typ:'Garage', code:'2404', t:'Raul’s garage (loading area)', ort:'—', clue:'In your notes', inhalt:'Schafter V12 as getaway car', mis:'First Impressions (Ch. 3)'},
+ {id:'c2404', typ:'Garage', code:'2404', t:'Raul’s garage (loading area)', ort:'Savannah lockup, Waxman Island', clue:'In your notes', inhalt:'Schafter V12 as getaway car', mis:'First Impressions (Ch. 3)'},
  {id:'c1999', typ:'Garage', code:'1999', t:'Kitty litter lab Balsero (middle building)', ort:'Balsero', inhalt:'$2,500', mis:'Take Out Kitty Litter (Ch. 3)', u:1},
  {id:'c4207', typ:'Safe', code:'4207', t:'Jeweler in "Mall Rats"', ort:'—', clue:'On site, otherwise check the wall in the back room', mis:'Mall Rats', u:1},
  {id:'c3718', typ:'Safe', code:'3718', t:'Pete’s hangar, Sundown airfield (back room)', ort:'Leonard County', clue:'Comes up in the mission', inhalt:'Loot, Pete’s KZ-59', mis:'Passing the Torch (Ch. 4)'},

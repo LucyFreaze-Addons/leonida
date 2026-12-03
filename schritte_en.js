@@ -439,12 +439,12 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 },
 "Car Service": {
 "s": [
-"Take the suppressed Klose K17 from the trunk of the car next to you.",
-"Find and steal the Schafter V12 at the garage in Salton.",
+"Take the suppressed Klose K17 and flashbangs from the trunk of the car in the alley north of the yard.",
+"Slator Towing Inc chop shop in Salton (map button): climb over the fence. The Schafter V12 (green sedan) is under the carport in the middle of the yard, right behind the small office building, easy to see from the west gate. A first aid kit hangs in the big garage next to the open door.",
 "Escape the area.",
-"Bring it to Leonida Auto World in Balsero."
+"Bring it to Leonida Auto World in Balsero. Lucia meets Randy there, reward $3,000."
 ],
-"t": "Leave the guard dog alone unless it attacks."
+"t": "Leave the guard dog alone unless it attacks. Part 2 (meeting Raul): the Schafter is then in the Savannah lockup on Waxman Island, code 2404."
 },
 "Send More Money to Lorena": {
 "s": [

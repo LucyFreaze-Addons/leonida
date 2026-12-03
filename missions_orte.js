@@ -47,7 +47,7 @@ window.MISSION_PLACES = {
 'Here, Kitty Kitty':[['tyrone','Start: bei Tyrone (ungefähr)']],
 'Encrypted Hard Drive':[['lucia-s-safehouse','Bayside-Wohnung']],
 'Meet the Heders':[['effluvia','Start: Effluvia']],
-'Car Service':[['under-the-bridge-leonida-auto-world','Ziel: Leonida Auto World']],
+'Car Service':[['slator-towing-inc','Schafter V12: Slator Towing Inc (Salton)'],['under-the-bridge-leonida-auto-world','Ziel: Leonida Auto World']],
 "Yasmani's Jewelry Jobs":[['yasmani','Yasmani'],['richardson-jewelry-and-diamonds','Richardson Jewelry'],['casa-de-empeno','Casa de Empeño'],['donovan-banks-and-co','Donovan Banks']],
 'First Impressions':[['waxman-island','Start: Waxman Island']],
 'Caught Slipping':[['lucia-s-safehouse','Bayside-Wohnung']],

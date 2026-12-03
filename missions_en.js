@@ -391,6 +391,7 @@ window.MISSION_PLACE_LABEL_EN = {
 "Tipp: Yasmanis Laden": "Tip: Yasmani's shop",
 "Tipp und Verkauf: Yasmani": "Tip and sale: Yasmani",
 "Ziel: Leonida Auto World": "Goal: Leonida Auto World",
+"Schafter V12: Slator Towing Inc (Salton)": "Schafter V12: Slator Towing Inc (Salton)",
 "Start: Beacon Circle in Capri": "Start: Beacon Circle in Capri",
 "Verkauf: Dunks Wohnwagen": "Sale: Dunk's trailer",
 "Plakat: Lobby der Bayside-Wohnung": "Poster: Bayside apartment lobby",

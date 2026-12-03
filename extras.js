@@ -42,7 +42,7 @@ codes: [
  {id:'c1680', typ:'Tresor', code:'1680', t:'Casa de Empeño (Hinterzimmer)', ort:'Vice City', clue:'Auftragskarte von Yasmani', inhalt:'Büffelschädel-Kette', mis:'Yasmanis Schmuckjobs (Kap. 3)', hinweis:'Gilt nur beim Auftrag, spätere Überfälle haben neue Codes.'},
  {id:'c6815', typ:'Tresor', code:'6815', t:'Richardson Jewelry & Diamonds (Mittelraum)', ort:'Vice City', clue:'Auftragskarte von Yasmani', inhalt:'Diamantring', mis:'Yasmanis Schmuckjobs (Kap. 3)'},
  {id:'c0104', typ:'Tresor', code:'0104', t:'Donovan Banks & Co. (Hinterzimmer)', ort:'Vice City', clue:'Auftragskarte und Zettel im Büro. Die Null vorne mit eintippen!', inhalt:'Amethyst-Halskette', mis:'Yasmanis Schmuckjobs (Kap. 3)'},
- {id:'c2404', typ:'Garage', code:'2404', t:'Rauls Garage (Ladebereich)', ort:'—', clue:'Steht in den Notizen', inhalt:'Schafter V12 als Fluchtauto', mis:'First Impressions (Kap. 3)'},
+ {id:'c2404', typ:'Garage', code:'2404', t:'Rauls Garage (Ladebereich)', ort:'Savannah-Lagerraum, Waxman Island', clue:'Steht in den Notizen', inhalt:'Schafter V12 als Fluchtauto', mis:'First Impressions (Kap. 3)'},
  {id:'c1999', typ:'Garage', code:'1999', t:'Katzenstreu-Labor Balsero (mittleres Gebäude)', ort:'Balsero', inhalt:'2.500 $', mis:'Take Out Kitty Litter (Kap. 3)', u:1},
  {id:'c4207', typ:'Tresor', code:'4207', t:'Juwelier bei „Mall Rats“', ort:'—', clue:'Vor Ort, sonst an der Wand im Hinterzimmer nachsehen', mis:'Mall Rats', u:1},
  {id:'c3718', typ:'Tresor', code:'3718', t:'Petes Hangar, Sundown-Flugplatz (Hinterzimmer)', ort:'Leonard County', clue:'Kommt in der Mission vor', inhalt:'Beute, Pete’s KZ-59', mis:'Passing the Torch (Kap. 4)'},
