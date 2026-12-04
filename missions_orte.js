@@ -274,5 +274,6 @@ window.MISSION_SERIES = {
   "Speak with Evelyn": { title: "Sprich mit Evelyn", dir: "serien/sprich-mit-evelyn/", n: 27, date: "04.12." },
   /* ns: kein Spoiler-Hinweis (Fahrzeugfotos) */
   "hustler-32": { title: "Vapid Hustler (1932)", dir: "serien/hustler-32/", n: 13, date: "04.12.", ns: 1, pics: [1,4,8,12] },
+  "growler": { title: "Vanessas Pfister Growler", dir: "serien/growler/", n: 5, date: "04.12.", ns: 1, pics: [1,2,3,5] },
   "laptop-growler": { title: "Laptop-Rätsel: Vanessas Growler", dir: "serien/laptop-growler/", n: 28, date: "04.12." }
 };

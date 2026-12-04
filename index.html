@@ -604,6 +604,8 @@ const LS = {
   set(k,v){ localStorage.setItem('ls_'+k, JSON.stringify(v)); }
 };
 let found = LS.get('found',{});
+/* Laptop-Haken „Growler geholt“ ist jetzt derselbe wie das Gratis-Auto (x:growler + Kartenpunkt) */
+if (found['x:laptop-growler']) { const t = found['x:laptop-growler']; found['x:growler'] = found['x:growler'] || t; found['pfister-growler-vanessa-s'] = found['pfister-growler-vanessa-s'] || t; delete found['x:laptop-growler']; LS.set('found', found); }
 let newIds = LS.get('newIds',{});
 let mapCats = new Set(LS.get('mapCats',DEFAULT_MAP_CATS));
 let hideFound = LS.get('hideFound',false);
@@ -1103,7 +1105,7 @@ function renderExtra(){
     const X = D.extra;
     if (X && byId[X.m] && hit(X.t, X.ort)) h += `<div class="set">${T('Sonstiges','Other')}<span></span></div><div class="item" data-xid="medi-extra"><div class="txt"><div class="t">${esc(X.t)}</div><div class="s">${esc(X.ort)}</div></div><div class="act"><button class="go" data-m="${X.m}">🗺️</button></div></div>`;
   } else {
-    const L = E.laptop, id = 'laptop-growler';
+    const L = E.laptop, id = 'growler';
     h += `<div class="card lap"><h2>${esc(L.titel)}</h2><ol>${L.schritte.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="tip">${esc(L.hinweis)}</div>${L.serie && (window.MISSION_SERIES||{})[L.serie] ? `<div class="links">${serBtn(L.serie, window.MISSION_SERIES[L.serie])}</div>` : ''}${picsHtml(L.m)}</div>`;
     h += row('laptop-pc', `<div class="t">💻 ${T('Laptop geknackt','Laptop cracked')}</div>`);
     h += row('laptop-garage', `<div class="t">🔢 ${T('Garage gefunden und geöffnet (92665)','Garage found and opened (92665)')}</div>`);
