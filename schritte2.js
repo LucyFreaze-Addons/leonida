@@ -691,10 +691,10 @@ Object.assign(window.MISSION_STEPS, {
   'Nach „Boobie Time“ meldet sich Yasmani. In jedem der drei Läden will er ein bestimmtes Stück aus dem Tresor, Reihenfolge egal.',
   'Das erste Stück sofort zu Yasmani bringen: Man bekommt die Pickpistole (Snap Gun) und öffnet damit verschlossene Türen leise.',
   'Casa de Empeño (zuerst, keine Hintertür): Büffelschädel-Kette, 6.300 $. Tresor im kleinen Hinterzimmer, Code 1680, links daneben Aufnahmen löschen. ✅ Selbst getestet (04.12.): Yasmani zahlt 6.300 $ für die Kette, der Schmuck aus den Vitrinen brachte noch 3.470 $ dazu.',
-  'Richardson Jewelry: Diamantring, ab 9.000 $. Snap Gun an der Hintertür, Sicherheit am Pult rechts der Tür zum Mittelraum aus, Aufnahmen unter dem Gitter löschen. Tresor Nordostecke, Code 6815.',
-  'Donovan Banks & Co.: Amethystkette, 4.700 $. Snap Gun an der Hintertür, Aufnahmen und Sicherheit im kleinen Hinterzimmer. Tresor in der Mitte des langen Flurs, Code 0104.',
+  'Richardson Jewelry: Diamantring, ab 9.000 $. Pickpistole an der Hintertür, Sicherheit am Pult rechts der Tür zum Mittelraum aus, Aufnahmen unter dem Gitter löschen. Tresor Nordostecke, Code 6815. ✅ Selbst getestet (04.12.): Yasmani zahlt 9.000 $ für den Ring, der Vitrinen-Schmuck brachte noch 5.960 $ dazu.',
+  'Donovan Banks & Co.: Amethystkette, 4.700 $. Pickpistole an der Hintertür, Aufnahmen und Sicherheit im kleinen Hinterzimmer. Tresor in der Mitte des langen Flurs, Code 0104. ✅ Selbst getestet (04.12.): Yasmani zahlt 4.700 $ für die Kette, der Vitrinen-Schmuck brachte noch 5.190 $ dazu. Laut Karte: Security mittel, Beutewert 14.000–25.000 $.',
   'Alles bei Yasmani verkaufen.'],
-  t:'Wer stirbt oder verhaftet wird, verliert die ganze Beute. Vitrinen vorne bringen extra Schmuck.'},
+  t:'Wer stirbt oder verhaftet wird, verliert die ganze Beute. Vitrinen vorne bringen extra Schmuck. Selbst getestet: Alle drei Läden gehen lautlos – Leute k. o. schlagen statt schießen, Tresor leeren und in Ruhe abhauen.'},
 "It's A Date!":{s:[
   'Direkt nach „Heavy Lifting“ mit Jason und Lucia zur Courtyard Bar in Stockyard.',
   'An der Bar etwas zu trinken bestellen, wer mag, tanzt noch.',
