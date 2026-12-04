@@ -270,5 +270,8 @@ window.MISSION_SERIES = {
   "Yasmani's Jewelry Jobs#casa": { mission: "Yasmani's Jewelry Jobs", step: 2, title: "Casa de Empeño", dir: "serien/casa-de-empeno/", n: 28, date: "04.12." },
   "Yasmani's Jewelry Jobs#richardson": { mission: "Yasmani's Jewelry Jobs", step: 3, title: "Richardson Jewelry", dir: "serien/richardson-jewelry/", n: 27, date: "04.12." },
   "Yasmani's Jewelry Jobs#donovan": { mission: "Yasmani's Jewelry Jobs", step: 4, title: "Donovan Banks & Co.", dir: "serien/donovan-banks/", n: 28, date: "04.12." },
-  "Crosstown Traffic": { title: "Quer durch die Stadt", dir: "serien/quer-durch-die-stadt/", n: 30, date: "04.12." }
+  "Crosstown Traffic": { title: "Quer durch die Stadt", dir: "serien/quer-durch-die-stadt/", n: 30, date: "04.12." },
+  "Speak with Evelyn": { title: "Sprich mit Evelyn", dir: "serien/sprich-mit-evelyn/", n: 27, date: "04.12." },
+  /* ns: kein Spoiler-Hinweis (Fahrzeugfotos) */
+  "hustler-32": { title: "Vapid Hustler (1932)", dir: "serien/hustler-32/", n: 13, date: "04.12.", ns: 1 }
 };

@@ -875,7 +875,7 @@ function missionBtns(x){
   if (!x.ms) return '';
   return `<div class="links">${x.ms.map(b => { const m = MISSIONS.find(y => mBase(y.name) === b); return `<button data-jm="${esc(b)}">📜 ${esc(m ? (m.de || m.name) : b)}${m ? ' · ' + (m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')) : ''}</button>`; }).join('')}</div>`;
 }
-function serBtn(k, s){ return `<button class="serbtn" data-series="${esc(k)}">📸 ${T('Eigene Bilderserie','Own photo series')} (${s.n} ${T('Bilder','pictures')}, ${T('Spoiler!','spoilers!')})</button>`; }
+function serBtn(k, s){ return `<button class="serbtn" data-series="${esc(k)}">📸 ${T('Eigene Bilderserie','Own photo series')} (${s.n} ${T('Bilder','pictures')}${s.ns ? '' : ', ' + T('Spoiler!','spoilers!')})</button>`; }
 function serStepBtn(base, i){ const M = window.MISSION_SERIES || {}; let h = ''; for (const k in M) if (M[k].mission === base && M[k].step === i) h += `<div class="links" style="margin-top:4px">${serBtn(k, M[k])}</div>`; return h; }
 function stepsHtml(m){
   const S = EN && window.MISSION_STEPS_EN || window.MISSION_STEPS || {}, base = m.name.replace(/ \(.*\)$/,'').replace(/ \(Yago Quest.*$/,'').trim();
@@ -912,7 +912,7 @@ function renderExtra(){
       const g0 = l.filter(x => (x.kl||OTHER) === k);
       const g = g0.filter(x => hit(x.t, x.ort, x.wie, x.hinweis, x.liste ? x.liste.titel + ' ' + x.liste.z.join(' ') : '', k)); if (!g.length) continue; hits += g.length;
       h += `<div class="set">${esc(k)}<span>${g0.filter(x=>done(x.id)).length} / ${g0.length}</span></div>`;
-      for (const x of g) h += row(x.id, `<div class="t">${esc(x.t)}${un(x)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="fund">${esc(x.wie)}</div>${x.liste?`<div class="fund xl"><b>${esc(x.liste.titel)}</b><ul>${x.liste.z.map(z=>`<li>${esc(z)}</li>`).join('')}</ul></div>`:''}${(()=>{ const ok = autoOwnKey(x), on = !!found[ok]; return `<button class="ownb${on?' on':''}" data-own="${esc(ok)}" data-ox="${esc(x.id)}" data-om="${esc(x.m||'')}">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`; })()}${missionBtns(x)}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}${x.m?picsHtml(x.m):''}`, x.m);
+      for (const x of g) h += row(x.id, `<div class="t">${esc(x.t)}${un(x)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="fund">${esc(x.wie)}</div>${x.liste?`<div class="fund xl"><b>${esc(x.liste.titel)}</b><ul>${x.liste.z.map(z=>`<li>${esc(z)}</li>`).join('')}</ul></div>`:''}${(()=>{ const ok = autoOwnKey(x), on = !!found[ok]; return `<button class="ownb${on?' on':''}" data-own="${esc(ok)}" data-ox="${esc(x.id)}" data-om="${esc(x.m||'')}">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`; })()}${missionBtns(x)}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}${x.serie && (window.MISSION_SERIES||{})[x.serie] ? `<div class="links">${serBtn(x.serie, window.MISSION_SERIES[x.serie])}</div>` : ''}${x.m?picsHtml(x.m):''}`, x.m);
     }
     if (sq && !hits) h += none('Kein Auto gefunden.','No car found.');
   } else if (ex.tab === 'gfz' && window.GAME_VEH) {

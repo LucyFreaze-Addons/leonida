@@ -399,7 +399,7 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "Finally: shoot or spare Halifax."
 ],
 "c": "Shoot or spare.",
-"t": "Loot: about $2,500 in jewelry and cash (Yasmani buys the jewelry for $2,460), the statue comes back and a Vapid '32 Hustler (Moses pays $6,420, registering costs $21,900). Sparing gives the same loot. No mission replay, save first."
+"t": "Loot: about $2,500 in jewelry and cash (Yasmani buys the jewelry for $2,460), the statue comes back and a Vapid '32 Hustler (Moses pays $6,420, registering costs $21,900). Sparing gives the same loot. No mission replay, save first. ✅ Tested myself (12/04): the Hustler was in the garage afterwards, registering $21,900."
 },
 "Dubious Provenance": {
 "s": [
