@@ -511,7 +511,7 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "Hijack the boat.",
 "Stop the train with the emergency button at the end of the car and defend the boat."
 ],
-"t": "Reward $3,000."
+"t": "Reward $3,000. ✅ Tested myself (04.12.): got $3,000 from Raul. Careful, the mission fails quickly: \"The Guardia Brother got away\" if Lucia loses sight of him, and \"The convoy got away\" if Jason falls too far behind in the boat. You then continue from the checkpoint."
 },
 "Credit Check": {
 "s": [

@@ -269,5 +269,6 @@ window.MISSION_SERIES = {
   /* mit mission+step: Knopf erscheint im Schritt (Index ab 0) statt unter der Mission */
   "Yasmani's Jewelry Jobs#casa": { mission: "Yasmani's Jewelry Jobs", step: 2, title: "Casa de Empeño", dir: "serien/casa-de-empeno/", n: 28, date: "04.12." },
   "Yasmani's Jewelry Jobs#richardson": { mission: "Yasmani's Jewelry Jobs", step: 3, title: "Richardson Jewelry", dir: "serien/richardson-jewelry/", n: 27, date: "04.12." },
-  "Yasmani's Jewelry Jobs#donovan": { mission: "Yasmani's Jewelry Jobs", step: 4, title: "Donovan Banks & Co.", dir: "serien/donovan-banks/", n: 28, date: "04.12." }
+  "Yasmani's Jewelry Jobs#donovan": { mission: "Yasmani's Jewelry Jobs", step: 4, title: "Donovan Banks & Co.", dir: "serien/donovan-banks/", n: 28, date: "04.12." },
+  "Crosstown Traffic": { title: "Quer durch die Stadt", dir: "serien/quer-durch-die-stadt/", n: 30, date: "04.12." }
 };
