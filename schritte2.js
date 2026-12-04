@@ -689,8 +689,8 @@ Object.assign(window.MISSION_STEPS, {
   t:'Wie er dich begrüßt, hängt davon ab, ob du in „Dealer’s Choice“ reine oder gestreckte Ware verkauft hast.'},
 "Yasmani's Jewelry Jobs":{s:[
   'Nach „Boobie Time“ meldet sich Yasmani. In jedem der drei Läden will er ein bestimmtes Stück aus dem Tresor, Reihenfolge egal.',
-  'Das erste Stück sofort zu Yasmani bringen: Man bekommt die Snap Gun und öffnet damit Türen ohne Alarm.',
-  'Casa de Empeño (zuerst, keine Hintertür): Büffelschädel-Kette, 6.300 $. Tresor im kleinen Hinterzimmer, Code 1680, links daneben Aufnahmen löschen.',
+  'Das erste Stück sofort zu Yasmani bringen: Man bekommt die Pickpistole (Snap Gun) und öffnet damit verschlossene Türen leise.',
+  'Casa de Empeño (zuerst, keine Hintertür): Büffelschädel-Kette, 6.300 $. Tresor im kleinen Hinterzimmer, Code 1680, links daneben Aufnahmen löschen. ✅ Selbst getestet (04.12.): Yasmani zahlt 6.300 $ für die Kette, der Schmuck aus den Vitrinen brachte noch 3.470 $ dazu.',
   'Richardson Jewelry: Diamantring, ab 9.000 $. Snap Gun an der Hintertür, Sicherheit am Pult rechts der Tür zum Mittelraum aus, Aufnahmen unter dem Gitter löschen. Tresor Nordostecke, Code 6815.',
   'Donovan Banks & Co.: Amethystkette, 4.700 $. Snap Gun an der Hintertür, Aufnahmen und Sicherheit im kleinen Hinterzimmer. Tresor in der Mitte des langen Flurs, Code 0104.',
   'Alles bei Yasmani verkaufen.'],

@@ -265,5 +265,7 @@ window.MISSION_PICS = {
 
 /* Eigene Bilderserien (eigene Screenshots), erst auf Klick sichtbar (Spoiler). */
 window.MISSION_SERIES = {
-  "Boobie Time": { dir: "serien/boobie-time/", n: 41, date: "04.12." }
+  "Boobie Time": { dir: "serien/boobie-time/", n: 41, date: "04.12." },
+  /* mit mission+step: Knopf erscheint im Schritt (Index ab 0) statt unter der Mission */
+  "Yasmani's Jewelry Jobs#casa": { mission: "Yasmani's Jewelry Jobs", step: 2, title: "Casa de Empeño", dir: "serien/casa-de-empeno/", n: 28, date: "04.12." }
 };

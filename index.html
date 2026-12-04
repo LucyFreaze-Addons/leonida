@@ -629,7 +629,7 @@ $('#viewer').onclick = () => $('#viewer').style.display='none';
 const SER = {k:null, i:0};
 function serShow(){ const s = window.MISSION_SERIES[SER.k]; SER.i = (SER.i + s.n) % s.n;
   $('#serImg').src = s.dir + String(SER.i+1).padStart(2,'0') + '.jpg';
-  $('#serT').textContent = `${SER.k} · ${T('Bild','Picture')} ${SER.i+1} / ${s.n}`;
+  $('#serT').textContent = `${s.title || SER.k} · ${T('Bild','Picture')} ${SER.i+1} / ${s.n}`;
   const nx = new Image(); nx.src = s.dir + String((SER.i+1)%s.n+1).padStart(2,'0') + '.jpg'; }
 function openSeries(k){ SER.k = k; SER.i = 0; serShow(); $('#series').style.display='flex'; }
 function closeSeries(){ $('#series').style.display='none'; $('#serImg').src=''; }
@@ -856,7 +856,7 @@ function linksHtml(m){
   for (const x of E.codes) if (x.ms && x.ms.includes(b)) out.push(`<button data-jx="codes|${x.id}">🔢 ${esc(x.code)}</button>`);
   for (const x of E.autos) if (x.ms && x.ms.includes(b)) out.push(`<button data-jx="autos|${x.id}">🚗 ${esc(x.t.split(' (')[0])}</button>`);
   const ser = (window.MISSION_SERIES||{})[b];
-  if (ser) out.push(`<button class="serbtn" data-series="${esc(b)}">📸 ${T('Eigene Bilderserie','Own photo series')} (${ser.n} ${T('Bilder','pictures')}, ${T('Spoiler!','spoilers!')})</button>`);
+  if (ser) out.push(serBtn(b, ser));
   for (const [n,u] of ((window.MISSION_LINKS||{})[b]||[])) out.push(`<button data-src="${esc(u)}">🖼️ ${T('Fotos bei','Photos at')} ${esc(n)}</button>`);
   const mp = ((window.MISSION_PICS||{})[b]||[]).map(u => `<img loading="lazy" src="${esc(u)}" alt="${T('Eigenes Foto','Own photo')}" data-big="${esc(u)}">`).join('');
   return (out.length ? `<div class="links">${out.join('')}</div>` : '') + (mp ? `<div class="pics">${mp}</div>` : '');
@@ -875,12 +875,14 @@ function missionBtns(x){
   if (!x.ms) return '';
   return `<div class="links">${x.ms.map(b => { const m = MISSIONS.find(y => mBase(y.name) === b); return `<button data-jm="${esc(b)}">📜 ${esc(m ? (m.de || m.name) : b)}${m ? ' · ' + (m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')) : ''}</button>`; }).join('')}</div>`;
 }
+function serBtn(k, s){ return `<button class="serbtn" data-series="${esc(k)}">📸 ${T('Eigene Bilderserie','Own photo series')} (${s.n} ${T('Bilder','pictures')}, ${T('Spoiler!','spoilers!')})</button>`; }
+function serStepBtn(base, i){ const M = window.MISSION_SERIES || {}; let h = ''; for (const k in M) if (M[k].mission === base && M[k].step === i) h += `<div class="links" style="margin-top:4px">${serBtn(k, M[k])}</div>`; return h; }
 function stepsHtml(m){
   const S = EN && window.MISSION_STEPS_EN || window.MISSION_STEPS || {}, base = m.name.replace(/ \(.*\)$/,'').replace(/ \(Yago Quest.*$/,'').trim();
   const x = S[m.name] || S[base]; if (!x) return '';
   const n = (x.s||[]).length;
   return `<details class="steps" data-st="${esc(m.key)}"${kap.steps === m.key ? ' open' : ''}><summary>▸ ${n ? n + T(' Schritte', n === 1 ? ' step' : ' steps') : T('Worum geht’s','What it\'s about')}${x.c?' · '+T('Entscheidung','Choice'):''}</summary>
-    ${x.i?`<div style="margin-top:4px">${esc(x.i)}</div>`:''}${n?`<ol>${x.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
+    ${x.i?`<div style="margin-top:4px">${esc(x.i)}</div>`:''}${n?`<ol>${x.s.map((t,i)=>`<li>${esc(t)}${serStepBtn(base,i)}</li>`).join('')}</ol>`:''}
     ${x.c?`<div class="kap">⚖️ ${T('Entscheidung','Choice')}: ${esc(x.c)}</div>`:''}${x.t?`<div class="tip">${esc(x.t)}</div>`:''}</details>`;
 }
 /* ---------- Extras ---------- */
