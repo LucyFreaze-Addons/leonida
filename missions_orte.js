@@ -262,3 +262,8 @@ window.MISSION_PICS = {
 "fotos_eigen/randy-16-zorrusso.jpg"
 ]
 };
+
+/* Eigene Bilderserien (eigene Screenshots), erst auf Klick sichtbar (Spoiler). */
+window.MISSION_SERIES = {
+  "Boobie Time": { dir: "serien/boobie-time/", n: 41, date: "04.12." }
+};
