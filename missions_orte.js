@@ -273,5 +273,5 @@ window.MISSION_SERIES = {
   "Crosstown Traffic": { title: "Quer durch die Stadt", dir: "serien/quer-durch-die-stadt/", n: 30, date: "04.12." },
   "Speak with Evelyn": { title: "Sprich mit Evelyn", dir: "serien/sprich-mit-evelyn/", n: 27, date: "04.12." },
   /* ns: kein Spoiler-Hinweis (Fahrzeugfotos) */
-  "hustler-32": { title: "Vapid Hustler (1932)", dir: "serien/hustler-32/", n: 13, date: "04.12.", ns: 1 }
+  "hustler-32": { title: "Vapid Hustler (1932)", dir: "serien/hustler-32/", n: 13, date: "04.12.", ns: 1, pics: [1,4,8,12] }
 };
