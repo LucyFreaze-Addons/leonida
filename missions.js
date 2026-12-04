@@ -83,7 +83,7 @@ window.MISSIONS_RAW = `
 3|44|Welcome to Vice City|main|-|-|Erster Tag in Vice City
 3|45|Dealer's Choice (Go See Dre'Quan)|main|Jason|Dre'Quan|Entscheidung: gestreckt oder rein
 3|46|Meet the Heders (Meet Brian & Lori)|main|-|Brian & Lori|Doppel-Date
-3|47|Dubious Provenance (Visit the Antique Store)|main|-|Antiquitätenladen|⚠️ Halifax die Statue gleich geben, sonst fallen Teil 2 und 3 weg
+3|47|Dubious Provenance (Visit the Antique Store)|main|-|Antiquitätenladen|⚠️ Halifax die Statue gleich geben, sonst fallen Teil 2 und 3 weg. ✅ Selbst getestet (04.12.)
 3|-|Find Halifax (Dubious Provenance part 2)|part|Jason / Lucia|Antiquitätenladen|✅ Schritte selbst getestet (03.12.). Kommt erst nach etwas Spielzeit (andere Missionen spielen oder schlafen), Halifax meldet sich nicht von selbst
 3|-|Speak with Evelyn (Dubious Provenance part 3)|part|Jason / Lucia|Evelyn|Evelyn meldet sich (SMS mit Standort), danach Verfolgung und Lagerabteil
 3|48|Mami Knows Best (Catch Up With Mia)|main|Lucia|Mia|Lucias Familie

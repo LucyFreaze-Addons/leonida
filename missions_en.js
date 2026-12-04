@@ -99,7 +99,7 @@ window.MISSION_HINT_EN = {
 "Welcome to Vice City": "First day in Vice City",
 "Dealer's Choice (Go See Dre'Quan)": "Choice: cut or pure",
 "Meet the Heders (Meet Brian & Lori)": "Double date",
-"Dubious Provenance (Visit the Antique Store)": "⚠️ Give Halifax the statue right away, otherwise parts 2 and 3 are lost",
+"Dubious Provenance (Visit the Antique Store)": "⚠️ Give Halifax the statue right away, otherwise parts 2 and 3 are lost. ✅ Tested in game (12/04)",
 "Mami Knows Best (Catch Up With Mia)": "Lucia's family",
 "Tyrone": "Talk to Tyrone about a job",
 "Here, Kitty Kitty (Speak with Tyrone)": "Find Charles without bribe money",

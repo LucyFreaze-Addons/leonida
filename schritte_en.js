@@ -410,7 +410,7 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "Decide whether to trust him (opens part 3: storage unit)."
 ],
 "c": "Hand over the statue or not; shoot or spare Halifax; trust him or not.",
-"t": "⚠️ Hand over the statue right away and trust him at the motel, otherwise parts 2 and 3 are skipped. Sparing him gives the same loot."
+"t": "⚠️ Hand over the statue right away and trust him at the motel, otherwise parts 2 and 3 are skipped. Sparing him gives the same loot. ✅ Tested myself (12/04): handed over the statue right away, everything went as described and parts 2 and 3 opened afterwards."
 },
 "Mami Knows Best": {
 "s": [
