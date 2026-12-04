@@ -618,7 +618,7 @@ function catIcon(id, cls){
   return c[3] ? `<img class="${cls||''}" src="icons/${c[3]}.webp" alt="">` : `<span class="${cls||''} dot" style="background:${c[2]}"></span>`;
 }
 function toast(t){ const e=$('#toast'); e.textContent=t; e.style.display='block'; clearTimeout(toast.h); toast.h=setTimeout(()=>e.style.display='none',2600); }
-function ask(text, yes){ $('#dlgText').innerHTML=text; $('#dlg').style.display='flex'; $('#dlgYes').onclick=()=>{ $('#dlg').style.display='none'; yes(); }; }
+function ask(text, yes, no, yl, nl){ $('#dlgText').innerHTML=text; $('#dlgYes').textContent = yl || T('Ja','Yes'); $('#dlgNo').textContent = nl || T('Abbrechen','Cancel'); $('#dlg').style.display='flex'; $('#dlgYes').onclick=()=>{ $('#dlg').style.display='none'; yes(); }; $('#dlgNo').onclick=()=>{ $('#dlg').style.display='none'; if (no) no(); }; }
 document.addEventListener('click', e => { const sb = e.target.closest('[data-src]'); if (sb) { e.stopPropagation(); openUrl(sb.dataset.src); return; } }, true);
 document.addEventListener('click', e => { const im = e.target.closest('.pics img'); if (im) { e.stopPropagation(); showPic(im.dataset.big, im.dataset.own); } }, true);
 $('#vdel').onclick = e => {
@@ -1700,9 +1700,9 @@ const b64u = {
   enc(bytes){ let s = ''; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); },
   dec(str){ const s = atob(str.replace(/-/g,'+').replace(/_/g,'/')); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
 };
-async function packProgress(){
+async function packProgress(only){
   /* Neueste Haken zuerst: wird der Link unterwegs gekürzt, fehlen nur die ältesten (die das andere Gerät meist schon hat) */
-  const fk = Object.keys(found).sort((a, b) => (+found[b] || 0) - (+found[a] || 0));
+  const fk = (only || Object.keys(found)).sort((a, b) => (+found[b] || 0) - (+found[a] || 0));
   const raw = new TextEncoder().encode(Object.entries(trProg).map(([k, v]) => 'tp:' + k + ':' + v).concat(Object.entries(msMove).map(([k, v]) => 'mv:' + v + ':' + k), fk).join('\n'));
   if (window.CompressionStream) {
     const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
@@ -1731,9 +1731,20 @@ async function unpackProgress(p){
   return ids;
 }
 async function shareProgressLink(){
-  const n = Object.keys(found).length; if (!n) { toast(T('Noch nichts abgehakt','Nothing checked yet')); return; }
+  const all = Object.keys(found), n = all.length; if (!n) { toast(T('Noch nichts abgehakt','Nothing checked yet')); return; }
+  /* Nur die neuen seit dem letzten Link? Gibt einen kurzen Link, der nicht gekürzt wird */
+  const last = +LS.get('lastLinkAt', 0), neu = last ? all.filter(k => (+found[k] || 0) > last) : [];
+  if (neu.length && neu.length < n) {
+    const d = new Date(last).toLocaleString(EN ? 'en-US' : 'de-DE', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+    ask(T(`Seit deinem letzten Link (${d}) sind <b>${neu.length}</b> Haken dazugekommen.<br>Nur diese senden? Das gibt einen kurzen Link.<br>„Alles“ schickt alle ${n} Haken (nimm das, wenn der letzte Link nicht angekommen ist).`, `Since your last link (${d}) <b>${neu.length}</b> checkmarks were added.<br>Send only these? That makes a short link.<br>“All” sends all ${n} checkmarks (use it if the last link did not arrive).`), () => sendProgressLink(neu), () => sendProgressLink(all), T('Nur neue','Only new'), T('Alles','All'));
+    return;
+  }
+  return sendProgressLink(all);
+}
+async function sendProgressLink(keys){
+  const n = keys.length;
   const base = /^https?:/.test(location.protocol) && !location.hostname.match(/^(localhost|127\.)/) ? location.origin + location.pathname : 'https://lucyfreaze-addons.github.io/leonida/';
-  const url = base + '#f=' + await packProgress();
+  const url = base + '#f=' + await packProgress(keys); LS.set('lastLinkAt', Date.now());
   const text = T(`Mein Leonida-Fortschritt (${n} Haken)`, `My Leonida progress (${n} checkmarks)`);
   if (navigator.share) { try { await navigator.share({title: T('Leonida-Fortschritt','Leonida progress'), text, url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   if (navigator.clipboard) { try { await navigator.clipboard.writeText(url); toast(T('🔗 Link kopiert, jetzt z. B. per Mail an dich schicken','🔗 Link copied, now send it to yourself, e.g. by mail')); return; } catch (e) {} }
