@@ -212,3 +212,6 @@ window.EXTRAS.waffen = [
 ["ws-arras-bullhead-harpune", "Arras Bullhead Harpune", ["Harpoon"], "Wurfwaffen", "std", "", []],
 ["ws-benzinkanister", "Benzinkanister", ["Jerry Can"], "Wurfwaffen", "std", "", []]
 ];
+
+/* Waffen mit fest eingebautem Schalldämpfer. 1 = laut Spieltext (gtabase.com, 19.–25.11.2026), 2 = nur laut Spieler-Guides (fandomwire.com, gamesfuze.com, gmtreks.com, Stand 24.11.2026) */
+window.EXTRAS.waffenSD = {"w-assassin-nipper-38":1,"w-quarter-mile-es9":1,"w-scrapper-vf5c":1,"w-chromium-w-10":1,"w-little-friend-w-10":1,"w-pocketblast-dsg":1,"w-cockroach-xtreme-556":1,"w-copperheads-w-14":1,"w-black-eagle-import-m306-tmr":2,"w-kingfishers-w-22":2,"w-la-polilla-negra-vf-g1":2};
