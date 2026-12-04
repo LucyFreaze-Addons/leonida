@@ -153,13 +153,13 @@ laptop: {
   'Chapter 3: Look around Bayside apartment 201 (Bayside, Vice City) once Jason and Lucia have the keys.',
   'First clue: framed photo of a Doberman with a pink collar, labeled "Muffins" (table/shelf by the flamingo wallpaper).',
   'Second clue: notepad with a crowned dog (Queen), in the bedroom at the vanity. Turn it over: "Class of ’15" (15).',
-  'Open the laptop (bedroom or small room behind glass doors) and enter the password: Muffins · Queen · 15. Depending on the version, pick from three lists or type without spaces: MuffinsQueen15.',
+  'Open the laptop (small room behind the glass doors) and pick the password from three lists: Muffins → Queen → 15, i.e. MuffinsQueen15. German version: MuffinsKönigin15.',
   'In WhatUp, read the message from "Unknown": in La Perle next to "Auntie’s Place", open the garage with 92665. The code also goes into your notes.',
-  'Drive to La Perle (south, near TWA Ponya Tattoo): backyard parking lot, gray roller door under a pink bow on the wall. Enter 92665 on the keypad.',
-  'Vanessa’s pink Pfister Growler and the garage are now yours. According to one source registered right away, according to another register it for free at Pay ’n’ Spray.'
+  'Drive to La Perle (south, near TWA Ponya Tattoo): backyard parking lot, gray roller door in a corner. Next to it on the wall a “WARNING – DO NOT PARK HERE” sign, below it a purple bow and the keypad. Enter 92665 there.',
+  'Vanessa’s pink Pfister Growler and the garage are now yours. The garage has only one parking spot. According to one source registered right away, according to another register it for free at Pay ’n’ Spray.'
  ],
- hinweis:'Do it right away in Chapter 3. Not confirmed whether the laptop still works after moving out at the end of Chapter 3.',
- m:'pfister-growler-vanessa-s'
+ hinweis:'Do it right away in Chapter 3. Not confirmed whether the laptop still works after moving out at the end of Chapter 3. ✅ Tested myself (12/04): everything as described. The garage is easy to miss, you can walk past it two or three times: look for the purple bow next to the sign.',
+ m:'pfister-growler-vanessa-s', serie:'laptop-growler'
 }
 };
 /* Vehicle classes of the free cars (order = display) */

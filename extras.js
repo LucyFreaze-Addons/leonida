@@ -153,13 +153,13 @@ laptop: {
   'Kapitel 3: In der Bayside-Wohnung 201 (Bayside, Vice City) umsehen, nachdem Jason und Lucia die Schlüssel haben.',
   'Erster Hinweis: Gerahmtes Foto eines Dobermanns mit rosa Halsband, beschriftet „Muffins“ (Tisch/Regal bei der Flamingo-Tapete).',
   'Zweiter Hinweis: Notizblock mit einem gekrönten Hund (Queen), im Schlafzimmer am Schminktisch. Umdrehen: „Class of ’15“ (15).',
-  'Laptop öffnen (Schlafzimmer bzw. kleiner Raum hinter Glastüren) und Passwort eingeben: Muffins · Queen · 15. Je nach Fassung aus drei Listen wählen oder ohne Leerzeichen eintippen: MuffinsQueen15.',
+  'Laptop öffnen (kleiner Raum hinter den Glastüren) und das Passwort in drei Schritten aus Listen wählen. Auf Deutsch: Muffins → Königin → 15, also MuffinsKönigin15 (Auswahl: Pawprints/Muffins/Muffin/Fluffy, dann Krone/Königin, dann 10/5/15/25). Englische Fassung: MuffinsQueen15.',
   'In WhatUp die Nachricht von „Unknown“ lesen: In La Perle neben „Auntie’s Place“ mit 92665 die Garage öffnen. Der Code landet auch in den Notizen.',
-  'Nach La Perle fahren (Süden, nahe TWA Ponya Tattoo): Hinterhof-Parkplatz, graues Rolltor unter einer rosa Schleife an der Wand. Am Tastenfeld 92665 eingeben.',
-  'Vanessas rosa Pfister Growler und die Garage gehören jetzt dir. Laut einer Quelle sofort angemeldet, laut einer anderen im Pay ’n’ Spray kostenlos anmelden.'
+  'Nach La Perle fahren (Süden, nahe TWA Ponya Tattoo): Hinterhof-Parkplatz, graues Rolltor in einer Ecke. Daneben an der Wand ein Schild „WARNING – DO NOT PARK HERE“, darunter eine lila Schleife und das Tastenfeld. Dort 92665 eingeben.',
+  'Vanessas rosa Pfister Growler und die Garage gehören jetzt dir. Die Garage hat nur einen Stellplatz. Laut einer Quelle sofort angemeldet, laut einer anderen im Pay ’n’ Spray kostenlos anmelden.'
  ],
- hinweis:'Gleich in Kapitel 3 machen. Ob der Laptop nach dem Auszug am Ende von Kapitel 3 noch geht, ist nicht bestätigt.',
- m:'pfister-growler-vanessa-s'
+ hinweis:'Gleich in Kapitel 3 machen. Ob der Laptop nach dem Auszug am Ende von Kapitel 3 noch geht, ist nicht bestätigt. ✅ Selbst getestet (04.12.): Alles wie beschrieben, deutsches Passwort MuffinsKönigin15. Die Garage ist leicht zu übersehen, man läuft schnell zwei- oder dreimal daran vorbei: auf die lila Schleife neben dem Schild achten.',
+ m:'pfister-growler-vanessa-s', serie:'laptop-growler'
 }
 };
 /* Fahrzeugklassen der Gratis-Autos (Reihenfolge = Anzeige) */
