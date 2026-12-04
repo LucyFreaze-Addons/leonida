@@ -1701,7 +1701,9 @@ const b64u = {
   dec(str){ const s = atob(str.replace(/-/g,'+').replace(/_/g,'/')); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
 };
 async function packProgress(){
-  const raw = new TextEncoder().encode(Object.keys(found).concat(Object.entries(trProg).map(([k, v]) => 'tp:' + k + ':' + v), Object.entries(msMove).map(([k, v]) => 'mv:' + v + ':' + k)).join('\n'));
+  /* Neueste Haken zuerst: wird der Link unterwegs gekürzt, fehlen nur die ältesten (die das andere Gerät meist schon hat) */
+  const fk = Object.keys(found).sort((a, b) => (+found[b] || 0) - (+found[a] || 0));
+  const raw = new TextEncoder().encode(Object.entries(trProg).map(([k, v]) => 'tp:' + k + ':' + v).concat(Object.entries(msMove).map(([k, v]) => 'mv:' + v + ':' + k), fk).join('\n'));
   if (window.CompressionStream) {
     const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
     return 'z' + b64u.enc(new Uint8Array(out));
@@ -1747,7 +1749,7 @@ async function takeProgressFromLink(){
   const mvs = ids.filter(x => x.startsWith('mv:')).map(x => { const p = x.slice(3), n = p.split(':')[0]; return [p.slice(n.length + 1), +n]; }).filter(([k]) => msMove[k] === undefined);
   ids = ids.filter(x => !x.startsWith('tp:') && !x.startsWith('mv:'));
   const neu = ids.filter(id => !found[id]);
-  if (!neu.length && !tps.length && !mvs.length) { if (linkCut) ask(T('⚠️ Der Link ist abgeschnitten. Alles, was noch drin ist, hast du schon, aber die neuesten Haken vom Ende fehlen.<br>Bitte am anderen Gerät unter „Daten“ mit „Sichern / Teilen (Text)“ den ganzen Text kopieren und hier einfügen, oder den Link per Mail schicken.','⚠️ The link is cut off. You already have everything that is still in it, but the newest checkmarks from the end are missing.<br>On the other device use “Back up / share (text)” under “Data”, copy the whole text and paste it here, or send the link by mail.'), () => {}); else toast(T('✓ Alles aus dem Link ist schon da','✓ Everything from the link is already here')); return; }
+  if (!neu.length && !tps.length && !mvs.length) { if (linkCut) ask(T('⚠️ Der Link ist abgeschnitten. Alles, was noch drin ist, hast du schon, aber ein paar Haken fehlen.<br>Bitte am anderen Gerät unter „Daten“ mit „Sichern / Teilen (Text)“ den ganzen Text kopieren und hier einfügen, oder den Link per Mail schicken.','⚠️ The link is cut off. You already have everything that is still in it, but some checkmarks are missing.<br>On the other device use “Back up / share (text)” under “Data”, copy the whole text and paste it here, or send the link by mail.'), () => {}); else toast(T('✓ Alles aus dem Link ist schon da','✓ Everything from the link is already here')); return; }
   ask(T(`Fortschritt aus dem Link übernehmen?<br><b>${neu.length}</b> neue Haken kommen dazu (${ids.length} im Link)${tps.length ? `<br><b>${tps.length}</b> Trophäen-Zähler werden erhöht` : ''}.<br>Deine bisherigen Haken bleiben.${linkCut ? '<br>⚠️ Der Link war abgeschnitten, ein paar Haken vom Ende fehlen vielleicht.' : ''}`, `Take over the progress from the link?<br><b>${neu.length}</b> new checkmarks will be added (${ids.length} in the link)${tps.length ? `<br><b>${tps.length}</b> trophy counters will be raised` : ''}.<br>Your existing checkmarks stay.${linkCut ? '<br>⚠️ The link was cut off, a few checkmarks from the end may be missing.' : ''}`), () => {
     for (const [k, v] of tps) trProg[k] = v; if (tps.length) LS.set('trProg', trProg);
     for (const [k, n] of mvs) msMove[k] = n; if (mvs.length) LS.set('msMove', msMove);
