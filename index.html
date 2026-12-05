@@ -1513,7 +1513,8 @@ function tapAt(px, py){
 function openPopup(id){
   const m = byId[id]; if (!m) return;
   map.sel = id;
-  const reg = [REGIONS[m.region]||m.region, m.locality].filter(Boolean).join(' · ');
+  if (map.hl && map.hl !== id) map.hl = null; /* anderer Punkt gewählt: Markierung aus der Mission weg */
+  const reg =[REGIONS[m.region]||m.region, m.locality].filter(Boolean).join(' · ');
   const f = isFound(id), tip = TIPS[id];
   const p = $('#popup');
   p.innerHTML = `<button class="x">✕</button><div class="t">${esc(m._de||m.title)}${newIds[id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
