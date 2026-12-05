@@ -387,6 +387,12 @@ window.MISSION_DESC_EN = {
 "Project Rumba": "The files in the bunker point to a secret program from the past. There is only one way to find out what it did."
 };
 window.MISSION_PLACE_LABEL_EN = {
+"Zufallsfund (oft leer)":"Random spot (often empty)",
+"Zufallsfund 1 (oft leer)":"Random spot 1 (often empty)",
+"Zufallsfund 2 (oft leer)":"Random spot 2 (often empty)",
+"Zufallsfund 3 (oft leer)":"Random spot 3 (often empty)",
+"Sunrise Premium, Norden Southside (Suchgebiet)":"Sunrise Premium, north Southside (search area)",
+"Übermacht-Autohaus, Norden Southside (ungefähr)":"Übermacht dealer, north Southside (approx.)",
 "Fundort":"Spot",
 "Cabrio":"Convertible",
 "Schwarz-Weiß":"Black and white",
