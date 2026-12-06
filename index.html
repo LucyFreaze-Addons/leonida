@@ -531,7 +531,8 @@ function kapHint(id){
 }
 function picsHtml(id){
   const own = (myPics[id]||[]).map(p => ({u:p.d, k:p.k}));
-  const pack = ((window.PACK_PHOTOS||{})[id]||[]).map(f => ({u:'fotos_eigen/' + f}));
+  const PP = window.PACK_PHOTOS || {}, seenF = new Set();
+  const pack = [id, ...((byId[id] && byId[id]._alt) || [])].flatMap(i => PP[i] || []).filter(f => { const k = f.replace(/^.*-(\d+)\.jpg$/, '$1'); if (seenF.has(k)) return false; seenF.add(k); return true; }).map(f => ({u:'fotos_eigen/' + f}));
   const ext = CLEAN ? [] : ((window.CARD_IMGS||{})[id]||[]).slice(0,2).map(f => 'cards/' + f).concat((window.LOCAL_PHOTOS||{})[id]||[]).map(u => ({u})); // MeowDB-Fotos nur noch als Link (quellen_links.js), nie eingebettet
   const l = own.concat(pack, ext).slice(0, 4);
   if (!l.length) return '';
@@ -666,7 +667,7 @@ function applyData(txt){
   // Gleiche Sammelkarte an zwei möglichen Orten: ein Eintrag, zweiter Ort als Knopf
   // Auch Zeitschriften, Bücher und Comics: gleiches Heft an mehreren Orten zählt im Spiel nur einmal
   const MERGE = new Set(['collectible-cards', 'magazines', 'comics']);
-  const mkey = m => m.category + '|' + m.title.replace(/\s*#\d+$/, '').trim().toLowerCase();
+  const mkey = m => m.category + '|' + m.title.replace(/\s*#\d+$/, '').replace(/^book:\s*/i, '').trim().toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
   const cardKeep = {};
   for (const m of markers) if (MERGE.has(m.category)) {
     const k = cardKeep[mkey(m)];
@@ -1305,7 +1306,21 @@ function renderCats(el){
   $('#gq').onkeydown = e => { if (e.key==='Enter' && e.target.value.trim()) { list.mode='search'; list.q=e.target.value.trim(); list.limit=300; renderList(); el.scrollTop=0; } };
   $('#gq').onsearch = $('#gq').onkeydown.bind(null,{key:'Enter',target:$('#gq')});
 }
+/* Ortsangabe für einen Fundort: Gebiet + nächster benannter Ort (Laden, Tankstelle, Bar …) */
+const PLACE_CATS = new Set(['stores','clothing-stores','gas-stations','bars','cafes','restaurants','hotels','landmarks','smash-and-grabs','illegal-operations','cinemas','street-food']);
+let placeIdx = null;
+function placeName(m){
+  if (!placeIdx) placeIdx = markers.filter(x => x.named && PLACE_CATS.has(x.category) && !x._dupOf);
+  let best = null, bd = 160;
+  for (const x of placeIdx) { const d = Math.hypot(x.x - m.x, x.y - m.y); if (d < bd) { bd = d; best = x; } }
+  const reg = REGIONS[m.region] || m.region || '';
+  return best ? `${reg} · ${T('bei','near')} ${(window.deTitle && !EN) ? deTitle(best.title) : best.title}` : reg;
+}
 function altHtml(m){
+  if (m._alt && m._alt.length && m.category !== 'collectible-cards') {
+    const all = [m.id, ...m._alt].filter(id => byId[id]);
+    return `<div class="s" style="margin-top:6px">${T(`📍 Liegt an ${all.length} Orten (zählt nur einmal):`, `📍 Found in ${all.length} places (counts once):`)}</div><div class="links">${all.map((id, i) => `<button data-jp="${esc(id)}">📍 ${i + 1}: ${esc(placeName(byId[id]))}</button>`).join('')}</div>`;
+  }
   return m._alt && m._alt.length ? `<div class="links">${m._alt.map((id, i) => `<button data-jp="${esc(id)}">📍 ${m.category === 'collectible-cards' ? T('Anderer möglicher Fundort','Other possible spot') : T('Weiteres Exemplar','Another copy')}${m._alt.length > 1 ? ' ' + (i + 2) : ''}</button>`).join('')}</div>` : '';
 }
 function itemHtml(m){
