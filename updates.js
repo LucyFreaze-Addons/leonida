@@ -91,5 +91,6 @@ window.UPDATES = [
 ['06.12.','09:15','v','Tyrones Questreihe zusammen: Katzenstreu-Labore und „Dreh dich darum“ direkt unter „Hier, Katzi, Katzi!“','Tyrone’s questline together: Kitty Litter Labs and “Spin On This” right below “Here, Kitty Kitty”'],
 ['06.12.','09:30','n','Anwalt im Müllcontainer jetzt bei Easter Eggs (17 Container), mit Tipp zur Pistole Dumpster K17 MCD (3. Treffen)','Dumpster Lawyer now under Easter eggs (17 dumpsters), with tip for the Dumpster K17 MCD pistol (3rd meeting)'],
 ['06.12.','11:20','n','Labore in „Katzenstreu-Labore“ abhakbar (Haken vor dem 📍)','Labs in “Kitty Litter Labs” can be ticked off (tick before the 📍)'],
-['06.12.','11:20','t','Labore 1–3 selbst getestet (Dook ruft nach Labor 1 an), Anwalt im Müllcontainer mit eigener Bilderserie (12 Bilder), DriveShaft mit 4 eigenen Fotos','Labs 1–3 tested myself (Dook calls after lab 1), Dumpster Lawyer with own photo series (12 pictures), DriveShaft with 4 own photos']
+['06.12.','11:20','t','Labore 1–3 selbst getestet (Dook ruft nach Labor 1 an), Anwalt im Müllcontainer mit eigener Bilderserie (12 Bilder), DriveShaft mit 4 eigenen Fotos','Labs 1–3 tested myself (Dook calls after lab 1), Dumpster Lawyer with own photo series (12 pictures), DriveShaft with 4 own photos'],
+['06.12.','11:35','f','DriveShaft-Fotos nur noch am richtigen Fundort (24/7 Bayside, Stockyard)','DriveShaft photos only at the right spot now (24/7 Bayside, Stockyard)']
 ];
