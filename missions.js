@@ -90,6 +90,8 @@ window.MISSIONS_RAW = `
 3|-|Get Your Wheels|opt|-|-|-
 3|49|Tyrone|main|Jason|Tyrone|Mit Tyrone über einen Job reden
 3|50|Here, Kitty Kitty (Speak with Tyrone)|main|Jason|Tyrone|Charles finden, ohne Geld für Bestechung
+3|-|Take Out Kitty Litter (Kitty Litter Labs)|sf|-|Tyrone|-
+3|-|Spin On This (Shut Down the Labs)|sf|-|Tyrone|Trophäe „Spin On This!“
 3|51|Send Money to Lorena|main|-|-|-
 3|-|Encrypted Hard Drive|main|-|-|-
 3|52|Car Service (Steal The Car for Raul)|main|Lucia|Raul|Schafter V12
@@ -156,8 +158,6 @@ window.MISSIONS_RAW = `
 3|-|Steal the Gold Blammer|sf|-|Yasmani|Kann man auslassen
 3|-|Yasmani's Bank Jobs|sf|-|Yasmani|Kann man auslassen
 3|-|Tail the Security Van|sf|-|Yasmani|-
-3|-|Take Out Kitty Litter (Kitty Litter Labs)|sf|-|Tyrone|-
-3|-|Spin On This (Shut Down the Labs)|sf|-|Tyrone|Trophäe „Spin On This!“
 3|-|Dunk's Robbery Tips|sf|-|Dunk|-
 3|-|The Unknown Stuntman|sf|-|Papa Audacity|Zählt für die Strangers-Trophäe
 3|-|Trial by Tire (Meet the AudaCity Engineer)|sf|-|Papa Audacity|Zählt für die Strangers-Trophäe
@@ -277,7 +277,7 @@ window.MISSIONS_DE = {
  'Puff Puff Pass':'Zug, Zug, weiter','Yasmani\'s ATM Jobs':'Yasmanis Geldautomaten-Jobs',"Yasmani's Payday Loan Jobs":'Yasmanis Kredithai-Jobs',
  'Steal the Gold Blammer':'Stiehl den goldenen Blammer',"Yasmani's Bank Jobs":'Yasmanis Bankjobs','Tail the Security Van':'Folge dem Geldtransporter',
  "Randy's Wish List":'Randys Wunschliste','Dale Mamba':'Dale Mamba','Mansion Thrax':'Villa Thrax','Delivery Day':'Liefertag','Collect the Tempesta':'Hol den Tempesta ab',
- 'Take Out Kitty Litter':'Zerstöre das Drogenlabor (Katzenstreu-Labore)','Spin On This':'Dreh dich darum',"Dunk's Robbery Tips":'Dunks Überfall-Tipps','The Unknown Stuntman':'Der unbekannte Stuntman',
+ 'Take Out Kitty Litter':'Katzenstreu-Labore (Zerstöre das Drogenlabor)','Spin On This':'Dreh dich darum',"Dunk's Robbery Tips":'Dunks Überfall-Tipps','The Unknown Stuntman':'Der unbekannte Stuntman',
  'Trial by Tire':'Feuerprobe auf Reifen','Quit Your Job, Sell Your House':'Kündige den Job, verkauf dein Haus','AudaCity Stunts':'AudaCity-Stunts',
  'Catching a Whale':'Einen Wal fangen','The Audacity':'Die Dreistigkeit',
  'Ocean Beach':'Ocean Beach','Another Life':'Ein anderes Leben','Pool Day':'Tag am Pool','Company Cars':'Firmenwagen','Lawyer Up':'Ein Anwalt muss her',
