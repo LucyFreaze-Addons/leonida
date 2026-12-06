@@ -352,6 +352,7 @@ window.MISSION_SERIES = {
   "Speak with Evelyn": { title: "Sprich mit Evelyn", dir: "serien/sprich-mit-evelyn/", n: 27, date: "04.12." },
   /* ns: kein Spoiler-Hinweis (Fahrzeugfotos) */
   "hustler-32": { title: "Vapid Hustler (1932)", dir: "serien/hustler-32/", n: 13, date: "04.12.", ns: 1, pics: [1,4,8,12] },
+  "Randy: Invetero Coquette D10": { title: "Coquette D10 für Randy", dir: "serien/randy-coquette/", n: 30, date: "06.12.", ns: 1 },
   "Randy: Buckingham Windsor Drop": { title: "Buckingham Windsor für Randy", dir: "serien/randy-windsor/", n: 30, date: "06.12.", ns: 1 },
   "Randy: Buckingham Jubilee": { title: "Buckingham Jubilee für Randy", dir: "serien/randy-jubilee/", n: 28, date: "06.12.", ns: 1 },
 "spinnennetz-coquette": { title: "Spinnennetz-Coquette (Partyhaus)", dir: "serien/spinnennetz-coquette/", n: 30, date: "06.12.", pics: [11,26,28,30] },
