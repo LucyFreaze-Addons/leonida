@@ -207,6 +207,9 @@ details.steps li{margin-bottom:3px}
 .links button.mk.on{background:#1f5133;color:#bff5cf;border-color:#2f7a4c}
 .sdb{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:#23304a;color:#bfe0ff;white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pchkw{display:inline-flex;gap:4px;align-items:center}
+.links button.pchk{min-width:34px;padding:5px 8px;background:#2a2340;color:#cbbfe8;border-color:#4a3d70}
+.links button.pchk.on{background:#1f5133;color:#bff5cf;border-color:#2f7a4c}
 .links button{font-size:12px;padding:5px 9px;border-radius:999px;background:#13304a;color:#bfe9ff;border:1px solid #23577e}
 .item.flash{outline:2px solid var(--pink);outline-offset:2px}
 #welcome{position:fixed;inset:0;background:#000b;z-index:21;display:none;align-items:center;justify-content:center;padding:20px}
@@ -852,12 +855,18 @@ function renderKap(){
   const ko = $('#kOpen'); if (ko) ko.onchange = () => { kap.openOnly = ko.checked; LS.set('kapOpenOnly', kap.openOnly); renderKap(); };
   updateKapBadge();
 }
+const PLACE_CHECK = new Set(['kitty-litter-labs']);
 function mBase(n){ return n.replace(/ \(.*\)$/,'').trim(); }
 function linksHtml(m){
   const E = window.EXTRAS || {codes:[], autos:[]};
   const b = mBase(m.name), out = [];
   const PL = EN && window.MISSION_PLACE_LABEL_EN || {};
-  for (const [id, lab] of ((window.MISSION_PLACES||{})[b]||[])) if (byId[id]) out.push(`<button data-jp="${id}">📍 ${esc(PL[lab] || lab)}</button>`);
+  for (const [id, lab] of ((window.MISSION_PLACES||{})[b]||[])) if (byId[id]) {
+    const pin = `<button data-jp="${id}">📍 ${esc(PL[lab] || lab)}</button>`;
+    /* Labore u. ä.: Haken vor dem Ort, gleicher Haken wie auf der Karte (Wunsch Cheffe 06.12.) */
+    if (PLACE_CHECK.has(byId[id].category)) { const on = isFound(id); out.push(`<span class="pchkw"><button class="pchk${on?' on':''}" data-pf="${id}" title="${T('Erledigt','Done')}">${on?'✓':'○'}</button>${pin}</span>`); }
+    else out.push(pin);
+  }
   for (const x of E.codes) if (x.ms && x.ms.includes(b)) out.push(`<button data-jx="codes|${x.id}">🔢 ${esc(x.code)}</button>`);
   for (const x of E.autos) if (x.ms && x.ms.includes(b)) out.push(`<button data-jx="autos|${x.id}">🚗 ${esc(x.t.split(' (')[0])}</button>`);
   const ser = (window.MISSION_SERIES||{})[b];
@@ -882,6 +891,9 @@ function missionBtns(x){
 }
 function serBtn(k, s){ return `<button class="serbtn" data-series="${esc(k)}">📸 ${T('Eigene Bilderserie','Own photo series')} (${s.n} ${T('Bilder','pictures')}${s.ns ? '' : ', ' + T('Spoiler!','spoilers!')})</button>`; }
 const FZ_SERIE = {'fz-hustler32':'hustler-32'};
+/* Kartenpunkte mit eigener Bilderserie (Schlüssel in MISSION_SERIES) */
+function markerSerKey(id){ return /^dumpster-(lawyer|man)(-\d+)?$/.test(id) ? 'anwalt-muellcontainer' : ''; }
+function markerSer(id){ const k = markerSerKey(id), s = k && (window.MISSION_SERIES||{})[k]; return s ? `<div class="links">${serBtn(k, s)}</div>` : ''; }
 function serPicsHtml(k){ const s = (window.MISSION_SERIES||{})[k]; if (!s) return ''; const ix = s.pics || [1,2,3,4]; return `<div class="pics">${ix.map(i => { const u = s.dir + String(i).padStart(2,'0') + '.jpg'; return `<img loading="lazy" src="${esc(u)}" alt="${esc(s.title||k)}" data-big="${esc(u)}">`; }).join('')}</div><div class="links">${serBtn(k, s)}</div>`; }
 function serStepBtn(base, i){ const M = window.MISSION_SERIES || {}; let h = ''; for (const k in M) if (M[k].mission === base && M[k].step === i) h += `<div class="links" style="margin-top:4px">${serBtn(k, M[k])}</div>`; return h; }
 function stepsHtml(m){
@@ -1044,7 +1056,7 @@ function renderExtra(){
         const tip = ms.map(m => TIPS[m]).find(Boolean) || '';
         const wie = how === 'buy' ? `🛒 ${T('Kaufen','Buy')}: ${txt}` : how === 'ue' ? `🎁 ${txt}` : how === 'std' ? '' : txt ? `${/^Im deutschen|^In the German/.test(txt) ? '🇩🇪' : '📍'} ${txt}` : '';
         const more = ms.slice(1).filter(m => byId[m]).map((m, i) => `<button data-jp="${esc(m)}">📍 ${T('Weiterer Ort','Another spot')} ${i + 2}</button>`).join('');
-        h += `<div class="item${wd(w) ? ' found' : ''}" data-xid="${id}"${ms[0] ? ` data-wm="${esc(ms[0])}"` : ''}><button class="chk">✓</button><div class="txt"><div class="t">${esc(n)}${SD[id] ? ` <span class="sdb">🔇 ${T('Schalldämpfer','Suppressor')}${SD[id] === 2 ? T(' (laut Guides)',' (per guides)') : ''}</span>` : ''}</div>${alt.length ? `<div class="troph-orig">${T('auch','also')}: ${esc(alt.join(', '))}</div>` : ''}${wie ? `<div class="fund">${esc(wie)}</div>` : ''}${tip ? `<div class="s">${esc(tip)}</div>` : ''}${!ms.length && !txt && how !== 'std' ? `<div class="s">${T('Fundort noch unbekannt','Location still unknown')}</div>` : ''}${more ? `<div class="links">${more}</div>` : ''}</div>${ms[0] && byId[ms[0]] ? `<div class="act"><button class="go" data-m="${esc(ms[0])}">🗺️</button></div>` : ''}</div>`;
+        h += `<div class="item${wd(w) ? ' found' : ''}" data-xid="${id}"${ms[0] ? ` data-wm="${esc(ms[0])}"` : ''}><button class="chk">✓</button><div class="txt"><div class="t">${esc(n)}${SD[id] ? ` <span class="sdb">🔇 ${T('Schalldämpfer','Suppressor')}${SD[id] === 2 ? T(' (laut Guides)',' (per guides)') : ''}</span>` : ''}</div>${alt.length ? `<div class="troph-orig">${T('auch','also')}: ${esc(alt.join(', '))}</div>` : ''}${wie ? `<div class="fund">${esc(wie)}</div>` : ''}${tip ? `<div class="s">${esc(tip)}</div>` : ''}${ms[0] ? markerSer(ms[0]) : ''}${!ms.length && !txt && how !== 'std' ? `<div class="s">${T('Fundort noch unbekannt','Location still unknown')}</div>` : ''}${more ? `<div class="links">${more}</div>` : ''}</div>${ms[0] && byId[ms[0]] ? `<div class="act"><button class="go" data-m="${esc(ms[0])}">🗺️</button></div>` : ''}</div>`;
       }
     }
     if (q && !hits) h += `<div class="empty">${T('Keine Waffe gefunden.','No weapon found.')}</div>`;
@@ -1191,6 +1203,7 @@ $('#vKap').addEventListener('toggle', e => {
 }, true);
 $('#vKap').addEventListener('click', e => {
   if (e.target.closest('[data-mv]')) return;
+  const pf = e.target.closest('[data-pf]'); if (pf) { const id = pf.dataset.pf, v = !isFound(id); setFound(id, v); renderKap(); toast(v ? T('✓ Erledigt','✓ Done') : T('Haken entfernt','Tick removed')); return; }
   const jp = e.target.closest('[data-jp]'); if (jp) { focusOnMap(jp.dataset.jp); return; }
   const jx = e.target.closest('[data-jx]'); if (jx) { const [t, id] = jx.dataset.jx.split('|'); gotoExtra(t, id); return; }
   const it = e.target.closest('.item'); if (!it) return;
@@ -1302,7 +1315,7 @@ function itemHtml(m){
     <button class="chk" aria-label="${T('gefunden','found')}">✓</button>
     <div class="txt"><div class="t">${esc(m._de||m.title)}${newIds[m.id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
       <div class="s">${list.mode==='search'?esc(catInfo(m.category)[1])+' · ':''}${esc(reg)}</div>
-      ${canOwn(m)?ownBtn(m.id):''}${autoOfMarker(m.id)?`<button class="ownb" data-xjump="autos" data-xq="${esc(autoOfMarker(m.id).t)}">🆓 ${T('Gratis-Auto: Anleitung','Free car: guide')}</button>`:''}${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
+      ${canOwn(m)?ownBtn(m.id):''}${autoOfMarker(m.id)?`<button class="ownb" data-xjump="autos" data-xq="${esc(autoOfMarker(m.id).t)}">🆓 ${T('Gratis-Auto: Anleitung','Free car: guide')}</button>`:''}${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${markerSer(m.id)}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
     <div class="act"><button class="go" title="${T('Auf meiner Karte','On my map')}">🗺️</button><button class="cam" title="${T('Eigenes Foto','Own photo')}">📷</button><button class="web" title="${T('Fan-Karte im Browser','Fan map in browser')}">🌐</button></div></div>`;
 }
 function renderItems(el, partial){
@@ -1544,7 +1557,7 @@ function openPopup(id){
   const p = $('#popup');
   p.innerHTML = `<button class="x">✕</button><div class="t">${esc(m._de||m.title)}${newIds[id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
     <div class="small">${catIcon(m.category,'')} ${esc(catInfo(m.category)[1])} · ${esc(reg)}</div>
-    ${kapHint(id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${descHtml(m)}${fundHtml(id)}${picsHtml(id)}${srcHtml(id)}
+    ${kapHint(id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${markerSer(m.id)}${descHtml(m)}${fundHtml(id)}${picsHtml(id)}${srcHtml(id)}
     <div class="row"><button class="${f?'':'ok'}" id="pf">${f?T('↺ Doch nicht gefunden','↺ Not found after all'):T('✓ Gefunden','✓ Found')}</button><button id="pc">📷 ${T('Foto','Photo')}</button><button id="pw">🌐 ${T('Fan-Karte','Fan map')}</button><button id="pl">📋 ${T('Liste','List')}</button></div>${canOwn(m)?`<div class="row"><button id="po"${isOwned(id)?' class="ok"':''}>${isOwned(id)?'🔑 ✓ '+T('In Besitz','Owned'):'🔑 '+T('Als „In Besitz“ markieren','Mark as owned')}</button></div>`:''}`;
   p.querySelector('.small img') && (p.querySelector('.small img').style.cssText='width:16px;height:16px;vertical-align:-3px');
   p.style.display='block';

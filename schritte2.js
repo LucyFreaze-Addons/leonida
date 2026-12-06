@@ -372,7 +372,7 @@ Object.assign(window.MISSION_STEPS, {
   'Balsero (3): Garage im Norden mit drei Bewaffneten, Garage im Hauptgebäude hinter Tastenfeld (Code 1999, steht auf einer Werbetafel), zweiter Wohnwagen von Süden mit „Spin On This“-Lieferwagen.',
   'Central Rockridge: Garage in der Mitte, Zugang über die Gasse im Westen. Crosstown (3): Wohnung im 1. Stock auf der Nordseite, Garage hinter Cross My Heart Tattoos, Garage an der Ostseite.',
   'Weitere Labore in Decor District, Little Cuba, Salton, Tequesta und Vice-Dale. Neue Orte gibt es bei Tyrone und Dook, man kann die Gebiete aber auch selbst absuchen.'],
-  t:'2.000–2.500 $ pro Labor über BuckMe. Gastanks oder Benzinkanister anschießen oder einen Molotow durch die Tür werfen.'},
+  t:'2.000–2.500 $ pro Labor über BuckMe. Gastanks oder Benzinkanister anschießen oder einen Molotow durch die Tür werfen. ✅ Selbst getestet (06.12.) mit Jason: Labor 1 ist der Wohnwagen Ost-La Perle („Zerstöre das Drogenlabor“). Danach ruft Dook an („is’ nur ein Spot, die haben garantiert noch mehr“, er hat etwas von einer Wäscherei namens Spin On This gehört). Dann werden Labor 2 (Garage Süd-Balsero) und Labor 3 (Wohnung Salton) angezeigt. Ob danach noch weitere angezeigt werden, folgt. Vor den 📍-Knöpfen kannst du jedes Labor abhaken. Unterwegs bei Labor 2 in Balsero kam der Anwalt im Müllcontainer (Easter Eggs).'},
 'Spin On This':{s:[
   'Genug Labore zerstören. Start im Diner außerhalb von Grayson in Lummox County. Vorher Schutzweste und Gewehr ausrüsten, man sitzt danach gleich im Auto.',
   'Zum Motel östlich vom Diner.',
