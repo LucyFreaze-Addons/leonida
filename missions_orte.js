@@ -354,6 +354,7 @@ window.MISSION_SERIES = {
   "hustler-32": { title: "Vapid Hustler (1932)", dir: "serien/hustler-32/", n: 13, date: "04.12.", ns: 1, pics: [1,4,8,12] },
   "Randy: Buckingham Jubilee": { title: "Buckingham Jubilee für Randy", dir: "serien/randy-jubilee/", n: 28, date: "06.12.", ns: 1 },
 "spinnennetz-coquette": { title: "Spinnennetz-Coquette (Partyhaus)", dir: "serien/spinnennetz-coquette/", n: 30, date: "06.12.", pics: [11,26,28,30] },
+"teniente-manana": { title: "Teniente Mañana vom Schrottplatz", dir: "serien/teniente-manana/", n: 30, date: "05.12.", ns: 1, pics: [10,11,15,26] },
 "garagen-app": { title: "Garagen in der Immobilien-App", dir: "serien/garagen-app/", n: 7, date: "05.12.", ns: 1, pics: [1,2,3,7] },
 "growler": { title: "Vanessas Pfister Growler", dir: "serien/growler/", n: 5, date: "04.12.", ns: 1, pics: [1,2,3,5] },
   "laptop-growler": { title: "Laptop-Rätsel: Vanessas Growler", dir: "serien/laptop-growler/", n: 28, date: "04.12." }
