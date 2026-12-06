@@ -7,7 +7,8 @@ Object.assign(window.EN, {
   groups: { c:'Collect', a:'Activities', r:'Heists', v:'Vehicles', o:'Places', s:'Shops' },
   cats: {
     'collectible-cards':'Collectible Cards',
-    'magazines':'Magazines & Books',
+    'magazines':'Magazines, Books & Comics',
+    'reading-extra':'Styling, tattoo & other magazines',
     'comics':'Comics',
     'book-swaps':'Book Swaps',
     'unique-weapons':'Unique Weapons',
