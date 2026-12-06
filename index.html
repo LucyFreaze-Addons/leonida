@@ -614,6 +614,7 @@ if (found['x:laptop-growler']) { const t = found['x:laptop-growler']; found['x:g
 let newIds = LS.get('newIds',{});
 let mapCats = new Set(LS.get('mapCats',DEFAULT_MAP_CATS));
 let hideFound = LS.get('hideFound',false);
+let onlyFound = LS.get('onlyFound',false); // Liste: nur gesammelte zeigen (Wunsch Cheffe 06.12.)
 let markers = [], byId = {}, byCat = {}, altByCat = {};
 
 const $ = s => document.querySelector(s);
@@ -1355,7 +1356,7 @@ function renderItems(el, partial){
   }
   const qw = list.mode==='items' ? list.q.trim().toLowerCase().split(/\s+/).filter(Boolean) : [];
   const ownOn = list.own && items.some(canOwn);
-  let shown = items.filter(m => (!hideFound || !isFound(m.id)) && (!ownOn || isOwned(m.id)) && (!list.region || m.region===list.region) && qw.every(w => m._t.includes(w)));
+  let shown = items.filter(m => (!hideFound || !isFound(m.id)) && (!onlyFound || isFound(m.id)) && (!ownOn || isOwned(m.id)) && (!list.region || m.region===list.region) && qw.every(w => m._t.includes(w)));
   const isCards = list.mode==='items' && list.cat==='collectible-cards';
   if (isCards) shown = shown.slice().sort((a,b) => a._set.localeCompare(b._set) || a.title.localeCompare(b.title));
   const regs = [...new Set(items.map(m=>m.region))];
@@ -1369,7 +1370,7 @@ function renderItems(el, partial){
     body += itemHtml(m); n++;
   }
   if (shown.length > list.limit) body += `<button class="more" id="more">${T(`Weitere ${shown.length - list.limit} anzeigen`, `Show ${shown.length - list.limit} more`)}</button>`;
-  if (!shown.length) body = `<div class="empty">${ownOn ? T('Hier ist noch nichts als „In Besitz“ markiert.','Nothing marked as owned here yet.') : hideFound && items.length ? T('Alles gefunden oder ausgeblendet 🎉','All found or hidden 🎉') : T('Nichts gefunden.','Nothing found.')}</div>`;
+  if (!shown.length) body = `<div class="empty">${ownOn ? T('Hier ist noch nichts als „In Besitz“ markiert.','Nothing marked as owned here yet.') : onlyFound ? T('Hier ist noch nichts gesammelt.','Nothing collected here yet.') : hideFound && items.length ? T('Alles gefunden oder ausgeblendet 🎉','All found or hidden 🎉') : T('Nichts gefunden.','Nothing found.')}</div>`;
   { const fq = list.mode === 'search' ? list.q : (OWN_CATS.has(list.cat) || list.cat === 'vehicle-requests') ? list.q : '';
     const fw = fq.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
     const fn = fw.length && window.FAHRZEUGE ? window.FAHRZEUGE.filter(r => { const t = fzText(r).toLowerCase().replace(/[’']/g, ''); return fw.every(w => t.includes(w)); }).length : 0;
@@ -1390,13 +1391,14 @@ function renderItems(el, partial){
       <button id="lback" class="lback" title="${T('Zurück zur Übersicht','Back to overview')}">${list.mode==='search'?'✕':'←'}</button>
       <input id="iq" type="search" placeholder="${list.mode==='search'?T('🔍 Neue Suche (alles)','🔍 New search (everything)'):T('🔍 In der Liste suchen','🔍 Search this list')}" value="${esc(list.q)}" style="flex:2;min-width:140px">
       <select id="reg">${regHtml}</select>
-      <label class="tog"><input type="checkbox" id="hf"${hideFound?' checked':''}>${T('Gefundene ausblenden','Hide found')}</label>${items.some(canOwn)?`<label class="tog"><input type="checkbox" id="hown"${ownOn?' checked':''}>${T('🔑 Nur in Besitz','🔑 Owned only')}</label>`:''}
+      <label class="tog"><input type="checkbox" id="hf"${hideFound?' checked':''}>${T('Gefundene ausblenden','Hide found')}</label><label class="tog"><input type="checkbox" id="of"${onlyFound?' checked':''}>${T('Nur gesammelte anzeigen','Show collected only')}</label>${items.some(canOwn)?`<label class="tog"><input type="checkbox" id="hown"${ownOn?' checked':''}>${T('🔑 Nur in Besitz','🔑 Owned only')}</label>`:''}
     </div><div id="ibody">${body}</div>`;
   const iq = $('#iq');
   $('#lback').onclick = () => { list.mode='cats'; list.q=''; renderList(); el.scrollTop=0; };
   if (iq) iq.oninput = () => { if (list.mode==='search' && !iq.value.trim()) { clearTimeout(renderItems.t); list.mode='cats'; list.q=''; renderList(); el.scrollTop=0; const g=$('#gq'); if (g) { g.value=''; g.focus(); } return; } list.q = iq.value; clearTimeout(renderItems.t); renderItems.t = setTimeout(() => renderItems(el, true), 250); };
   $('#reg').onchange = e => { list.region = e.target.value; renderList(); };
-  $('#hf').onchange = e => { hideFound = e.target.checked; LS.set('hideFound',hideFound); renderList(); drawMarkers(); };
+  $('#hf').onchange = e => { hideFound = e.target.checked; LS.set('hideFound',hideFound); if (hideFound && onlyFound) { onlyFound = false; LS.set('onlyFound', false); } renderList(); drawMarkers(); };
+  $('#of').onchange = e => { onlyFound = e.target.checked; LS.set('onlyFound',onlyFound); if (onlyFound && hideFound) { hideFound = false; LS.set('hideFound', false); drawMarkers(); } renderList(); };
   { const ho = $('#hown'); if (ho) ho.onchange = e => { list.own = e.target.checked; renderList(); }; }
   bindMore();
   if (list.scrollTo) { const it = el.querySelector(`.item[data-id="${CSS.escape(list.scrollTo)}"]`); if (it) { it.scrollIntoView({block:'center'}); it.classList.add('flash'); } list.scrollTo=null; }
