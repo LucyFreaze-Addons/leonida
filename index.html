@@ -673,8 +673,11 @@ function applyData(txt){
     delete m._dupOf; delete m._alt;
     if (MERGE.has(m.category) && cardKeep[mkey(m)] !== m.id) m._dupOf = cardKeep[mkey(m)];
   }
+  const DL_TIP = T("Anwalt im Müllcontainer (auch „Mann im Müllcontainer“), als Jason oder Lucia. Er springt aus einem von über 20 Müllcontainern in Vice City, oft wenn du vor der Polizei fliehst, und will Pillen. Gib ihm Zombix oder andere Drogen, dann bekommst du einen Rechtstipp. Beim 3. Treffen mit Drogen schenkt er dir die Pistole „Dumpster K17 MCD“ (Müllcontainer K17 MCD). Danach kann er dich bei niedriger Fahndungsstufe in seinem Container verstecken. Hast du Schmuck dabei, will er manchmal den statt Drogen. Alle Container: unter Easter Eggs. Quelle: gtabase.com", "Dumpster Lawyer (also “Dumpster Man”), as Jason or Lucia. He pops out of one of more than 20 dumpsters in Vice City, often while you flee from the police, and asks for pills. Give him Zombix or other drugs and you get a bit of legal advice. At the 3rd meeting with drugs he gives you the pistol “Dumpster K17 MCD”. After that he can hide you in his dumpster at a low wanted level. If you carry jewelry he sometimes wants that instead. All dumpsters: under Easter Eggs. Source: gtabase.com");
   for (const m of markers) {
     byId[m.id] = m;
+    /* Anwalt im Müllcontainer: auf der Fan-Karte Zufallsereignis, bei uns Easter Egg (Wunsch Cheffe 06.12.) */
+    if (/^dumpster-(lawyer|man)(-\d+)?$/.test(m.id)) { m.category = 'easter-eggs'; TIPS[m.id] = TIPS[m.id] || DL_TIP; }
     if (m._dupOf) {
       if (found[m.id] && !found[m._dupOf]) found[m._dupOf] = found[m.id];
       delete found[m.id];

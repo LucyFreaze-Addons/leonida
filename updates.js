@@ -88,5 +88,6 @@ window.UPDATES = [
 ['06.12.','08:20','f','Suche findet jetzt auch Missionen (englischer und deutscher Name, z. B. Cellerichain, Pfirsich) mit Sprung ins Kapitel','Search now also finds missions (English and German name, e.g. Cellerichain, Peach) with a jump to the chapter'],
 ['06.12.','08:50','t','„Pfirsich!“ (Cellerica-Einweihung) selbst getestet, Bilderserie mit 34 Bildern','“Peach!” (Cellerica initiation) tested myself, photo series with 34 pictures'],
 ['06.12.','09:05','f','„Zerstöre das Drogenlabor“ findbar: deutscher Spielname für Tyrones Katzenstreu-Labore, alle 20 Labore als Kartenknöpfe','“Destroy the drug lab” findable: German game name for Tyrone’s Kitty Litter labs, all 20 labs as map buttons'],
-['06.12.','09:15','v','Tyrones Questreihe zusammen: Katzenstreu-Labore und „Dreh dich darum“ direkt unter „Hier, Katzi, Katzi!“','Tyrone’s questline together: Kitty Litter Labs and “Spin On This” right below “Here, Kitty Kitty”']
+['06.12.','09:15','v','Tyrones Questreihe zusammen: Katzenstreu-Labore und „Dreh dich darum“ direkt unter „Hier, Katzi, Katzi!“','Tyrone’s questline together: Kitty Litter Labs and “Spin On This” right below “Here, Kitty Kitty”'],
+['06.12.','09:30','n','Anwalt im Müllcontainer jetzt bei Easter Eggs (17 Container), mit Tipp zur Pistole Dumpster K17 MCD (3. Treffen)','Dumpster Lawyer now under Easter eggs (17 dumpsters), with tip for the Dumpster K17 MCD pistol (3rd meeting)']
 ];

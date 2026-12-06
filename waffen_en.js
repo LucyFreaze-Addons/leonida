@@ -1,5 +1,6 @@
 /* English texts for extras_waffen.js: hints (index 5) by weapon id and weapon group names. */
 window.WAFFEN_HINT_EN = {
+  'w-dumpster-k17-mcd': 'Gift from the Dumpster Lawyer (Easter egg): give him drugs, e.g. Zombix, at the 3rd meeting. Jason or Lucia, more than 20 dumpsters in Vice City (gtabase.com)',
   'w-caminos-signature-k17': "Lucia's pistol: take it from the gun locker at Ammu-Nation (Ultimate Edition only)",
   'w-duval-signature-es9': "Jason's pistol: take it from the gun locker at Ammu-Nation (Ultimate Edition only)",
   'w-gil-s-kalinga-50': 'Chapter 3, mission "Safe Word": from the safe (missable)',

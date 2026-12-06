@@ -13,7 +13,7 @@ window.EXTRAS.waffen = [
 ["w-couch-potato-mustang-357", "Couch Potato Mustang .357", ["Duke Arms Couch Potato Mustang .357"], "Pistolen und Revolver", "found", "", ["couch-potato-mustang-357"]],
 ["w-deadringer-1992", "Deadringer 1992", ["Deadringer 1922", "Duke Arms Deadringer 1922"], "Pistolen und Revolver", "found", "", ["deadringer-1922"]],
 ["w-donnie-s-h-l-38", "Donnie's H&L .38", ["Hawk & Little Donnie's H&L .38"], "Pistolen und Revolver", "found", "", ["donnie-s-h-and-l-38"]],
-["w-dumpster-k17-mcd", "Dumpster K17 MCD", [], "Pistolen und Revolver", "?", "", []],
+["w-dumpster-k17-mcd", "Dumpster K17 MCD", ["Müllcontainer K17 MCD"], "Pistolen und Revolver", "found", "Geschenk vom Anwalt im Müllcontainer (Easter Egg): beim 3. Treffen Drogen geben, z. B. Zombix. Jason oder Lucia, über 20 Container in Vice City (gtabase.com)", ["dumpster-man", "dumpster-lawyer-197", "dumpster-man-289", "dumpster-lawyer-293", "dumpster-lawyer-305", "dumpster-lawyer-349", "dumpster-lawyer-380", "dumpster-lawyer-404", "dumpster-lawyer-408", "dumpster-lawyer-432", "dumpster-lawyer-435", "dumpster-lawyer-436", "dumpster-lawyer-452", "dumpster-lawyer-466", "dumpster-lawyer-495", "dumpster-lawyer-497", "dumpster-lawyer-514"]],
 ["w-duval-signature-es9", "Duval Signature ES9", ["Girardi Duval Signature ES9"], "Pistolen und Revolver", "ue", "Jasons Pistole: bei Ammu-Nation aus dem Waffenschrank holen (nur Ultimate Edition)", []],
 ["w-dwnply-s-k17", "DWNPLY's K17", ["Klose DWNPLYs K17"], "Pistolen und Revolver", "?", "", []],
 ["w-gil-s-kalinga-50", "Gil's Kalinga .50", ["Fairview Gil's Kalinga .50"], "Pistolen und Revolver", "?", "Kapitel 3, Mission „Safe Word“: aus dem Safe (verpassbar)", []],
