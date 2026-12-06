@@ -908,17 +908,17 @@ function renderExtra(){
     const l = E.autos; const f = l.filter(x=>done(x.id)).length;
     h += `<div class="sum"><div class="big">${f} / ${l.length}</div><div class="c">${T('kostenlose Fahrzeuge geholt','free vehicles collected')} · 🔑 ${l.filter(x => found[autoOwnKey(x)]).length} ${T('in Besitz','owned')}</div></div>`;
     const OTHER = T('Sonstige','Other'), kls = E.klassen || [OTHER];
-    h += `<div class="chips">${['Alle'].concat(kls.filter(k=>l.some(x=>x.kl===k))).map(k=>`<button class="chip${(ex.kl||'Alle')===k?' on':''}" data-kl="${esc(k)}">${esc(k === 'Alle' ? T('Alle','All') : k)}</button>`).join('')}</div>`;
+    h += `<div class="chips">${['Alle','own'].concat(kls.filter(k=>l.some(x=>x.kl===k))).map(k=>`<button class="chip${(ex.kl||'Alle')===k?' on':''}" data-kl="${esc(k)}">${esc(k === 'Alle' ? T('Alle','All') : k === 'own' ? T('🔑 In Besitz','🔑 Owned') : k)}</button>`).join('')}</div>`;
     h += sbox(T('Auto oder Ort suchen (z. B. Penumbra, Key Lento, Boot)','Search car or place (e.g. Penumbra, Key Lento, boat)'));
     let hits = 0;
     for (const k of kls) {
-      if (ex.kl && ex.kl !== 'Alle' && ex.kl !== k) continue;
-      const g0 = l.filter(x => (x.kl||OTHER) === k);
+      if (ex.kl && ex.kl !== 'Alle' && ex.kl !== 'own' && ex.kl !== k) continue;
+      const g0 = l.filter(x => (x.kl||OTHER) === k && (ex.kl !== 'own' || found[autoOwnKey(x)]));
       const g = g0.filter(x => hit(x.t, x.ort, x.wie, x.hinweis, x.liste ? x.liste.titel + ' ' + x.liste.z.join(' ') : '', k)); if (!g.length) continue; hits += g.length;
       h += `<div class="set">${esc(k)}<span>${g0.filter(x=>done(x.id)).length} / ${g0.length}</span></div>`;
       for (const x of g) h += row(x.id, `<div class="t">${esc(x.t)}${un(x)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="fund">${esc(x.wie)}</div>${x.liste?`<div class="fund xl"><b>${esc(x.liste.titel)}</b><ul>${x.liste.z.map(z=>`<li>${esc(z)}</li>`).join('')}</ul></div>`:''}${(()=>{ const ok = autoOwnKey(x), on = !!found[ok]; return `<button class="ownb${on?' on':''}" data-own="${esc(ok)}" data-ox="${esc(x.id)}" data-om="${esc(x.m||'')}">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`; })()}${missionBtns(x)}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}${x.serie ? serPicsHtml(x.serie) : ''}${x.m?picsHtml(x.m):''}`, x.m);
     }
-    if (sq && !hits) h += none('Kein Auto gefunden.','No car found.');
+    if (!hits && ex.kl === 'own') h += none('Noch kein Gratis-Auto als „In Besitz“ markiert.','No free car marked as owned yet.'); else if (sq && !hits) h += none('Kein Auto gefunden.','No car found.');
   } else if (ex.tab === 'gfz' && window.GAME_VEH) {
     const C = window.GAME_VEH_CATS, V = window.GAME_VEH, gid = r => 'gv-' + r[0];
     const GVE = {Modern:'Modern',Klassiker:'Classic',Oldtimer:'Vintage',Aktuell:'Current',Kompaktwagen:'Compact',Sportwagen:'Sports car',Cabrio:'Convertible','Muscle-Car':'Muscle car','Pick-up':'Pickup',Kombi:'Estate',Luxuswagen:'Luxury','Geländewagen':'Off-roader',Gewerbe:'Commercial',Wohnmobil:'Camper',Minivan:'Minivan',PKW:'Passenger',Tuner:'Tuner',Offroad:'Off-road',Lowrider:'Lowrider'};
@@ -949,12 +949,12 @@ function renderExtra(){
     const own = r => !!found['own:x:' + r[0]];
     h += `<div class="sum"><div class="big">${F.filter(r=>done(r[0])).length} / ${F.length}</div><div class="c">${T('Fahrzeuge erkundet','vehicles explored')} · 🔑 ${F.filter(own).length} ${T('in Besitz','owned')}</div></div>`;
     const ks = Object.keys(FZK).filter(k => F.some(r => r[3].includes(k)));
-    h += `<div class="chips">${['Alle'].concat(ks).map(k=>`<button class="chip${fc===k?' on':''}" data-fc="${k}">${k==='Alle'?T('Alle','All'):FZK[k][EN?1:0]}</button>`).join('')}</div>`;
+    h += `<div class="chips">${['Alle','own'].concat(ks).map(k=>`<button class="chip${fc===k?' on':''}" data-fc="${k}">${k==='Alle'?T('Alle','All'):k==='own'?T('🔑 In Besitz','🔑 Owned'):FZK[k][EN?1:0]}</button>`).join('')}</div>`;
     h += sbox(T('Fahrzeug suchen, auch deutsch (z. B. Polizei, Boot, Taxi, Motorrad, Bison)','Search vehicle (e.g. police, boat, taxi, Bison)'));
     let hits = 0;
     for (const k of ks) {
-      if (fc !== 'Alle' && fc !== k) continue;
-      const g0 = F.filter(r => r[3][0] === k || (fc === k && r[3].includes(k)));
+      if (fc !== 'Alle' && fc !== 'own' && fc !== k) continue;
+      const g0 = F.filter(r => (r[3][0] === k || (fc === k && r[3].includes(k))) && (fc !== 'own' || own(r)));
       const g = g0.filter(r => hit(fzText(r))); if (!g.length) continue; hits += g.length;
       h += `<div class="set">${FZK[k][EN?1:0]}<span>${g0.filter(r=>done(r[0])).length} / ${g0.length}</span></div>`;
       for (const r of g) {
@@ -965,7 +965,7 @@ function renderExtra(){
         h += row(id, `<div class="t">${esc(n)}</div><div class="s">${esc([mf, r[3].split('').map(c => FZK[c] ? FZK[c][EN?1:0] : c).join(' / ')].filter(Boolean).join(' · '))}</div>${set ? `<div class="s">⭐ Standout-Set: ${esc(set)}</div>` : ''}${info ? `<div class="s">${info}</div>` : ''}<button class="ownb${on?' on':''}" data-own="own:x:${esc(id)}" data-ox="${esc(id)}" data-om="">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>${FZ_SERIE[id] ? serPicsHtml(FZ_SERIE[id]) : ''}`);
       }
     }
-    if (sq && !hits) h += none('Kein Fahrzeug gefunden.','No vehicle found.');
+    if (!hits && fc === 'own') h += none('Noch kein Fahrzeug als „In Besitz“ markiert.','No vehicle marked as owned yet.'); else if (sq && !hits) h += none('Kein Fahrzeug gefunden.','No vehicle found.');
     h += `<div class="c" style="margin-top:8px">${T('Hier stehen alle Fahrzeuge aus der Liste von gtabase.com (Stand 02.12.2026), die in der App noch keinen eigenen Kartenpunkt haben. Die meisten fahren einfach im Verkehr herum. Standout-Fahrzeuge mit festem Fundort findest du unter Liste → Standout-Fahrzeuge. Haken = gefahren (erkundet), 🔑 = in Besitz.','All vehicles from the gtabase.com list (as of 12/02/2026) that have no map spot in the app yet. Most of them just drive around in traffic. Standout vehicles with a fixed spot are under List → Standout Vehicles. Checkmark = driven (explored), 🔑 = owned.')}</div>`;
   } else if (ex.tab === 'codes') {
     const q = ex.q.toLowerCase();
@@ -1298,7 +1298,8 @@ function renderItems(el, partial){
     title = esc(catInfo(list.cat)[1]);
   }
   const qw = list.mode==='items' ? list.q.trim().toLowerCase().split(/\s+/).filter(Boolean) : [];
-  let shown = items.filter(m => (!hideFound || !isFound(m.id)) && (!list.region || m.region===list.region) && qw.every(w => m._t.includes(w)));
+  const ownOn = list.own && items.some(canOwn);
+  let shown = items.filter(m => (!hideFound || !isFound(m.id)) && (!ownOn || isOwned(m.id)) && (!list.region || m.region===list.region) && qw.every(w => m._t.includes(w)));
   const isCards = list.mode==='items' && list.cat==='collectible-cards';
   if (isCards) shown = shown.slice().sort((a,b) => a._set.localeCompare(b._set) || a.title.localeCompare(b.title));
   const regs = [...new Set(items.map(m=>m.region))];
@@ -1312,7 +1313,7 @@ function renderItems(el, partial){
     body += itemHtml(m); n++;
   }
   if (shown.length > list.limit) body += `<button class="more" id="more">${T(`Weitere ${shown.length - list.limit} anzeigen`, `Show ${shown.length - list.limit} more`)}</button>`;
-  if (!shown.length) body = `<div class="empty">${hideFound && items.length ? T('Alles gefunden oder ausgeblendet 🎉','All found or hidden 🎉') : T('Nichts gefunden.','Nothing found.')}</div>`;
+  if (!shown.length) body = `<div class="empty">${ownOn ? T('Hier ist noch nichts als „In Besitz“ markiert.','Nothing marked as owned here yet.') : hideFound && items.length ? T('Alles gefunden oder ausgeblendet 🎉','All found or hidden 🎉') : T('Nichts gefunden.','Nothing found.')}</div>`;
   { const fq = list.mode === 'search' ? list.q : (OWN_CATS.has(list.cat) || list.cat === 'vehicle-requests') ? list.q : '';
     const fw = fq.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
     const fn = fw.length && window.FAHRZEUGE ? window.FAHRZEUGE.filter(r => { const t = fzText(r).toLowerCase().replace(/[’']/g, ''); return fw.every(w => t.includes(w)); }).length : 0;
@@ -1328,13 +1329,14 @@ function renderItems(el, partial){
       <button id="lback" class="lback" title="${T('Zurück zur Übersicht','Back to overview')}">${list.mode==='search'?'✕':'←'}</button>
       <input id="iq" type="search" placeholder="${list.mode==='search'?T('🔍 Neue Suche (alles)','🔍 New search (everything)'):T('🔍 In der Liste suchen','🔍 Search this list')}" value="${esc(list.q)}" style="flex:2;min-width:140px">
       <select id="reg">${regHtml}</select>
-      <label class="tog"><input type="checkbox" id="hf"${hideFound?' checked':''}>${T('Gefundene ausblenden','Hide found')}</label>
+      <label class="tog"><input type="checkbox" id="hf"${hideFound?' checked':''}>${T('Gefundene ausblenden','Hide found')}</label>${items.some(canOwn)?`<label class="tog"><input type="checkbox" id="hown"${ownOn?' checked':''}>${T('🔑 Nur in Besitz','🔑 Owned only')}</label>`:''}
     </div><div id="ibody">${body}</div>`;
   const iq = $('#iq');
   $('#lback').onclick = () => { list.mode='cats'; list.q=''; renderList(); el.scrollTop=0; };
   if (iq) iq.oninput = () => { if (list.mode==='search' && !iq.value.trim()) { clearTimeout(renderItems.t); list.mode='cats'; list.q=''; renderList(); el.scrollTop=0; const g=$('#gq'); if (g) { g.value=''; g.focus(); } return; } list.q = iq.value; clearTimeout(renderItems.t); renderItems.t = setTimeout(() => renderItems(el, true), 250); };
   $('#reg').onchange = e => { list.region = e.target.value; renderList(); };
   $('#hf').onchange = e => { hideFound = e.target.checked; LS.set('hideFound',hideFound); renderList(); drawMarkers(); };
+  { const ho = $('#hown'); if (ho) ho.onchange = e => { list.own = e.target.checked; renderList(); }; }
   bindMore();
   if (list.scrollTo) { const it = el.querySelector(`.item[data-id="${CSS.escape(list.scrollTo)}"]`); if (it) { it.scrollIntoView({block:'center'}); it.classList.add('flash'); } list.scrollTo=null; }
 }
