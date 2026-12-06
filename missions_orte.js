@@ -4,7 +4,7 @@ window.MISSION_PLACES = {
 "Randy: Buckingham Windsor Drop":[["buckingham-windsor-drop", "Zufallsfund (oft leer)"], ["buckingham-windsor-cabrio", "Cabrio"]],
 "Randy: Grotti Itali RSX":[["grotti-itali-rsx", "Zufallsfund (oft leer)"], ["grotti-itali-rsx-black-and-white", "Schwarz-Weiß"]],
 "Randy: Ascot Paragon":[["ascot-paragon-randy-s-request", "Randys Auftrag (Suchgebiet)"], ["ascot-queen-bee-paragon", "Bienenkönigin (Waning Sands)"], ["ascot-paragon", "Zufallsfund (oft leer)"]],
-"Randy: Buckingham Jubilee":[["princess-jubilee", "Prinzessin (Garage)"], ["buckingham-diamond-jubilee", "Diamond Jubilee"], ["buckingham-jubilee-dealership", "Autohaus"]],
+"Randy: Buckingham Jubilee":[["ascot-paragon-randy-s-request", "✅ Selbst gefunden: Landsitz beim Flugplatz"], ["princess-jubilee", "Prinzessin (Garage)"], ["buckingham-diamond-jubilee", "Diamond Jubilee"], ["buckingham-jubilee-dealership", "Autohaus"]],
 "Randy: Piccia Furia":[["piccia-furia-randy-s-request", "Randys Auftrag (Suchgebiet)"], ["piccia-furia", "Zufallsfund (oft leer)"], ["cheetah-pounce-plate", "Sonderlack"]],
 "Randy: Pegassi Vitello":[["pegassi-vitello-randy-s-request", "Randys Auftrag (Suchgebiet)"], ["pegassi-dante-s-vitello", "Dantes Vitello"], ["pegassi-vitello-155", "Zufallsfund (oft leer)"]],
 "Randy: Benefactor Dubsta":[["benefactor-dubsta-randy-s-request", "Randys Auftrag (Suchgebiet)"], ["benefactor-dubsta", "Zufallsfund (oft leer)"]],
@@ -352,6 +352,9 @@ window.MISSION_SERIES = {
   "Speak with Evelyn": { title: "Sprich mit Evelyn", dir: "serien/sprich-mit-evelyn/", n: 27, date: "04.12." },
   /* ns: kein Spoiler-Hinweis (Fahrzeugfotos) */
   "hustler-32": { title: "Vapid Hustler (1932)", dir: "serien/hustler-32/", n: 13, date: "04.12.", ns: 1, pics: [1,4,8,12] },
-  "growler": { title: "Vanessas Pfister Growler", dir: "serien/growler/", n: 5, date: "04.12.", ns: 1, pics: [1,2,3,5] },
+  "Randy: Buckingham Jubilee": { title: "Buckingham Jubilee für Randy", dir: "serien/randy-jubilee/", n: 28, date: "06.12.", ns: 1 },
+"spinnennetz-coquette": { title: "Spinnennetz-Coquette (Partyhaus)", dir: "serien/spinnennetz-coquette/", n: 30, date: "06.12.", pics: [11,26,28,30] },
+"garagen-app": { title: "Garagen in der Immobilien-App", dir: "serien/garagen-app/", n: 7, date: "05.12.", ns: 1, pics: [1,2,3,7] },
+"growler": { title: "Vanessas Pfister Growler", dir: "serien/growler/", n: 5, date: "04.12.", ns: 1, pics: [1,2,3,5] },
   "laptop-growler": { title: "Laptop-Rätsel: Vanessas Growler", dir: "serien/laptop-growler/", n: 28, date: "04.12." }
 };
