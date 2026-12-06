@@ -156,13 +156,13 @@ Object.assign(window.MISSION_STEPS, {
   t:'Belohnung: deine Sachen zurück und etwa 15.000 $. Beim Plündern immer in Bewegung bleiben. Wer stirbt, verliert Geld und muss die Rede noch einmal anhören.'},
 'Mushroom Trip':{s:[
   'Zum kleinen Lager auf der Baustelle am Südostufer des Lake Tallaloko, nördlich von Millport: drei Container mit rotem Grill, Kühlbox und Picknicktisch, der mittlere ist orange und offen.',
-  'Drinnen das Paket „???“ auf der Werkbank essen. Vorher die richtige Figur wählen!',
+  'Drinnen das Paket „???“ auf der Werkbank essen. Vorher die richtige Figur wählen! Der Trip geht nur mit einer Figur.',
   'Am Ende des langen grauen Gangs den Hebel ziehen (rotes Licht), dann umdrehen und zurück. Ohne Hebel wiederholen sich die Gänge endlos.',
   'Durch den roten Container in die dunklen Räume mit hängenden Baumstämmen, bis zur Wand, rechts in den rosa Gang. Im dunkelroten Bereich rechts in den leicht übersehbaren hellen Durchgang, durch die halboffene Tür.',
   'Im großen Raum die Container in der Mitte hoch und über die schwebenden Teile zur blau beleuchteten Öffnung. Der Tunnel führt absichtlich zurück: wieder hoch, dann links Richtung „AUSGANG“.',
   'Im tiefen Wasser dem beleuchteten Weg zur Stelle mit dem roten und grünen Blinklicht folgen (man kann nicht ertrinken).',
   'Durch die grünen und orangen Räume, am Feuer vorbei, durch die lila Splitter und vom Vorsprung hinunterspringen.'],
-  t:'Belohnung: dauerhaft mehr Ausdauer, nur für die Figur, die isst, und das Tattoo „Mind Maze Left Leg Award“ in jedem Tattoo-Studio. Nicht „Aufgeben“ drücken, sonst gibt es nichts.'},
+  t:'✅ Tipp aus eigenem Spiel (06.12.): Der Pilztrip geht nur mit einer Figur. Darum vorher gut überlegen, wer die Ausdauer am meisten braucht, und mit dieser Figur essen. Belohnung: dauerhaft mehr Ausdauer, nur für die Figur, die isst, und das Tattoo „Mind Maze Left Leg Award“ in jedem Tattoo-Studio. Nicht „Aufgeben“ drücken, sonst gibt es nichts.'},
 'Join a Street Race':{s:[
   'Ein paar Minuten nach „Dealer’s Choice“ fügt Manuel Jason zu einem Gruppenchat hinzu. Das Rennen ist in Salton markiert.',
   'Eins der drei Mietautos nehmen (600–900 $). Das teuerste gewinnt am leichtesten.',

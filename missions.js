@@ -72,7 +72,7 @@ window.MISSIONS_RAW = `
 2|-|UFO Abduction|sf|-|-|🕵️ Geheim, ohne Markierung: ab Kapitel 2 nachts nach 22 Uhr in Kelly County. Belohnung: Bonus auf einen Wert
 2|-|Defeat Satan|sf|-|Dave und Beelzebub|🕵️ Geheim: spät nachts in Port Gellhorn. Belohnung: mehr Gesundheit, Schrotflinte, Tattoo
 2|-|Manhunt (Hyde Island)|sf|-|-|🕵️ Geheim: Hyde Island oder die Frau mit dem Sofa. Belohnung etwa 15.000 $ und Scharfschützengewehr
-2|-|Mushroom Trip (Obstacle Course)|sf|-|-|🕵️ Geheim: Container am Lake Tallaloko. Belohnung: mehr Ausdauer für die Figur, die isst
+2|-|Mushroom Trip (Obstacle Course)|sf|-|-|🕵️ Geheim: Container am Lake Tallaloko. Belohnung: mehr Ausdauer für die Figur, die isst. ✅ Geht nur mit einer Figur, darum gut wählen
 2|-|Steal Vehicles for Moses|sf|-|Moses|Zählt nicht für die Strangers-Trophäe
 2|-|Collect Moses' Gift|sf|-|Moses|Zählt nicht für die Strangers-Trophäe
 2|-|Bret's Hunting Decks|sf|-|Bret Vogel|Trophäe „Fair Game“

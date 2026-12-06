@@ -88,7 +88,7 @@ window.MISSION_HINT_EN = {
 "UFO Abduction": "🕵️ Secret, no marker: from Chapter 2, at night after 10 PM in Kelly County. Reward: bonus to one stat",
 "Defeat Satan": "🕵️ Secret: late at night in Port Gellhorn. Reward: more health, shotgun, tattoo",
 "Manhunt (Hyde Island)": "🕵️ Secret: Hyde Island or the woman with the couch. Reward about $15,000 and a sniper rifle",
-"Mushroom Trip (Obstacle Course)": "🕵️ Secret: container at Lake Tallaloko. Reward: more stamina for the character who eats",
+"Mushroom Trip (Obstacle Course)": "🕵️ Secret: container at Lake Tallaloko. Reward: more stamina for the character who eats. ✅ Only works for one character, so choose carefully",
 "Steal Vehicles for Moses": "Does not count for the Strangers trophy",
 "Collect Moses' Gift": "Does not count for the Strangers trophy",
 "Bret's Hunting Decks": "Trophy \"Fair Game\"",
