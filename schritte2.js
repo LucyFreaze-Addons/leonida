@@ -366,6 +366,7 @@ Object.assign(window.MISSION_STEPS, {
   'Die zwei übrigen Käfige öffnen (Schlüssel oder Schloss anschießen) und mit Auto oder Boot vom Steg verschwinden.'],
   t:'Die Schrotflinte gibt es nur im Kofferraum, nicht als Belohnung. Den Goldkünstler kann man nicht retten.'},
 'Take Out Kitty Litter':{s:[
+  'Im Spiel heißt jeder Auftrag „Zerstöre das Drogenlabor“: Es ist eine Reihe, jedes Labor ist ein eigener kleiner Auftrag. Alle 20 Labore stehen unten als 📍-Knöpfe und auf der Karte unter „Katzenstreu-Labore“.',
   'Startet direkt nach „Here, Kitty Kitty“. Jedes Labor ist ein lila Suchgebiet: das Gebäude mit rosa Rauch suchen, rein und die Anlage zerstören.',
   'Erstes Labor: Wohnwagen im südlichen Mittelblock mit rosa Rauch, gelben Schläuchen und zwei Wachen.',
   'Balsero (3): Garage im Norden mit drei Bewaffneten, Garage im Hauptgebäude hinter Tastenfeld (Code 1999, steht auf einer Werbetafel), zweiter Wohnwagen von Süden mit „Spin On This“-Lieferwagen.',

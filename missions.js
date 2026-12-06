@@ -277,7 +277,7 @@ window.MISSIONS_DE = {
  'Puff Puff Pass':'Zug, Zug, weiter','Yasmani\'s ATM Jobs':'Yasmanis Geldautomaten-Jobs',"Yasmani's Payday Loan Jobs":'Yasmanis Kredithai-Jobs',
  'Steal the Gold Blammer':'Stiehl den goldenen Blammer',"Yasmani's Bank Jobs":'Yasmanis Bankjobs','Tail the Security Van':'Folge dem Geldtransporter',
  "Randy's Wish List":'Randys Wunschliste','Dale Mamba':'Dale Mamba','Mansion Thrax':'Villa Thrax','Delivery Day':'Liefertag','Collect the Tempesta':'Hol den Tempesta ab',
- 'Take Out Kitty Litter':'Katzenstreu entsorgen','Spin On This':'Dreh dich darum',"Dunk's Robbery Tips":'Dunks Überfall-Tipps','The Unknown Stuntman':'Der unbekannte Stuntman',
+ 'Take Out Kitty Litter':'Zerstöre das Drogenlabor (Katzenstreu-Labore)','Spin On This':'Dreh dich darum',"Dunk's Robbery Tips":'Dunks Überfall-Tipps','The Unknown Stuntman':'Der unbekannte Stuntman',
  'Trial by Tire':'Feuerprobe auf Reifen','Quit Your Job, Sell Your House':'Kündige den Job, verkauf dein Haus','AudaCity Stunts':'AudaCity-Stunts',
  'Catching a Whale':'Einen Wal fangen','The Audacity':'Die Dreistigkeit',
  'Ocean Beach':'Ocean Beach','Another Life':'Ein anderes Leben','Pool Day':'Tag am Pool','Company Cars':'Firmenwagen','Lawyer Up':'Ein Anwalt muss her',
