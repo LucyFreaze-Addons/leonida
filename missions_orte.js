@@ -359,5 +359,7 @@ window.MISSION_SERIES = {
 "teniente-manana": { title: "Teniente Mañana vom Schrottplatz", dir: "serien/teniente-manana/", n: 30, date: "05.12.", ns: 1, pics: [10,11,15,26] },
 "garagen-app": { title: "Garagen in der Immobilien-App", dir: "serien/garagen-app/", n: 7, date: "05.12.", ns: 1, pics: [1,2,3,7] },
 "growler": { title: "Vanessas Pfister Growler", dir: "serien/growler/", n: 5, date: "04.12.", ns: 1, pics: [1,2,3,5] },
+"Mushroom Trip": { title: "Pilztrip (mit Lucia)", dir: "serien/pilztrip/", n: 33, date: "06.12." },
+"m7-grasplantage": { title: "M7-Grasplantage am Lake Tallaloko", dir: "serien/m7-grasplantage/", n: 36, date: "06.12.", ns: 1, pics: [1,15,22,33] },
   "laptop-growler": { title: "Laptop-Rätsel: Vanessas Growler", dir: "serien/laptop-growler/", n: 28, date: "04.12." }
 };

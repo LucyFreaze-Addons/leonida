@@ -83,5 +83,6 @@ window.UPDATES = [
 ['06.12.','05:59','t','Randy: Buckingham Windsor und Coquette D10 selbst getestet','Randy: Buckingham Windsor and Coquette D10 tested myself'],
 ['06.12.','06:07','n','Tipp: Autos vor dem Verkauf reparieren (RON Gas bei Randy)','Tip: repair cars before selling (RON Gas near Randy)'],
 ['06.12.','07:27','n','Extras-Reiter Raubzüge (40 illegale Operationen, 35 Blitzeinbrüche), Pilztrip-Tipp','Extras tab Robberies (40 illegal operations, 35 smash ’n’ grabs), Mushroom Trip tip'],
-['06.12.','07:35','n','Diese Liste der Updates unter Daten','This list of updates under Data']
+['06.12.','07:35','n','Diese Liste der Updates unter Daten','This list of updates under Data'],
+['06.12.','08:01','t','M7-Grasplantage und Pilztrip selbst getestet, zwei Bilderserien (36 und 33 Bilder)','M7 weed farm and Mushroom Trip tested myself, two photo series (36 and 33 pictures)']
 ];

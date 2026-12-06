@@ -162,7 +162,7 @@ Object.assign(window.MISSION_STEPS, {
   'Im großen Raum die Container in der Mitte hoch und über die schwebenden Teile zur blau beleuchteten Öffnung. Der Tunnel führt absichtlich zurück: wieder hoch, dann links Richtung „AUSGANG“.',
   'Im tiefen Wasser dem beleuchteten Weg zur Stelle mit dem roten und grünen Blinklicht folgen (man kann nicht ertrinken).',
   'Durch die grünen und orangen Räume, am Feuer vorbei, durch die lila Splitter und vom Vorsprung hinunterspringen.'],
-  t:'✅ Tipp aus eigenem Spiel (06.12.): Der Pilztrip geht nur mit einer Figur. Darum vorher gut überlegen, wer die Ausdauer am meisten braucht, und mit dieser Figur essen. Belohnung: dauerhaft mehr Ausdauer, nur für die Figur, die isst, und das Tattoo „Mind Maze Left Leg Award“ in jedem Tattoo-Studio. Nicht „Aufgeben“ drücken, sonst gibt es nichts.'},
+  t:'✅ Selbst getestet (06.12.) mit Lucia: Der Container steht gleich südlich der M7-Grasplantage am Ostufer des Lake Tallaloko. Paket „???“ auf dem Tisch essen, der Trip dauert etwa 12 Minuten. Am Ende kommen die Meldungen „Maximale Ausdauer erhöht“ und „Du hast bei allen Tattoostudios ein neues Tattoodesign freigeschaltet“. ✅ Tipp aus eigenem Spiel (06.12.): Der Pilztrip geht nur mit einer Figur. Darum vorher gut überlegen, wer die Ausdauer am meisten braucht, und mit dieser Figur essen. Belohnung: dauerhaft mehr Ausdauer, nur für die Figur, die isst, und das Tattoo „Mind Maze Left Leg Award“ in jedem Tattoo-Studio. Nicht „Aufgeben“ drücken, sonst gibt es nichts.'},
 'Join a Street Race':{s:[
   'Ein paar Minuten nach „Dealer’s Choice“ fügt Manuel Jason zu einem Gruppenchat hinzu. Das Rennen ist in Salton markiert.',
   'Eins der drei Mietautos nehmen (600–900 $). Das teuerste gewinnt am leichtesten.',

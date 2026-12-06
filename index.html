@@ -988,7 +988,7 @@ function renderExtra(){
     for (const g of (E.raubGruppen || {})[rk] || []) {
       const g0 = all.filter(x => x.g === g), l = g0.filter(x => hit(x.t, x.ort, x.g, x.inhalt, x.geld, x.code, x.hinweis)); if (!l.length) continue; hits += l.length;
       h += `<div class="set">${esc(g)}<span>${g0.filter(x => done(x.id)).length} / ${g0.length}</span></div>`;
-      for (const x of l) h += row(x.id, `<div class="t">${esc(x.t)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="price">💰 ${esc(x.geld)}</div>${x.inhalt ? `<div class="s">🎁 ${esc(x.inhalt)}</div>` : ''}${x.code ? `<div class="s">🔢 ${T('Tresor-Code','Safe code')}: <b>${esc(x.code)}</b></div>` : ''}${x.hinweis ? `<div class="tip">${esc(x.hinweis)}</div>` : ''}`, x.m);
+      for (const x of l) h += row(x.id, `<div class="t">${esc(x.t)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="price">💰 ${esc(x.geld)}</div>${x.inhalt ? `<div class="s">🎁 ${esc(x.inhalt)}</div>` : ''}${x.code ? `<div class="s">🔢 ${T('Tresor-Code','Safe code')}: <b>${esc(x.code)}</b></div>` : ''}${x.hinweis ? `<div class="tip">${esc(x.hinweis)}</div>` : ''}${x.serie ? serPicsHtml(x.serie) : ''}`, x.m);
     }
     if (sq && !hits) h += none('Nichts gefunden.','Nothing found.');
     h += `<div class="small">${T('Haken = ausgeraubt, wird mit dem Kartenpunkt abgeglichen. Beute laut Quellen, die Angaben weichen ab.','Check = robbed, synced with the map marker. Payouts per sources, they differ.')} ${T('Quellen','Sources')}: ${esc(I.q || '')}</div>`;
