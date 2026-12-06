@@ -18,6 +18,12 @@ window.PACK_PHOTOS = {
 "drive-shaft-093-1796543255000.jpg",
 "drive-shaft-093-1796543259000.jpg"
 ],
+"drive-shaft-3": [
+"drive-shaft-3-1796543242000.jpg",
+"drive-shaft-3-1796543250000.jpg",
+"drive-shaft-3-1796543255000.jpg",
+"drive-shaft-3-1796543259000.jpg"
+],
 "ed-comics-universe-card-general-surgeon": [
 "ed-comics-universe-card-general-surgeon-1796516993000.jpg"
 ],
