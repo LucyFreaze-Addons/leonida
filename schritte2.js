@@ -242,8 +242,8 @@ Object.assign(window.MISSION_STEPS, {
   'Andy über das Cellerica-Gelände folgen.',
   'Im Raum mit den Yogamatten durch die weiße Seitentür in die Umkleide und mit der Kleiderbox interagieren.',
   'Mit Andy im Golfwagen zu Cecilias Villa, auf dem Sofa in der Lobby Platz nehmen (Videoanruf).',
-  'Rausgehen und Andy den Stab geben.'],
-  t:'Nur Lucia. Die Antworten bei der Einweihung ändern nichts. Wer immer annimmt und beruhigt, bekommt am Ende Cecilias Lob.'},
+  'Rausgehen und Andy den Manifestick aus der Schachtel geben.'],
+  t:'Nur Lucia. Die Antworten bei der Einweihung ändern nichts. Wer immer annimmt und beruhigt, bekommt am Ende Cecilias Lob. ✅ Selbst getestet (06.12.) mit Lucia, mit eigener Bilderserie: Im Videoanruf stellt sich Cecilia als Cecilia Richardson vor, Gründerin und CEO von Cellerica. Sie lässt eine Schachtel mit dem „stärksten, hochwertigsten Manifestick auf dem Markt“ da. Danach fährt Andy Lucia im Golfwagen nach Hause.'},
 'Read the Label':{s:[
   'Als Lucia spielen, bis Cecilia schreibt (kann dauern).',
   'Am markierten Ort in North Vice City die zwei Junkies am Lieferwagen ausschalten und einsteigen.',

@@ -85,5 +85,6 @@ window.UPDATES = [
 ['06.12.','07:27','n','Extras-Reiter Raubzüge (40 illegale Operationen, 35 Blitzeinbrüche), Pilztrip-Tipp','Extras tab Robberies (40 illegal operations, 35 smash ’n’ grabs), Mushroom Trip tip'],
 ['06.12.','07:35','n','Diese Liste der Updates unter Daten','This list of updates under Data'],
 ['06.12.','08:01','t','M7-Grasplantage und Pilztrip selbst getestet, zwei Bilderserien (36 und 33 Bilder)','M7 weed farm and Mushroom Trip tested myself, two photo series (36 and 33 pictures)'],
-['06.12.','08:20','f','Suche findet jetzt auch Missionen (englischer und deutscher Name, z. B. Cellerichain, Pfirsich) mit Sprung ins Kapitel','Search now also finds missions (English and German name, e.g. Cellerichain, Peach) with a jump to the chapter']
+['06.12.','08:20','f','Suche findet jetzt auch Missionen (englischer und deutscher Name, z. B. Cellerichain, Pfirsich) mit Sprung ins Kapitel','Search now also finds missions (English and German name, e.g. Cellerichain, Peach) with a jump to the chapter'],
+['06.12.','08:50','t','„Pfirsich!“ (Cellerica-Einweihung) selbst getestet, Bilderserie mit 34 Bildern','“Peach!” (Cellerica initiation) tested myself, photo series with 34 pictures']
 ];
