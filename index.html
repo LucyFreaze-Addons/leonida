@@ -1334,6 +1334,10 @@ function renderItems(el, partial){
     const fn = fw.length && window.FAHRZEUGE ? window.FAHRZEUGE.filter(r => { const t = fzText(r).toLowerCase().replace(/[’']/g, ''); return fw.every(w => t.includes(w)); }).length : 0;
     if (fn) body = `<button class="ownb" data-fzq="${esc(fq.trim())}">🚙 ${T(`${fn} Fahrzeug${fn>1?'e':''} ohne Kartenpunkt: unter Extras → Alle Fahrzeuge`, `${fn} vehicle${fn>1?'s':''} without map spot: Extras → All vehicles`)}</button>` + (shown.length ? body : ''); }
   const sumHtml = `<div class="big">${title}</div><div class="c">${f} / ${t} ${T('gefunden','found')}${(()=>{ const own = items.filter(m => canOwn(m) && isOwned(m.id)).length; return items.some(canOwn) ? ` · 🔑 ${own} ${T('in Besitz','owned')}` : ''; })()}</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div>`;
+  if (list.mode === 'search') { const mw = list.q.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
+    const DE = window.MISSIONS_DE || {}, seen = new Set();
+    const hits = mw.length ? MISSIONS.filter(m => { const b = mBase(m.name); if (seen.has(b)) return false; const t = [m.name, DE[m.name] || DE[b] || '', m.who, m.giver, m.note].join(' ').toLowerCase().replace(/[’']/g, ''); if (!mw.every(w => t.includes(w))) return false; seen.add(b); return true; }) : [];
+    if (hits.length) body = `<div class="set">📜 ${T('Missionen','Missions')}<span>${hits.length}</span></div><div class="links" style="margin:4px 0 10px">${hits.slice(0, 30).map(m => `<button data-jm="${esc(mBase(m.name))}">📜 ${esc(m.de || m.name)}${m.de && m.de !== m.name ? ' (' + esc(m.name) + ')' : ''} · ${m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')}${dash(m.giver) ? ' · ' + esc(m.giver) : ''}</button>`).join('')}</div>` + (shown.length || body.includes('data-fzq') ? body : ''); }
   const regHtml = `<option value="">${T('Alle Gebiete','All areas')}</option>${regs.map(r=>`<option value="${r}"${r===list.region?' selected':''}>${esc(REGIONS[r]||r)}</option>`).join('')}`;
   const bindMore = () => { const more = $('#more'); if (more) more.onclick = () => { list.limit += 300; const s=el.scrollTop; renderList(); el.scrollTop=s; }; };
   /* Beim Tippen nur Ergebnisse neu zeichnen, das Suchfeld bleibt stehen (Handy-Tastatur, Leerzeichen, Cursor) */
@@ -1356,6 +1360,7 @@ function renderItems(el, partial){
   if (list.scrollTo) { const it = el.querySelector(`.item[data-id="${CSS.escape(list.scrollTo)}"]`); if (it) { it.scrollIntoView({block:'center'}); it.classList.add('flash'); } list.scrollTo=null; }
 }
 $('#vList').addEventListener('click', e => {
+  const jmb = e.target.closest('[data-jm]'); if (jmb) { gotoMission(jmb.dataset.jm); return; }
   const fzb = e.target.closest('[data-fzq]'); if (fzb) { ex.tab = 'fzg'; ex.q = fzb.dataset.fzq; ex.fc = 'Alle'; LS.set('exTab', 'fzg'); show('vExtra'); $('#vExtra').scrollTop = 0; return; }
   const it = e.target.closest('.item'); if (!it) return;
   const id = it.dataset.id;
