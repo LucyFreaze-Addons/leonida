@@ -311,6 +311,7 @@ Object.assign(window.MISSION_STEPS, {
 "Randy's Wish List":{s:[
   'Startet nach „Clonin’ Keys, Makin’ GS“, wenn der Zorrusso bei Randy ist. Man bekommt den Schlüssel-Kloner.',
   'Die Liste hat 19 Autos (laut GameStar), Reihenfolge egal. Fortschritt: Karte > Überfälle > Randy’s Wish List.',
+  '✅ Tipp: Jedes Auto vor dem Abgeben reparieren. Die Tankstelle RON Gas in Balsero liegt kurz vor Randy. So gibt es den vollen Preis plus Zustandsbonus (bei uns 7.500 $).',
   'Manche Autos gibt es erst nach Randys Tipp (Suchgebiet auf der Karte): nach jeder Abgabe mit Randy reden. Die anderen stehen bei Autohäusern, Villen, Autotreffen oder fahren herum.',
   'Beispiel Pegassi Vitello: Villa im Süden von Waning Sands bei Dwindle Wood, übers Tor, Garage rechts, Leckerli für den Hund mitnehmen.',
   'Beispiel Pegassi Infernus ’96: 7. Stock im Polizei-Parkhaus im Südwesten von Crosstown, gelber Aufzug in der Südwestecke oder Treppenhaus mit Code 5270.',
