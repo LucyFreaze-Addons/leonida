@@ -97,7 +97,7 @@ window.MISSIONS_RAW = `
 3|52|Car Service (Steal The Car for Raul)|main|Lucia|Raul|Schafter V12. Startet die Raul-Reihe (nach „Triff die Heders“): Fahrdienst → Erste Eindrücke → Quer durch die Stadt → Kreditwürdigkeit
 3|57|First Impressions (Meeting with Raul)|main|-|Raul|Garagencode und Autotausch
 3|59|Crosstown Traffic (Meet Raul / Meet Karim)|main|Lucia / Jason|Raul / Karim|Mit der U-Bahn zurück zum Boot, je Figur anders
-3|60|Credit Check (Meet Raul's Crew)|main|-|Raul|Rauls Basis, Fleeca-Reihe. Braucht vorher: Fahrdienst → Erste Eindrücke → Quer durch die Stadt (PowerPyx)
+3|60|Credit Check (Meet Raul's Crew)|main|-|Raul|Rauls Basis, Fleeca-Reihe. Braucht vorher: Fahrdienst → Erste Eindrücke → Quer durch die Stadt (PowerPyx, gtabase). Raul ruft danach an: mit Jason UND Lucia zusammen zum Punkt bei Vice Vinyl, Gegensprechanlage. Banken- und Payday-Loans-Überfälle gibt es erst NACH dieser Mission
 3|53|Send More Money to Lorena|main|-|-|-
 3|54|Top Billing (Watch the Real Dimez)|main|-|-|Hausparty, Jacki von der Tür weglocken
 3|55|Boobie Time (Talk to Boobie)|main|Jason|Boobie|Tasche zurückholen, schaltet Yasmani frei
