@@ -1811,6 +1811,12 @@ async function shareProgressLink(){
     ask(T(`Seit deinem letzten Link (${d}) sind <b>${neu.length}</b> Haken dazugekommen.<br>Nur diese senden? Das gibt einen kurzen Link.<br>„Alles“ schickt alle ${n} Haken (nimm das, wenn der letzte Link nicht angekommen ist).`, `Since your last link (${d}) <b>${neu.length}</b> checkmarks were added.<br>Send only these? That makes a short link.<br>“All” sends all ${n} checkmarks (use it if the last link did not arrive).`), () => sendProgressLink(neu), () => sendProgressLink(all), T('Nur neue','Only new'), T('Alles','All'));
     return;
   }
+  /* Nichts Neues seit dem letzten Link: nicht still alles schicken, sondern fragen (Wunsch Cheffe 07.12.) */
+  if (last && !neu.length) {
+    const d = new Date(last).toLocaleString(EN ? 'en-US' : 'de-DE', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+    ask(T(`Seit deinem letzten Link (${d}) ist <b>nichts Neues</b> dazugekommen.<br>Den hast du schon geschickt.<br>„Alles senden“ schickt trotzdem alle ${n} Haken (nur nötig, wenn der letzte Link nicht angekommen ist).`, `Nothing new since your last link (${d}).<br>You already sent that one.<br>“Send all” sends all ${n} checkmarks anyway (only needed if the last link did not arrive).`), () => sendProgressLink(all), () => {}, T('Alles senden','Send all'), T('Abbrechen','Cancel'));
+    return;
+  }
   return sendProgressLink(all);
 }
 async function sendProgressLink(keys){
