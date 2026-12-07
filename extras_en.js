@@ -58,7 +58,7 @@ codes: [
  {id:'c4444', typ:'Safe', code:'4444', t:'Janjak’s Garage (office)', ort:'La Perle', clue:'Sticky note on the fridge', inhalt:'Cash, Declasse Gin Tulip, San4San KZ-59', mis:'San4San'},
  {id:'c4124', typ:'Safe', code:'4124', t:'Illegal sneaker trade (Drip Drops, back room)', ort:'La Perle', clue:'Note in the safe at Drip Drops', mis:'San4San', u:1},
  {id:'c1982', typ:'Safe', code:'1982', t:'Biker clubhouse (Thirsty Wolf)', ort:'Belville', clue:'Founding year on the black club flag at the back exit', mis:'Final Chapter'},
- {id:'c1965', typ:'Safe', code:'1965', t:'Casa Guardia', ort:'Little Cuba', clue:'Wall map at the Saber shipping facility', mis:'Guardia Brothers'},
+ {id:'c1965', typ:'Safe', code:'1965', t:'Casa Guardia', ort:'Little Cuba', clue:'Wall map at the Saber shipping facility', mis:'Guardia Brothers', hinweis:'✅ Self-tested (07.12.): sneak in quietly, then someone is at the safe and it is already open.'},
  {id:'c1122', typ:'Safe', code:'1122', t:'Saber Shipping Facility (warehouse)', ort:'Balsero', mis:'Guardia Brothers', hinweis:'✅ Self-tested (07.12.).'},
  {id:'c8046', typ:'Safe', code:'8046', t:'Saber shipyard (back office)', ort:'Little Cuba', inhalt:'The Guardian ES18', mis:'Guardia Brothers', hinweis:'✅ Self-tested (07.12.).'},
  {id:'c9256', typ:'Safe', code:'9256', t:'Leonida Carrier Warehouse (back office)', ort:'Balsero', clue:'Get in through the roof hatch', inhalt:'Cash'},

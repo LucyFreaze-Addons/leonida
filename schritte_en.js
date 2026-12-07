@@ -522,7 +522,7 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "Lose the police and go back to the apartment.",
 "Open the door."
 ],
-"t": "Reward $6,000. Threatening the guards first earns pro points. ✅ Own observation (07.12.): right after \"Crosstown Traffic\" 3 Guardia Brothers robbery opportunities appeared (rooster icon on the map): Saber Shipping Facility (safe 1122), Saber Shipping Yard (safe 8046) and Casa Guardia (safe 1965). Calling Raul yourself did not work. Whether Raul only calls after all three is being tested. The three places are map buttons with tick boxes above."
+"t": "Reward $6,000. Threatening the guards first earns pro points. ✅ Own observation (07.12.): right after \"Crosstown Traffic\" 3 Guardia Brothers robbery opportunities appeared (rooster icon on the map): Saber Shipping Facility (safe 1122), Saber Shipping Yard (safe 8046) and Casa Guardia (safe 1965). Calling Raul yourself did not work. Casa Guardia: sneak in quietly, then the safe is already open. After all three robbery opportunities Karim called and asked whether Raul had been in touch – Raul's call is being tested. The three places are map buttons with tick boxes above."
 },
 "Clonin' Keys, Makin' GS": {
 "s": [

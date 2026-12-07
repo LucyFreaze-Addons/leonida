@@ -58,7 +58,7 @@ codes: [
  {id:'c4444', typ:'Tresor', code:'4444', t:'Janjak’s Garage (Büro)', ort:'La Perle', clue:'Klebezettel am Kühlschrank', inhalt:'Bargeld, Declasse Gin Tulip, San4San KZ-59', mis:'San4San'},
  {id:'c4124', typ:'Tresor', code:'4124', t:'Illegaler Sneaker-Handel (Drip Drops, Hinterzimmer)', ort:'La Perle', clue:'Zettel im Tresor bei Drip Drops', mis:'San4San', u:1},
  {id:'c1982', typ:'Tresor', code:'1982', t:'Biker-Clubhaus (Thirsty Wolf)', ort:'Belville', clue:'Gründungsjahr auf der schwarzen Club-Fahne am Hinterausgang', mis:'Final Chapter'},
- {id:'c1965', typ:'Tresor', code:'1965', t:'Casa Guardia', ort:'Little Cuba', clue:'Wandkarte im Saber-Schifffahrtsgelände', mis:'Guardia-Brüder'},
+ {id:'c1965', typ:'Tresor', code:'1965', t:'Casa Guardia', ort:'Little Cuba', clue:'Wandkarte im Saber-Schifffahrtsgelände', mis:'Guardia-Brüder', hinweis:'✅ Selbst getestet (07.12.): Leise reingehen, dann steht jemand am Tresor und er ist schon offen.'},
  {id:'c1122', typ:'Tresor', code:'1122', t:'Saber Shipping Facility (Lager)', ort:'Balsero', mis:'Guardia-Brüder', hinweis:'✅ Selbst getestet (07.12.).'},
  {id:'c8046', typ:'Tresor', code:'8046', t:'Saber-Werft (Büro hinten)', ort:'Little Cuba', inhalt:'The Guardian ES18', mis:'Guardia-Brüder', hinweis:'✅ Selbst getestet (07.12.).'},
  {id:'c9256', typ:'Tresor', code:'9256', t:'Leonida Carrier Warehouse (Büro hinten)', ort:'Balsero', clue:'Rein über die Dachluke', inhalt:'Bargeld'},
