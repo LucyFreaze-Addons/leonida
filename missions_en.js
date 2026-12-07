@@ -110,7 +110,7 @@ window.MISSION_HINT_EN = {
 "First Impressions (Meeting with Raul)": "Garage code and car swap",
 "Caught Slipping": "Incident at the Bayside apartment",
 "Crosstown Traffic (Meet Raul / Meet Karim)": "Take the subway back to the boat, different for each character",
-"Credit Check (Meet Raul's Crew)": "Raul's base, Fleeca series. Needs first: Car Service → First Impressions → Crosstown Traffic (PowerPyx, gtabase). Raul calls afterwards: go with Jason AND Lucia together to the marker at Vice Vinyl, use the intercom. Bank and Payday Loans robberies only unlock AFTER this mission",
+"Credit Check (Meet Raul's Crew)": "Raul's base, Fleeca series. Needs first: Car Service → First Impressions → Crosstown Traffic (PowerPyx, gtabase). Raul calls afterwards: go with Jason AND Lucia together to the marker at Vice Vinyl, use the intercom. Bank and Payday Loans robberies only unlock AFTER this mission. If Raul does not call (known bug, player reports gta6bugs): 1) call Raul yourself by phone (text after ~2 min), 2) BuckMe checking account full? Move money to savings, 3) save, fully quit the game (no rest mode), reload, 4) switch character and sleep",
 "Clonin' Keys, Makin' GS (Steal the Zorrusso for Randy)": "Zorrusso cars, bonus for on-time delivery",
 "Race Against Yago (Yago Quest 3)": "⏳ Hourglass! Start immediately or it is gone (Strangers trophy)",
 "Sinfrontera National Bank (Scope Out the Bank)": "Cartel heist prep",

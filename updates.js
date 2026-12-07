@@ -99,5 +99,6 @@ window.UPDATES = [
 ['06.12.','12:30','n','Listen: neuer Haken „Nur gesammelte anzeigen“','Lists: new tick box “Show collected only”'],
 ['07.12.','02:30','v','Kapitel 3: Raul-Reihe untereinander (Fahrdienst → Erste Eindrücke → Quer durch die Stadt → Kreditwürdigkeit), Hinweis was vorher nötig ist (Quelle PowerPyx)','Chapter 3: Raul chain one below the other (Car Service → First Impressions → Crosstown Traffic → Credit Check), note on what is needed first (source PowerPyx)'],
 ['07.12.','02:45','f','Fortschritts-Link: Ist seit dem letzten Link nichts Neues dazugekommen, fragt die App jetzt, statt still alles zu schicken','Progress link: if nothing is new since the last link, the app now asks instead of silently sending everything'],
-['07.12.','03:00','v','Kreditwürdigkeit: Hinweis ergänzt – Jason und Lucia zusammen zu Vice Vinyl, Banküberfälle erst danach (Quellen gtabase u. a.)','Credit Check: note added – Jason and Lucia together to Vice Vinyl, bank robberies only afterwards (sources gtabase etc.)']
+['07.12.','03:00','v','Kreditwürdigkeit: Hinweis ergänzt – Jason und Lucia zusammen zu Vice Vinyl, Banküberfälle erst danach (Quellen gtabase u. a.)','Credit Check: note added – Jason and Lucia together to Vice Vinyl, bank robberies only afterwards (sources gtabase etc.)'],
+['07.12.','03:20','v','Kreditwürdigkeit: Tipps, wenn Raul nicht anruft (selbst anrufen, Girokonto voll?, Spiel neu starten, schlafen – Spielerberichte)','Credit Check: tips if Raul does not call (call him yourself, checking account full?, restart game, sleep – player reports)']
 ];
