@@ -867,7 +867,7 @@ function renderKap(){
   const ko = $('#kOpen'); if (ko) ko.onchange = () => { kap.openOnly = ko.checked; LS.set('kapOpenOnly', kap.openOnly); renderKap(); };
   updateKapBadge();
 }
-const PLACE_CHECK = new Set(['kitty-litter-labs']);
+const PLACE_CHECK = new Set(['kitty-litter-labs','illegal-operations']);
 function mBase(n){ return n.replace(/ \(.*\)$/,'').trim(); }
 function linksHtml(m){
   const E = window.EXTRAS || {codes:[], autos:[]};
