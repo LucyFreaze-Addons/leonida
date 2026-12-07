@@ -904,7 +904,8 @@ function missionBtns(x){
 function serBtn(k, s){ return `<button class="serbtn" data-series="${esc(k)}">📸 ${T('Eigene Bilderserie','Own photo series')} (${s.n} ${T('Bilder','pictures')}${s.ns ? '' : ', ' + T('Spoiler!','spoilers!')})</button>`; }
 const FZ_SERIE = {'fz-hustler32':'hustler-32'};
 /* Kartenpunkte mit eigener Bilderserie (Schlüssel in MISSION_SERIES) */
-function markerSerKey(id){ return /^dumpster-(lawyer|man)(-\d+)?$/.test(id) ? 'anwalt-muellcontainer' : ''; }
+const MARKER_SER = {'casa-guardia':'raub-casa-guardia','safe-casa-guardia':'raub-casa-guardia','robbery-opportunity-the-guardia-brothers-024':'raub-saber-anlage','safe-saber-shipping-facility':'raub-saber-anlage','robbery-opportunity-the-guardia-brothers-022':'raub-saber-werft','office-safe-saber-shipping-facility':'raub-saber-werft'};
+function markerSerKey(id){ return /^dumpster-(lawyer|man)(-\d+)?$/.test(id) ? 'anwalt-muellcontainer' : (MARKER_SER[id] || ''); }
 function markerSer(id){ const k = markerSerKey(id), s = k && (window.MISSION_SERIES||{})[k]; return s ? `<div class="links">${serBtn(k, s)}</div>` : ''; }
 function serPicsHtml(k){ const s = (window.MISSION_SERIES||{})[k]; if (!s) return ''; const ix = s.pics || [1,2,3,4]; return `<div class="pics">${ix.map(i => { const u = s.dir + String(i).padStart(2,'0') + '.jpg'; return `<img loading="lazy" src="${esc(u)}" alt="${esc(s.title||k)}" data-big="${esc(u)}">`; }).join('')}</div><div class="links">${serBtn(k, s)}</div>`; }
 function serStepBtn(base, i){ const M = window.MISSION_SERIES || {}; let h = ''; for (const k in M) if (M[k].mission === base && M[k].step === i) h += `<div class="links" style="margin-top:4px">${serBtn(k, M[k])}</div>`; return h; }

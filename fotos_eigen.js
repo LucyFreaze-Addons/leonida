@@ -1,5 +1,8 @@
 /* Gemeinsames Foto-Paket: nur selbst gemachte Screenshots. Wird von tools/fotos_einlesen.py geschrieben. */
 window.PACK_PHOTOS = {
+"casa-guardia": [
+"casa-guardia-1796610142000.jpg"
+],
 "collectible-card-001": [
 "collectible-card-001-1796516646000.jpg"
 ],
@@ -62,6 +65,19 @@ window.PACK_PHOTOS = {
 ],
 "peche-2": [
 "peche-2-1796518239000.jpg"
+],
+"remote-strike-book-046": [
+"remote-strike-book-046-1796610935000.jpg",
+"remote-strike-book-046-1796610941000.jpg",
+"remote-strike-book-046-1796610946000.jpg",
+"remote-strike-book-046-1796610949000.jpg",
+"remote-strike-book-046-1796610954000.jpg"
+],
+"robbery-opportunity-the-guardia-brothers-022": [
+"robbery-opportunity-the-guardia-brothers-022-1796610159000.jpg"
+],
+"robbery-opportunity-the-guardia-brothers-024": [
+"robbery-opportunity-the-guardia-brothers-024-1796610153000.jpg"
 ],
 "the-legends-of-ratface-card-swallow": [
 "the-legends-of-ratface-card-swallow-1796516899000.jpg"

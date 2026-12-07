@@ -484,7 +484,8 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "Drive with Bae-Luxe to the house party near VCIA.",
 "Lure Jacki and her dog away through the kitchen door, then look for Roxy.",
 "Deal with host Kaamal; as Jason, cut the power at the green box."
-]
+],
+"t": "✅ Played myself (07.12.): afterwards the save is at 53% (save \"Headliner (53%)\")."
 },
 "First Impressions": {
 "s": [
@@ -522,7 +523,7 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "Lose the police and go back to the apartment.",
 "Open the door."
 ],
-"t": "Reward $6,000. Threatening the guards first earns pro points. ✅ Own observation (07.12.): right after \"Crosstown Traffic\" 3 Guardia Brothers robbery opportunities appeared (rooster icon on the map): Saber Shipping Facility (safe 1122), Saber Shipping Yard (safe 8046) and Casa Guardia (safe 1965). Calling Raul yourself did not work. At all three: sneak in quietly, then the safe is already open. After all three robbery opportunities Karim called and asked whether Raul had been in touch – After that (ammo, fuel, repair, sleep, one open mission) Raul's text arrived – Credit Check starts. The text arrived at 53% game progress. It is unclear whether Raul writes because of the 3 robbery opportunities or because you reached 53% (some players say 51%) – best do both. The three places are map buttons with tick boxes above."
+"t": "Reward $6,000. Threatening the guards first earns pro points. ✅ Own observation (07.12.): right after \"Crosstown Traffic\" 3 Guardia Brothers robbery opportunities appeared (rooster icon on the map): Saber Shipping Facility (safe 1122), Saber Shipping Yard (safe 8046) and Casa Guardia (safe 1965). Calling Raul yourself did not work. At all three: sneak in quietly, then the safe is already open. After all three robbery opportunities Karim called and asked whether Raul had been in touch – After that (ammo, fuel, repair, sleep, one open mission) Raul's text arrived – Credit Check starts. The text arrived at 53% game progress, after the mission \"Top Billing\". On the map the job is called \"Meet Raul's Crew\" (R icon), meet behind Vice Vinyl in Stockyard and press the buzzer. It is unclear whether Raul writes because of the 3 robbery opportunities or because you reached 53% (some players say 51%) – best do both. The three places are map buttons with tick boxes above."
 },
 "Clonin' Keys, Makin' GS": {
 "s": [
