@@ -94,15 +94,15 @@ window.MISSIONS_RAW = `
 3|-|Spin On This (Shut Down the Labs)|sf|-|Tyrone|Trophäe „Spin On This!“
 3|51|Send Money to Lorena|main|-|-|-
 3|-|Encrypted Hard Drive|main|-|-|-
-3|52|Car Service (Steal The Car for Raul)|main|Lucia|Raul|Schafter V12
+3|52|Car Service (Steal The Car for Raul)|main|Lucia|Raul|Schafter V12. Startet die Raul-Reihe (nach „Triff die Heders“): Fahrdienst → Erste Eindrücke → Quer durch die Stadt → Kreditwürdigkeit
+3|57|First Impressions (Meeting with Raul)|main|-|Raul|Garagencode und Autotausch
+3|59|Crosstown Traffic (Meet Raul / Meet Karim)|main|Lucia / Jason|Raul / Karim|Mit der U-Bahn zurück zum Boot, je Figur anders
+3|60|Credit Check (Meet Raul's Crew)|main|-|Raul|Rauls Basis, Fleeca-Reihe. Braucht vorher: Fahrdienst → Erste Eindrücke → Quer durch die Stadt (PowerPyx)
 3|53|Send More Money to Lorena|main|-|-|-
 3|54|Top Billing (Watch the Real Dimez)|main|-|-|Hausparty, Jacki von der Tür weglocken
 3|55|Boobie Time (Talk to Boobie)|main|Jason|Boobie|Tasche zurückholen, schaltet Yasmani frei
 3|56|Yasmani's Jewelry Jobs|sf|-|Yasmani|Richardson Jewelry, Donovan Banks & Co, Casa de Empeño, Schmuck an Yasmani verkaufen. Zählt für die Trophäe
-3|57|First Impressions (Meeting with Raul)|main|-|Raul|Garagencode und Autotausch
 3|58|Caught Slipping|main|-|-|Vorfall in der Bayside-Wohnung
-3|59|Crosstown Traffic (Meet Raul / Meet Karim)|main|Lucia / Jason|Raul / Karim|Mit der U-Bahn zurück zum Boot, je Figur anders
-3|60|Credit Check (Meet Raul's Crew)|main|-|Raul|Rauls Basis, Fleeca-Reihe
 3|61|Clonin' Keys, Makin' GS (Steal the Zorrusso for Randy)|main|-|Randy|Zorrusso-Autos, Bonus für pünktliche Lieferung
 3|-|Randy's Wish List (Car Locations)|sf|-|Randy|19 Autos auf Randys Liste (laut GameStar, dazu vorher der Zorrusso). Tipp: Partner ins Auto setzen, Ziel Randy wählen, Figur wechseln, die KI fährt es heil hin. Guter Zustand gibt 5.000 $ Bonus, vorher reparieren lohnt sich. ✅ Tipp aus eigenem Spiel: Jedes Auto, das du verkaufen oder zu Randy bringen willst, vorher reparieren. Kurz vor Randy liegt die Tankstelle RON Gas in Balsero, dort kann man reparieren. So bekommt man den vollen Verkaufspreis plus den Zustandsbonus (bei uns 7.500 $). Startet die Liste nicht: als Lucia spielen und das Handy leeren. Nach allem kauft Randy auch Autos mit Peilsender, Sonderlack um 20.000 $
 3|-|Randy: Ascot Paragon|car|-|Randy|Fest laut GameStar: Landsitz zwischen großen Feldern, neben der Villa ein Hangar mit kleinem Flugzeug, durchs Fenster der großen Garage rein, Tor öffnen (war bei GameStar leer). Sicher bei uns: „Bienenkönigin“-Paragon in Waning Sands, große Villa abseits, übers Tor, vor der Garage. Sonst: Garage auf Starfish Island (gold), Peacock Estates (Südhalbinsel), Villen in Capri, vor Läden an der Strandpromenade in Vice Beach, Belville. (Quelle: GameStar 03.12.)
