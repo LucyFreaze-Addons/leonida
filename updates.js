@@ -104,5 +104,6 @@ window.UPDATES = [
 ['07.12.','03:45','v','Kreditwürdigkeit: die 3 Guardia-Raubgelegenheiten als Kartenknöpfe mit Haken, Tresor-Codes 1122 und 8046 selbst getestet','Credit Check: the 3 Guardia robbery opportunities as map buttons with tick boxes, safe codes 1122 and 8046 self-tested'],
 ['07.12.','05:30','v','Casa Guardia: leise rein, Tresor schon offen; Kreditwürdigkeit: Karim ruft nach den 3 Raubgelegenheiten an (selbst getestet)','Casa Guardia: sneak in, safe already open; Credit Check: Karim calls after the 3 robbery opportunities (self-tested)'],
 ['07.12.','06:30','v','Guardia-Verstecke: bei allen drei ist der Tresor offen, wenn man leise reingeht; Kreditwürdigkeit: Hinweis 51–53 % (unbestätigt)','Guardia hideouts: at all three the safe is open if you sneak in; Credit Check: note 51–53% (unconfirmed)'],
-['07.12.','07:00','v','Kreditwürdigkeit: nach den 3 Guardia-Raubgelegenheiten und Karims Anruf kam Rauls SMS (selbst getestet)','Credit Check: after the 3 Guardia robbery opportunities and Karim's call, Raul's text arrived (self-tested)']
+['07.12.','07:00','v','Kreditwürdigkeit: nach den 3 Guardia-Raubgelegenheiten und Karims Anruf kam Rauls SMS (selbst getestet)','Credit Check: after the 3 Guardia robbery opportunities and Karim's call, Raul's text arrived (self-tested)'],
+['07.12.','07:20','v','Kreditwürdigkeit: SMS kam bei 53 % – Auslöser entweder die 3 Raubgelegenheiten oder die 53 %, beides eingetragen','Credit Check: text arrived at 53% – trigger either the 3 robbery opportunities or 53%, both noted']
 ];
