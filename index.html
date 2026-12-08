@@ -1382,6 +1382,10 @@ function renderItems(el, partial){
     const DE = window.MISSIONS_DE || {}, seen = new Set();
     const hits = mw.length ? MISSIONS.filter(m => { const b = mBase(m.name); if (seen.has(b)) return false; const t = [m.name, DE[m.name] || DE[b] || '', m.who, m.giver, m.note].join(' ').toLowerCase().replace(/[’']/g, ''); if (!mw.every(w => t.includes(w))) return false; seen.add(b); return true; }) : [];
     if (hits.length) body = `<div class="set">📜 ${T('Missionen','Missions')}<span>${hits.length}</span></div><div class="links" style="margin:4px 0 10px">${hits.slice(0, 30).map(m => `<button data-jm="${esc(mBase(m.name))}">📜 ${esc(m.de || m.name)}${m.de && m.de !== m.name ? ' (' + esc(m.name) + ')' : ''} · ${m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')}${dash(m.giver) ? ' · ' + esc(m.giver) : ''}</button>`).join('')}</div>` + (shown.length || body.includes('data-fzq') ? body : ''); }
+  if (list.mode === 'search' && (window.EXTRAS || {}).autos) { const aw = list.q.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
+    const SCHW = T('schusssicher kugelsicher gepanzert panzer','bulletproof armored armoured');
+    const ah = aw.length ? EXTRAS.autos.filter(x => { const t = [x.t, x.ort, x.wie, x.hinweis || '', x.sch ? SCHW + ' ' + x.sch : ''].join(' ').toLowerCase().replace(/[’']/g, ''); return aw.every(w => t.includes(w)); }) : [];
+    if (ah.length) body = `<div class="set">🚗 ${T('Gratis-Autos','Free cars')}<span>${ah.length}</span></div><div class="links" style="margin:4px 0 10px">${ah.slice(0, 30).map(x => `<button data-xjump="1" data-xq="${esc(x.t)}">${x.sch ? '🛡️' : '🚗'} ${esc(x.t)}</button>${x.m && byId[x.m] ? `<button data-jp="${esc(x.m)}">📍 ${T('Karte','Map')}</button>` : ''}`).join('')}</div>` + body; }
   const regHtml = `<option value="">${T('Alle Gebiete','All areas')}</option>${regs.map(r=>`<option value="${r}"${r===list.region?' selected':''}>${esc(REGIONS[r]||r)}</option>`).join('')}`;
   const bindMore = () => { const more = $('#more'); if (more) more.onclick = () => { list.limit += 300; const s=el.scrollTop; renderList(); el.scrollTop=s; }; };
   /* Beim Tippen nur Ergebnisse neu zeichnen, das Suchfeld bleibt stehen (Handy-Tastatur, Leerzeichen, Cursor) */
@@ -1406,6 +1410,7 @@ function renderItems(el, partial){
 }
 $('#vList').addEventListener('click', e => {
   const jmb = e.target.closest('[data-jm]'); if (jmb) { gotoMission(jmb.dataset.jm); return; }
+  if (!e.target.closest('.item')) { const jp0 = e.target.closest('[data-jp]'); if (jp0) { focusOnMap(jp0.dataset.jp); return; } const xj0 = e.target.closest('[data-xjump]'); if (xj0) { ex.tab = 'autos'; ex.q = (xj0.dataset.xq || '').split(' (')[0]; ex.kl = 'Alle'; LS.set('exTab', 'autos'); show('vExtra'); $('#vExtra').scrollTop = 0; return; } }
   const fzb = e.target.closest('[data-fzq]'); if (fzb) { ex.tab = 'fzg'; ex.q = fzb.dataset.fzq; ex.fc = 'Alle'; LS.set('exTab', 'fzg'); show('vExtra'); $('#vExtra').scrollTop = 0; return; }
   const it = e.target.closest('.item'); if (!it) return;
   const id = it.dataset.id;
