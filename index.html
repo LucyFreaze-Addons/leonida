@@ -936,15 +936,15 @@ function renderExtra(){
     const l = E.autos; const f = l.filter(x=>done(x.id)).length;
     h += `<div class="sum"><div class="big">${f} / ${l.length}</div><div class="c">${T('kostenlose Fahrzeuge geholt','free vehicles collected')} · 🔑 ${l.filter(x => found[autoOwnKey(x)]).length} ${T('in Besitz','owned')}</div></div>`;
     const OTHER = T('Sonstige','Other'), kls = E.klassen || [OTHER];
-    h += `<div class="chips">${['Alle','own'].concat(kls.filter(k=>l.some(x=>x.kl===k))).map(k=>`<button class="chip${(ex.kl||'Alle')===k?' on':''}" data-kl="${esc(k)}">${esc(k === 'Alle' ? T('Alle','All') : k === 'own' ? T('🔑 In Besitz','🔑 Owned') : k)}</button>`).join('')}</div>`;
+    h += `<div class="chips">${['Alle','own','sch'].concat(kls.filter(k=>l.some(x=>x.kl===k))).map(k=>`<button class="chip${(ex.kl||'Alle')===k?' on':''}" data-kl="${esc(k)}">${esc(k === 'Alle' ? T('Alle','All') : k === 'own' ? T('🔑 In Besitz','🔑 Owned') : k === 'sch' ? T('🛡️ Schusssicher','🛡️ Bulletproof') : k)}</button>`).join('')}</div>`;
     h += sbox(T('Auto oder Ort suchen (z. B. Penumbra, Key Lento, Boot)','Search car or place (e.g. Penumbra, Key Lento, boat)'));
     let hits = 0;
     for (const k of kls) {
-      if (ex.kl && ex.kl !== 'Alle' && ex.kl !== 'own' && ex.kl !== k) continue;
-      const g0 = l.filter(x => (x.kl||OTHER) === k && (ex.kl !== 'own' || found[autoOwnKey(x)]));
-      const g = g0.filter(x => hit(x.t, x.ort, x.wie, x.hinweis, x.liste ? x.liste.titel + ' ' + x.liste.z.join(' ') : '', k)); if (!g.length) continue; hits += g.length;
+      if (ex.kl && ex.kl !== 'Alle' && ex.kl !== 'own' && ex.kl !== 'sch' && ex.kl !== k) continue;
+      const g0 = l.filter(x => (x.kl||OTHER) === k && (ex.kl !== 'own' || found[autoOwnKey(x)]) && (ex.kl !== 'sch' || x.sch));
+      const g = g0.filter(x => hit(x.t, x.ort, x.wie, x.hinweis, x.sch ? T('schusssicher kugelsicher gepanzert','bulletproof armored') + ' ' + x.sch : '', x.liste ? x.liste.titel + ' ' + x.liste.z.join(' ') : '', k)); if (!g.length) continue; hits += g.length;
       h += `<div class="set">${esc(k)}<span>${g0.filter(x=>done(x.id)).length} / ${g0.length}</span></div>`;
-      for (const x of g) h += row(x.id, `<div class="t">${esc(x.t)}${un(x)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="fund">${esc(x.wie)}</div>${x.liste?`<div class="fund xl"><b>${esc(x.liste.titel)}</b><ul>${x.liste.z.map(z=>`<li>${esc(z)}</li>`).join('')}</ul></div>`:''}${(()=>{ const ok = autoOwnKey(x), on = !!found[ok]; return `<button class="ownb${on?' on':''}" data-own="${esc(ok)}" data-ox="${esc(x.id)}" data-om="${esc(x.m||'')}">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`; })()}${missionBtns(x)}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}${x.serie ? serPicsHtml(x.serie) : ''}${x.m?picsHtml(x.m):''}`, x.m);
+      for (const x of g) h += row(x.id, `<div class="t">${esc(x.t)}${un(x)}</div><div class="s">📍 ${esc(x.ort)}</div><div class="fund">${esc(x.wie)}</div>${x.sch?`<div class="tip">🛡️ ${esc(x.sch)}</div>`:''}${x.liste?`<div class="fund xl"><b>${esc(x.liste.titel)}</b><ul>${x.liste.z.map(z=>`<li>${esc(z)}</li>`).join('')}</ul></div>`:''}${(()=>{ const ok = autoOwnKey(x), on = !!found[ok]; return `<button class="ownb${on?' on':''}" data-own="${esc(ok)}" data-ox="${esc(x.id)}" data-om="${esc(x.m||'')}">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>`; })()}${missionBtns(x)}${x.hinweis?`<div class="tip">${esc(x.hinweis)}</div>`:''}${x.serie ? serPicsHtml(x.serie) : ''}${x.m?picsHtml(x.m):''}`, x.m);
     }
     if (!hits && ex.kl === 'own') h += none('Noch kein Gratis-Auto als „In Besitz“ markiert.','No free car marked as owned yet.'); else if (sq && !hits) h += none('Kein Auto gefunden.','No car found.');
   } else if (ex.tab === 'gfz' && window.GAME_VEH) {
