@@ -9,7 +9,7 @@ window.IMPRESSUM = {
 window.RECHT = {
   datenschutz: {
     titel: 'Datenschutzerklärung',
-    stand: 'Stand: 2. Dezember 2026',
+    stand: 'Stand: 9. Dezember 2026',
     teile: [
       ['Kurz gesagt', [
         'Die App sammelt keine Daten über dich. Es gibt kein Konto, keine Cookies, keine Werbung und kein Tracking über andere Seiten.',
@@ -46,6 +46,7 @@ window.RECHT = {
       ['6. Eigene Fotos und Foto-Paket', [
         'Fotos, die du über 📷 hinzufügst, bleiben auf deinem Gerät.',
         'Schickst du uns freiwillig eine Fotosicherung für das gemeinsame Foto-Paket, nutzen wir die Fotos nur dafür. Sie werden dann in der App veröffentlicht. Schick nur Screenshots, die du selbst gemacht hast und auf denen keine Personen oder persönlichen Daten zu sehen sind. Auf Wunsch entfernen wir dein Foto wieder.',
+        'Community-Bilder: Schickst du einen eigenen Screenshot per PN an LucyFreaze auf trophies.de, zeigen wir ihn in der App zusammen mit deinem selbst gewählten Spitznamen und der Mission (Seite „Danke an die Community“ unter „Daten“). Nutze keinen echten Namen. Auf Wunsch löschen wir Bild und Namen.',
         'Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit widerrufen.'
       ]],
       ['7. Links zu anderen Seiten', [

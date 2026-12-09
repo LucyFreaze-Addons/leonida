@@ -207,6 +207,7 @@ details.steps li{margin-bottom:3px}
 .links button.mk.on{background:#1f5133;color:#bff5cf;border-color:#2f7a4c}
 .sdb{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:#23304a;color:#bfe0ff;white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fcred{margin:2px 0 6px;opacity:.85}#legal ul.thx{padding-left:18px}#legal ul.thx li{margin:4px 0}
 .pchkw{display:inline-flex;gap:4px;align-items:center}
 .links button.pchk{min-width:34px;padding:5px 8px;background:#2a2340;color:#cbbfe8;border-color:#4a3d70}
 .links button.pchk.on{background:#1f5133;color:#bff5cf;border-color:#2f7a4c}
@@ -279,7 +280,7 @@ details.steps li{margin-bottom:3px}
 
 <script>window.__EN = (function(){ try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'de' || q === 'en') return q === 'en'; var v = JSON.parse(localStorage.getItem('ls_lang')); if (v === 'de' || v === 'en') return v === 'en'; } catch (e) {} return !/^de/i.test(navigator.language || 'de'); })();
 function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '') + '.js"><\/script>'); }</script>
-<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
+<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="community.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
 <script src="missions.js"></script>
 <script src="cards.js"></script>
 <script src="fundorte.js"></script>
@@ -537,7 +538,7 @@ function picsHtml(id){
   const ext = CLEAN ? [] : ((window.CARD_IMGS||{})[id]||[]).slice(0,2).map(f => 'cards/' + f).concat((window.LOCAL_PHOTOS||{})[id]||[]).map(u => ({u})); // MeowDB-Fotos nur noch als Link (quellen_links.js), nie eingebettet
   const l = own.concat(pack, ext).slice(0, 4);
   if (!l.length) return '';
-  return `<div class="pics">${l.map(x => x.k ? `<img class="own" src="${x.u}" alt="${T('Eigenes Foto','Own photo')}" data-big="${x.u}" data-own="${esc(x.k)}">` : `<img loading="lazy" src="${esc(x.u)}" alt="Foto" data-big="${esc(x.u)}" onerror="this.remove()">`).join('')}</div>`;
+  return `<div class="pics">${l.map(x => x.k ? `<img class="own" src="${x.u}" alt="${T('Eigenes Foto','Own photo')}" data-big="${x.u}" data-own="${esc(x.k)}">` : `<img loading="lazy" src="${esc(x.u)}" alt="Foto" data-big="${esc(x.u)}" onerror="this.remove()">`).join('')}</div>${fotoCredit(l.filter(x => !x.k).map(x => x.u))}`;
 }
 /* ---------- Eigene Fotos (IndexedDB, bleiben auf dem Gerät) ---------- */
 let myPics = {};
@@ -634,10 +635,13 @@ $('#vdel').onclick = e => {
   ask(T('Dieses eigene Foto löschen?','Delete this photo?'), () => PDB.del(k).then(() => { for (const id in myPics) myPics[id] = myPics[id].filter(v => v.k !== k); $('#viewer').style.display = 'none'; toast(T('Foto gelöscht','Photo deleted')); refreshViews(); }));
 };
 $('#viewer').onclick = () => $('#viewer').style.display='none';
+/* Community-Fotos: „📷 Foto: Wunschname“ (community.js, COMMUNITY_FOTOS: Pfad oder Ordner → Name) */
+function fotoBy(u){ const F = window.COMMUNITY_FOTOS || {}; for (const k in F) if (u === k || (k.endsWith('/') && String(u).startsWith(k))) return F[k]; return ''; }
+function fotoCredit(us){ const n = [...new Set(us.map(fotoBy).filter(Boolean))]; return n.length ? `<div class="small fcred">📷 ${T('Foto','Photo')}: ${n.map(esc).join(', ')} 🙏</div>` : ''; }
 const SER = {k:null, i:0};
 function serShow(){ const s = window.MISSION_SERIES[SER.k]; SER.i = (SER.i + s.n) % s.n;
   $('#serImg').src = s.dir + String(SER.i+1).padStart(2,'0') + '.jpg';
-  $('#serT').textContent = `${s.title || SER.k} · ${T('Bild','Picture')} ${SER.i+1} / ${s.n}`;
+  { const by = fotoBy(s.dir + String(SER.i+1).padStart(2,'0') + '.jpg'); $('#serT').textContent = `${s.title || SER.k} · ${T('Bild','Picture')} ${SER.i+1} / ${s.n}${by ? ' · 📷 ' + T('Foto','Photo') + ': ' + by : ''}`; }
   const nx = new Image(); nx.src = s.dir + String((SER.i+1)%s.n+1).padStart(2,'0') + '.jpg'; }
 function openSeries(k){ SER.k = k; SER.i = 0; serShow(); $('#series').style.display='flex'; }
 function closeSeries(){ $('#series').style.display='none'; $('#serImg').src=''; }
@@ -885,7 +889,7 @@ function linksHtml(m){
   if (ser) out.push(serBtn(b, ser));
   for (const [n,u] of ((window.MISSION_LINKS||{})[b]||[])) out.push(`<button data-src="${esc(u)}">🖼️ ${T('Fotos bei','Photos at')} ${esc(n)}</button>`);
   const mp = ((window.MISSION_PICS||{})[b]||[]).map(u => `<img loading="lazy" src="${esc(u)}" alt="${T('Eigenes Foto','Own photo')}" data-big="${esc(u)}">`).join('');
-  return (out.length ? `<div class="links">${out.join('')}</div>` : '') + (mp ? `<div class="pics">${mp}</div>` : '');
+  return (out.length ? `<div class="links">${out.join('')}</div>` : '') + (mp ? `<div class="pics">${mp}</div>` + fotoCredit((window.MISSION_PICS||{})[b]||[]) : '');
 }
 function flashEl(el){ if (!el) return; el.scrollIntoView({block:'center'}); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2500); }
 function gotoExtra(tab, id){
@@ -901,13 +905,13 @@ function missionBtns(x){
   if (!x.ms) return '';
   return `<div class="links">${x.ms.map(b => { const m = MISSIONS.find(y => mBase(y.name) === b); return `<button data-jm="${esc(b)}">📜 ${esc(m ? (m.de || m.name) : b)}${m ? ' · ' + (m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')) : ''}</button>`; }).join('')}</div>`;
 }
-function serBtn(k, s){ return `<button class="serbtn" data-series="${esc(k)}">📸 ${T('Eigene Bilderserie','Own photo series')} (${s.n} ${T('Bilder','pictures')}${s.ns ? '' : ', ' + T('Spoiler!','spoilers!')})</button>`; }
+function serBtn(k, s){ return `<button class="serbtn" data-series="${esc(k)}">📸 ${T('Eigene Bilderserie','Own photo series')} (${s.n} ${T('Bilder','pictures')}${s.ns ? '' : ', ' + T('Spoiler!','spoilers!')})${fotoBy(s.dir) ? ' · 📷 ' + esc(fotoBy(s.dir)) : ''}</button>`; }
 const FZ_SERIE = {'fz-hustler32':'hustler-32'};
 /* Kartenpunkte mit eigener Bilderserie (Schlüssel in MISSION_SERIES) */
 const MARKER_SER = {'casa-guardia':'raub-casa-guardia','safe-casa-guardia':'raub-casa-guardia','robbery-opportunity-the-guardia-brothers-024':'raub-saber-anlage','safe-saber-shipping-facility':'raub-saber-anlage','robbery-opportunity-the-guardia-brothers-022':'raub-saber-werft','office-safe-saber-shipping-facility':'raub-saber-werft'};
 function markerSerKey(id){ return /^dumpster-(lawyer|man)(-\d+)?$/.test(id) ? 'anwalt-muellcontainer' : (MARKER_SER[id] || ''); }
 function markerSer(id){ const k = markerSerKey(id), s = k && (window.MISSION_SERIES||{})[k]; return s ? `<div class="links">${serBtn(k, s)}</div>` : ''; }
-function serPicsHtml(k){ const s = (window.MISSION_SERIES||{})[k]; if (!s) return ''; const ix = s.pics || [1,2,3,4]; return `<div class="pics">${ix.map(i => { const u = s.dir + String(i).padStart(2,'0') + '.jpg'; return `<img loading="lazy" src="${esc(u)}" alt="${esc(s.title||k)}" data-big="${esc(u)}">`; }).join('')}</div><div class="links">${serBtn(k, s)}</div>`; }
+function serPicsHtml(k){ const s = (window.MISSION_SERIES||{})[k]; if (!s) return ''; const ix = s.pics || [1,2,3,4]; return `<div class="pics">${ix.map(i => { const u = s.dir + String(i).padStart(2,'0') + '.jpg'; return `<img loading="lazy" src="${esc(u)}" alt="${esc(s.title||k)}" data-big="${esc(u)}">`; }).join('')}</div>${fotoCredit(ix.map(i => s.dir + String(i).padStart(2,'0') + '.jpg'))}<div class="links">${serBtn(k, s)}</div>`; }
 function serStepBtn(base, i){ const M = window.MISSION_SERIES || {}; let h = ''; for (const k in M) if (M[k].mission === base && M[k].step === i) h += `<div class="links" style="margin-top:4px">${serBtn(k, M[k])}</div>`; return h; }
 function stepsHtml(m){
   const S = EN && window.MISSION_STEPS_EN || window.MISSION_STEPS || {}, base = m.name.replace(/ \(.*\)$/,'').replace(/ \(Yago Quest.*$/,'').trim();
@@ -1734,6 +1738,10 @@ function renderData(msg){
     <button class="btn warn" id="reset">${T('Alles zurücksetzen','Reset everything')}</button>
     ${LS.get('backupFound', null) ? `<button class="btn" id="restore">↩ ${T('Letzten Stand wiederherstellen','Restore last state')} (${fmtDate(LS.get('backupFound', {}).t)})</button>` : ''}
   </div>
+  <div class="card"><h2>🙏 ${T('Danke an die Community','Thanks to the community')}</h2>
+    <p>${T(`Der Leonida-Sammler ist ein Fan-Projekt, bei dem du mitmachen kannst. ${(window.COMMUNITY||[]).length ? (window.COMMUNITY.length + ' Einsendung' + (window.COMMUNITY.length > 1 ? 'en' : '') + ' bisher.') : ''}`, `Leonida-Sammler is a fan project you can join in on. ${(window.COMMUNITY||[]).length ? (window.COMMUNITY.length + ' submission' + (window.COMMUNITY.length > 1 ? 's' : '') + ' so far.') : ''}`)}</p>
+    <button class="btn main" id="thanks">🙏 ${T('Danke an die Community','Thanks to the community')}</button>
+  </div>
   <div class="card"><h2>📷 ${T('Meine Fotos','My photos')}</h2>
     <p>${T(`${myPicCount()} eigene Fotos. Bei jedem Fundort gibt es den Knopf 📷: Mach im Spiel einen Screenshot (z. B. mit der Share-Taste), hol ihn aufs Handy und wähle ihn aus. Die Fotos bleiben nur auf diesem Gerät.`, `${myPicCount()} own photos. Every spot has a 📷 button: take a screenshot in the game (e.g. with the Share button), get it onto your phone and pick it. Photos stay on this device only.`)}</p>
     <p class="small">${T('Mit „Fotos sichern“ entsteht eine Datei. Damit nimmst du die Fotos aufs neue Handy mit oder schickst sie für das gemeinsame Foto-Paket ein. Schick nur Fotos, die du selbst gemacht hast.','"Back up photos" creates a file. Use it to move your photos to a new phone or to send them in for the shared photo pack. Only send photos you took yourself.')}</p>
@@ -1758,6 +1766,7 @@ function renderData(msg){
   $('#wOn').onchange = e => LS.set('welcomeOff', !e.target.checked);
   $('#vData').querySelectorAll('.newl button').forEach(b => b.onclick = () => focusOnMap(b.dataset.id));
   $('#vData').querySelectorAll('[data-legal]').forEach(a => a.onclick = e => { e.preventDefault(); showLegal(a.dataset.legal); });
+  { const tb = $('#thanks'); if (tb) tb.onclick = showThanks; }
   $('#vData').querySelectorAll('a[data-u]').forEach(a => a.onclick = e => { e.preventDefault(); openUrl(a.dataset.u); });
   $('#exp').onclick = () => {
     const txt = 'LEONIDA1:' + Object.keys(found).join(',');
@@ -1861,6 +1870,20 @@ function showWelcome(){
   const close = () => { if ($('#wOff').checked) LS.set('welcomeOff', true); w.style.display = 'none'; };
   $('#wGo').onclick = close;
   $('#wHelp').onclick = () => { close(); show('vData'); setTimeout(() => { const h = $('#help'); if (h) { h.scrollIntoView({block: 'start'}); const d = h.querySelector('details'); if (d) d.open = true; } }, 50); };
+}
+/* ---------- Danke an die Community (Einsendungen aus community.js, Wunsch Cheffe/Wanda 09.12.) ---------- */
+function showThanks(){
+  const L = $('#legal'), C = window.COMMUNITY || [];
+  let h = `<button class="btn close" id="lclose">✕ ${T('Schließen','Close')}</button>`;
+  h += `<h1>🙏 ${T('Danke an die Community','Thanks to the community')}</h1>`;
+  h += `<p>${T('Der Leonida-Sammler ist ein Fan-Projekt, und ihr macht ihn besser. Danke an alle, die eigene Bilder geschickt haben! Jedes Foto hilft anderen Spielern, Orte und Missionen schneller zu finden. 💜','Leonida-Sammler is a fan project, and you make it better. Thanks to everyone who sent their own pictures! Every photo helps other players find places and missions faster. 💜')}</p>`;
+  h += `<h3>${T('Danke an','Thanks to')}${C.length ? ` (${C.length})` : ''}</h3>`;
+  h += C.length ? `<ul class="thx">${C.slice().reverse().map(([n, m, d]) => `<li><b>${esc(n)}</b>${m ? ` · 📜 ${esc(m)}` : ''}${d ? ` <span class="small">(${esc(d)})</span>` : ''}</li>`).join('')}</ul>` : `<p><b>${T('Sei der oder die Erste! 🌟','Be the first! 🌟')}</b></p>`;
+  h += `<h3>${T('So machst du mit','How to join in')}</h3><p>${T('Mach im Spiel einen eigenen Screenshot und schick ihn per PN an <b>LucyFreaze</b> auf <b>trophies.de</b>. Schreib dazu den Missionsnamen (Deutsch oder Englisch) und deinen Wunschnamen für diese Liste.','Take your own screenshot in the game and send it by private message to <b>LucyFreaze</b> on <b>trophies.de</b>. Add the mission name (German or English) and the nickname you want on this list.')}</p>`;
+  h += `<h3>${T('Regeln','Rules')}</h3><ul>${(EN ? ['Only screenshots you took yourself, no pictures from others (YouTube, websites, map sites …).','By sending a picture, you agree that it appears in the app together with your nickname.','Nickname only: no real names, no e-mail addresses.','Want out? Just say so and your picture and name will be removed.'] : ['Nur selbst gemachte Screenshots, keine fremden Bilder (YouTube, GamePro, Mapgenie …).','Mit dem Einsenden erlaubst du, dass dein Bild mit deinem Wunschnamen in der App erscheint.','Wunschname = Spitzname: keine echten Namen, keine E-Mail-Adressen.','Du willst raus? Sag Bescheid, dann werden Bild und Name gelöscht.']).map(r => `<li>${esc(r)}</li>`).join('')}</ul>`;
+  h += `<p class="small">${T('Mehr dazu in der Datenschutzerklärung, Abschnitt 6.','More in the privacy policy, section 6.')}</p>`;
+  L.innerHTML = h; L.scrollTop = 0; L.style.display = 'block';
+  $('#lclose').onclick = () => L.style.display = 'none';
 }
 /* ---------- Impressum, Datenschutz, Hinweise ---------- */
 function linkify(t){ return esc(t).replace(/https?:\/\/[^\s)]+/g, u => `<a href="#" data-u="${u}">${u.replace(/^https?:\/\//,'')}</a>`); }

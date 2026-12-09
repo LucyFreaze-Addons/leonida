@@ -9,7 +9,7 @@ window.IMPRESSUM = {
 window.RECHT = {
   datenschutz: {
     titel: 'Privacy Policy',
-    stand: 'As of: December 2, 2026',
+    stand: 'As of: December 9, 2026',
     teile: [
       ['In short', [
         'This is a translation for convenience. The German version is legally binding.',
@@ -47,6 +47,7 @@ window.RECHT = {
       ['6. Own photos and photo pack', [
         'Photos you add via 📷 stay on your device.',
         'If you voluntarily send us a photo backup for the shared photo pack, we use the photos only for that purpose. They are then published in the app. Only send screenshots that you took yourself and that do not show any people or personal data. On request, we will remove your photo again.',
+        'Community pictures: if you send your own screenshot by private message to LucyFreaze on trophies.de, we show it in the app together with the nickname you chose and the mission (page "Thanks to the community" under "Data"). Do not use your real name. On request, we delete the picture and the name.',
         'The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time.'
       ]],
       ['7. Links to other sites', [
