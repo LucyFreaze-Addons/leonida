@@ -39,6 +39,12 @@ window.ANLEITUNG = [
     'Die Fotos bleiben nur auf deinem Gerät. „Fotos sichern“ macht eine Datei, „Fotos einlesen“ holt sie zurück (z. B. auf dem PC oder einem neuen Handy).',
     '🖼️ „Fotos bei Fextralife/MeowDB“ öffnet die Fan-Seite, auf der es Bilder zu diesem Fundort gibt.'
   ]],
+  ['🖼️ Eigener Hintergrund', [
+    'Unter „Daten“ bei „Eigener Hintergrund“ auf „Bild wählen“ tippen und ein Bild vom Handy aussuchen.',
+    'Mit „Helligkeit“, „Kästen durchsichtig“ und „Ausschnitt“ passt du es an, bis alles gut lesbar ist.',
+    'Originalbilder zu GTA 6 findest du über die Knöpfe „Gemalte Bilder bei Rockstar“ und „Screenshots bei Rockstar“. Dort laden, dann hier auswählen.',
+    'Das Bild bleibt nur auf deinem Gerät. Es ist nicht im Fortschritt-Link und nicht in „Fotos sichern“.'
+  ]],
   ['🔗 Fortschritt aufs andere Gerät', [
     'Unter „Daten“ auf „🔗 Fortschritt-Link“ tippen und den Link an dich selbst schicken (Mail, WhatsApp).',
     'Am anderen Gerät den Link öffnen und die Rückfrage bestätigen. Deine Haken kommen dazu, vorhandene bleiben.',

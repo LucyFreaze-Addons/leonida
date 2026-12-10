@@ -40,6 +40,12 @@ window.ANLEITUNG = [
     'The photos stay only on your device. "Back up photos (file)" creates a file, "Import photos" brings them back (e.g. on the PC or a new phone).',
     '🖼️ "Photos at Fextralife/MeowDB" opens the fan site that has images of this location.'
   ]],
+  ['🖼️ Your own background', [
+    'Under "Data", tap "Choose picture" in "Your own background" and pick a picture from your phone.',
+    'Use "Brightness", "See-through boxes" and "Position" to adjust it until everything is easy to read.',
+    'Official GTA 6 artwork is behind the buttons "Artwork at Rockstar" and "Screenshots at Rockstar". Download it there, then choose it here.',
+    'The picture stays on your device only. It is not part of the progress link or "Back up photos".'
+  ]],
   ['🔗 Progress to another device', [
     'Under "Data", tap "🔗 Progress link" and send the link to yourself (mail, WhatsApp).',
     'On the other device, open the link and confirm the prompt. Your checkmarks are added, existing ones stay.',

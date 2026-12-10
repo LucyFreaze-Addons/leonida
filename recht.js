@@ -9,7 +9,7 @@ window.IMPRESSUM = {
 window.RECHT = {
   datenschutz: {
     titel: 'Datenschutzerklärung',
-    stand: 'Stand: 9. Dezember 2026',
+    stand: 'Stand: 10. Dezember 2026',
     teile: [
       ['Kurz gesagt', [
         'Die App sammelt keine Daten über dich. Es gibt kein Konto, keine Cookies, keine Werbung und kein Tracking über andere Seiten.',
@@ -35,7 +35,7 @@ window.RECHT = {
         'Mehr dazu: https://www.goatcounter.com/help/privacy'
       ]],
       ['4. Speicher auf deinem Gerät', [
-        'Damit die App funktioniert, speichert sie im Browser auf deinem Gerät: deine Haken und Einstellungen (localStorage), deine eigenen Fotos (IndexedDB) und die App-Dateien samt Kartenteilen für die Nutzung ohne Internet (Service Worker, Cache).',
+        'Damit die App funktioniert, speichert sie im Browser auf deinem Gerät: deine Haken und Einstellungen (localStorage), deine eigenen Fotos und dein eigenes Hintergrundbild (IndexedDB) und die App-Dateien samt Kartenteilen für die Nutzung ohne Internet (Service Worker, Cache).',
         'Diese Daten verlassen dein Gerät nicht. Das Speichern ist für die von dir gewünschte Funktion unbedingt nötig (§ 25 Abs. 2 Nr. 2 TDDDG).',
         'Löschen: in den Browser-Einstellungen die Website-Daten dieser Seite löschen oder die App vom Home-Bildschirm entfernen. Danach sind Haken und Fotos weg.'
       ]],

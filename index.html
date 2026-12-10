@@ -27,6 +27,12 @@ header h1 b{background:linear-gradient(90deg,var(--pink),var(--orange));-webkit-
 #prog{font-size:12px;color:var(--dim);text-align:right}
 main{flex:1;position:relative;overflow:hidden}
 .view{position:absolute;inset:0;overflow:auto;display:none;padding:12px 12px 24px}
+#bg{position:absolute;inset:0;display:none;background-size:cover;background-repeat:no-repeat;pointer-events:none}
+#bg i{position:absolute;inset:0;background:#14101c}
+body.hasbg #bg{display:block}
+body.hasbg .view{--dim:#d6cbed;--bg2:rgb(31 24 48 / var(--kasten,.65));text-shadow:0 1px 3px #000b}
+body.hasbg .view .item.sub{background:rgb(26 20 40 / var(--kasten,.65))}
+.bgr{display:block;margin:12px 0 0;font-size:14px}.bgr input{display:block;width:100%;margin:6px 0 0;padding:0;accent-color:var(--pink)}
 .view.on{display:block}
 #vMap{padding:0;overflow:hidden}
 nav{display:flex;background:var(--bg2);border-top:1px solid var(--line)}
@@ -238,6 +244,7 @@ details.steps li{margin-bottom:3px}
     <span id="prog"></span>
   </header>
   <main>
+    <div id="bg"><i></i></div>
     <section id="vList" class="view on"></section>
     <section id="vMap" class="view">
       <div id="map"><div id="tiles"></div><canvas id="mk"></canvas></div>
@@ -276,7 +283,7 @@ details.steps li{margin-bottom:3px}
 <div class="small" style="margin-top:6px">Die Anleitung findest du immer unten unter „Daten“.</div></div></div>
 <div id="series"><button class="sx" id="serX">✕</button><div class="st" id="serT"></div><img id="serImg" alt=""><div class="sb"><button id="serP">◀</button><button id="serN">▶</button></div></div>
 <div id="viewer"><img alt=""><button id="vdel" class="btn warn" style="display:none;max-width:280px">🗑 Eigenes Foto löschen</button><div>Antippen zum Schließen</div></div>
-<input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="fotoIn" style="display:none">
+<input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="bgIn" accept="image/*" style="display:none"><input type="file" id="fotoIn" style="display:none">
 
 <script>window.__EN = (function(){ try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'de' || q === 'en') return q === 'en'; var v = JSON.parse(localStorage.getItem('ls_lang')); if (v === 'de' || v === 'en') return v === 'en'; } catch (e) {} return !/^de/i.test(navigator.language || 'de'); })();
 function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '') + '.js"><\/script>'); }</script>
@@ -543,10 +550,12 @@ function picsHtml(id){
 }
 /* ---------- Eigene Fotos (IndexedDB, bleiben auf dem Gerät) ---------- */
 let myPics = {};
+const BG_KEY = '__bg'; // eigener Hintergrund, liegt im selben Speicher, zählt aber nicht als Fundort-Foto
 const PDB = {
   db: null,
   open(){ return this.db ? Promise.resolve(this.db) : new Promise((res, rej) => { const r = indexedDB.open('leonida', 1); r.onupgradeneeded = () => r.result.createObjectStore('fotos', {keyPath:'k'}); r.onsuccess = () => { this.db = r.result; res(this.db); }; r.onerror = () => rej(r.error); }); },
-  all(){ return this.open().then(db => new Promise(res => { const out = []; const c = db.transaction('fotos').objectStore('fotos').openCursor(); c.onsuccess = () => { const cur = c.result; if (cur) { out.push(cur.value); cur.continue(); } else res(out); }; c.onerror = () => res(out); })); },
+  all(){ return this.open().then(db => new Promise(res => { const out = []; const c = db.transaction('fotos').objectStore('fotos').openCursor(); c.onsuccess = () => { const cur = c.result; if (cur) { if (cur.key !== BG_KEY) out.push(cur.value); cur.continue(); } else res(out); }; c.onerror = () => res(out); })); },
+  get(k){ return this.open().then(db => new Promise((res, rej) => { const q = db.transaction('fotos').objectStore('fotos').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); })); },
   put(v){ return this.open().then(db => new Promise((res, rej) => { const t = db.transaction('fotos', 'readwrite'); t.objectStore('fotos').put(v); t.oncomplete = res; t.onerror = () => rej(t.error); })); },
   del(k){ return this.open().then(db => new Promise((res, rej) => { const t = db.transaction('fotos', 'readwrite'); t.objectStore('fotos').delete(k); t.oncomplete = res; t.onerror = () => rej(t.error); })); }
 };
@@ -556,11 +565,34 @@ function refreshViews(){
   if (curView === 'vList') renderList(); else if (curView === 'vExtra') renderExtra(); else if (curView === 'vKap') renderKap(); else if (curView === 'vData') renderData();
   if (map.sel && $('#popup').style.display === 'block') openPopup(map.sel);
 }
-function shrinkImage(file){
+/* ---------- Eigener Hintergrund (Wunsch Cheffe 10.12.): Bild bleibt nur auf dem Gerät, wird nicht mitverteilt ---------- */
+let bgOn = false;
+function bgStyle(){ const b = $('#bg'); b.style.backgroundPosition = LS.get('bgPos', 50) + '% 50%'; b.firstElementChild.style.opacity = 1 - LS.get('bgHell', 70) / 100; document.body.style.setProperty('--kasten', 1 - LS.get('bgKasten', 35) / 100); }
+function bgShow(d){ bgOn = !!d; $('#bg').style.backgroundImage = d ? `url("${d}")` : ''; document.body.classList.toggle('hasbg', bgOn); bgStyle(); }
+function loadBg(){ return PDB.get(BG_KEY).then(v => { if (v && String(v.d).startsWith('data:image/')) { bgShow(v.d); if (curView === 'vData') renderData(); } }).catch(() => {}); }
+function bgCard(){
+  return `<div class="card" id="bgc"><h2>🖼️ ${T('Eigener Hintergrund','Your own background')}</h2>
+    <p>${T('Gib der App dein Lieblingsbild als Hintergrund. Es bleibt nur auf diesem Gerät.','Use your favorite picture as the app background. It stays on this device only.')}</p>
+    <button class="btn main" id="bgPick">${bgOn ? T('Anderes Bild wählen','Choose another picture') : T('Bild wählen','Choose picture')}</button>${bgOn ? `<button class="btn" id="bgOff">${T('Hintergrund entfernen','Remove background')}</button>
+    <label class="bgr">${T('Helligkeit','Brightness')}<input type="range" id="bgHell" min="10" max="100" step="5" value="${LS.get('bgHell', 70)}"></label>
+    <label class="bgr">${T('Kästen durchsichtig','See-through boxes')}<input type="range" id="bgKasten" min="0" max="70" step="5" value="${LS.get('bgKasten', 35)}"></label>
+    <label class="bgr">${T('Ausschnitt (links – rechts)','Position (left – right)')}<input type="range" id="bgPos" min="0" max="100" step="5" value="${LS.get('bgPos', 50)}"></label>` : ''}
+    <p class="small" style="margin-top:10px">${T('Originalbilder zu GTA 6 gibt es kostenlos bei Rockstar Games: dort ein Bild antippen, eine Größe fürs Handy laden und hier auswählen. Die Bilder gehören Rockstar Games und sind nur für dich privat.','Official GTA 6 artwork is free at Rockstar Games: tap a picture there, download a phone size and choose it here. The pictures belong to Rockstar Games and are for your private use only.')}</p>
+    <a href="#" class="btn" style="color:inherit;text-decoration:none" data-u="https://www.rockstargames.com/VI/media/artwork-wallpapers">🎨 ${T('Gemalte Bilder bei Rockstar','Artwork at Rockstar')}</a>
+    <a href="#" class="btn" style="color:inherit;text-decoration:none" data-u="https://www.rockstargames.com/VI/media/screenshots">📸 ${T('Screenshots bei Rockstar','Screenshots at Rockstar')}</a>
+  </div>`;
+}
+function bgWire(){
+  $('#bgPick').onclick = () => { const i = $('#bgIn'); i.value = ''; i.click(); };
+  if (!bgOn) return;
+  $('#bgOff').onclick = () => PDB.del(BG_KEY).then(() => { bgShow(''); renderData(); toast(T('Hintergrund entfernt','Background removed')); }).catch(err => toast(T('Ging nicht: ','Failed: ') + err.message));
+  for (const k of ['bgHell','bgKasten','bgPos']) $('#' + k).oninput = e => { LS.set(k, +e.target.value); bgStyle(); };
+}
+function shrinkImage(file, max = 1280){
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), img = new Image();
     img.onload = () => {
-      const max = 1280, sc = Math.min(1, max / Math.max(img.width, img.height));
+      const sc = Math.min(1, max / Math.max(img.width, img.height));
       const c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
       res(c.toDataURL('image/jpeg', 0.82));
@@ -571,6 +603,11 @@ function shrinkImage(file){
 }
 function pickPhoto(id){ const i = $('#camIn'); i.dataset.id = id; i.value = ''; i.click(); }
 function initPhotos(){
+$('#bgIn').onchange = e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  shrinkImage(f, 1920).then(d => PDB.put({k: BG_KEY, d, t: Date.now()}).then(() => { LS.set('bgPos', 50); bgShow(d); if (curView === 'vData') renderData(); toast(T('🖼️ Hintergrund gespeichert','🖼️ Background saved')); }))
+    .catch(err => toast(T('Bild ging nicht: ','Picture failed: ') + err.message));
+};
 $('#camIn').onchange = e => {
   const f = e.target.files && e.target.files[0], id = e.target.dataset.id; if (!f || !id) return;
   shrinkImage(f).then(d => { const v = {k: id + '|' + Date.now(), id, d, t: Date.now()}; return PDB.put(v).then(() => { (myPics[id] = myPics[id] || []).push(v); toast(T('📷 Foto gespeichert','📷 Photo saved')); refreshViews(); }); })
@@ -1743,6 +1780,7 @@ function renderData(msg){
     <p>${T(`Der Leonida-Sammler ist ein Fan-Projekt, bei dem du mitmachen kannst. ${(window.COMMUNITY||[]).length ? (window.COMMUNITY.length + ' Einsendung' + (window.COMMUNITY.length > 1 ? 'en' : '') + ' bisher.') : ''}`, `Leonida-Sammler is a fan project you can join in on. ${(window.COMMUNITY||[]).length ? (window.COMMUNITY.length + ' submission' + (window.COMMUNITY.length > 1 ? 's' : '') + ' so far.') : ''}`)}</p>
     <button class="btn main" id="thanks">🙏 ${T('Danke an die Community','Thanks to the community')}</button>
   </div>
+  ${bgCard()}
   <div class="card"><h2>📷 ${T('Meine Fotos','My photos')}</h2>
     <p>${T(`${myPicCount()} eigene Fotos. Bei jedem Fundort gibt es den Knopf 📷: Mach im Spiel einen Screenshot (z. B. mit der Share-Taste), hol ihn aufs Handy und wähle ihn aus. Die Fotos bleiben nur auf diesem Gerät.`, `${myPicCount()} own photos. Every spot has a 📷 button: take a screenshot in the game (e.g. with the Share button), get it onto your phone and pick it. Photos stay on this device only.`)}</p>
     <p class="small">${T('Mit „Fotos sichern“ entsteht eine Datei. Damit nimmst du die Fotos aufs neue Handy mit oder schickst sie für das gemeinsame Foto-Paket ein. Schick nur Fotos, die du selbst gemacht hast.','"Back up photos" creates a file. Use it to move your photos to a new phone or to send them in for the shared photo pack. Only send photos you took yourself.')}</p>
@@ -1768,6 +1806,7 @@ function renderData(msg){
   $('#vData').querySelectorAll('.newl button').forEach(b => b.onclick = () => focusOnMap(b.dataset.id));
   $('#vData').querySelectorAll('[data-legal]').forEach(a => a.onclick = e => { e.preventDefault(); showLegal(a.dataset.legal); });
   { const tb = $('#thanks'); if (tb) tb.onclick = showThanks; }
+  bgWire();
   $('#vData').querySelectorAll('a[data-u]').forEach(a => a.onclick = e => { e.preventDefault(); openUrl(a.dataset.u); });
   $('#exp').onclick = () => {
     const txt = 'LEONIDA1:' + Object.keys(found).join(',');
@@ -1989,7 +2028,7 @@ loadRaw().then(txt => {
   catch (e) { $('#vList').innerHTML = `<div class="empty">${T('Daten konnten nicht geladen werden.','Data could not be loaded.')}</div>`; return; }
   updateHeader(); renderList();
   initPhotos(); takeProgressFromLink();
-  showWelcome(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); });
+  showWelcome(); loadBg(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); });
   if (LS.get('autoUpdate', true) && Date.now() - LS.get('lastCheck', 0) > 20*3600e3) setTimeout(() => startUpdate(true), 1500);
 });
 if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!window.__reloaded) { window.__reloaded = true; location.reload(); } });
