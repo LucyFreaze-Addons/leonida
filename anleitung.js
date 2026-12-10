@@ -39,12 +39,14 @@ window.ANLEITUNG = [
     'Die Fotos bleiben nur auf deinem Gerät. „Fotos sichern“ macht eine Datei, „Fotos einlesen“ holt sie zurück (z. B. auf dem PC oder einem neuen Handy).',
     '🖼️ „Fotos bei Fextralife/MeowDB“ öffnet die Fan-Seite, auf der es Bilder zu diesem Fundort gibt.'
   ]],
-  ['🖼️ Eigener Hintergrund', [
-    'Unter „Daten“ bei „Eigener Hintergrund“ auf „Bild wählen“ tippen und ein Bild vom Handy aussuchen.',
-    'Mit „Helligkeit“, „Kästen durchsichtig“ und „Ausschnitt“ passt du es an, bis alles gut lesbar ist.',
-    'Der Ausschnitt bewegt sich nur, wenn das Bild größer als der Bildschirm ist: hochkant nach links und rechts, am PC nach oben und unten. Passt das Bild genau, ändert sich nichts.',
-    'Originalbilder zu GTA 6 findest du über die Knöpfe „Gemalte Bilder bei Rockstar“ und „Screenshots bei Rockstar“. Dort laden, dann hier auswählen.',
-    'Das Bild bleibt nur auf deinem Gerät. Es ist nicht im Fortschritt-Link und nicht in „Fotos sichern“.'
+  ['🖼️ Eigene Hintergründe und Missionsbilder', [
+    'Unter „Daten“ bei „Eigene Hintergründe“ den Bereich aussuchen (z. B. Gratis-Autos oder Waffen) und auf „Bild wählen“ tippen.',
+    'Bereiche ohne eigenes Bild zeigen das Bild für „Alle Seiten“.',
+    'Mit „Helligkeit“ und „Kästen durchsichtig“ passt du alles an, bis es gut lesbar ist.',
+    'Der Ausschnitt bewegt sich nur, wenn das Bild größer als der Bildschirm ist: hochkant nach links und rechts, am PC nach oben und unten.',
+    'Missionen: Unter „Kapitel“ auf 🖼️ neben der Mission tippen. Das Bild kann auch für alle Missionen derselben Person gelten. Antippen zeigt es groß, dort kannst du es ändern oder entfernen.',
+    'Originalbilder zu GTA 6 findest du über die Knöpfe „Gemalte Bilder bei Rockstar“ und „Screenshots bei Rockstar“. Fürs Handy dort die Größe „Phone“ nehmen.',
+    'Vom PC aufs Handy: „Bilder sichern (Datei)“, die Datei ans Handy schicken und dort „Bilder einlesen“. Die Bilder sind nicht im Fortschritt-Link und nicht in „Fotos sichern“.'
   ]],
   ['🔗 Fortschritt aufs andere Gerät', [
     'Unter „Daten“ auf „🔗 Fortschritt-Link“ tippen und den Link an dich selbst schicken (Mail, WhatsApp).',

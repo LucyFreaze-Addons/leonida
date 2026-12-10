@@ -36,7 +36,7 @@ window.RECHT = {
         'More: https://www.goatcounter.com/help/privacy'
       ]],
       ['4. Storage on your device', [
-        'For the app to work, it stores in the browser on your device: your checkmarks and settings (localStorage), your own photos and your own background picture (IndexedDB) and the app files including map tiles for use without internet (service worker, cache).',
+        'For the app to work, it stores in the browser on your device: your checkmarks and settings (localStorage), your own photos and your background and mission pictures (IndexedDB) and the app files including map tiles for use without internet (service worker, cache).',
         'This data does not leave your device. The storage is strictly necessary for the function you requested (Section 25(2) No. 2 TDDDG).',
         'Deletion: delete the website data of this site in the browser settings or remove the app from the home screen. After that, checkmarks and photos are gone.'
       ]],

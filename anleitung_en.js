@@ -40,12 +40,14 @@ window.ANLEITUNG = [
     'The photos stay only on your device. "Back up photos (file)" creates a file, "Import photos" brings them back (e.g. on the PC or a new phone).',
     '🖼️ "Photos at Fextralife/MeowDB" opens the fan site that has images of this location.'
   ]],
-  ['🖼️ Your own background', [
-    'Under "Data", tap "Choose picture" in "Your own background" and pick a picture from your phone.',
-    'Use "Brightness", "See-through boxes" and "Move picture" to adjust it until everything is easy to read.',
-    '"Move picture" only has an effect if the picture is larger than the screen: left and right on a phone, up and down on a PC. If it fits exactly, nothing changes.',
-    'Official GTA 6 artwork is behind the buttons "Artwork at Rockstar" and "Screenshots at Rockstar". Download it there, then choose it here.',
-    'The picture stays on your device only. It is not part of the progress link or "Back up photos".'
+  ['🖼️ Your own backgrounds and mission pictures', [
+    'Under "Data", in "Your own backgrounds", pick the section (e.g. Free cars or Weapons) and tap "Choose picture".',
+    'Sections without their own picture show the one for "All pages".',
+    'Use "Brightness" and "See-through boxes" until everything is easy to read.',
+    '"Move picture" only has an effect if the picture is larger than the screen: left and right on a phone, up and down on a PC.',
+    'Missions: under "Chapters", tap 🖼️ next to a mission. The picture can also apply to all missions from the same person. Tap it to see it large, change it or remove it.',
+    'Official GTA 6 pictures are behind the buttons "Artwork at Rockstar" and "Screenshots at Rockstar". For a phone, take the size "Phone".',
+    'From PC to phone: "Back up pictures (file)", send the file to your phone and use "Import pictures" there. The pictures are not part of the progress link or "Back up photos".'
   ]],
   ['🔗 Progress to another device', [
     'Under "Data", tap "🔗 Progress link" and send the link to yourself (mail, WhatsApp).',
