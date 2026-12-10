@@ -181,7 +181,7 @@ window.MISSIONS_RAW = `
 4|77|Company Cars (Speak to the Concierge)|main|-|Concierge|-
 4|78|Lawyer Up (Meet Abe Gonzalez)|main|-|Abe Gonzalez|-
 4|79|Party Hard (Work Personal Security)|main|-|-|Eröffnung der Megamundo-Zentrale
-4|-|Pay Abe's Fee|main|-|Abe|💰 75.000 $ nötig, sonst geht es nicht weiter
+4|-|Pay Abe's Fee|main|-|Abe|💰 1. Zahlung: 75.000 $ vom Girokonto, sonst geht es nicht weiter. In Kapitel 5 kommen noch einmal 150.000 $
 4|80|Heavy Lifting (Bring Raul the Hard Drive)|main|-|Raul|-
 4|-|It's A Date!|opt|-|-|-
 4|81|Photo/Shoot (Shoot a Promo)|main|-|-|Fotos mit Dre'Quan
@@ -223,10 +223,10 @@ window.MISSIONS_RAW = `
 5|103|Doggie Bag (Meet Vinny)|main|-|Vinny|-
 5|104|VC Baby (Talk to Mattia)|main|-|Mattia|-
 5|105|Operation Savage Glory|main|-|-|Ladung zurückholen
-5|106|Honest Abe (Negotiate a Deal with Abe)|main|-|Abe|Nur in einer Quelle
-5|107|Unfinished Business|main|-|-|Nur in einer Quelle
-5|-|Pay Abe's Fee (Kapitel 5)|main|-|Abe|Nur in einer Quelle
-5|108|Protective Custody (Meet with Abe)|main|-|Abe|💰 Für das BuckMe-Ende erst 2 Mio. $ sparen, dann „Proceed“
+5|106|Honest Abe (Negotiate a Deal with Abe)|main|-|Abe|Danach verlangt Abe seine zweite Gebühr: 150.000 $
+5|107|Unfinished Business|main|-|-|Letzte freie Zeit vor dem Finale: hier Geld aufs Familiensparkonto legen. Weiter geht es erst mit der Zahlung an Abe
+5|-|Pay Abe's Fee (Kapitel 5)|main|-|Abe|💰 2. Zahlung: 150.000 $ vom Girokonto. Danach kannst du noch frei spielen, erst „Proceed“ (Fortfahren) an Abes Tür startet das Finale
+5|108|Protective Custody (Meet with Abe)|main|-|Abe|🔒 Ab „Proceed“ (Fortfahren) an Abes Bürotür läuft das Finale durch, ohne Speichern und ohne Einzahlen. Vorher alles Geld aufs Familiensparkonto
 5|109|The End of the Road|main|-|-|💾 Finale, vorher von Hand speichern
 9|-|The Final Flush (Meet at Frank's Waffles)|sf|-|Dr. Merle|Zählt für die Strangers-Trophäe
 9|-|Retest Freddie's Defenses|sf|-|Freddie|Zählt für die Strangers-Trophäe

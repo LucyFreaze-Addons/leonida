@@ -182,6 +182,7 @@ Object.assign(window.MISSION_DESC, {
 'AudaCity Stunts':'Stunts für AudaCity fahren.',
 'Catching a Whale':'Für Papa Audacity einen großen Geldgeber an Land ziehen.',
 'The Audacity':'Zur Launch-Party von AudaCity – das Ende der Reihe.',
+"Pay Abe's Fee (Kapitel 5)":'Abes Kanzlei (Lucretia Law Group) per BuckMe die zweite Gebühr zahlen: 150.000 $.',
 "Pay Abe's Fee":'Abe Gonzalez sein Honorar per BuckMe zahlen (75.000 $), sonst geht es nicht weiter.',
 'Blood Sweat and Gear':'Lucia trainiert im Studio – ein Schritt in der Vorbereitung für den Flughafen.',
 'Call Nate':'Lucia ruft Nate an.',

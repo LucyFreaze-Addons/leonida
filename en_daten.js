@@ -135,7 +135,7 @@ Object.assign(window.EN, {
     {name:'Chapter 2', lock:'"Checking Out" (#43, last mission of the chapter). After that the Starlet Motel is gone. Bring $15,000.'},
     {name:'Chapter 3', lock:'"The Cartel Heist" (#73, last mission of the chapter). After that the Bayside apartment is gone.'},
     {name:'Chapter 4', lock:'"Sunset" (#99). Just starting "Power Play" ends "Bad Driver!". At the end of the chapter there is a choice you can\'t replay: save first.'},
-    {name:'Chapter 5', lock:'"Unfinished Business" (#107). The ending can\'t be replayed: save manually first.'}
+    {name:'Chapter 5', lock:'"Protective Custody" (#108), as soon as you choose "Proceed" at Abe\'s office door. Paying Abe $150,000 before that is not yet the point of no return. Move money into Family Savings and save manually first.'}
   ],
   miss: {
     'p-jetski': {t:'Lucia\'s hidden dialogue', w:'During the escape after the store robbery, take the water route on the jet ski.'},
@@ -177,10 +177,11 @@ Object.assign(window.EN, {
     'c4-driver': {t:'"Bad Driver!"', w:'Andrea\'s job to find Felipe in Millport. Killing him pays $20,000; sparing him unlocks "Collect Felipe’s Gift".', until:'before starting "Power Play"'},
     'c4-lmg': {t:'Francisco’s LMG 6 (Unique Weapon)', w:'Pick it up during the final fight as Jason, before you get into the van.', until:'in "VCIA Takedown"'},
     'c4-squalo': {t:'Shitzu Typhoon Squalo (Ultimate Edition only)', w:'Boat in Washington Beach with a crate of explosive weapons.'},
-    'c4-abe': {t:'💰 $75,000 for "Pay Abe’s Fee"', w:'The story can\'t continue without the money.'},
+    'c4-abe': {t:'💰 $75,000 for "Pay Abe’s Fee"', w:'From checking. The story can\'t continue without the money. In Chapter 5 Abe wants another $150,000.'},
     'c4-choice': {t:'💾 Save before the choice', w:'At the end of the chapter you have to make a choice, and it can\'t be replayed.'},
     'c5-chains': {t:'Finish the side stories', w:'Complete the storylines of Andy, Bret, Tyrone and Pilot Pete (for trophies).'},
-    'c5-buckme': {t:'BuckMe ending in "Protective Custody"', w:'First have $2 million in the BuckMe savings account, then choose "Proceed".'},
+    'c5-abe': {t:'💰 $150,000 for Abe’s second fee', w:'Comes after "Honest Abe", from checking. You can still free roam and deposit afterwards.'},
+    'c5-buckme': {t:'$2 million in Family Savings (best ending)', w:'Abe’s $150,000 comes on top. Choose "Proceed" at Abe’s door only once everything is deposited.', until:'"Proceed" at Abe’s office door ("Protective Custody")'},
     'c5-save': {t:'💾 Save before the final mission', w:'The ending can\'t be replayed.'}
   }
 });

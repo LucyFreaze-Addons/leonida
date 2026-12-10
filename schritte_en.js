@@ -807,13 +807,9 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "Honest Abe": {
 "i": "Negotiate a deal with Abe."
 },
-"Unfinished Business": {
-"i": "Story step, no details known yet."
-},
-"Protective Custody": {
-"i": "Giorgio betrays them. Jason and Lucia are arrested separately and fight corrupt cops.",
-"t": "💰 For the BuckMe ending, save $2 million first, then \"Proceed\"."
-},
+"Pay Abe's Fee (Kapitel 5)": {"s": ["Deposit $150,000 into your BuckMe checking account. Cash doesn't count, and Family Savings can't be withdrawn.", "In BuckMe, pay Lucretia Law Group under \"Payment Requests\".", "Wait for Abe's call (one player reports about 1 in-game hour). You can free roam until then."], "t": "This is on top of the $75,000 from Chapter 4, so $225,000 in total. The payment itself is not the point of no return."},
+"Unfinished Business": {"i": "Not a mission with a map marker but the last free time before the finale.", "s": ["Finish what is open and deposit money into Family Savings.", "Pay Abe's second fee ($150,000, see \"Pay Abe's Fee\").", "Wait for Abe's call, then go to his office in Downtown."], "t": "The law firm mentions $2 million in Family Savings. It is not required, the finale also starts with less (PowerPyx had $500,000). You do need it for the best ending."},
+"Protective Custody": {"i": "Giorgio betrays them. Jason and Lucia are arrested separately and fight corrupt cops.", "s": ["Save manually first, in a free slot.", "Deposit all remaining money into Family Savings.", "Go to Abe's office in Downtown. At the door the game asks: \"Proceed\" or \"Postpone\".", "After \"Proceed\", \"Protective Custody\" and the finale run back to back."], "t": "🔒 After \"Proceed\" there is no saving, free roam or depositing until the credits. For the best ending you need $2 million in Family Savings beforehand, with Abe's $150,000 on top. Cash and checking count as lost (one player kept them), Family Savings stays. After the credits you can free roam again."},
 "The End of the Road": {
 "i": "Finale.",
 "c": "The ending depends on choices, relationship, criminal profile and money.",

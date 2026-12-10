@@ -467,7 +467,7 @@ const CHAPTERS = [
  {n:2, name:'Kapitel 2', lock:'„Check-out“ (#43, letzte Mission des Kapitels). Danach ist das Starlet Motel weg. 15.000 $ mitbringen.'},
  {n:3, name:'Kapitel 3', lock:'„Der Kartellüberfall“ (#73, letzte Mission des Kapitels). Danach ist die Bayside-Wohnung weg.'},
  {n:4, name:'Kapitel 4', lock:'„Sonnenuntergang“ (#99). Schon der Start von „Machtspiel“ beendet „Schlechter Fahrer!“. Am Kapitelende kommt eine Entscheidung, die man nicht wiederholen kann: vorher speichern.'},
- {n:5, name:'Kapitel 5', lock:'„Unerledigte Angelegenheiten“ (#107). Das Ende kann man nicht wiederholen: vorher von Hand speichern.'}
+ {n:5, name:'Kapitel 5', lock:'„Schutzhaft“ (#108), sobald du an Abes Bürotür „Proceed“ (Fortfahren) wählst. Die 150.000 $ an Abe davor sind noch nicht der Punkt ohne Rückkehr. Vorher Geld aufs Familiensparkonto und von Hand speichern.'}
 ];
 const MISS = [
  {id:'p-jetski', ch:0, t:'Lucias versteckter Dialog', w:'Bei der Flucht nach dem Ladenüberfall den Wasserweg mit dem Jetski nehmen.', u:1},
@@ -509,10 +509,11 @@ const MISS = [
  {id:'c4-driver', ch:4, t:'„Bad Driver!“', w:'Andreas Auftrag zu Felipe in Millport. Töten bringt 20.000 $, verschonen bringt „Collect Felipe’s Gift“.', until:'vor dem Start von „Power Play“'},
  {id:'c4-lmg', ch:4, t:'Francisco’s LMG 6 (Spezialwaffe)', w:'Beim letzten Kampf als Jason aufheben, bevor du in den Van steigst.', until:'in „VCIA Takedown“'},
  {id:'c4-squalo', ch:4, t:'Shitzu Typhoon Squalo (nur Ultimate Edition)', w:'Boot in Washington Beach mit einer Kiste Sprengwaffen.', m:['shitzu-typhoon-squalo']},
- {id:'c4-abe', ch:4, t:'💰 75.000 $ für „Pay Abe’s Fee“', w:'Ohne das Geld geht die Geschichte nicht weiter.'},
+ {id:'c4-abe', ch:4, t:'💰 75.000 $ für „Pay Abe’s Fee“', w:'Vom Girokonto. Ohne das Geld geht die Geschichte nicht weiter. In Kapitel 5 will Abe noch einmal 150.000 $.'},
  {id:'c4-choice', ch:4, t:'💾 Speichern vor der Entscheidung', w:'Am Kapitelende musst du dich entscheiden, und das kann man nicht wiederholen.'},
  {id:'c5-chains', ch:5, t:'Nebengeschichten fertig machen', w:'Die Reihen von Andy, Bret, Tyrone und Pilot Pete abschließen (für Trophäen).'},
- {id:'c5-buckme', ch:5, t:'BuckMe-Ende in „Protective Custody“', w:'Erst 2 Mio. $ auf dem BuckMe-Sparkonto haben, dann „Proceed“ wählen.'},
+ {id:'c5-abe', ch:5, t:'💰 150.000 $ für Abes zweite Gebühr', w:'Kommt nach „Der ehrliche Abe“, vom Girokonto. Danach kannst du noch frei spielen und einzahlen.'},
+ {id:'c5-buckme', ch:5, t:'2 Mio. $ auf dem Familiensparkonto (bestes Ende)', w:'Abes 150.000 $ kommen extra dazu. Erst wenn alles eingezahlt ist, an Abes Tür „Proceed“ wählen.', until:'„Proceed“ an Abes Bürotür („Schutzhaft“)'},
  {id:'c5-save', ch:5, t:'💾 Vor der letzten Mission speichern', w:'Das Ende kann man nicht wiederholen.'}
 ];
 const MISS_BY_MARKER = {};
@@ -760,7 +761,7 @@ function updateHeader(){
 }
 /* ---------- Kapitel ---------- */
 const CH_SUB = ['', 'Just Like Paradise', 'Paradise Lost', 'Tits Ass Drug Money', 'Vice City, Baby', 'Top of the World, Ma'];
-const PONR_MISSIONS = new Set(['Tourist Trap','Checking Out','The Cartel Heist','Sunset','Unfinished Business']);
+const PONR_MISSIONS = new Set(['Tourist Trap','Checking Out','The Cartel Heist','Sunset','Protective Custody']);
 /* Wann geht eine Nebenmission? Quellen: powerpyx.com, alcasthq.com (Stand 01.12.2026).
    Strangers & Freaks bleiben offen, auch nach der Story. Ausnahmen hier. */
 const M_NUR_KAPITEL = new Set(["Get Shirley's Rum","Steal the Scooter","Pick up Groceries & Drop Off Groceries","Buy Flowers","Buy Lucia a Necklace","Get The Chop","Get Lucia's Clothes","Meditate with Lucia","Find the Lost Drugs","Clock Out","Ring the Bell!","Pick Up A Gun","Bad Driver!"]);
