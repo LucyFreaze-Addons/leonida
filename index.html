@@ -33,6 +33,9 @@ body.hasbg #bg{display:block}
 body.hasbg .view{--dim:#d6cbed;--bg2:rgb(31 24 48 / var(--kasten,.65));text-shadow:0 1px 3px #000b}
 body.hasbg .view .item.sub{background:rgb(26 20 40 / var(--kasten,.65))}
 .bgr select{display:block;width:100%;margin-top:6px}
+#bgPrev{position:relative;margin-top:6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background-size:cover}
+#bgPrev i{position:absolute;inset:0;background:#14101c}#bgPrev span{position:absolute;left:5%;right:5%;top:6%;height:16%;border-radius:6px;border:1px solid var(--line);background:rgb(31 24 48 / var(--kasten,.65))}
+#bgPrev span:nth-of-type(2){top:27%}#bgPrev span:nth-of-type(3){top:48%}
 .bgts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:14px}
 .bgt{border:2px solid var(--line);border-radius:10px;overflow:hidden;padding:0;background:var(--bg3);text-align:left}.bgt.on{border-color:var(--pink)}
 .bgt img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 25%}.bgt span{display:block;font-size:11.5px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -589,18 +592,26 @@ function loadDeko(){ return PDB.deko().then(l => { for (const v of l) if (String
 function bgAreas(){ return [[T('Liste','List'), GROUPS.map(g => ['l-' + g[0], g[1]])], [T('Extras','Extras'), exTabs().map(t => ['x-' + t[0], t[1]])], [T('Andere Seiten','Other pages'), [['kap', T('⏳ Kapitel','⏳ Chapters')], ['dat', T('🔄 Daten','🔄 Data')]]]]; }
 const bgKey = a => a === 'all' ? BG_KEY : BG_KEY + ':' + a;
 function bgArea(){
-  if (curView === 'vData') return bgSel !== 'all' ? bgSel : 'dat';
+  if (curView === 'vData') return 'dat';
   if (curView === 'vKap') return 'kap';
   if (curView === 'vExtra') return 'x-' + ex.tab;
   return 'l-' + (list.mode === 'items' && list.cat && CATS[list.cat] ? catInfo(list.cat)[0] : list.group);
 }
 function bgPosOf(a){ return (LS.get('bgPosM', {})[a]) ?? (a === 'all' ? LS.get('bgPos', 50) : 50); }
 function bgApply(){
-  const b = $('#bg'); let a = bgArea(); if (curView === 'vData' && bgSel === 'all' && deko[BG_KEY]) a = 'all'; if (!deko[bgKey(a)]) a = 'all';
+  const b = $('#bg'); let a = bgArea(); if (!deko[bgKey(a)]) a = 'all';
   const u = deko[bgKey(a)] || '', p = bgPosOf(a) + '%';
   if (b.dataset.u !== u) { b.dataset.u = u; b.style.backgroundImage = u ? `url("${u}")` : ''; document.body.classList.toggle('hasbg', !!u); }
   b.style.backgroundPosition = p + ' ' + p; /* bei cover steht nur eine Richtung über, nur die bewegt sich */
   b.firstElementChild.style.opacity = 1 - LS.get('bgHell', 70) / 100; document.body.style.setProperty('--kasten', 1 - LS.get('bgKasten', 35) / 100);
+  bgPrev();
+}
+/* kleines Vorschaufenster unter „Daten“, gleiches Seitenverhältnis wie die App, damit der Ausschnitt stimmt */
+function bgPrev(){
+  const v = $('#bgPrev'); if (!v) return; const M = document.querySelector('main'), p = bgPosOf(bgSel) + '%', R = M.clientWidth / M.clientHeight || 1;
+  v.style.width = `min(100%, ${Math.round(R > 1 ? 420 : 300 * R)}px)`; v.style.aspectRatio = R;
+  v.style.backgroundImage = `url("${deko[bgKey(bgSel)]}")`; v.style.backgroundPosition = p + ' ' + p;
+  v.firstElementChild.style.opacity = 1 - LS.get('bgHell', 70) / 100;
 }
 function bgCard(){
   const A = bgAreas(), flat = [['all', T('Alle Seiten','All pages')], ...A.flatMap(g => g[1])], has = !!deko[bgKey(bgSel)], any = Object.keys(deko).length;
@@ -610,6 +621,7 @@ function bgCard(){
     <p>${T('Gib jedem Bereich sein eigenes Bild, z. B. ein Auto bei „Gratis-Autos“. Bereiche ohne eigenes Bild zeigen das Bild für „Alle Seiten“. Alles bleibt nur auf diesem Gerät.','Give every section its own picture, e.g. a car for "Free cars". Sections without their own picture show the one for "All pages". Everything stays on this device only.')}</p>
     <label class="bgr">${T('Bereich','Section')}<select id="bgSel">${opt(flat[0])}${A.map(([n, l]) => `<optgroup label="${esc(n)}">${l.map(opt).join('')}</optgroup>`).join('')}</select></label>
     <div style="margin-top:8px"><button class="btn main" id="bgPick">${has ? T('Anderes Bild wählen','Choose another picture') : T('Bild wählen','Choose picture')}</button>${has ? `<button class="btn" id="bgOff">${T('Bild entfernen','Remove picture')}</button>` : ''}</div>
+    ${has ? `<div class="bgr">${T('Vorschau','Preview')}: <b>${esc(flat.find(x => x[0] === bgSel)[1])}</b><div id="bgPrev"><i></i><span></span><span></span><span></span></div></div>` : `${bgSel !== 'all' && deko[BG_KEY] ? `<p class="small" style="margin-top:8px">${T('Hier gilt gerade das Bild für „Alle Seiten“.','This section currently shows the picture for "All pages".')}</p>` : ''}`}
     ${has ? `<label class="bgr">${T('Ausschnitt verschieben','Move picture')}<input type="range" id="bgPos" min="0" max="100" step="5" value="${bgPosOf(bgSel)}"></label>` : ''}
     ${set.length ? `<label class="bgr">${T('Helligkeit (alle Bereiche)','Brightness (all sections)')}<input type="range" id="bgHell" min="10" max="100" step="5" value="${LS.get('bgHell', 70)}"></label>
     <label class="bgr">${T('Kästen durchsichtig (alle Bereiche)','See-through boxes (all sections)')}<input type="range" id="bgKasten" min="0" max="70" step="5" value="${LS.get('bgKasten', 35)}"></label>
@@ -635,6 +647,7 @@ function bgWire(){
   on('mtOn', 'onchange', e => LS.set('mtOff', !e.target.checked));
   on('dkSave', 'onclick', saveDeko);
   on('dkLoad', 'onclick', () => { const i = $('#fotoIn'); i.value = ''; i.click(); });
+  bgPrev();
   $('#vData').querySelectorAll('[data-bg]').forEach(b => b.onclick = () => { bgSel = b.dataset.bg; renderData(); });
 }
 function pickDeko(k){ const i = $('#bgIn'); i.dataset.k = k; i.value = ''; i.click(); }
