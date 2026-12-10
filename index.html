@@ -567,7 +567,7 @@ function refreshViews(){
 }
 /* ---------- Eigener Hintergrund (Wunsch Cheffe 10.12.): Bild bleibt nur auf dem Gerät, wird nicht mitverteilt ---------- */
 let bgOn = false;
-function bgStyle(){ const b = $('#bg'); b.style.backgroundPosition = LS.get('bgPos', 50) + '% 50%'; b.firstElementChild.style.opacity = 1 - LS.get('bgHell', 70) / 100; document.body.style.setProperty('--kasten', 1 - LS.get('bgKasten', 35) / 100); }
+function bgStyle(){ const b = $('#bg'); const p = LS.get('bgPos', 50) + '%'; b.style.backgroundPosition = p + ' ' + p; /* bei cover steht nur eine Richtung über, nur die bewegt sich */ b.firstElementChild.style.opacity = 1 - LS.get('bgHell', 70) / 100; document.body.style.setProperty('--kasten', 1 - LS.get('bgKasten', 35) / 100); }
 function bgShow(d){ bgOn = !!d; $('#bg').style.backgroundImage = d ? `url("${d}")` : ''; document.body.classList.toggle('hasbg', bgOn); bgStyle(); }
 function loadBg(){ return PDB.get(BG_KEY).then(v => { if (v && String(v.d).startsWith('data:image/')) { bgShow(v.d); if (curView === 'vData') renderData(); } }).catch(() => {}); }
 function bgCard(){
@@ -576,7 +576,7 @@ function bgCard(){
     <button class="btn main" id="bgPick">${bgOn ? T('Anderes Bild wählen','Choose another picture') : T('Bild wählen','Choose picture')}</button>${bgOn ? `<button class="btn" id="bgOff">${T('Hintergrund entfernen','Remove background')}</button>
     <label class="bgr">${T('Helligkeit','Brightness')}<input type="range" id="bgHell" min="10" max="100" step="5" value="${LS.get('bgHell', 70)}"></label>
     <label class="bgr">${T('Kästen durchsichtig','See-through boxes')}<input type="range" id="bgKasten" min="0" max="70" step="5" value="${LS.get('bgKasten', 35)}"></label>
-    <label class="bgr">${T('Ausschnitt (links – rechts)','Position (left – right)')}<input type="range" id="bgPos" min="0" max="100" step="5" value="${LS.get('bgPos', 50)}"></label>` : ''}
+    <label class="bgr">${T('Ausschnitt verschieben','Move picture')}<input type="range" id="bgPos" min="0" max="100" step="5" value="${LS.get('bgPos', 50)}"></label>` : ''}
     <p class="small" style="margin-top:10px">${T('Originalbilder zu GTA 6 gibt es kostenlos bei Rockstar Games: dort ein Bild antippen, eine Größe fürs Handy laden und hier auswählen. Die Bilder gehören Rockstar Games und sind nur für dich privat.','Official GTA 6 artwork is free at Rockstar Games: tap a picture there, download a phone size and choose it here. The pictures belong to Rockstar Games and are for your private use only.')}</p>
     <a href="#" class="btn" style="color:inherit;text-decoration:none" data-u="https://www.rockstargames.com/VI/media/artwork-wallpapers">🎨 ${T('Gemalte Bilder bei Rockstar','Artwork at Rockstar')}</a>
     <a href="#" class="btn" style="color:inherit;text-decoration:none" data-u="https://www.rockstargames.com/VI/media/screenshots">📸 ${T('Screenshots bei Rockstar','Screenshots at Rockstar')}</a>

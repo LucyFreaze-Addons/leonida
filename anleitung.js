@@ -42,6 +42,7 @@ window.ANLEITUNG = [
   ['🖼️ Eigener Hintergrund', [
     'Unter „Daten“ bei „Eigener Hintergrund“ auf „Bild wählen“ tippen und ein Bild vom Handy aussuchen.',
     'Mit „Helligkeit“, „Kästen durchsichtig“ und „Ausschnitt“ passt du es an, bis alles gut lesbar ist.',
+    'Der Ausschnitt bewegt sich nur, wenn das Bild größer als der Bildschirm ist: hochkant nach links und rechts, am PC nach oben und unten. Passt das Bild genau, ändert sich nichts.',
     'Originalbilder zu GTA 6 findest du über die Knöpfe „Gemalte Bilder bei Rockstar“ und „Screenshots bei Rockstar“. Dort laden, dann hier auswählen.',
     'Das Bild bleibt nur auf deinem Gerät. Es ist nicht im Fortschritt-Link und nicht in „Fotos sichern“.'
   ]],

@@ -42,7 +42,8 @@ window.ANLEITUNG = [
   ]],
   ['🖼️ Your own background', [
     'Under "Data", tap "Choose picture" in "Your own background" and pick a picture from your phone.',
-    'Use "Brightness", "See-through boxes" and "Position" to adjust it until everything is easy to read.',
+    'Use "Brightness", "See-through boxes" and "Move picture" to adjust it until everything is easy to read.',
+    '"Move picture" only has an effect if the picture is larger than the screen: left and right on a phone, up and down on a PC. If it fits exactly, nothing changes.',
     'Official GTA 6 artwork is behind the buttons "Artwork at Rockstar" and "Screenshots at Rockstar". Download it there, then choose it here.',
     'The picture stays on your device only. It is not part of the progress link or "Back up photos".'
   ]],
