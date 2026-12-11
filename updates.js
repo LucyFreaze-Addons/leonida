@@ -117,5 +117,6 @@ window.UPDATES = [
 ['10.12.','19:30','n','Eigene Hintergründe jetzt für jeden Bereich einzeln (z. B. Autos, Waffen, Kapitel); kleine Vorschaubilder bei Missionen, auf Wunsch für alle Missionen einer Person; alle Bilder als Datei aufs andere Gerät mitnehmen','Own backgrounds now per section (e.g. cars, weapons, chapters); small preview pictures for missions, optionally for all missions from one person; take all pictures to another device as a file'],
 ['10.12.','20:00','v','Eigene Hintergründe: eigenes Vorschaufenster beim Einstellen, der Hintergrund der Seite „Daten“ ändert sich dabei nicht mehr','Own backgrounds: separate preview window while adjusting, the background of the “Data” page no longer changes'],
 ['11.12.','10:00','n','Hintergründe und Missionsbilder vom PC aufs Handy: alles in einer ZIP-Datei, die App liest sie ohne Entpacken und sortiert alles von selbst ein','Backgrounds and mission pictures from PC to phone: everything in one ZIP file, the app reads it without unpacking and sorts everything in by itself'],
-['11.12.','11:00','v','Eigene Hintergründe: Schrift auf hellen Bildern besser lesbar','Own backgrounds: text easier to read on bright pictures']
+['11.12.','11:00','v','Eigene Hintergründe: Schrift auf hellen Bildern besser lesbar','Own backgrounds: text easier to read on bright pictures'],
+['11.12.','12:00','v','Bilder vom PC aufs Handy: Anleitung Schritt für Schritt, auf einem Android-Handy mit WhatsApp ausprobiert','Pictures from PC to phone: step-by-step guide, tried out on an Android phone with WhatsApp']
 ];
