@@ -1667,13 +1667,12 @@ function renderItems(el, partial){
   const isCards = list.mode==='items' && list.cat==='collectible-cards';
   if (isCards) shown = shown.slice().sort((a,b) => a._set.localeCompare(b._set) || a.title.localeCompare(b.title));
   const regs = [...new Set(items.map(m=>m.region))];
-  const [f,t] = list.mode==='items' ? countCat(list.cat) : [items.filter(m=>isFound(m.id)).length, items.length];
   let body = '', lastSet = null, n = 0;
   const setCount = {};
   if (isCards) for (const m of items) { const s = setCount[m._set] = setCount[m._set] || [0,0]; s[1]++; if (isFound(m.id)) s[0]++; }
   for (const m of shown) {
     if (n >= list.limit) break;
-    if (isCards && m._set !== lastSet) { lastSet = m._set; body += `<div class="set">${esc(m._set)}<span>${setCount[m._set][0]} / ${setCount[m._set][1]}</span></div>`; }
+    if (isCards && m._set !== lastSet) { lastSet = m._set; body += `<div class="set" data-set="${esc(m._set)}">${esc(m._set)}<span>${setCount[m._set][0]} / ${setCount[m._set][1]}</span></div>`; }
     body += itemHtml(m); n++;
   }
   if (shown.length > list.limit) body += `<button class="more" id="more">${T(`Weitere ${shown.length - list.limit} anzeigen`, `Show ${shown.length - list.limit} more`)}</button>`;
@@ -1682,8 +1681,10 @@ function renderItems(el, partial){
     const fw = fq.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
     const fn = fw.length && window.FAHRZEUGE ? window.FAHRZEUGE.filter(r => { const t = fzText(r).toLowerCase().replace(/[’']/g, ''); return fw.every(w => t.includes(w)); }).length : 0;
     if (fn) body = `<button class="ownb" data-fzq="${esc(fq.trim())}">🚙 ${T(`${fn} Fahrzeug${fn>1?'e':''} ohne Kartenpunkt: unter Extras → Alle Fahrzeuge`, `${fn} vehicle${fn>1?'s':''} without map spot: Extras → All vehicles`)}</button>` + (shown.length ? body : ''); }
-  const readInfo = list.mode !== 'items' ? '' : (list.cat === 'magazines' || list.cat === 'book-swaps') ? (() => { const a = countCat('magazines')[0], b = countCat('book-swaps')[0]; return `<div class="c" style="margin-top:4px">📚 ${T(`Für 100 % brauchst du 30 von 34: 27 Zeitschriften, Bücher und Comics plus 7 Bücher-Tausch. Ein zweites Exemplar zählt nicht. Du hast ${a + b} von 34${a + b >= 30 ? ' ✓' : ''}.`, `For 100% you need 30 of 34: 27 magazines, books and comics plus 7 book swaps. A second copy does not count. You have ${a + b} of 34${a + b >= 30 ? ' ✓' : ''}.`)}</div>`; })() : list.cat === 'reading-extra' ? `<div class="c" style="margin-top:4px">${T('Zählt nicht für 100 %. Styling- und Tattoo-Magazine schalten Frisuren, Make-up und Tattoos frei (im Spiel unter den entdeckten Styles).','Does not count for 100%. Styling and tattoo magazines unlock hairstyles, make-up and tattoos (in the game under discovered styles).')}</div>` : '';
-  const sumHtml = `<div class="big">${title}</div><div class="c">${f} / ${t} ${T('gefunden','found')}${(()=>{ const own = items.filter(m => canOwn(m) && isOwned(m.id)).length; return items.some(canOwn) ? ` · 🔑 ${own} ${T('in Besitz','owned')}` : ''; })()}</div>${readInfo}<div class="bar"><i style="width:${t?f/t*100:0}%"></i></div>`;
+  const readInfo = () => list.mode !== 'items' ? '' : (list.cat === 'magazines' || list.cat === 'book-swaps') ? (() => { const a = countCat('magazines')[0], b = countCat('book-swaps')[0]; return `<div class="c" style="margin-top:4px">📚 ${T(`Für 100 % brauchst du 30 von 34: 27 Zeitschriften, Bücher und Comics plus 7 Bücher-Tausch. Ein zweites Exemplar zählt nicht. Du hast ${a + b} von 34${a + b >= 30 ? ' ✓' : ''}.`, `For 100% you need 30 of 34: 27 magazines, books and comics plus 7 book swaps. A second copy does not count. You have ${a + b} of 34${a + b >= 30 ? ' ✓' : ''}.`)}</div>`; })() : list.cat === 'reading-extra' ? `<div class="c" style="margin-top:4px">${T('Zählt nicht für 100 %. Styling- und Tattoo-Magazine schalten Frisuren, Make-up und Tattoos frei (im Spiel unter den entdeckten Styles).','Does not count for 100%. Styling and tattoo magazines unlock hairstyles, make-up and tattoos (in the game under discovered styles).')}</div>` : '';
+  const sumNow = () => { const [f,t] = list.mode==='items' ? countCat(list.cat) : [items.filter(m=>isFound(m.id)).length, items.length]; return `<div class="big">${title}</div><div class="c">${f} / ${t} ${T('gefunden','found')}${(()=>{ const own = items.filter(m => canOwn(m) && isOwned(m.id)).length; return items.some(canOwn) ? ` · 🔑 ${own} ${T('in Besitz','owned')}` : ''; })()}</div>${readInfo()}<div class="bar"><i style="width:${t?f/t*100:0}%"></i></div>`; }, sumHtml = sumNow();
+  /* Nach jedem Haken die Zahlen oben und je Kartensatz mitzählen, ohne die Liste neu zu zeichnen */
+  renderItems.count = () => { const b = $('#isum'); if (b) b.innerHTML = sumNow(); if (isCards) el.querySelectorAll('[data-set]').forEach(x => { const l = items.filter(m => m._set === x.dataset.set); x.lastElementChild.textContent = `${l.filter(m => isFound(m.id)).length} / ${l.length}`; }); };
   if (list.mode === 'search') { const mw = list.q.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
     const DE = window.MISSIONS_DE || {}, seen = new Set();
     const hits = mw.length ? MISSIONS.filter(m => { const b = mBase(m.name); if (seen.has(b)) return false; const t = [m.name, DE[m.name] || DE[b] || '', m.who, m.giver, m.note].join(' ').toLowerCase().replace(/[’']/g, ''); if (!mw.every(w => t.includes(w))) return false; seen.add(b); return true; }) : [];
@@ -1722,9 +1723,9 @@ $('#vList').addEventListener('click', e => {
   const id = it.dataset.id;
   const jp = e.target.closest('[data-jp]'); if (jp) { focusOnMap(jp.dataset.jp); return; }
   const xj = e.target.closest('[data-xjump]'); if (xj) { ex.tab = 'autos'; ex.q = (xj.dataset.xq || '').split(' (')[0]; ex.kl = 'Alle'; LS.set('exTab', 'autos'); show('vExtra'); $('#vExtra').scrollTop = 0; return; }
-  if (e.target.closest('.ownb')) { const v = !isOwned(id); setOwned(id, v); if (v && !isFound(id)) { setFound(id, true); it.classList.add('found'); } const b = e.target.closest('.ownb'); b.outerHTML = ownBtn(id); return; }
+  if (e.target.closest('.ownb')) { const v = !isOwned(id); setOwned(id, v); if (v && !isFound(id)) { setFound(id, true); it.classList.add('found'); } const b = e.target.closest('.ownb'); b.outerHTML = ownBtn(id); renderItems.count(); return; }
   if (e.target.closest('.chk')) {
-    const v = !isFound(id); setFound(id, v); it.classList.toggle('found', v);
+    const v = !isFound(id); setFound(id, v); it.classList.toggle('found', v); renderItems.count();
     const b = it.querySelector('.badge'); if (b) b.remove();
     drawMarkers();
   } else if (e.target.closest('.go')) { focusOnMap(id); }
@@ -2009,7 +2010,7 @@ let updating = false;
 function renderData(msg){
   bgApply();
   const auto = LS.get('autoUpdate', true);
-  const nf = Object.keys(found).filter(id => byId[id]).length;
+  const nf = Object.keys(found).filter(id => byId[id]).length, nAll = Object.keys(found).length;
   const added = lastAdded.filter(id => byId[id]);
   const H = (window.ANLEITUNG || []).filter(a => !a[2] || CLEAN);
   const langCard = `<div class="card"><h2>🌐 Sprache / Language</h2><div class="langrow"><button class="btn${EN?'':' main'}" data-lang="de">🇩🇪 Deutsch</button><button class="btn${EN?' main':''}" data-lang="en">🇬🇧 English</button></div></div>
@@ -2032,7 +2033,7 @@ function renderData(msg){
     ${added.length?`<div class="newl"><p>${T('Zuletzt neu dazugekommen','Recently added')} (${added.length}):</p>${added.slice(0,60).map(id=>`<button data-id="${esc(id)}">${catIcon(byId[id].category,'')} ${esc(byId[id]._de||byId[id].title)}</button>`).join('')}</div>`:''}
   </div>
   <div class="card"><h2>💾 ${T('Mein Fortschritt','My progress')}</h2>
-    <p>${T(`${nf} Punkte als gefunden markiert. Der Fortschritt ist nur auf diesem Gerät gespeichert.`, `${nf} spots marked as found. Your progress is only stored on this device.`)}</p>
+    <p>${T(`<b>${nAll}</b> Haken insgesamt, davon ${nf} Punkte auf der Karte. Der Rest sind Missionen, Schritte und Extras. Der Fortschritt ist nur auf diesem Gerät gespeichert.`, `<b>${nAll}</b> checkmarks in total, ${nf} of them spots on the map. The rest are missions, steps and extras. Your progress is only stored on this device.`)}</p>
     <p class="small">📶 ${T('<b>Am schnellsten per WLAN:</b> Am PC hier klicken und den QR-Code mit der Handy-Kamera scannen. Danach haben beide Geräte dieselben Haken: Neue kommen dazu, weggenommene verschwinden auch am anderen Gerät. Beide müssen im selben WLAN und online sein.','<b>The fastest way, via Wi-Fi:</b> click here on your PC and scan the QR code with your phone’s camera. Afterwards both devices have the same checkmarks: new ones are added, removed ones disappear on the other device too. Both must be online and on the same Wi-Fi.')}</p>
     <button class="btn main" id="wlSync">📶 ${T('Haken per WLAN abgleichen','Sync checkmarks via Wi-Fi')}</button><button class="btn" id="wlSyncIn">🔢 ${T('Code eingeben','Enter code')}</button>
     <button class="btn" id="plink">🔗 ${T('Fortschritt-Link','Progress link')}</button>
