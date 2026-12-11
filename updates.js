@@ -135,5 +135,6 @@ window.UPDATES = [
 ['11.12.','08:04','v','„Kreditwürdigkeit“: Warnung, die Haftbomben bei Karim nicht zu vergessen (für den Tresor in der 2. Bank)','"Credit Check": warning not to forget the sticky bombs at Karim’s (for the safe in bank 2)'],
 ["11.12.", "14:38", "n", "Peewees-Werbetafeln: 4 Tafeln und Filiale einzeln abhakbar, mit Schritten und eigenen Bilderserien", "Peewees' billboards: tick the 4 billboards and the store one by one, with steps and own photo series"],
 ["11.12.", "14:38", "v", "Yasmanis Geldautomaten-Jobs ist jetzt eine Sanduhr-Mission: 3 Automaten mit Karten-Knopf und Haken, selbst getestet (33.120 $), 50 Bilder", "Yasmani's ATM Jobs is now a timed mission: 3 ATMs with map button and tick, tested ourselves ($33,120), 50 pictures"],
-["11.12.", "14:38", "n", "„Falsche Adresse“: alle Schritte selbst gespielt, 43 Bilder", "\"Caught Slipping\": all steps played ourselves, 43 pictures"]
+["11.12.", "14:38", "n", "„Falsche Adresse“: alle Schritte selbst gespielt, 43 Bilder", "\"Caught Slipping\": all steps played ourselves, 43 pictures"],
+["11.12.", "14:52", "v", "„Kreditwürdigkeit“: alle 48 Bilder der Mission aufgehellt", "\"Credit Check\": all 48 mission pictures brightened"]
 ];
