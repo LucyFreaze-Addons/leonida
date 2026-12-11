@@ -898,10 +898,32 @@ const DEFAULT_MAP_CATS = ['collectible-cards','magazines','book-swaps','unique-w
 /* ---------- Speicher ---------- */
 const LS = {
   get(k,d){ try{ const v=localStorage.getItem('ls_'+k); return v==null?d:JSON.parse(v);}catch(e){ return d; } },
-  set(k,v){ localStorage.setItem('ls_'+k, JSON.stringify(v)); if (k === 'found') noteGone(v); }
+  set(k,v){ if (k === 'found') pairUp(v); localStorage.setItem('ls_'+k, JSON.stringify(v)); if (k === 'found') noteGone(v); }
 };
 /* Weggenommene Haken mit Zeitpunkt merken, damit der WLAN-Abgleich sie auch am anderen Gerät wegnimmt (Wunsch Cheffe 11.12.) */
 let gone = LS.get('gone', {}), goneSnap = null;
+/* Derselbe Auftrag steht bei den Missionen und als Punkt in der Liste: ein Haken gilt für beide (gemeldet vom Cheffe 11.12.) */
+const PAIRS = [
+  ["ms:3|Randy: Ascot Paragon", "ascot-paragon-randy-s-request"],
+  ["ms:3|Randy: Pegassi Tempesta", "pegassi-tempesta-randy-s-request"],
+  ["ms:3|Randy: Bravado Gauntlet Hellfire", "bravado-gauntlet-hellfire-randy-s-request"],
+  ["ms:3|Randy: Piccia Furia", "piccia-furia-randy-s-request"],
+  ["ms:3|Randy: Pegassi '96 Infernus", "pegassi-96-infernus-randy-s-request"],
+  ["ms:3|Randy: Benefactor Dubsta", "benefactor-dubsta-randy-s-request"],
+  ["ms:3|Randy: Pegassi Vitello", "pegassi-vitello-randy-s-request"],
+  ["ms:3|Randy: Bravado Banshee", "bravado-banshee-randy-s-request"],
+  ["ms:3|Randy: Invetero Coquette D10", "invetero-coquette-d10-randy-s-request"],
+  ["ms:3|Clonin' Keys, Makin' GS (Steal the Zorrusso for Randy)", "granforma-zorrusso-randy-s-request"],
+  ["ms:2|Daily Driver", "canis-82-crawler-moses-request"]
+];
+function pairUp(v){
+  const had = goneSnap && new Set(goneSnap);
+  for (const [a, b] of PAIRS) {
+    if (!v[a] === !v[b]) continue;
+    const da = v[a] ? a : b, weg = v[a] ? b : a;
+    if (had && had.has(weg)) delete v[da]; else v[weg] = v[da];   /* einer weggenommen: beide weg, sonst beide abgehakt */
+  }
+}
 function noteGone(v){
   let ch = false; const now = Date.now();
   if (goneSnap) for (const k of goneSnap) if (!v[k]) { gone[k] = now; ch = true; }
@@ -1532,7 +1554,7 @@ $('#vKap').addEventListener('click', e => {
     if (!e.target.closest('.chk')) return;
     const k2 = it.dataset.ms;
     if (found[k2]) delete found[k2]; else { found[k2] = Date.now(); if (kap.steps === k2) { kap.steps = ''; LS.set('kapSteps', ''); } }
-    LS.set('found', found); renderKap(); return;
+    LS.set('found', found); updateHeader(); renderKap(); return;
   }
   const x = MISS.find(y => y.id===it.dataset.mx); if (!x) return;
   if (e.target.closest('.chk')) {
