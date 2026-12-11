@@ -141,5 +141,6 @@ window.UPDATES = [
 ["11.12.", "16:04", "t", "Randy: Pegassi Infernus ’96 selbst geholt: Ebene 7 im Polizei-Parkhaus, Tipp „Cops ablenken“, 15.500 $, 33 Bilder", "Randy: Pegassi Infernus '96 stolen ourselves: level 7 of the police garage, tip to have your partner distract the cops, $15,500, 33 pictures"],
 ["11.12.", "16:09", "v", "Randy: Pegassi Infernus ’96: 15.500 $, kein Zustandsbonus (selbst getestet)", "Randy: Pegassi Infernus '96: $15,500, no condition bonus (tested ourselves)"],
 ["11.12.", "19:02", "v", "Besucherzähler nur noch mit deinem Ja und nur einmal je Gerät, Datenschutz angepasst", "Visitor counter only with your yes and only once per device, privacy policy updated"],
-["11.12.", "19:06", "v", "Besucherzähler-Frage: deine Auswahl wird farbig hervorgehoben", "Visitor counter question: your choice is highlighted in colour"]
+["11.12.", "19:06", "v", "Besucherzähler-Frage: deine Auswahl wird farbig hervorgehoben", "Visitor counter question: your choice is highlighted in colour"],
+["11.12.", "19:21", "v", "Besucherzähler-Frage: Schutz gegen versehentliches Antippen", "Visitor counter question: protection against accidental taps"]
 ];
