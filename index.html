@@ -236,6 +236,10 @@ details.steps li{margin-bottom:3px}
 #welcome p{font-size:14px;line-height:1.45;margin:0 0 8px;color:#e6dcf7}
 #welcome .btn{display:block;width:100%;margin-top:8px}
 #welcome .tog{margin-top:12px}
+#fpBox{position:fixed;inset:0;background:#000c;z-index:20;overflow:auto;padding:20px 14px}
+#fpBox>div{position:relative;max-width:820px;margin:0 auto;background:var(--bg2,#1f1830);border:1px solid var(--line);border-radius:16px;padding:18px}
+#fpBox .fpx{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--bg3);font-size:16px}
+.fpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:12px 0}.fpl img{width:100%;height:150px;object-fit:contain;background:#000;border-radius:10px;display:block;margin-bottom:6px}.fpl a{color:inherit;text-decoration:none}
 #dlg{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}
 #dlg>div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:360px;width:100%}
 #dlg .row{display:flex;gap:8px;margin-top:14px}
@@ -634,8 +638,8 @@ function bgCard(){
     <p class="small">${T('Unter „Kapitel“ bei einer Mission auf 🖼️ tippen und ein Bild wählen, z. B. Raul.','Under "Chapters", tap 🖼️ next to a mission and choose a picture, e.g. Raul.')}</p>
     <h3 style="margin:16px 0 4px;font-size:15px">📱 ${T('Aufs andere Gerät','To another device')}</h3>
     <p class="small">${T('So kommen deine Bilder per WhatsApp vom PC aufs Handy, ohne Dateien zu suchen. Deine Haken bleiben, wie sie sind. Nur für dich, bitte nicht weitergeben.','This gets your pictures from PC to phone via WhatsApp, without searching for files. Your checkmarks stay as they are. For your own use only, please do not pass them on.')}</p>
-    <p class="small">${T('<b>1.</b> Hier auf „Als Fotos speichern“ tippen.<br><b>2.</b> Alle Fotos „leonida-…“ in WhatsApp <b>als Fotos</b> an dich selbst schicken.<br><b>3.</b> Am Handy hier auf „Aus Galerie holen“ tippen und sie auswählen. Die App sortiert sie von selbst ein.','<b>1.</b> Tap "Save as photos" here.<br><b>2.</b> Send all "leonida-…" photos to yourself on WhatsApp <b>as photos</b>.<br><b>3.</b> On your phone, tap "Get from gallery" here and choose them. The app sorts them in by itself.')}</p>
-    ${any ? `<button class="btn" id="fpSave">📤 ${T('Als Fotos speichern','Save as photos')}</button>` : ''}<button class="btn" id="fpLoad">📥 ${T('Aus Galerie holen','Get from gallery')}</button>
+    <p class="small">${T('<b>1.</b> Am PC hier auf „Fotos fürs Handy“ klicken.<br><b>2.</b> Jedes Foto mit „Kopieren“ und Strg + V in WhatsApp an dich selbst schicken.<br><b>3.</b> Am Handy hier auf „Aus Galerie holen“ tippen und sie auswählen. Die App sortiert sie von selbst ein.','<b>1.</b> On your PC, click "Photos for your phone" here.<br><b>2.</b> Send each photo to yourself on WhatsApp with "Copy" and Ctrl + V.<br><b>3.</b> On your phone, tap "Get from gallery" here and choose them. The app sorts them in by itself.')}</p>
+    ${any ? `<button class="btn" id="fpSave">📤 ${T('Fotos fürs Handy','Photos for your phone')}</button>` : ''}<button class="btn" id="fpLoad">📥 ${T('Aus Galerie holen','Get from gallery')}</button>
     <details class="small" style="margin-top:10px"><summary style="cursor:pointer">${T('Andere Möglichkeit: alles in einer Datei','Another way: everything in one file')}</summary>
     <p class="small">${T('Gut als Sicherung am PC. Die Datei kannst du auch an dich selbst mailen und am Handy herunterladen.','Good as a backup on your PC. You can also email the file to yourself and download it on your phone.')}</p>
     ${any ? `<button class="btn" id="dkSave">${T('Datei speichern','Save file')}</button>` : ''}<button class="btn" id="dkLoad">${T('Datei einlesen','Import file')}</button></details>
@@ -744,8 +748,27 @@ async function fpSave(){
   const l = await PDB.deko(), set = {h: LS.get('bgHell', 70), b: LS.get('bgKasten', 35)}, bg = l.filter(v => v.k.startsWith('__bg')), mi = l.filter(v => !v.k.startsWith('__bg')), packs = bg.map(v => [v]);
   for (let i = 0; i < mi.length; i += 9) packs.push(mi.slice(i, i + 9));
   const files = []; for (const p of packs) files.push(new File([await fpSheet(p, set)], `leonida-${files.length + 1}.jpg`, {type: 'image/jpeg'}));
-  for (const f of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); await new Promise(r => setTimeout(r, 500)); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
-  toast(T(`✓ ${files.length} Fotos gespeichert. Jetzt alle als Fotos an dich selbst schicken.`, `✓ ${files.length} photos saved. Now send them all to yourself as photos.`));
+  fpShow(files);
+}
+/* Fertige Fotos zeigen: PC = einzeln kopieren (Strg+V in WhatsApp) oder speichern, Handy = alle teilen */
+function fpShow(files){
+  $('#fpBox')?.remove();
+  const box = document.createElement('div'), urls = files.map(f => URL.createObjectURL(f)), n = files.length;
+  const canShare = matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files}), canCopy = !!(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
+  box.id = 'fpBox';
+  box.innerHTML = `<div><button class="fpx" aria-label="${T('Schließen','Close')}">✕</button><h2>📤 ${T(n === 1 ? 'Dein Foto' : `Deine ${n} Fotos`, n === 1 ? 'Your photo' : `Your ${n} photos`)}</h2>
+    <p>${canShare ? T('Auf „Alle teilen“ tippen und WhatsApp wählen, an dich selbst.','Tap "Share all" and choose WhatsApp, to yourself.') : canCopy ? T('Öffne WhatsApp auf dem PC mit dem Chat an dich selbst. Dann für jedes Foto: <b>„Kopieren“</b> klicken, in WhatsApp <b>Strg + V</b> drücken und senden.','Open WhatsApp on your PC with the chat to yourself. Then for each photo: click <b>"Copy"</b>, press <b>Ctrl + V</b> in WhatsApp and send.') : T('Fotos einzeln speichern und als Fotos an dich selbst schicken.','Save the photos one by one and send them to yourself as photos.')}</p>
+    ${canShare ? `<button class="btn main" data-all>${T('Alle teilen','Share all')}</button>` : ''}
+    <div class="fpl">${urls.map((u, i) => `<div><img src="${u}" alt="${T('Foto','Photo')} ${i + 1}">${canCopy && !canShare ? `<button class="btn main" data-c="${i}">📋 ${T('Kopieren','Copy')}</button>` : ''}<a class="btn" href="${u}" download="${files[i].name}">💾 ${T('Speichern','Save')}</a></div>`).join('')}</div>
+    <p class="small">${T('Danach am Handy in der App: „Daten“ → „Aus Galerie holen“.','Then in the app on your phone: "Data" → "Get from gallery".')}</p></div>`;
+  const close = () => { box.remove(); document.removeEventListener('keydown', esc1); urls.forEach(u => URL.revokeObjectURL(u)); }, esc1 = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', esc1); box.querySelector('.fpx').onclick = close; box.onclick = e => { if (e.target === box) close(); };
+  const all = box.querySelector('[data-all]'); if (all) all.onclick = () => navigator.share({files}).catch(err => { if (err.name !== 'AbortError') toast(T('Teilen ging nicht: ','Sharing failed: ') + err.message); });
+  box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.c, png = loadImg(urls[i]).then(im => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); return new Promise(r => c.toBlob(r, 'image/png')); });
+    navigator.clipboard.write([new ClipboardItem({'image/png': png})]).then(() => { b.textContent = T('✓ Kopiert','✓ Copied'); b.classList.remove('main'); toast(T(`✓ Foto ${i + 1} von ${n} kopiert. Jetzt in WhatsApp Strg + V drücken.`, `✓ Photo ${i + 1} of ${n} copied. Now press Ctrl + V in WhatsApp.`)); }).catch(err => toast(T('Kopieren ging nicht, bitte „Speichern“ nehmen: ','Copying failed, please use "Save": ') + err.message));
+  });
+  document.body.append(box);
 }
 async function fpLoad(files){
   const all = {pos: {}, bilder: []}; let bad = 0; toast(T('⏳ Fotos werden gelesen …','⏳ Reading photos …'));
