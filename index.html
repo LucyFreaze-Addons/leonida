@@ -2165,9 +2165,21 @@ function applyProgress({neu, tps, mvs}){
   LS.set('found', found); updateHeader(); refreshViews(); if (curView === 'vMap') drawMarkers();
   return neu.length;
 }
+/* Leonida kann zweimal offen sein (App und Fenster vom QR-Code): immer den gespeicherten Stand nehmen,
+   sonst überschreibt ein Fenster die neuen Haken des anderen (gemeldet vom Cheffe 11.12.) */
+function freshen(draw){
+  const f = LS.get('found', {}), g = LS.get('gone', {}), t = LS.get('trProg', {}), m = LS.get('msMove', {});
+  if (JSON.stringify([f, g, t, m]) === JSON.stringify([found, gone, trProg, msMove])) return;
+  found = f; gone = g; trProg = t; msMove = m; goneSnap = Object.keys(f);
+  if (draw && markers.length) { updateHeader(); if (curView !== 'vData') refreshViews(); if (curView === 'vMap') drawMarkers(); }
+}
+window.addEventListener('storage', e => { if (!e.key || /^ls_(found|gone|trProg|msMove)$/.test(e.key)) freshen(true); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) freshen(true); });
+window.addEventListener('pageshow', e => { if (e.persisted) freshen(true); });
 /* WLAN-Abgleich: je Haken gilt, was zuletzt gemacht wurde (abgehakt oder weggenommen) */
-const syncData = () => JSON.stringify({now: Date.now(), f: found, g: gone, tp: trProg, mv: msMove});
+const syncData = () => freshen() || JSON.stringify({now: Date.now(), f: found, g: gone, tp: trProg, mv: msMove});
 function applySync(d){
+  freshen();
   const now = Date.now(), diff = now - (+d.now || now), off = Math.abs(diff) > 3000 ? diff : 0, at = v => Math.min(now, Math.max(1, (+v || 1) + off));
   const old = {...found}; let add = 0, del = 0;
   for (const k in d.f || {}) { const t = at(d.f[k]); if (found[k]) found[k] = Math.max(+found[k] || 1, t); else if (!(gone[k] > t)) { found[k] = t; delete gone[k]; add++; } }
@@ -2180,7 +2192,7 @@ function applySync(d){
   return {add, del};
 }
 async function takeProgressFromLink(){
-  const h = location.hash; if (!h.startsWith('#f=')) return;
+  const h = location.hash; if (!h.startsWith('#f=')) return; freshen(true);
   history.replaceState(null, '', location.pathname + location.search);
   let ids;
   try { ids = await unpackProgress(h.slice(3)); } catch (e) { toast(T('Der Fortschritt-Link ist kaputt oder unvollständig. Bitte den Link neu erstellen und als Ganzes schicken.','The progress link is broken or incomplete. Please create a new link and send it in one piece.')); return; }

@@ -122,5 +122,6 @@ window.UPDATES = [
 ['11.12.','13:00','n','Bilder per WLAN übertragen: QR-Code am PC mit dem Handy scannen, fertig; dazu eine Anleitung für LocalSend','Transfer pictures via Wi-Fi: scan the QR code on your PC with your phone, done; plus a guide for LocalSend'],
 ['11.12.','14:00','t','Bilder per WLAN mit QR-Code vom PC aufs Android-Handy übertragen: selbst getestet, klappt','Transferring pictures from PC to an Android phone via Wi-Fi with a QR code: tested ourselves, works'],
 ['11.12.','15:00','n','Haken per WLAN abgleichen: QR-Code am PC mit dem Handy scannen, danach haben beide Geräte dieselben Haken','Sync checkmarks via Wi-Fi: scan the QR code on your PC with your phone, then both devices have the same checkmarks'],
-['11.12.','16:00','v','Haken per WLAN abgleichen: weggenommene Haken verschwinden jetzt auch am anderen Gerät','Sync checkmarks via Wi-Fi: removed checkmarks now disappear on the other device too']
+['11.12.','16:00','v','Haken per WLAN abgleichen: weggenommene Haken verschwinden jetzt auch am anderen Gerät','Sync checkmarks via Wi-Fi: removed checkmarks now disappear on the other device too'],
+['11.12.','17:00','f','Haken gingen verloren, wenn Leonida auf einem Gerät zweimal offen war, zum Beispiel nach dem QR-Code','Checkmarks got lost when Leonida was open twice on one device, e.g. after the QR code']
 ];
