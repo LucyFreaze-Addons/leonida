@@ -63,7 +63,7 @@ window.EXTRAS.trophaeen = {
     ]],
     ['Geld, Autos und Immobilien', [
       ['autos', 'Von 0 auf 100', 'Whip It Good', 'B', '100 verschiedene Fahrzeuge entdecken.', 'Mit der WAiNK-App den Verkehr an einer belebten Straße scannen, fahren muss man sie nicht. Für 100 % braucht man 200.'],
-      ['waschen', 'Kleinvieh macht auch Mist', 'Dime on the Dollar', 'B', '250.000 $ an markierten Scheinen über Kontakte waschen.', 'Nach „Credit Check“ gibt es den Farbpatronen-Störsender. Beute aus Banken und Kredithai-Läden verkaufen, Yasmani zahlt am besten.', {ms:["Yasmani's ATM Jobs","Yasmani's Payday Loan Jobs"]}],
+      ['waschen', 'Kleinvieh macht auch Mist', 'Dime on the Dollar', 'B', '250.000 $ an markierten Scheinen über Kontakte waschen.', 'Nach „Credit Check“ gibt es das Farbbomben-Störgerät. Beute aus Banken und Kredithai-Läden verkaufen, Yasmani zahlt am besten.', {ms:["Yasmani's ATM Jobs","Yasmani's Payday Loan Jobs"]}],
       ['goenn', 'Gönn dir', 'Treat Yo Self', 'B', '100.000 $ in Geschäften ausgeben.', 'Läuft über alle Läden zusammen. Waffen, Tuning und Tattoos gehen am schnellsten.'],
       ['boxen', 'Little Boxes', 'Little Boxes', 'B', 'Alle Garagen kaufen.', 'Die 8 Garagen in der App „Vice City Real Estate“ (ab „Alltagsauto“), zusammen etwa 160.000 $. Die Story-Garagen zählen nicht.', {tab:'garagen'}],
       ['sofort', 'Kommt sofort, Bro', 'On the Spot', 'B', 'Zehn Fahrzeuge in der Scooter-Bros-App registrieren.', 'Gestohlene Autos bei Moses umlackieren und registrieren, ab Kapitel 3 auch mit Peilsender bei Pay ’n’ Spray. Braucht freie Garagenplätze und kostet Geld.', {ms:['Steal Vehicles for Moses']}]

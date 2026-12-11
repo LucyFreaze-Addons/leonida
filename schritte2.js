@@ -275,7 +275,7 @@ Object.assign(window.MISSION_STEPS, {
   'Mit irgendeinem Fahrzeug zu Cecilias Villa: in der Lobby durch die rechte Tür, die Treppe hoch, in den Raum am Ende des Flurs. Sie greift an: schnell schießen.'],
   t:'Nur Lucia. Belohnung 10.000 $ und die 5.000 $ Gebühr zurück, Trophäe „Road to Rehabilitation“.'},
 "Yasmani's ATM Jobs":{s:[
-  'Nach „Yasmani’s Jewelry Jobs“ und „Credit Check“ auf Yasmani warten. Ohne den Farbpatronen-Störsender aus „Credit Check“ keinen Automaten anfassen!',
+  'Nach „Yasmani’s Jewelry Jobs“ und „Credit Check“ auf Yasmani warten. Ohne das Farbbomben-Störgerät aus „Credit Check“ keinen Automaten anfassen!',
   'Ein Fahrzeug mit Seilwinde holen: am einfachsten Yasmanis Declasse Rancher ’86 hinter seinem Vape & Smoke Shop, oder einen Abschleppwagen stehlen.',
   'Die drei markierten vollen Automaten anfahren: Megamart, Casino und Xero Gas. Sie sind nur einen Spieltag voll.',
   'Rückwärts an den Automaten, bis die Winde einrastet, und vorwärts herausreißen. Weiterziehen, bis er zerbricht, oder mit Haftbomben sprengen.',
