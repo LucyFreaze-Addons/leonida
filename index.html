@@ -294,7 +294,7 @@ details.steps li{margin-bottom:3px}
 <div class="small" style="margin-top:6px">Die Anleitung findest du immer unten unter „Daten“.</div></div></div>
 <div id="series"><button class="sx" id="serX">✕</button><div class="st" id="serT"></div><img id="serImg" alt=""><div class="sb"><button id="serP">◀</button><button id="serN">▶</button></div></div>
 <div id="viewer"><img alt=""><button id="vdel" class="btn warn" style="display:none;max-width:280px">🗑 Eigenes Foto löschen</button><div>Antippen zum Schließen</div></div>
-<input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="bgIn" accept="image/*" style="display:none"><input type="file" id="fotoIn" style="display:none">
+<input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="bgIn" accept="image/*" style="display:none"><input type="file" id="fotoIn" accept=".json,application/json,text/plain,application/octet-stream" style="display:none">
 
 <script>window.__EN = (function(){ try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'de' || q === 'en') return q === 'en'; var v = JSON.parse(localStorage.getItem('ls_lang')); if (v === 'de' || v === 'en') return v === 'en'; } catch (e) {} return !/^de/i.test(navigator.language || 'de'); })();
 function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '') + '.js"><\/script>'); }</script>
@@ -633,7 +633,8 @@ function bgCard(){
     <label class="tog"><input type="checkbox" id="mtOn"${LS.get('mtOff', false) ? '' : ' checked'}>${T('Bild-Knopf 🖼️ bei den Missionen zeigen','Show the picture button 🖼️ for missions')}</label>
     <p class="small">${T('Unter „Kapitel“ bei einer Mission auf 🖼️ tippen und ein Bild wählen, z. B. Raul.','Under "Chapters", tap 🖼️ next to a mission and choose a picture, e.g. Raul.')}</p>
     <h3 style="margin:16px 0 4px;font-size:15px">📱 ${T('Aufs andere Gerät','To another device')}</h3>
-    <p class="small">${T('Macht eine Datei mit allen Hintergründen und Missionsbildern. Am anderen Gerät einlesen. Nur für dich, bitte nicht weitergeben.','Creates a file with all backgrounds and mission pictures. Import it on the other device. For your own use only, please do not share it.')}</p>
+    <p class="small">${T('Macht eine Datei mit allen Hintergründen und Missionsbildern. Nur für dich, bitte nicht weitergeben.','Creates a file with all backgrounds and mission pictures. For your own use only, please do not pass it on.')}</p>
+    <p class="small">${T('<b>Android, am einfachsten:</b> Datei per WhatsApp an dich selbst schicken, am Handy lange darauf drücken, „Teilen“ und dann „Leonida“ wählen. Dafür muss die App installiert sein (Browser-Menü → „App installieren“). <b>Sonst:</b> Datei in „Downloads“ speichern und auf „Bilder einlesen“ tippen.','<b>Android, the easy way:</b> send the file to yourself on WhatsApp, press and hold it on your phone, choose "Share" and then "Leonida". The app must be installed for this (browser menu → "Install app"). <b>Otherwise:</b> save the file to "Downloads" and tap "Import pictures".')}</p>
     ${any ? `<button class="btn" id="dkSave">${T('Bilder sichern (Datei)','Back up pictures (file)')}</button>` : ''}<button class="btn" id="dkLoad">${T('Bilder einlesen','Import pictures')}</button>
   </div>`;
 }
@@ -714,15 +715,30 @@ $('#camIn').onchange = e => {
     .catch(err => toast(T('Foto ging nicht: ','Photo failed: ') + err.message));
 };
 $('#fotoIn').onchange = e => {
-  const f = e.target.files && e.target.files[0]; if (!f) return;
-  f.text().then(t => {
+  const f = e.target.files && e.target.files[0]; if (f) f.text().then(readBackup).catch(backupBad);
+};
+}
+const backupBad = err => toast(T('Einlesen ging nicht: ','Import failed: ') + (err instanceof SyntaxError ? T('das ist keine Leonida-Datei','this is not a Leonida file') : err.message));
+/* Bilder- oder Foto-Sicherung einlesen (Text der Datei) */
+function readBackup(t){
     const d = JSON.parse(t); if (d && d.format === 'LEONIDA-BILDER1') return readDeko(d);
     if (!d || d.format !== 'LEONIDA-FOTOS1' || !Array.isArray(d.fotos)) throw new Error(T('keine Foto-Sicherung','not a photo backup'));
     const have = new Set(Object.values(myPics).flat().map(v => v.id + '|' + v.t));
     const neu = d.fotos.filter(x => x.id && x.d && String(x.d).startsWith('data:image/') && !have.has(x.id + '|' + x.t));
     return Promise.all(neu.map(x => { const v = {k: x.id + '|' + x.t, id: x.id, d: x.d, t: x.t}; return PDB.put(v).then(() => (myPics[x.id] = myPics[x.id] || []).push(v)); })).then(() => { toast(T(`✓ ${neu.length} Fotos eingelesen`, `✓ ${neu.length} photos imported`)); refreshViews(); });
-  }).catch(err => toast(T('Einlesen ging nicht: ','Import failed: ') + err.message));
-};
+}
+/* Android: aus WhatsApp & Co. über „Teilen“ geschickte Datei (sw.js legt sie ab), erst nachfragen, dann einlesen */
+async function takeShared(){
+  const q = new URLSearchParams(location.search); if (!q.has('geteilt')) return;
+  history.replaceState(null, '', location.pathname);
+  try {
+    const c = await caches.open('geteilt'), r = await c.match('geteilte-datei'); if (!r) throw new Error(T('keine Datei angekommen','no file received'));
+    const t = await r.text(); await c.delete('geteilte-datei');
+    const d = JSON.parse(t), n = d && (d.format === 'LEONIDA-BILDER1' ? d.bilder : d.format === 'LEONIDA-FOTOS1' ? d.fotos : null);
+    if (!Array.isArray(n)) throw new Error(T('das ist keine Leonida-Datei','this is not a Leonida file'));
+    ask(T(`<b>${n.length}</b> ${d.format === 'LEONIDA-BILDER1' ? 'Hintergründe und Missionsbilder' : 'eigene Fotos'} aus der geteilten Datei einlesen?${d.format === 'LEONIDA-BILDER1' ? '<br>Bilder für dieselben Bereiche werden ersetzt.' : ''}`, `Import <b>${n.length}</b> ${d.format === 'LEONIDA-BILDER1' ? 'backgrounds and mission pictures' : 'own photos'} from the shared file?${d.format === 'LEONIDA-BILDER1' ? '<br>Pictures for the same sections will be replaced.' : ''}`),
+      () => Promise.resolve().then(() => readBackup(t)).catch(backupBad), null, T('Einlesen','Import'));
+  } catch (err) { backupBad(err); }
 }
 function savePhotos(){
   const l = Object.values(myPics).flat(); if (!l.length) { toast(T('Noch keine eigenen Fotos','No own photos yet')); return; }
@@ -2014,7 +2030,7 @@ async function takeProgressFromLink(){
 window.addEventListener('hashchange', takeProgressFromLink);
 /* ---------- Begrüßung beim Start (abwählbar) ---------- */
 function showWelcome(){
-  if (LS.get('welcomeOff', false) || location.hash.startsWith('#f=')) return;
+  if (LS.get('welcomeOff', false) || location.hash.startsWith('#f=') || /[?&]geteilt=/.test(location.search)) return;
   const w = $('#welcome'); $('#wOff').checked = false; w.style.display = 'flex';
   const close = () => { if ($('#wOff').checked) LS.set('welcomeOff', true); w.style.display = 'none'; };
   $('#wGo').onclick = close;
@@ -2137,7 +2153,7 @@ loadRaw().then(txt => {
   catch (e) { $('#vList').innerHTML = `<div class="empty">${T('Daten konnten nicht geladen werden.','Data could not be loaded.')}</div>`; return; }
   updateHeader(); renderList();
   initPhotos(); takeProgressFromLink();
-  showWelcome(); loadDeko(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); });
+  showWelcome(); loadDeko(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); takeShared(); });
   if (LS.get('autoUpdate', true) && Date.now() - LS.get('lastCheck', 0) > 20*3600e3) setTimeout(() => startUpdate(true), 1500);
 });
 if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!window.__reloaded) { window.__reloaded = true; location.reload(); } });
