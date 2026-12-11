@@ -46,7 +46,7 @@ window.ANLEITUNG = [
     'Der Ausschnitt bewegt sich nur, wenn das Bild größer als der Bildschirm ist: hochkant nach links und rechts, am PC nach oben und unten.',
     'Missionen: Unter „Kapitel“ auf 🖼️ neben der Mission tippen. Das Bild kann auch für alle Missionen derselben Person gelten. Antippen zeigt es groß, dort kannst du es ändern oder entfernen.',
     'Originalbilder zu GTA 6 findest du über die Knöpfe „Gemalte Bilder bei Rockstar“ und „Screenshots bei Rockstar“. Fürs Handy dort die Größe „Phone“ nehmen.',
-    'Vom PC aufs Handy: „Bilder sichern (Datei)“, die Datei per WhatsApp an dich selbst schicken. Am Android-Handy lange auf die Datei drücken, „Teilen“ und „Leonida“ wählen (App muss installiert sein). Am iPhone die Datei in „Dateien“ sichern und in der App „Bilder einlesen“ tippen. Die Bilder sind nicht im Fortschritt-Link und nicht in „Fotos sichern“.'
+    'Vom PC aufs Handy: „Bilder sichern (Datei)“, die Datei an dich selbst mailen. Am Handy die Datei herunterladen und in der App „Bilder einlesen“ tippen. Bietet dein Android-Handy beim Teilen „Leonida“ an, geht es auch direkt. Deine Haken bleiben dabei, wie sie sind. Die Bilder sind nicht im Fortschritt-Link und nicht in „Fotos sichern“.'
   ]],
   ['🔗 Fortschritt aufs andere Gerät', [
     'Unter „Daten“ auf „🔗 Fortschritt-Link“ tippen und den Link an dich selbst schicken (Mail, WhatsApp).',
