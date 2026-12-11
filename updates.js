@@ -118,5 +118,6 @@ window.UPDATES = [
 ['10.12.','20:00','v','Eigene Hintergründe: eigenes Vorschaufenster beim Einstellen, der Hintergrund der Seite „Daten“ ändert sich dabei nicht mehr','Own backgrounds: separate preview window while adjusting, the background of the “Data” page no longer changes'],
 ['11.12.','10:00','n','Hintergründe und Missionsbilder vom PC aufs Handy: alles in einer ZIP-Datei, die App liest sie ohne Entpacken und sortiert alles von selbst ein','Backgrounds and mission pictures from PC to phone: everything in one ZIP file, the app reads it without unpacking and sorts everything in by itself'],
 ['11.12.','11:00','v','Eigene Hintergründe: Schrift auf hellen Bildern besser lesbar','Own backgrounds: text easier to read on bright pictures'],
-['11.12.','12:00','v','Bilder vom PC aufs Handy: eigene Anleitung für Android (selbst ausprobiert) und iPhone','Pictures from PC to phone: separate guides for Android (tried out ourselves) and iPhone']
+['11.12.','12:00','v','Bilder vom PC aufs Handy: eigene Anleitung für Android (selbst ausprobiert) und iPhone','Pictures from PC to phone: separate guides for Android (tried out ourselves) and iPhone'],
+['11.12.','13:00','n','Bilder per WLAN übertragen: QR-Code am PC mit dem Handy scannen, fertig; dazu eine Anleitung für LocalSend','Transfer pictures via Wi-Fi: scan the QR code on your PC with your phone, done; plus a guide for LocalSend']
 ];

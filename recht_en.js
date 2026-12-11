@@ -9,7 +9,7 @@ window.IMPRESSUM = {
 window.RECHT = {
   datenschutz: {
     titel: 'Privacy Policy',
-    stand: 'As of: December 10, 2026',
+    stand: 'As of: December 11, 2026',
     teile: [
       ['In short', [
         'This is a translation for convenience. The German version is legally binding.',
@@ -37,12 +37,18 @@ window.RECHT = {
       ]],
       ['4. Storage on your device', [
         'For the app to work, it stores in the browser on your device: your checkmarks and settings (localStorage), your own photos and your background and mission pictures (IndexedDB) and the app files including map tiles for use without internet (service worker, cache).',
-        'This data does not leave your device. The storage is strictly necessary for the function you requested (Section 25(2) No. 2 TDDDG).',
+        'This data does not leave your device unless you transfer or share it yourself (sections 5 and 5a). The storage is strictly necessary for the function you requested (Section 25(2) No. 2 TDDDG).',
         'Deletion: delete the website data of this site in the browser settings or remove the app from the home screen. After that, checkmarks and photos are gone.'
       ]],
       ['5. Progress link and backups', [
         'The progress link contains your checkmarks in the part after the #. This part is not sent to GitHub or any other server when the link is opened.',
         'Whether and how you pass on the link or a backup (text or photo file) is your decision. When sending via WhatsApp, mail, etc., the privacy policies of these services apply.'
+      ]],
+      ['5a. Transfer via Wi-Fi', [
+        'If you use "Send via Wi-Fi" or "Get via Wi-Fi" (and only then), your background and mission pictures go encrypted directly from one device to the other (WebRTC). They are not stored on any server.',
+        'So that the devices can find each other, the relay service ntfy.sh (ntfy LLC, USA) briefly passes on the technical contact data. It is encrypted with the code from the QR code, and we ask the service not to cache it. The browser also asks a Cloudflare server (stun.cloudflare.com, Cloudflare Inc., USA) at which address the device can be reached. Both services see your IP address. The other device sees it as well.',
+        'The legal basis is Art. 6(1)(b) and (f) GDPR (the transfer you requested). Data may be transferred to the USA. If you do not want this, use the ZIP file.',
+        'More: https://docs.ntfy.sh/privacy/ and https://www.cloudflare.com/privacypolicy/'
       ]],
       ['6. Own photos and photo pack', [
         'Photos you add via 📷 stay on your device.',

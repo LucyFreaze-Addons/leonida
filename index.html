@@ -36,6 +36,7 @@ body.hasbg .view .item.sub{background:rgb(26 20 40 / var(--kasten,.65))}
 #bgPrev{position:relative;margin-top:6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background-size:cover}
 #bgPrev i{position:absolute;inset:0;background:#14101c}#bgPrev span{position:absolute;left:5%;right:5%;top:6%;height:16%;border-radius:6px;border:1px solid var(--line);background:rgb(31 24 48 / var(--kasten,.65))}
 #bgPrev span:nth-of-type(2){top:27%}#bgPrev span:nth-of-type(3){top:48%}
+.wlq{width:min(260px,70vw);margin:12px auto;border-radius:10px;overflow:hidden;line-height:0}.wlc{text-align:center;font-size:24px;font-weight:800;letter-spacing:2px;user-select:all}.wls{min-height:24px;text-align:center;font-weight:700;margin-top:10px}.wli{display:block;width:100%;font-size:22px;text-align:center;letter-spacing:2px;text-transform:uppercase;padding:10px;margin:10px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg3);color:inherit}
 .howto{margin:6px 0;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.howto summary{cursor:pointer;font-weight:700}.howto p{margin:8px 0 2px;line-height:1.55}
 .bgts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:14px}
 .bgt{border:2px solid var(--line);border-radius:10px;overflow:hidden;padding:0;background:var(--bg3);text-align:left}.bgt.on{border-color:var(--pink)}
@@ -303,7 +304,7 @@ details.steps li{margin-bottom:3px}
 
 <script>window.__EN = (function(){ try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'de' || q === 'en') return q === 'en'; var v = JSON.parse(localStorage.getItem('ls_lang')); if (v === 'de' || v === 'en') return v === 'en'; } catch (e) {} return !/^de/i.test(navigator.language || 'de'); })();
 function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '') + '.js"><\/script>'); }</script>
-<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="community.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
+<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="community.js"></script><script src="wlan.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
 <script src="missions.js"></script>
 <script src="cards.js"></script>
 <script src="fundorte.js"></script>
@@ -638,11 +639,16 @@ function bgCard(){
     <label class="tog"><input type="checkbox" id="mtOn"${LS.get('mtOff', false) ? '' : ' checked'}>${T('Bild-Knopf 🖼️ bei den Missionen zeigen','Show the picture button 🖼️ for missions')}</label>
     <p class="small">${T('Unter „Kapitel“ bei einer Mission auf 🖼️ tippen und ein Bild wählen, z. B. Raul.','Under "Chapters", tap 🖼️ next to a mission and choose a picture, e.g. Raul.')}</p>
     <h3 style="margin:16px 0 4px;font-size:15px">📱 ${T('Aufs andere Gerät','To another device')}</h3>
-    <p class="small">${T('So kommen alle deine Bilder auf einmal vom PC aufs Handy. Deine Haken bleiben, wie sie sind. Nur für dich, bitte nicht weitergeben.','This gets all your pictures from PC to phone at once. Your checkmarks stay as they are. For your own use only, please do not pass them on.')}</p>
-    <p class="small">${T('<b>Am PC:</b> Auf „Alle Bilder als ZIP“ klicken, die Datei zum Beispiel auf dem Desktop speichern und in WhatsApp an dich selbst schicken. Dann am Handy:','<b>On your PC:</b> click "All pictures as ZIP", save the file, for example on your desktop, and send it to yourself on WhatsApp. Then on your phone:')}</p>
+    <p class="small">${T('So kommen alle deine Bilder auf einmal aufs andere Gerät, zum Beispiel vom PC aufs Handy. Deine Haken bleiben, wie sie sind. Nur für dich, bitte nicht weitergeben.','This gets all your pictures to another device at once, e.g. from PC to phone. Your checkmarks stay as they are. For your own use only, please do not pass them on.')}</p>
+    <p class="small">📶 ${T('<b>Am schnellsten per WLAN:</b> Am PC auf „Per WLAN senden“ klicken und den QR-Code mit der Handy-Kamera scannen. Beide Geräte müssen im selben WLAN und online sein. Die Bilder gehen verschlüsselt direkt von Gerät zu Gerät.','<b>The fastest way, via Wi-Fi:</b> click "Send via Wi-Fi" on your PC and scan the QR code with your phone’s camera. Both devices must be online and on the same Wi-Fi. The pictures go directly from device to device, encrypted.')}</p>
+    ${any ? `<button class="btn main" id="wlSend">📶 ${T('Per WLAN senden','Send via Wi-Fi')}</button>` : ''}<button class="btn" id="wlGet">📶 ${T('Per WLAN holen','Get via Wi-Fi')}</button>
+    <details class="small howto"><summary>📦 ${T('Als Datei: WhatsApp, Mail oder LocalSend','As a file: WhatsApp, email or LocalSend')}</summary>
+    <p class="small">${T('<b>Am PC:</b> Auf „Alle Bilder als ZIP“ klicken, die Datei zum Beispiel auf dem Desktop speichern und in WhatsApp an dich selbst schicken (oder LocalSend nehmen). Dann am Handy:','<b>On your PC:</b> click "All pictures as ZIP", save the file, for example on your desktop, and send it to yourself on WhatsApp (or use LocalSend). Then on your phone:')}</p>
     <details class="small howto"><summary>🤖 ${T('Android: so geht’s','Android: how it works')}</summary><p class="small">${T('<b>1.</b> Einmalig aus dem Play Store den Dateimanager <b>Solid Explorer</b> installieren (nach der Testzeit kann er Geld kosten). Hast du schon einen anderen, probier zuerst den.<br><b>2.</b> In WhatsApp <b>lange</b> auf die Datei drücken → „Teilen“ → <b>Solid Explorer</b>. Er steht oft erst unter „Mehr“.<br><b>3.</b> Im Ordner <b>„Download“</b> speichern. Dort siehst du sie auch in der App „Eigene Dateien“ oder „Dateien“. Entpacken musst du nichts.<br><b>4.</b> Hier auf „ZIP einlesen“ tippen, „Downloads“ öffnen (oben links ☰) und die Datei auswählen.<br><b>Ohne extra App:</b> Datei an dich selbst mailen und am Handy herunterladen, dann weiter mit 4.','<b>1.</b> Once only: install the file manager <b>Solid Explorer</b> from the Play Store (it may cost money after the trial). If you already have another one, try that first.<br><b>2.</b> In WhatsApp, <b>press and hold</b> the file → "Share" → <b>Solid Explorer</b>. It is often hidden under "More".<br><b>3.</b> Save it to the <b>"Download"</b> folder. You can also see it there in your "My Files" or "Files" app. No need to unpack it.<br><b>4.</b> Tap "Import ZIP" here, open "Downloads" (☰ at the top left) and choose the file.<br><b>Without an extra app:</b> email the file to yourself and download it on your phone, then continue with 4.')}</p></details>
     <details class="small howto"><summary>🍏 ${T('iPhone: so geht’s','iPhone: how it works')}</summary><p class="small">${T('Du brauchst keine extra App, „Dateien“ von Apple reicht.<br><b>1.</b> In WhatsApp auf die Datei tippen, sodass sie sich öffnet.<br><b>2.</b> Auf das <b>Teilen-Symbol</b> tippen (Kästchen mit Pfeil nach oben).<br><b>3.</b> <b>„In Dateien sichern“</b> wählen, dann „Auf meinem iPhone“ und „Sichern“. Merk dir den Ordner.<br><b>4.</b> Hier auf „ZIP einlesen“ tippen und die Datei dort auswählen. Fragt das iPhone nach, nimm „Datei auswählen“.<br>Tippst du in „Dateien“ auf die ZIP, entpackt das iPhone sie. Das macht nichts, nimm hier einfach wieder die ZIP.<br><i>Diesen Weg konnten wir noch nicht selbst auf einem iPhone testen.</i>','You need no extra app, Apple’s "Files" is enough.<br><b>1.</b> Tap the file in WhatsApp so that it opens.<br><b>2.</b> Tap the <b>share icon</b> (a box with an arrow pointing up).<br><b>3.</b> Choose <b>"Save to Files"</b>, then "On My iPhone" and "Save". Remember the folder.<br><b>4.</b> Tap "Import ZIP" here and choose the file there. If your iPhone asks, pick "Choose File".<br>If you tap the ZIP in "Files", your iPhone unpacks it. That does no harm, just choose the ZIP here again.<br><i>We have not been able to test this on an iPhone ourselves yet.</i>')}</p></details>
+    <details class="small howto"><summary>📡 ${T('LocalSend (WLAN, ohne WhatsApp): so geht’s','LocalSend (Wi-Fi, without WhatsApp): how it works')}</summary><p class="small">${T('LocalSend ist eine kostenlose App ohne Werbung für Windows, Mac, Android und iPhone. Sie gehört nicht zu uns.<br><b>1.</b> LocalSend auf beiden Geräten installieren und im selben WLAN öffnen. Fragt Windows nach der Firewall, erlaube private Netzwerke. Am iPhone den Zugriff aufs lokale Netzwerk erlauben.<br><b>2.</b> Am PC „Senden“ → „Datei“, die ZIP auswählen und dein Handy antippen.<br><b>3.</b> Am Handy annehmen. Wohin gespeichert wird, siehst du in LocalSend unter „Einstellungen“.<br><b>4.</b> Hier auf „ZIP einlesen“ tippen und die Datei dort auswählen.','LocalSend is a free app without ads for Windows, Mac, Android and iPhone. It is not made by us.<br><b>1.</b> Install LocalSend on both devices and open it on the same Wi-Fi. If Windows asks about the firewall, allow private networks. On iPhone, allow access to the local network.<br><b>2.</b> On your PC, choose "Send" → "File", select the ZIP and tap your phone.<br><b>3.</b> Accept on your phone. LocalSend shows where it saves files under "Settings".<br><b>4.</b> Tap "Import ZIP" here and choose the file there.')}</p></details>
     ${any ? `<button class="btn" id="dkSave">📦 ${T('Alle Bilder als ZIP','All pictures as ZIP')}</button>` : ''}<button class="btn" id="dkLoad">📥 ${T('ZIP einlesen','Import ZIP')}</button>
+    </details>
     <details class="small" style="margin-top:10px"><summary style="cursor:pointer">${T('Nur wenige Bilder? Einzeln als Fotos schicken','Only a few pictures? Send them one by one as photos')}</summary>
     <p class="small">${T('Am PC „Fotos fürs Handy“ klicken, jedes Foto mit „Kopieren“ und Strg + V in WhatsApp an dich selbst schicken. Am Handy jedes Foto öffnen, sichern (Android: oben auf ⬇ tippen, iPhone: Teilen-Symbol → „Sichern“) und hier „Aus Galerie holen“ wählen.','On your PC, click "Photos for your phone" and send each photo to yourself on WhatsApp with "Copy" and Ctrl + V. On your phone, open each photo, save it (Android: tap ⬇ at the top, iPhone: share icon → "Save") and choose "Get from gallery" here.')}</p>
     ${any ? `<button class="btn" id="fpSave">📤 ${T('Fotos fürs Handy','Photos for your phone')}</button>` : ''}<button class="btn" id="fpLoad">${T('Aus Galerie holen','Get from gallery')}</button></details>
@@ -656,6 +662,7 @@ function bgWire(){
   on('bgPos', 'oninput', e => { const m = LS.get('bgPosM', {}); m[bgSel] = +e.target.value; LS.set('bgPosM', m); bgApply(); });
   for (const k of ['bgHell','bgKasten']) on(k, 'oninput', e => { LS.set(k, +e.target.value); bgApply(); });
   on('mtOn', 'onchange', e => LS.set('mtOff', !e.target.checked));
+  on('wlSend', 'onclick', () => wlSend().catch(bad)); on('wlGet', 'onclick', wlAsk);
   on('fpSave', 'onclick', () => fpSave().catch(bad));
   on('fpLoad', 'onclick', () => { const i = $('#fpIn'); i.value = ''; i.click(); });
   on('dkSave', 'onclick', saveDeko);
@@ -713,10 +720,11 @@ async function backupText(file){
   }
   throw new Error(T('in der ZIP-Datei sind keine Leonida-Bilder','there are no Leonida pictures in the ZIP file'));
 }
+const dekoText = l => JSON.stringify({format: 'LEONIDA-BILDER1', t: Date.now(), pos: LS.get('bgPosM', {}), hell: LS.get('bgHell', 70), kasten: LS.get('bgKasten', 35), bilder: l.map(v => ({k: v.k, d: v.d}))});
 function saveDeko(){
   PDB.deko().then(l => {
     if (!l.length) return;
-    const name = 'leonida-bilder-' + new Date().toISOString().slice(0, 10), txt = JSON.stringify({format: 'LEONIDA-BILDER1', t: Date.now(), pos: LS.get('bgPosM', {}), hell: LS.get('bgHell', 70), kasten: LS.get('bgKasten', 35), bilder: l.map(v => ({k: v.k, d: v.d}))});
+    const name = 'leonida-bilder-' + new Date().toISOString().slice(0, 10), txt = dekoText(l);
     return window.Android && Android.saveFile ? saveFile(name + '.json', txt, l.length) : saveFile(name + '.zip', zipMake(name + '.json', txt), l.length);
   }).catch(err => toast(T('Ging nicht: ','Failed: ') + err.message));
 }
@@ -2151,10 +2159,11 @@ async function takeProgressFromLink(){
     toast(T(`✓ ${neu.length} Haken übernommen${tps.length ? `, ${tps.length} Zähler` : ''}`, `✓ ${neu.length} checkmarks added${tps.length ? `, ${tps.length} counters` : ''}`));
   });
 }
-window.addEventListener('hashchange', takeProgressFromLink);
+window.addEventListener('hashchange', takeProgressFromLink); window.addEventListener('hashchange', wlFromLink);
 /* ---------- Begrüßung beim Start (abwählbar) ---------- */
+const viaLink = /^#[fw]=/.test(location.hash) || /[?&]geteilt=/.test(location.search);   // beim Laden merken, der Link wird gleich aufgeräumt
 function showWelcome(){
-  if (LS.get('welcomeOff', false) || location.hash.startsWith('#f=') || /[?&]geteilt=/.test(location.search)) return;
+  if (LS.get('welcomeOff', false) || viaLink) return;
   const w = $('#welcome'); $('#wOff').checked = false; w.style.display = 'flex';
   const close = () => { if ($('#wOff').checked) LS.set('welcomeOff', true); w.style.display = 'none'; };
   $('#wGo').onclick = close;
@@ -2276,11 +2285,11 @@ loadRaw().then(txt => {
   try { applyData(txt); }
   catch (e) { $('#vList').innerHTML = `<div class="empty">${T('Daten konnten nicht geladen werden.','Data could not be loaded.')}</div>`; return; }
   updateHeader(); renderList();
-  initPhotos(); takeProgressFromLink();
+  initPhotos(); takeProgressFromLink(); wlFromLink();
   showWelcome(); loadDeko(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); takeShared(); });
   if (LS.get('autoUpdate', true) && Date.now() - LS.get('lastCheck', 0) > 20*3600e3) setTimeout(() => startUpdate(true), 1500);
 });
-if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!window.__reloaded) { window.__reloaded = true; location.reload(); } });
+if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (window.__reloaded) return; window.__reloaded = true; const go = () => $('#fpBox') || $('#dlg').style.display === 'flex' ? setTimeout(go, 1500) : location.reload(); go(); });
 if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

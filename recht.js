@@ -9,7 +9,7 @@ window.IMPRESSUM = {
 window.RECHT = {
   datenschutz: {
     titel: 'Datenschutzerklärung',
-    stand: 'Stand: 10. Dezember 2026',
+    stand: 'Stand: 11. Dezember 2026',
     teile: [
       ['Kurz gesagt', [
         'Die App sammelt keine Daten über dich. Es gibt kein Konto, keine Cookies, keine Werbung und kein Tracking über andere Seiten.',
@@ -36,12 +36,18 @@ window.RECHT = {
       ]],
       ['4. Speicher auf deinem Gerät', [
         'Damit die App funktioniert, speichert sie im Browser auf deinem Gerät: deine Haken und Einstellungen (localStorage), deine eigenen Fotos und deine Hintergrund- und Missionsbilder (IndexedDB) und die App-Dateien samt Kartenteilen für die Nutzung ohne Internet (Service Worker, Cache).',
-        'Diese Daten verlassen dein Gerät nicht. Das Speichern ist für die von dir gewünschte Funktion unbedingt nötig (§ 25 Abs. 2 Nr. 2 TDDDG).',
+        'Diese Daten verlassen dein Gerät nicht, außer du überträgst oder teilst sie selbst (Punkt 5 und 5a). Das Speichern ist für die von dir gewünschte Funktion unbedingt nötig (§ 25 Abs. 2 Nr. 2 TDDDG).',
         'Löschen: in den Browser-Einstellungen die Website-Daten dieser Seite löschen oder die App vom Home-Bildschirm entfernen. Danach sind Haken und Fotos weg.'
       ]],
       ['5. Fortschritt-Link und Sicherungen', [
         'Der Fortschritt-Link enthält deine Haken im Teil nach dem #. Dieser Teil wird beim Öffnen nicht an GitHub oder einen anderen Server geschickt.',
         'Ob und wie du den Link oder eine Sicherung (Text oder Fotodatei) weitergibst, entscheidest du. Beim Versand per WhatsApp, Mail usw. gelten die Datenschutzbestimmungen dieser Dienste.'
+      ]],
+      ['5a. Übertragen per WLAN', [
+        'Wenn du „Per WLAN senden“ oder „Per WLAN holen“ benutzt (und nur dann), gehen deine Hintergrund- und Missionsbilder verschlüsselt direkt von einem Gerät zum anderen (WebRTC). Sie liegen dabei auf keinem Server.',
+        'Damit sich die Geräte finden, gibt der Vermittlungsdienst ntfy.sh (ntfy LLC, USA) kurz die technischen Kontaktdaten weiter. Sie sind mit dem Code aus dem QR-Code verschlüsselt, und wir bitten den Dienst, sie nicht zwischenzuspeichern. Außerdem fragt der Browser einen Server von Cloudflare (stun.cloudflare.com, Cloudflare Inc., USA), unter welcher Adresse das Gerät erreichbar ist. Beide Dienste sehen dabei deine IP-Adresse. Das andere Gerät sieht sie ebenfalls.',
+        'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und f DSGVO (die von dir gewünschte Übertragung). Dabei können Daten in die USA übertragen werden. Möchtest du das nicht, nimm die ZIP-Datei.',
+        'Mehr dazu: https://docs.ntfy.sh/privacy/ und https://www.cloudflare.com/privacypolicy/'
       ]],
       ['6. Eigene Fotos und Foto-Paket', [
         'Fotos, die du über 📷 hinzufügst, bleiben auf deinem Gerät.',
