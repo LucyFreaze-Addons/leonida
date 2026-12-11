@@ -170,7 +170,9 @@ function wlPics(dc, B, ok, bad, alive){
   };
   const start = async () => { try { if (alive) alive(); for (const v of await PDB.all()) mine.set(picKey(v), v); say(); send('L', [...mine.keys()]); ready(); } catch (x) { fail(); } };
   let ready; const loaded = new Promise(r => { ready = r; });
-  dc.onmessage = e => { inQ = inQ.then(async () => { await loaded; const m = String(e.data); if (m[0] === 'd') { txt += m.slice(1); alarm(); if (txt.length > 3e7) throw 0; } else if (m[0] === 'n') { sent = Math.min(give, +m.slice(1) || 0); say(); } else if (m[0] === 'x') { const o = JSON.parse(txt); txt = ''; await take(m[1], o); } }).catch(fail); };
+  dc.onmessage = e => { const m = String(e.data); if (!dead) alarm();
+    if (m[0] === 'n') { sent = Math.min(give, +m.slice(1) || 0); if (!dead) say(); return; }   /* Rückmeldung sofort zeigen, nicht hinter dem Speichern anstellen */
+    inQ = inQ.then(async () => { await loaded; if (m[0] === 'd') { txt += m.slice(1); if (txt.length > 3e7) throw 0; } else if (m[0] === 'x') { const o = JSON.parse(txt); txt = ''; await take(m[1], o); } }).catch(fail); };
   dc.onclose = () => { if (here === null || there === null) fail(); };
   if (dc.readyState === 'open') start(); else dc.onopen = start;
 }
