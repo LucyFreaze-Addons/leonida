@@ -132,5 +132,8 @@ window.UPDATES = [
 ['11.12.','07:50','t','„Kreditwürdigkeit“ selbst gespielt: alle drei Fleeca-Banken mit Kartenknöpfen, neue Schritte und eigene Bilderserie (48 Bilder). Danach: BuckMe-Limit 500.000 $, 20 % Rabatt auf RydeMe und Garagen','"Credit Check" played ourselves: all three Fleeca banks with map buttons, new steps and our own photo series (48 pictures). Afterwards: BuckMe limit $500,000, 20% off RydeMe and garages'],
 ['11.12.','07:55','n','Codes: Tresorcode 1257 der Fleeca-Bank in der Huevo Street','Codes: safe code 1257 of the Fleeca bank on Huevo Street'],
 ['11.12.','07:59','v','„Kreditwürdigkeit“: Bilderserien in der richtigen Reihenfolge und beschriftet (oben vor der Mission, darunter die Mission)','"Credit Check": photo series in the right order and labelled (before the mission on top, the mission below)'],
-['11.12.','08:04','v','„Kreditwürdigkeit“: Warnung, die Haftbomben bei Karim nicht zu vergessen (für den Tresor in der 2. Bank)','"Credit Check": warning not to forget the sticky bombs at Karim’s (for the safe in bank 2)']
+['11.12.','08:04','v','„Kreditwürdigkeit“: Warnung, die Haftbomben bei Karim nicht zu vergessen (für den Tresor in der 2. Bank)','"Credit Check": warning not to forget the sticky bombs at Karim’s (for the safe in bank 2)'],
+["11.12.", "14:38", "n", "Peewees-Werbetafeln: 4 Tafeln und Filiale einzeln abhakbar, mit Schritten und eigenen Bilderserien", "Peewees' billboards: tick the 4 billboards and the store one by one, with steps and own photo series"],
+["11.12.", "14:38", "v", "Yasmanis Geldautomaten-Jobs ist jetzt eine Sanduhr-Mission: 3 Automaten mit Karten-Knopf und Haken, selbst getestet (33.120 $), 50 Bilder", "Yasmani's ATM Jobs is now a timed mission: 3 ATMs with map button and tick, tested ourselves ($33,120), 50 pictures"],
+["11.12.", "14:38", "n", "„Falsche Adresse“: alle Schritte selbst gespielt, 43 Bilder", "\"Caught Slipping\": all steps played ourselves, 43 pictures"]
 ];

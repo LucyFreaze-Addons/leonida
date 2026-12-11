@@ -498,11 +498,15 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 },
 "Caught Slipping": {
 "s": [
-"Catch the thief.",
-"Search his bag.",
-"Drive to Big House Storage.",
-"Follow Jason, the bag goes into locker A726."
-]
+"Go home to Bayside apartment 201. Surprise: there are burglars inside.",
+"As Lucia, chase the first thief across the construction site. He is hard to catch on foot: a shot in the leg helps (picture 12).",
+"Search his bag. There is only underwear in it. Lucia calls Jason.",
+"Now continue as Jason: follow the second thief through the back of the music store. ⚠️ As soon as you enter the sales room he attacks from behind. Knock him out and search his bag too.",
+"Lucia checks the apartment: the hard drive and the statue are still there, but not safe anymore.",
+"Take both to Big House Storage, the big yellow building you can see from the highway.",
+"Walk past the front desk to the elevator, upstairs the case goes into locker A726."
+],
+"t": "✅ Tested ourselves (11.12.) with our own photo series. The mission starts by itself as soon as you come home. Best save before and carry a pistol."
 },
 "Crosstown Traffic": {
 "s": [

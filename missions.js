@@ -153,7 +153,7 @@ window.MISSIONS_RAW = `
 3|-|Peach! (Join the Cellerica Initiation)|sf|Lucia|Andy|-
 3|-|Read the Label (Retrieve the Cellerica Van)|sf|Lucia|Andy|-
 3|-|Puff Puff Pass (Meet at the Warehouse)|sf|Lucia|Andy|Trophäe „Road to Rehabilitation“
-3|-|Yasmani's ATM Jobs|sf|-|Yasmani|Kann man auslassen
+3|-|Yasmani's ATM Jobs|timed|-|Yasmani|⏳ Sanduhr! Am selben Spieltag machen, an dem Yasmanis Nachricht kommt: Die Automaten sind nur einen Tag voll
 3|-|Yasmani's Payday Loan Jobs|sf|-|Yasmani|-
 3|-|Steal the Gold Blammer|sf|-|Yasmani|Kann man auslassen
 3|-|Yasmani's Bank Jobs|sf|-|Yasmani|Kann man auslassen

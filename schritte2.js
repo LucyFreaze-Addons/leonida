@@ -277,11 +277,11 @@ Object.assign(window.MISSION_STEPS, {
 "Yasmani's ATM Jobs":{s:[
   'Nach „Yasmani’s Jewelry Jobs“ und „Credit Check“ auf Yasmani warten. Ohne das Farbbomben-Störgerät aus „Credit Check“ keinen Automaten anfassen!',
   'Ein Fahrzeug mit Seilwinde holen: am einfachsten Yasmanis Declasse Rancher ’86 hinter seinem Vape & Smoke Shop, oder einen Abschleppwagen stehlen.',
-  'Die drei markierten vollen Automaten anfahren: Megamart, Casino und Xero Gas. Sie sind nur einen Spieltag voll.',
+  '⏳ Die drei vollen Automaten noch am selben Spieltag anfahren: Casino (Balsero), Megamart (Salton) und Xero Gas (Crosstown). Sie sind nur einen Tag voll. Die Reihenfolge ist egal, oben kannst du jeden einzeln abhaken.',
   'Rückwärts an den Automaten, bis die Winde einrastet, und vorwärts herausreißen. Weiterziehen, bis er zerbricht, oder mit Haftbomben sprengen.',
   'Die vier Geldkassetten ($ auf der Minikarte) aufschlagen oder anschießen und die Scheine nehmen.',
   'Abkoppeln, vor der Polizei abhauen und die markierten Scheine bei einem Hehler verkaufen (Yasmani zahlt am besten).'],
-  t:'Alle drei bringen etwa 30.000–40.000 $. Am Casino reicht eine Haftbombe am Automaten. Verpasst man sie, gibt es trotzdem die nächsten Aufträge. Weitere Automaten stehen auf der Karte unter Überfälle > Abschleppbare Geldautomaten.'},
+  t:'✅ Selbst getestet (11.12.) mit Lucias Caracara 4x4 mit Winde: 13:31 Uhr angefangen, 18:07 Uhr im Spiel fertig, Yasmani zahlte für alle drei zusammen 33.120 $. Am Casino kam die Polizei schnell (3 Sterne): Jason und Lucia trennten sich, und Jason versteckte sich im Gebüsch. Nach dem letzten Automaten bei Pay ’n’ Spray reparieren und umlackieren (zusammen 695 $), dann sucht die Polizei das Auto nicht mehr. Danach schreibt Yasmani, dass man bei ihm gegen Gebühr Überfall-Tipps kaufen kann. — Andere Spieler nennen für alle drei etwa 30.000–40.000 $. Am Casino reicht eine Haftbombe am Automaten. Verpasst man sie, gibt es trotzdem die nächsten Aufträge. Weitere Automaten stehen auf der Karte unter Überfälle > Abschleppbare Geldautomaten.'},
 "Yasmani's Payday Loan Jobs":{s:[
   'Nach „Yasmani’s Jewelry Jobs“ und „Credit Check“ in Yasmanis Laden in Little Cuba den Tipp für 1.000 $ kaufen. Haftbomben hinten im Laden mitnehmen.',
   'Yasmani nennt zwei Läden (meist Payday Loan Southside und Rockridge, kann wechseln). Auf der Karte unter Überfälle > Payday Loans.',
@@ -348,7 +348,7 @@ Object.assign(window.MISSION_DESC, {
 'Collect the Tempesta':'Als Dank für die Exportliste hat Randy dir ein Geschenk in Balsero hinterlassen.'
 });
 Object.assign(window.MISSION_PLACES, {
-"Yasmani's ATM Jobs":[['yasmani','Yasmanis Laden']],
+"Yasmani's ATM Jobs":[['towable-atm-040','Casino (Balsero)'],['towable-atm-076','Megamart (Salton)'],['towable-atm-027','Xero Gas (Crosstown)'],['yasmani','Verkauf: Yasmanis Laden']],
 "Yasmani's Payday Loan Jobs":[['yasmani','Tipp: Yasmanis Laden']],
 'Steal the Gold Blammer':[['yasmani','Tipp und Verkauf: Yasmani']],
 'Tail the Security Van':[['yasmani','Tipp und Verkauf: Yasmani']],
@@ -760,4 +760,14 @@ Object.assign(window.MISSION_PLACES, {
 "Wyman's '70 Riata":[['70-riata-part-1-3','Wrack 1'],['70-riata-part-2-3','Wrack 2'],['70-riata-part-3-3','Wrack 3']],
 "Wyman's '64 Mamba GT":[['64-mamba-gt-part-1-4','Wrack 1'],['64-mamba-gt-part-2-4','Wrack 2'],['64-mamba-gt-part-3-4','Wrack 3'],['64-mamba-gt-part-4-4','Wrack 4']],
 'Find Kit Cars':[['reynolds-kit-car-part-1-5','Wrack 1'],['reynolds-kit-car-part-2-5','Wrack 2'],['reynolds-kit-car-part-3-5','Wrack 3 (SCOOP-Container)'],['reynolds-kit-car-part-4-5','Wrack 4'],['reynolds-kit-car-part-5-5','Wrack 5']]
+});
+/* Peewees-Werbetafeln: selbst gespielt am 11.12. */
+Object.assign(window.MISSION_STEPS, {
+"Peewees' Billboards":{s:[
+  '1. Tafel: Mariana County. Anhalten, aussteigen, Handy raus und die Tafel mit WAiNK scannen. Es geht auch, wenn die Tafel weiter weg steht.',
+  '2. Tafel: Vice-Dale County (Balsero, an der Auffahrt).',
+  '3. Tafel: Leonard County (Waning Sands).',
+  '4. Tafel: Lummox County (südöstlich von Grayson). Danach kommt ein Glückwunsch-Bild aufs Handy.',
+  'Zur Peewees-Filiale in Belville fahren. An der Kasse ganz links steht das Management im dunklen Hemd: Dort „Preis erhalten“ wählen.'],
+  t:'✅ Selbst getestet (11.12.) mit eigener Bilderserie. Die Reihenfolge der Tafeln ist egal. Im Spiel steht schon nach der 4. Tafel „Abgeschlossen“, die Belohnung gibt es aber erst in der Filiale: Kappe und T-Shirt „Mr. Enigma x Peewees“. Die Filialleitung sagt: Mit diesem Outfit gibt es in allen Peewees-Restaurants Rabatt. Oben kannst du alle 5 Teile einzeln abhaken.'}
 });

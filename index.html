@@ -916,7 +916,24 @@ const PAIRS = [
   ["ms:3|Clonin' Keys, Makin' GS (Steal the Zorrusso for Randy)", "granforma-zorrusso-randy-s-request"],
   ["ms:2|Daily Driver", "canis-82-crawler-moses-request"]
 ];
+/* Missionen mit einzeln abhakbaren Teilen: alle Teile abgehakt = Mission abgehakt, und umgekehrt (Wunsch Cheffe 11.12.) */
+const PARTS = {
+  "ms:2|Peewees' Billboards": ['peewees-billboard-mariana-county','peewees-billboard-vice-dale','peewees-billboard-leonard-county','peewees-billboard-lummox-county','peewees-belville'],
+  "ms:3|Yasmani's ATM Jobs": ['towable-atm-040','towable-atm-076','towable-atm-027']
+};
+const PART_IDS = new Set(Object.values(PARTS).flat());
 function pairUp(v){
+  const had0 = goneSnap && new Set(goneSnap);
+  for (const m in PARTS) {
+    const ids = PARTS[m], fehlt = ids.filter(i => !v[i]);
+    if (v[m] && fehlt.length) {
+      if (had0 && had0.has(m) && fehlt.some(i => had0.has(i))) delete v[m];   /* ein Teil weggenommen: Mission wieder offen */
+      else for (const i of fehlt) v[i] = v[m];
+    } else if (!v[m] && !fehlt.length) {
+      if (had0 && had0.has(m)) for (const i of ids) delete v[i];   /* Mission weggenommen: alle Teile wieder offen */
+      else v[m] = Math.max(...ids.map(i => +v[i] || 1));
+    }
+  }
   const had = goneSnap && new Set(goneSnap);
   for (const [a, b] of PAIRS) {
     if (!v[a] === !v[b]) continue;
@@ -1203,7 +1220,7 @@ function linksHtml(m){
   for (const [id, lab] of ((window.MISSION_PLACES||{})[b]||[])) if (byId[id]) {
     const pin = `<button data-jp="${id}">📍 ${esc(PL[lab] || lab)}</button>`;
     /* Labore u. ä.: Haken vor dem Ort, gleicher Haken wie auf der Karte (Wunsch Cheffe 06.12.) */
-    if (PLACE_CHECK.has(byId[id].category)) { const on = isFound(id); out.push(`<span class="pchkw"><button class="pchk${on?' on':''}" data-pf="${id}" title="${T('Erledigt','Done')}">${on?'✓':'○'}</button>${pin}</span>`); }
+    if (PLACE_CHECK.has(byId[id].category) || (PART_IDS.has(id) && (PARTS[m.key]||[]).includes(id))) { const on = isFound(id); out.push(`<span class="pchkw"><button class="pchk${on?' on':''}" data-pf="${id}" title="${T('Erledigt','Done')}">${on?'✓':'○'}</button>${pin}</span>`); }
     else out.push(pin);
   }
   for (const x of E.codes) if (x.ms && x.ms.includes(b)) out.push(`<button data-jx="codes|${x.id}">🔢 ${esc(x.code)}</button>`);
@@ -1231,7 +1248,7 @@ function missionBtns(x){
 function serBtn(k, s){ return `<button class="serbtn" data-series="${esc(k)}">📸 ${s.label ? esc(T(s.label[0], s.label[1])) : T('Eigene Bilderserie','Own photo series')} (${s.n} ${T('Bilder','pictures')}${s.ns ? '' : ', ' + T('Spoiler!','spoilers!')})${fotoBy(s.dir) ? ' · 📷 ' + esc(fotoBy(s.dir)) : ''}</button>`; }
 const FZ_SERIE = {'fz-hustler32':'hustler-32'};
 /* Kartenpunkte mit eigener Bilderserie (Schlüssel in MISSION_SERIES) */
-const MARKER_SER = {'casa-guardia':'raub-casa-guardia','safe-casa-guardia':'raub-casa-guardia','robbery-opportunity-the-guardia-brothers-024':'raub-saber-anlage','safe-saber-shipping-facility':'raub-saber-anlage','robbery-opportunity-the-guardia-brothers-022':'raub-saber-werft','office-safe-saber-shipping-facility':'raub-saber-werft'};
+const MARKER_SER = {'peewees-billboard-mariana-county':"Peewees' Billboards",'peewees-billboard-vice-dale':"Peewees' Billboards",'peewees-billboard-leonard-county':"Peewees' Billboards",'peewees-billboard-lummox-county':"Peewees' Billboards",'peewees-belville':"Peewees' Billboards#filiale",'casa-guardia':'raub-casa-guardia','safe-casa-guardia':'raub-casa-guardia','robbery-opportunity-the-guardia-brothers-024':'raub-saber-anlage','safe-saber-shipping-facility':'raub-saber-anlage','robbery-opportunity-the-guardia-brothers-022':'raub-saber-werft','office-safe-saber-shipping-facility':'raub-saber-werft'};
 function markerSerKey(id){ return /^dumpster-(lawyer|man)(-\d+)?$/.test(id) ? 'anwalt-muellcontainer' : (MARKER_SER[id] || ''); }
 function markerSer(id){ const k = markerSerKey(id), s = k && (window.MISSION_SERIES||{})[k]; return s ? `<div class="links">${serBtn(k, s)}</div>` : ''; }
 function serPicsHtml(k){ const s = (window.MISSION_SERIES||{})[k]; if (!s) return ''; const ix = s.pics || [1,2,3,4]; return `<div class="pics">${ix.map(i => { const u = s.dir + String(i).padStart(2,'0') + '.jpg'; return `<img loading="lazy" src="${esc(u)}" alt="${esc(s.title||k)}" data-big="${esc(u)}">`; }).join('')}</div>${fotoCredit(ix.map(i => s.dir + String(i).padStart(2,'0') + '.jpg'))}<div class="links">${serBtn(k, s)}</div>`; }

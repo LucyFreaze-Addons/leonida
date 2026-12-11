@@ -133,7 +133,7 @@ window.MISSION_HINT_EN = {
 "Maritime Dispute (Stop by Kenton's Shop)": "From Chapter 3, trophy \"This Was No Boat Accident\"",
 "Climbing the Cellerichain (Teil 1–3)": "Does not count for the Strangers trophy",
 "Puff Puff Pass (Meet at the Warehouse)": "Trophy \"Road to Rehabilitation\"",
-"Yasmani's ATM Jobs": "Can be skipped",
+"Yasmani's ATM Jobs": "⏳ Timed! Do it on the same in-game day Yasmani's message arrives: the ATMs are only full for one day",
 "Steal the Gold Blammer": "Can be skipped",
 "Yasmani's Bank Jobs": "Can be skipped",
 "Delivery Day (Meet Randy)": "Trophy \"Supply & Demand\"",
