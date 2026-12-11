@@ -896,8 +896,16 @@ const DEFAULT_MAP_CATS = ['collectible-cards','magazines','book-swaps','unique-w
 /* ---------- Speicher ---------- */
 const LS = {
   get(k,d){ try{ const v=localStorage.getItem('ls_'+k); return v==null?d:JSON.parse(v);}catch(e){ return d; } },
-  set(k,v){ localStorage.setItem('ls_'+k, JSON.stringify(v)); }
+  set(k,v){ localStorage.setItem('ls_'+k, JSON.stringify(v)); if (k === 'found') noteGone(v); }
 };
+/* Weggenommene Haken mit Zeitpunkt merken, damit der WLAN-Abgleich sie auch am anderen Gerät wegnimmt (Wunsch Cheffe 11.12.) */
+let gone = LS.get('gone', {}), goneSnap = null;
+function noteGone(v){
+  let ch = false; const now = Date.now();
+  if (goneSnap) for (const k of goneSnap) if (!v[k]) { gone[k] = now; ch = true; }
+  for (const k in gone) if (v[k]) { delete gone[k]; ch = true; }
+  goneSnap = Object.keys(v); if (ch) LS.set('gone', gone);
+}
 let found = LS.get('found',{});
 /* Laptop-Haken „Growler geholt“ ist jetzt derselbe wie das Gratis-Auto (x:growler + Kartenpunkt) */
 if (found['x:laptop-growler']) { const t = found['x:laptop-growler']; found['x:growler'] = found['x:growler'] || t; found['pfister-growler-vanessa-s'] = found['pfister-growler-vanessa-s'] || t; delete found['x:laptop-growler']; LS.set('found', found); }
@@ -955,9 +963,9 @@ function loadRaw(){
 function applyData(txt){
   const d = JSON.parse(txt);
   if (!d || !Array.isArray(d.markers) || d.markers.length < 100) throw new Error('Daten unvollständig');
-  const aliases = d.aliases || {};
+  const aliases = d.aliases || {}; goneSnap = null;   // Umbenennen und Zusammenlegen zählt nicht als Wegnehmen
   // umbenannte Einträge: Fortschritt mitnehmen
-  for (const o in aliases) { const n = aliases[o]; if (found[o] && !found[n]) found[n] = found[o]; }
+  for (const o in aliases) { const n = aliases[o]; if (found[o] && !found[n] && !gone[n]) found[n] = found[o]; }
   markers = d.markers; byId = {}; byCat = {}; altByCat = {};
   // Gleiche Sammelkarte an zwei möglichen Orten: ein Eintrag, zweiter Ort als Knopf
   // Auch Zeitschriften, Bücher und Comics: gleiches Heft an mehreren Orten zählt im Spiel nur einmal
@@ -2025,7 +2033,7 @@ function renderData(msg){
   </div>
   <div class="card"><h2>💾 ${T('Mein Fortschritt','My progress')}</h2>
     <p>${T(`${nf} Punkte als gefunden markiert. Der Fortschritt ist nur auf diesem Gerät gespeichert.`, `${nf} spots marked as found. Your progress is only stored on this device.`)}</p>
-    <p class="small">📶 ${T('<b>Am schnellsten per WLAN:</b> Am PC hier klicken und den QR-Code mit der Handy-Kamera scannen. Neue Haken gehen in beide Richtungen, danach haben beide Geräte dieselben. Es wird nichts gelöscht. Beide müssen im selben WLAN und online sein.','<b>The fastest way, via Wi-Fi:</b> click here on your PC and scan the QR code with your phone’s camera. New checkmarks go both ways, so both devices end up with the same ones. Nothing is deleted. Both must be online and on the same Wi-Fi.')}</p>
+    <p class="small">📶 ${T('<b>Am schnellsten per WLAN:</b> Am PC hier klicken und den QR-Code mit der Handy-Kamera scannen. Danach haben beide Geräte dieselben Haken: Neue kommen dazu, weggenommene verschwinden auch am anderen Gerät. Beide müssen im selben WLAN und online sein.','<b>The fastest way, via Wi-Fi:</b> click here on your PC and scan the QR code with your phone’s camera. Afterwards both devices have the same checkmarks: new ones are added, removed ones disappear on the other device too. Both must be online and on the same Wi-Fi.')}</p>
     <button class="btn main" id="wlSync">📶 ${T('Haken per WLAN abgleichen','Sync checkmarks via Wi-Fi')}</button><button class="btn" id="wlSyncIn">🔢 ${T('Code eingeben','Enter code')}</button>
     <button class="btn" id="plink">🔗 ${T('Fortschritt-Link','Progress link')}</button>
     <p class="small">${T('Schick dir den Link (z. B. per WhatsApp oder Mail) und öffne ihn am anderen Gerät, PC oder Handy. Die Haken werden dort nach einer Rückfrage dazugenommen. Der Link enthält nur deine Haken und geht nicht über einen Server. Nicht öffentlich posten, sonst übernimmt jemand anderes deine Haken.','Send yourself the link (e.g. by WhatsApp or mail) and open it on the other device, PC or phone. After a confirmation, the checkmarks are added there. The link only contains your checkmarks and does not go through a server. Do not post it publicly, or someone else takes over your checkmarks.')}</p>
@@ -2079,8 +2087,8 @@ function renderData(msg){
     let n = 0; for (const id of t.slice(9).split(',')) if (id && !found[id]) { found[id] = Date.now(); n++; }
     LS.set('found', found); updateHeader(); renderData(T(`✓ ${n} Punkte dazu übernommen.`, `✓ ${n} spots added.`));
   };
-  $('#reset').onclick = () => ask(T('Wirklich <b>alle</b> Haken löschen?<br>Der alte Stand wird vorher gesichert und kann mit „Letzten Stand wiederherstellen“ zurückgeholt werden.','Really delete <b>all</b> checkmarks?<br>The old state is backed up first and can be brought back with "Restore last state".'), () => { LS.set('backupFound', {t: Date.now(), found}); found = {}; LS.set('found', found); updateHeader(); renderData(T('Alle Haken gelöscht. Der alte Stand ist gesichert.','All checkmarks deleted. The old state is backed up.')); });
-  const rb = $('#restore'); if (rb) rb.onclick = () => { const b = LS.get('backupFound', null); if (!b) return; ask(T(`Stand vom ${fmtDate(b.t)} wiederherstellen?<br>Die jetzigen Haken werden dabei ersetzt.`, `Restore the state from ${fmtDate(b.t)}?<br>Your current checkmarks will be replaced.`), () => { found = b.found || {}; LS.set('found', found); updateHeader(); renderData(T('✓ Alter Stand wiederhergestellt.','✓ Old state restored.')); }); };
+  $('#reset').onclick = () => ask(T('Wirklich <b>alle</b> Haken löschen?<br>Der alte Stand wird vorher gesichert und kann mit „Letzten Stand wiederherstellen“ zurückgeholt werden.','Really delete <b>all</b> checkmarks?<br>The old state is backed up first and can be brought back with "Restore last state".'), () => { LS.set('backupFound', {t: Date.now(), found}); found = {}; goneSnap = null; LS.set('found', found); updateHeader(); renderData(T('Alle Haken gelöscht. Der alte Stand ist gesichert.','All checkmarks deleted. The old state is backed up.')); });
+  const rb = $('#restore'); if (rb) rb.onclick = () => { const b = LS.get('backupFound', null); if (!b) return; ask(T(`Stand vom ${fmtDate(b.t)} wiederherstellen?<br>Die jetzigen Haken werden dabei ersetzt.`, `Restore the state from ${fmtDate(b.t)}?<br>Your current checkmarks will be replaced.`), () => { found = b.found || {}; for (const k in found) if (gone[k]) found[k] = Date.now(); goneSnap = null; LS.set('found', found); updateHeader(); renderData(T('✓ Alter Stand wiederhergestellt.','✓ Old state restored.')); }); };
 }
 /* ---------- Fortschritt-Link: Haken gepackt im #-Teil der Adresse (wird nie an den Server geschickt) ---------- */
 const b64u = {
@@ -2144,7 +2152,6 @@ async function sendProgressLink(keys){
   $('#imp').value = url; toast(T('Link steht im Textfeld, bitte kopieren','The link is in the text box, please copy it'));
 }
 /* Haken, Zähler und verschobene Missionen trennen; nur was hier noch fehlt */
-const progressEmpty = () => !Object.keys(found).length && !Object.keys(trProg).length && !Object.keys(msMove).length;
 function splitProgress(ids){
   const tps = ids.filter(x => x.startsWith('tp:')).map(x => { const p = x.split(':'); return [p[1], +p[2] || 0]; }).filter(([k, v]) => v > (+trProg[k] || 0));
   const mvs = ids.filter(x => x.startsWith('mv:')).map(x => { const p = x.slice(3), n = p.split(':')[0]; return [p.slice(n.length + 1), +n]; }).filter(([k]) => msMove[k] === undefined);
@@ -2157,6 +2164,20 @@ function applyProgress({neu, tps, mvs}){
   const t = Date.now(); for (const id of neu) found[id] = t;
   LS.set('found', found); updateHeader(); refreshViews(); if (curView === 'vMap') drawMarkers();
   return neu.length;
+}
+/* WLAN-Abgleich: je Haken gilt, was zuletzt gemacht wurde (abgehakt oder weggenommen) */
+const syncData = () => JSON.stringify({now: Date.now(), f: found, g: gone, tp: trProg, mv: msMove});
+function applySync(d){
+  const now = Date.now(), diff = now - (+d.now || now), off = Math.abs(diff) > 3000 ? diff : 0, at = v => Math.min(now, Math.max(1, (+v || 1) + off));
+  const old = {...found}; let add = 0, del = 0;
+  for (const k in d.f || {}) { const t = at(d.f[k]); if (found[k]) found[k] = Math.max(+found[k] || 1, t); else if (!(gone[k] > t)) { found[k] = t; delete gone[k]; add++; } }
+  for (const k in d.g || {}) { const t = at(d.g[k]); if (found[k]) { if (t > (+found[k] || 1)) { delete found[k]; gone[k] = t; del++; } } else gone[k] = Math.max(gone[k] || 0, t); }
+  for (const k in d.tp || {}) if (+d.tp[k] > (+trProg[k] || 0)) trProg[k] = +d.tp[k];
+  for (const k in d.mv || {}) if (msMove[k] === undefined) msMove[k] = +d.mv[k];
+  if (del) LS.set('backupFound', {t: now, found: old});
+  goneSnap = null; LS.set('gone', gone); LS.set('trProg', trProg); LS.set('msMove', msMove); LS.set('found', found);
+  updateHeader(); refreshViews(); if (curView === 'vMap') drawMarkers();
+  return {add, del};
 }
 async function takeProgressFromLink(){
   const h = location.hash; if (!h.startsWith('#f=')) return;

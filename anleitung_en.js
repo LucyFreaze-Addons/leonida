@@ -50,8 +50,8 @@ window.ANLEITUNG = [
     'From PC to phone: fastest via Wi-Fi. Click "Send via Wi-Fi" on your PC, scan the QR code with your phone’s camera and tap "Get". Both devices must be online and on the same Wi-Fi. Or as a file: click "All pictures as ZIP" and send the file to yourself on WhatsApp. Android: install Solid Explorer from the Play Store, press and hold the file in WhatsApp → "Share" → Solid Explorer → save it to the "Download" folder. iPhone: open the file → share icon → "Save to Files". Then choose "Import ZIP" in the app. No need to unpack it, and your checkmarks stay as they are. The pictures are not part of the progress link or "Back up photos".'
   ]],
   ['🔗 Progress to another device', [
-    'Fastest via Wi-Fi: on your PC, click "Sync checkmarks via Wi-Fi" under "Data", scan the QR code with your phone’s camera and tap "Sync". New checkmarks, trophy counters and moved missions go both ways. Both devices must be online and on the same Wi-Fi.',
-    'Good to know: things are only ever added. If you remove a checkmark, do it on both devices, or it comes back with the next sync. Own photos are not included.',
+    'Fastest via Wi-Fi: on your PC, click "Sync checkmarks via Wi-Fi" under "Data", scan the QR code with your phone’s camera and tap "Sync". New and removed checkmarks, trophy counters and moved missions go both ways. Both devices must be online and on the same Wi-Fi.',
+    'Good to know: for each checkmark, your latest change counts. If you remove one on your PC, it also disappears on your phone after the sync. If something was removed, "Restore last state" brings it back. For trophy counters, the higher value counts. "Reset everything" only affects that one device: the next sync brings the checkmarks back from the other one. Own photos are not included.',
     'Without a shared Wi-Fi: under "Data", tap "🔗 Progress link" and send the link to yourself (mail, WhatsApp).',
     'On the other device, open the link and confirm the prompt. Your checkmarks are added, existing ones stay.',
     'The link is a snapshot. For new checkmarks, just create a new link.',

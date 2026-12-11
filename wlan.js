@@ -56,6 +56,7 @@ function wlBox(title, html){
   document.addEventListener('keydown', esc1); box.querySelector('.fpx').onclick = B.close; document.body.append(box); return B;
 }
 const wlNoWay = kind => T('Das hat nicht geklappt. Sind beide Geräte im <b>selben WLAN</b> (nicht im Gast-WLAN) und beide online? Ein VPN bitte kurz ausschalten. Sonst nimm ' + (kind === 'h' ? 'den Fortschritt-Link.' : '„Alle Bilder als ZIP“ oder LocalSend.'),'That did not work. Are both devices on the <b>same Wi-Fi</b> (not the guest network) and online? Please switch off any VPN for a moment. Otherwise use ' + (kind === 'h' ? 'the progress link.' : '"All pictures as ZIP" or LocalSend.'));
+const wlOld = () => T('Auf dem anderen Gerät läuft noch eine ältere Version von Leonida. Bitte dort ganz schließen, neu öffnen und noch einmal abgleichen.','The other device still runs an older version of Leonida. Please close it completely there, open it again and sync once more.');
 const wlMb = n => (n / 1048576).toFixed(1).replace('.', T(',','.')) + ' MB';
 
 /* Gerät, das den QR-Code zeigt. kind: 'b' = Bilder, 'h' = Haken; use(dc, B, ok, bad) macht die eigentliche Übertragung */
@@ -68,12 +69,13 @@ async function wlHost(kind, title, steps, hand, use){
     try {
       if (m.t === 'hallo') {
         if ((m.k || 'b') !== kind) { await ch.send({t: 'falsch', id: m.id}); return; }
+        if (kind === 'h' && !(m.v >= 2)) { B.say(wlOld()); return; }
         if (pcs[m.id]) { if (pcs[m.id].offer) await ch.send(pcs[m.id].offer); return; }
         if (Object.keys(pcs).length > 4) return;
         const pc = new RTCPeerConnection({iceServers: WL.ice}), p = pcs[m.id] = {pc}, dc = pc.createDataChannel('leonida'); dc.binaryType = 'arraybuffer'; B.say(T('🔗 Anderes Gerät gefunden, Verbindung wird aufgebaut …','🔗 Other device found, connecting …'));
         use(dc, B, () => { done = true; }, bad);
         pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') bad(); };
-        await pc.setLocalDescription(await pc.createOffer()); const sdp = await wlReady(pc); p.offer = {t: 'an', id: m.id, sdp}; await ch.send(p.offer);
+        await pc.setLocalDescription(await pc.createOffer()); const sdp = await wlReady(pc); p.offer = {t: 'an', id: m.id, v: 2, sdp}; await ch.send(p.offer);
       } else if (m.t === 'ja' && pcs[m.id] && pcs[m.id].pc.signalingState === 'have-local-offer') await pcs[m.id].pc.setRemoteDescription(m.sdp);
     } catch (x) { bad(); }
   }, () => { if (B.open && !Object.keys(pcs).length) B.say(T('👀 Warte auf das andere Gerät …','👀 Waiting for the other device …')); }, bad);
@@ -88,14 +90,14 @@ async function wlJoin(kind, code, title, use){
   const ch = await wlChannel(code, 'e', async m => {
     if (m.id !== id || pc) return;
     if (m.t === 'falsch') { bad(kind === 'h' ? T('Dieser Code ist für Bilder, nicht für Haken. Nimm hier „Per WLAN holen“ bei den Hintergrundbildern.','This code is for pictures, not for checkmarks. Use "Get via Wi-Fi" in the backgrounds section here.') : T('Dieser Code ist für Haken, nicht für Bilder. Nimm hier „Code eingeben“ unter „Mein Fortschritt“.','This code is for checkmarks, not for pictures. Use "Enter code" under "My progress" here.')); return; }
-    if (m.t !== 'an') return; clearInterval(tell);
+    if (m.t !== 'an') return; if (kind === 'h' && !(m.v >= 2)) { bad(wlOld()); ch.close(); return; } clearInterval(tell);
     try {
       pc = new RTCPeerConnection({iceServers: WL.ice}); B.say(T('🔗 Gefunden, Verbindung wird aufgebaut …','🔗 Found, connecting …'));
       pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') bad(); };
       pc.ondatachannel = ev => { ev.channel.binaryType = 'arraybuffer'; use(ev.channel, B, () => { done = true; clearTimeout(stop); ch.close(); }, bad, () => clearTimeout(stop)); };
       await pc.setRemoteDescription(m.sdp); await pc.setLocalDescription(await pc.createAnswer()); await ch.send({t: 'ja', id, sdp: await wlReady(pc)});
     } catch (x) { bad(); }
-  }, () => { if (pc || tell) return; const hi = () => ch.send({t: 'hallo', id, k: kind}).catch(() => bad()); setTimeout(hi, 50); tell = setInterval(hi, 4000); }, () => bad());
+  }, () => { if (pc || tell) return; const hi = () => ch.send({t: 'hallo', id, k: kind, v: 2}).catch(() => bad()); setTimeout(hi, 50); tell = setInterval(hi, 4000); }, () => bad());
   B.onClose(() => { clearInterval(tell); clearTimeout(stop); ch.close(); if (pc) pc.close(); }); if (!B.open) ch.close();
 }
 
@@ -121,23 +123,24 @@ const wlGet = code => wlJoin('b', code, T('Bilder per WLAN holen','Get pictures 
   };
 });
 
-/* ---- Haken: beide Richtungen, es kommt nur dazu, nichts wird gelöscht ---- */
+/* ---- Haken: beide Richtungen, neue und weggenommene; für jeden Haken gilt die letzte Änderung ---- */
 function wlSwap(dc, B, ok, bad, alive){
   let txt = '', here = null, there = null;
   const end = () => { if (here === null || there === null) return; ok();
-    B.say(T(`✅ Fertig! Neue Haken hier: <b>${here}</b>, am anderen Gerät: <b>${there}</b>.<br>Beide Geräte haben jetzt dieselben Haken. Du kannst das Fenster schließen.`, `✅ Done! New checkmarks here: <b>${here}</b>, on the other device: <b>${there}</b>.<br>Both devices now have the same checkmarks. You can close this window.`)); };
-  const start = async () => { try { if (alive) alive(); B.say(T('🔄 Haken werden abgeglichen …','🔄 Syncing checkmarks …')); const s = progressEmpty() ? '' : await packProgress(); for (let o = 0; o < s.length; o += 16000) dc.send('d' + s.slice(o, o + 16000)); dc.send('e'); } catch (x) { bad(); } };
+    const z = (n, x) => `${n}: <b>${x.add}</b> ${T('neu','new')}, <b>${x.del}</b> ${T('weggenommen','removed')}`;
+    B.say(T('✅ Fertig! Beide Geräte haben jetzt dieselben Haken.','✅ Done! Both devices now have the same checkmarks.') + `<br>${z(T('Hier','Here'), here)}<br>${z(T('Anderes Gerät','Other device'), there)}<br>${T('Du kannst das Fenster schließen.','You can close this window.')}`); };
+  const start = async () => { try { if (alive) alive(); B.say(T('🔄 Haken werden abgeglichen …','🔄 Syncing checkmarks …')); const s = syncData(); for (let o = 0; o < s.length; o += 16000) dc.send('d' + s.slice(o, o + 16000)); dc.send('e'); } catch (x) { bad(); } };
   if (dc.readyState === 'open') start(); else dc.onopen = start;
   dc.onclose = () => { if (here === null || there === null) bad(); };
   dc.onmessage = async e => { try {
     const m = String(e.data);
     if (m[0] === 'd') { txt += m.slice(1); if (txt.length > 5e6) { dc.close(); bad(); } }
-    else if (m[0] === 'e') { const ids = txt ? await unpackProgress(txt) : []; if (ids.cut) throw 0; const n = applyProgress(splitProgress(ids)); dc.send('k' + n); here = n; end(); }
-    else if (m[0] === 'k') { there = +m.slice(1) || 0; end(); }
+    else if (m[0] === 'e') { const n = applySync(JSON.parse(txt)); dc.send('k' + JSON.stringify(n)); here = n; end(); }
+    else if (m[0] === 'k') { const x = JSON.parse(m.slice(1)); there = {add: +x.add || 0, del: +x.del || 0}; end(); }
   } catch (x) { bad(); } };
 }
 const wlSync = () => wlHost('h', T('Haken per WLAN abgleichen','Sync checkmarks via Wi-Fi'),
-  T('<b>1.</b> Scanne den Code mit der <b>Kamera</b> am Handy und öffne den Link.<br><b>2.</b> Am Handy „Abgleichen“ tippen. Dieses Fenster so lange offen lassen.<br>Neue Haken gehen dabei in <b>beide Richtungen</b>. Es wird nichts gelöscht.','<b>1.</b> Scan the code with your phone’s <b>camera</b> and open the link.<br><b>2.</b> Tap "Sync" on your phone. Keep this window open until it is done.<br>New checkmarks go <b>both ways</b>. Nothing is deleted.'),
+  T('<b>1.</b> Scanne den Code mit der <b>Kamera</b> am Handy und öffne den Link.<br><b>2.</b> Am Handy „Abgleichen“ tippen. Dieses Fenster so lange offen lassen.<br>Neue und weggenommene Haken gehen dabei in <b>beide Richtungen</b>.','<b>1.</b> Scan the code with your phone’s <b>camera</b> and open the link.<br><b>2.</b> Tap "Sync" on your phone. Keep this window open until it is done.<br>New and removed checkmarks go <b>both ways</b>.'),
   T('Leonida ist als App installiert (vor allem am iPhone) oder Scannen geht nicht? Dann in der App unter „Daten“ bei „Mein Fortschritt“ auf „Code eingeben“ tippen:','Leonida is installed as an app (especially on iPhone) or scanning does not work? Then tap "Enter code" under "Data", "My progress" in the app:'), wlSwap);
 const wlSyncJoin = code => wlJoin('h', code, T('Haken per WLAN abgleichen','Sync checkmarks via Wi-Fi'), wlSwap);
 const wlFail = () => { const B = wlBox('WLAN', ''); B.say('⚠️ ' + wlNoWay('b')); };
@@ -145,13 +148,13 @@ const wlFail = () => { const B = wlBox('WLAN', ''); B.say('⚠️ ' + wlNoWay('b
 /* Code von Hand eingeben */
 function wlAsk(kind){
   const h = kind === 'h';
-  const B = wlBox(h ? T('Haken per WLAN abgleichen','Sync checkmarks via Wi-Fi') : T('Bilder per WLAN holen','Get pictures via Wi-Fi'), `<p>${h ? T('Tippe am anderen Gerät unter „Daten“ auf „Haken per WLAN abgleichen“ und gib den Code von dort ein. Neue Haken gehen in beide Richtungen, es wird nichts gelöscht.','On the other device, tap "Sync checkmarks via Wi-Fi" under "Data" and enter the code shown there. New checkmarks go both ways, nothing is deleted.') : T('Tippe am anderen Gerät unter „Daten“ auf „Per WLAN senden“ und gib den Code von dort ein. Bilder für dieselben Bereiche werden hier ersetzt.','On the other device, tap "Send via Wi-Fi" under "Data" and enter the code shown there. Pictures for the same sections will be replaced here.')}</p><input class="wli" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK" aria-label="Code"><button class="btn main" data-go>${h ? T('Abgleichen','Sync') : T('Holen','Get')}</button>`);
+  const B = wlBox(h ? T('Haken per WLAN abgleichen','Sync checkmarks via Wi-Fi') : T('Bilder per WLAN holen','Get pictures via Wi-Fi'), `<p>${h ? T('Tippe am anderen Gerät unter „Daten“ auf „Haken per WLAN abgleichen“ und gib den Code von dort ein. Neue und weggenommene Haken gehen in beide Richtungen.','On the other device, tap "Sync checkmarks via Wi-Fi" under "Data" and enter the code shown there. New and removed checkmarks go both ways.') : T('Tippe am anderen Gerät unter „Daten“ auf „Per WLAN senden“ und gib den Code von dort ein. Bilder für dieselben Bereiche werden hier ersetzt.','On the other device, tap "Send via Wi-Fi" under "Data" and enter the code shown there. Pictures for the same sections will be replaced here.')}</p><input class="wli" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK" aria-label="Code"><button class="btn main" data-go>${h ? T('Abgleichen','Sync') : T('Holen','Get')}</button>`);
   const i = B.box.querySelector('.wli'), go = () => { const c = wlClean(i.value); if (c.length !== 10) { B.say(T('Der Code hat 10 Zeichen.','The code has 10 characters.')); return; } B.close(); (h ? wlSyncJoin : wlGet)(c).catch(wlFail); };
   B.box.querySelector('[data-go]').onclick = go; i.onkeydown = e => { if (e.key === 'Enter') go(); }; i.focus();
 }
 /* Link aus dem QR-Code */
 function wlFromLink(){
   const h = location.hash.startsWith('#h='); if (!h && !location.hash.startsWith('#w=')) return; const c = wlClean(location.hash.slice(3)); history.replaceState(null, '', location.pathname + location.search); if (c.length !== 10) return;
-  if (h) { const n = Object.keys(found).length; ask(T(`Haken mit dem anderen Gerät per WLAN abgleichen?<br>Hier sind jetzt <b>${n}</b> Haken. Neue gehen in beide Richtungen, es wird nichts gelöscht.${n ? '' : '<br>⚠️ Fehlen hier deine Haken? Dann ist das der falsche Browser. Brich ab und öffne deine gewohnte Leonida-App, dort unter „Daten“ auf „Code eingeben“ tippen.'}`, `Sync checkmarks with the other device via Wi-Fi?<br>There are <b>${n}</b> checkmarks here now. New ones go both ways, nothing is deleted.${n ? '' : '<br>⚠️ Are your checkmarks missing here? Then this is the wrong browser. Cancel, open your usual Leonida app and tap "Enter code" under "Data" there.'}`), () => { wlSyncJoin(c).catch(wlFail); }, null, T('Abgleichen','Sync')); return; }
+  if (h) { const n = Object.keys(found).length; ask(T(`Haken mit dem anderen Gerät per WLAN abgleichen?<br>Hier sind jetzt <b>${n}</b> Haken. Neue und weggenommene gehen in beide Richtungen.${n ? '' : '<br>⚠️ Fehlen hier deine Haken? Dann ist das der falsche Browser. Brich ab und öffne deine gewohnte Leonida-App, dort unter „Daten“ auf „Code eingeben“ tippen.'}`, `Sync checkmarks with the other device via Wi-Fi?<br>There are <b>${n}</b> checkmarks here now. New and removed ones go both ways.${n ? '' : '<br>⚠️ Are your checkmarks missing here? Then this is the wrong browser. Cancel, open your usual Leonida app and tap "Enter code" under "Data" there.'}`), () => { wlSyncJoin(c).catch(wlFail); }, null, T('Abgleichen','Sync')); return; }
   ask(T('Hintergründe und Missionsbilder vom anderen Gerät per WLAN holen?<br>Bilder für dieselben Bereiche werden hier ersetzt. Deine Haken bleiben, wie sie sind.','Get backgrounds and mission pictures from the other device via Wi-Fi?<br>Pictures for the same sections will be replaced here. Your checkmarks stay as they are.'), () => { wlGet(c).catch(wlFail); }, null, T('Holen','Get'));
 }
