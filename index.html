@@ -30,7 +30,7 @@ main{flex:1;position:relative;overflow:hidden}
 #bg{position:absolute;inset:0;display:none;background-size:cover;background-repeat:no-repeat;pointer-events:none}
 #bg i{position:absolute;inset:0;background:#14101c}
 body.hasbg #bg{display:block}
-body.hasbg .view{--dim:#d6cbed;--bg2:rgb(31 24 48 / var(--kasten,.65));text-shadow:0 1px 3px #000b}
+body.hasbg .view{--dim:#e9e1f8;--bg2:rgb(31 24 48 / var(--kasten,.65));text-shadow:0 1px 2px #000,0 0 4px #000d,0 0 9px #000a}
 body.hasbg .view .item.sub{background:rgb(26 20 40 / var(--kasten,.65))}
 .bgr select{display:block;width:100%;margin-top:6px}
 #bgPrev{position:relative;margin-top:6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background-size:cover}
@@ -638,7 +638,7 @@ function bgCard(){
     <p class="small">${T('Unter „Kapitel“ bei einer Mission auf 🖼️ tippen und ein Bild wählen, z. B. Raul.','Under "Chapters", tap 🖼️ next to a mission and choose a picture, e.g. Raul.')}</p>
     <h3 style="margin:16px 0 4px;font-size:15px">📱 ${T('Aufs andere Gerät','To another device')}</h3>
     <p class="small">${T('So kommen deine Bilder per WhatsApp vom PC aufs Handy, ohne Dateien zu suchen. Deine Haken bleiben, wie sie sind. Nur für dich, bitte nicht weitergeben.','This gets your pictures from PC to phone via WhatsApp, without searching for files. Your checkmarks stay as they are. For your own use only, please do not pass them on.')}</p>
-    <p class="small">${T('<b>1.</b> Am PC hier auf „Fotos fürs Handy“ klicken.<br><b>2.</b> Jedes Foto mit „Kopieren“ und Strg + V in WhatsApp an dich selbst schicken.<br><b>3.</b> Am Handy in WhatsApp alle Fotos markieren, „Teilen“ und „Leonida“ wählen. Die App sortiert sie von selbst ein.<br>„Leonida“ fehlt beim Teilen (z. B. am iPhone)? Dann die Fotos in WhatsApp erst sichern und hier auf „Aus Galerie holen“ tippen. Ist die App schon länger installiert, lernt sie das Teilen nach 1 bis 2 Tagen von selbst.','<b>1.</b> On your PC, click "Photos for your phone" here.<br><b>2.</b> Send each photo to yourself on WhatsApp with "Copy" and Ctrl + V.<br><b>3.</b> On your phone, select all photos in WhatsApp and choose "Share" and "Leonida". The app sorts them in by itself.<br>"Leonida" is not offered (e.g. on iPhone)? Then save the photos in WhatsApp first and tap "Get from gallery" here. If the app has been installed for a while, it learns sharing by itself after 1 to 2 days.')}</p>
+    <p class="small">${T('<b>1.</b> Am PC hier auf „Fotos fürs Handy“ klicken.<br><b>2.</b> Jedes Foto mit „Kopieren“ und Strg + V in WhatsApp an dich selbst schicken.<br><b>3.</b> Am Handy in WhatsApp alle Fotos markieren, „Teilen“ und „Leonida“ wählen. Die App sortiert sie von selbst ein.<br>„Leonida“ fehlt beim Teilen (z. B. am iPhone)? Dann in WhatsApp jedes Foto öffnen, oben auf ⬇ tippen und hier auf „Aus Galerie holen“ tippen. Ist die App schon länger installiert, lernt sie das Teilen nach 1 bis 2 Tagen von selbst.','<b>1.</b> On your PC, click "Photos for your phone" here.<br><b>2.</b> Send each photo to yourself on WhatsApp with "Copy" and Ctrl + V.<br><b>3.</b> On your phone, select all photos in WhatsApp and choose "Share" and "Leonida". The app sorts them in by itself.<br>"Leonida" is not offered (e.g. on iPhone)? Then open each photo in WhatsApp, tap ⬇ at the top and tap "Get from gallery" here. If the app has been installed for a while, it learns sharing by itself after 1 to 2 days.')}</p>
     ${any ? `<button class="btn" id="fpSave">📤 ${T('Fotos fürs Handy','Photos for your phone')}</button>` : ''}<button class="btn" id="fpLoad">📥 ${T('Aus Galerie holen','Get from gallery')}</button>
     <details class="small" style="margin-top:10px"><summary style="cursor:pointer">${T('Andere Möglichkeit: alles in einer Datei','Another way: everything in one file')}</summary>
     <p class="small">${T('Gut als Sicherung am PC. Die Datei kannst du auch an dich selbst mailen und am Handy herunterladen.','Good as a backup on your PC. You can also email the file to yourself and download it on your phone.')}</p>
@@ -760,9 +760,11 @@ function fpShow(files){
     <p>${canShare ? T('Auf „Alle teilen“ tippen und WhatsApp wählen, an dich selbst.','Tap "Share all" and choose WhatsApp, to yourself.') : canCopy ? T('Öffne WhatsApp auf dem PC mit dem Chat an dich selbst. Dann für jedes Foto: <b>„Kopieren“</b> klicken, in WhatsApp <b>Strg + V</b> drücken und senden.','Open WhatsApp on your PC with the chat to yourself. Then for each photo: click <b>"Copy"</b>, press <b>Ctrl + V</b> in WhatsApp and send.') : T('Fotos einzeln speichern und als Fotos an dich selbst schicken.','Save the photos one by one and send them to yourself as photos.')}</p>
     ${canShare ? `<button class="btn main" data-all>${T('Alle teilen','Share all')}</button>` : ''}
     <div class="fpl">${urls.map((u, i) => `<div><img src="${u}" alt="${T('Foto','Photo')} ${i + 1}">${canCopy && !canShare ? `<button class="btn main" data-c="${i}">📋 ${T('Kopieren','Copy')}</button>` : ''}<a class="btn" href="${u}" download="${files[i].name}">💾 ${T('Speichern','Save')}</a></div>`).join('')}</div>
-    <p class="small">${T('Danach am Handy in WhatsApp: alle Fotos markieren → „Teilen“ → „Leonida“.','Then in WhatsApp on your phone: select all photos → "Share" → "Leonida".')}</p></div>`;
+    ${n > 1 && !canShare ? `<p style="margin-top:14px"><b>${T('Viele Bilder?','Many pictures?')}</b> ${T('Dann nimm alle auf einmal in einer Datei. Speicher sie zum Beispiel auf dem Desktop und zieh sie mit der Maus in den WhatsApp-Chat. Am Handy: Datei lange drücken → „Teilen“ → „Leonida“.','Then take them all at once in one file. Save it to your desktop, for example, and drag it into the WhatsApp chat. On your phone: press and hold the file → "Share" → "Leonida".')}</p><button class="btn" data-one>📦 ${T('Alle auf einmal (eine Datei)','All at once (one file)')}</button>` : ''}
+    <p class="small">${T('Fotos am Handy: in WhatsApp alle markieren → „Teilen“ → „Leonida“. Fehlt „Leonida“ dort: jedes Foto öffnen, oben auf ⬇ tippen und in der App „Aus Galerie holen“.','Photos on your phone: select all in WhatsApp → "Share" → "Leonida". If "Leonida" is missing there: open each photo, tap ⬇ at the top and use "Get from gallery" in the app.')}</p></div>`;
   const close = () => { box.remove(); document.removeEventListener('keydown', esc1); urls.forEach(u => URL.revokeObjectURL(u)); }, esc1 = e => { if (e.key === 'Escape') close(); };
   document.addEventListener('keydown', esc1); box.querySelector('.fpx').onclick = close; box.onclick = e => { if (e.target === box) close(); };
+  const one = box.querySelector('[data-one]'); if (one) one.onclick = saveDeko;
   const all = box.querySelector('[data-all]'); if (all) all.onclick = () => navigator.share({files}).catch(err => { if (err.name !== 'AbortError') toast(T('Teilen ging nicht: ','Sharing failed: ') + err.message); });
   box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
     const i = +b.dataset.c, png = loadImg(urls[i]).then(im => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); return new Promise(r => c.toBlob(r, 'image/png')); });
@@ -838,6 +840,12 @@ function savePhotos(){
 }
 function saveFile(name, txt, n){
   if (window.Android && Android.saveFile) { const r = Android.saveFile(name, txt); toast(r ? r : T(`✓ ${n} Bilder in „Download/${name}“ gespeichert`, `✓ ${n} pictures saved to "Download/${name}"`)); return; }
+  const ok = () => toast(T(`✓ ${n} Bilder in „${name}“ gespeichert`, `✓ ${n} pictures saved in "${name}"`));
+  if (window.showSaveFilePicker && matchMedia('(pointer:fine)').matches) {   // PC: Ort selbst wählen, dann weiß man, wo die Datei liegt
+    showSaveFilePicker({suggestedName: name, types: [{description: 'Leonida', accept: {'application/json': ['.json']}}]}).then(h => h.createWritable()).then(w => w.write(txt).then(() => w.close())).then(ok)
+      .catch(err => { if (err.name !== 'AbortError') toast(T('Speichern ging nicht: ','Saving failed: ') + err.message); });
+    return;
+  }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'application/json'})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
@@ -1166,7 +1174,7 @@ function stepsHtml(m){
   const S = EN && window.MISSION_STEPS_EN || window.MISSION_STEPS || {}, base = m.name.replace(/ \(.*\)$/,'').replace(/ \(Yago Quest.*$/,'').trim();
   const x = S[m.name] || S[base]; if (!x) return '';
   const n = (x.s||[]).length;
-  return `<details class="steps" data-st="${esc(m.key)}"${kap.steps === m.key ? ' open' : ''}><summary>▸ ${n ? n + T(' Schritte', n === 1 ? ' step' : ' steps') : T('Worum geht’s','What it\'s about')}${x.c?' · '+T('Entscheidung','Choice'):''}</summary>
+  return `<details class="steps" data-st="${esc(m.key)}"${kap.steps === m.key ? ' open' : ''}><summary>▸ ${n ? n + T(n === 1 ? ' Schritt' : ' Schritte', n === 1 ? ' step' : ' steps') : T('Worum geht’s','What it\'s about')}${x.c?' · '+T('Entscheidung','Choice'):''}</summary>
     ${x.i?`<div style="margin-top:4px">${esc(x.i)}</div>`:''}${n?`<ol>${x.s.map((t,i)=>`<li>${esc(t)}${serStepBtn(base,i)}</li>`).join('')}</ol>`:''}
     ${x.c?`<div class="kap">⚖️ ${T('Entscheidung','Choice')}: ${esc(x.c)}</div>`:''}${x.t?`<div class="tip">${esc(x.t)}</div>`:''}</details>`;
 }
