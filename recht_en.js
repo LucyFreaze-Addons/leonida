@@ -45,13 +45,13 @@ window.RECHT = {
         'Whether and how you pass on the link or a backup (text or photo file) is your decision. When sending via WhatsApp, mail, etc., the privacy policies of these services apply.'
       ]],
       ['5a. Transfer via Wi-Fi', [
-        'If you use "Send via Wi-Fi", "Get via Wi-Fi" or "Sync checkmarks via Wi-Fi" (and only then), your background and mission pictures, or your checkmarks, trophy counters and moved missions, go encrypted directly from one device to the other (WebRTC). They are not stored on any server.',
+        'If you use "Send via Wi-Fi", "Get via Wi-Fi", "Sync checkmarks via Wi-Fi" or "Sync photos via Wi-Fi" (and only then), your background and mission pictures, your own photos, or your checkmarks, trophy counters and moved missions, go encrypted directly from one device to the other (WebRTC). They are not stored on any server.',
         'So that the devices can find each other, the relay service ntfy.sh (ntfy LLC, USA) briefly passes on the technical contact data. It is encrypted with the code from the QR code, and we ask the service not to cache it. The browser also asks a Cloudflare server (stun.cloudflare.com, Cloudflare Inc., USA) at which address the device can be reached. Both services see your IP address. The other device sees it as well.',
         'The legal basis is Art. 6(1)(b) and (f) GDPR (the transfer you requested). Data may be transferred to the USA. If you do not want this, use the ZIP file or the progress link.',
         'More: https://docs.ntfy.sh/privacy/ and https://www.cloudflare.com/privacypolicy/'
       ]],
       ['6. Own photos and photo pack', [
-        'Photos you add via 📷 stay on your device.',
+        'Photos you add via 📷 stay on your device unless you transfer or send them yourself (section 5a and below).',
         'If you voluntarily send us a photo backup for the shared photo pack, we use the photos only for that purpose. They are then published in the app. Only send screenshots that you took yourself and that do not show any people or personal data. On request, we will remove your photo again.',
         'Community pictures: if you send your own screenshot by private message to LucyFreaze on trophies.de, we show it in the app together with the nickname you chose and the mission (page "Thanks to the community" under "Data"). Do not use your real name. On request, we delete the picture and the name.',
         'The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time.'

@@ -37,7 +37,7 @@ window.ANLEITUNG = [
     'Take a screenshot in the game (e.g. with the Share button) and get it onto your phone.',
     'At the location, tap 📷 and pick the image. Your own photos have a green frame.',
     'Tapping a photo shows it large. You can also delete it there.',
-    'The photos stay only on your device. "Back up photos (file)" creates a file, "Import photos" brings them back (e.g. on the PC or a new phone).',
+    'The photos are only stored on your device. To another device: click "Sync photos via Wi-Fi" under "Data" → "My photos" and scan the QR code with your phone. Missing photos go both ways. If you delete a photo, it stays on the other device but does not come back here with the next sync. Or as a file: "Back up photos (file)" creates a file, "Import photos" brings them back (e.g. on the PC or a new phone).',
     '🖼️ "Photos at Fextralife/MeowDB" opens the fan site that has images of this location.'
   ]],
   ['🖼️ Your own backgrounds and mission pictures', [
@@ -51,7 +51,7 @@ window.ANLEITUNG = [
   ]],
   ['🔗 Progress to another device', [
     'Fastest via Wi-Fi: on your PC, click "Sync checkmarks via Wi-Fi" under "Data", scan the QR code with your phone’s camera and tap "Sync". New and removed checkmarks, trophy counters and moved missions go both ways. Both devices must be online and on the same Wi-Fi.',
-    'Good to know: for each checkmark, your latest change counts. If you remove one on your PC, it also disappears on your phone after the sync. If something was removed, "Restore last state" brings it back. For trophy counters, the higher value counts. "Reset everything" only affects that one device: the next sync brings the checkmarks back from the other one. Own photos are not included.',
+    'Good to know: for each checkmark, your latest change counts. If you remove one on your PC, it also disappears on your phone after the sync. If something was removed, "Restore last state" brings it back. For trophy counters, the higher value counts. "Reset everything" only affects that one device: the next sync brings the checkmarks back from the other one. Own photos have their own button under "My photos".',
     'Without a shared Wi-Fi: under "Data", tap "🔗 Progress link" and send the link to yourself (mail, WhatsApp).',
     'On the other device, open the link and confirm the prompt. Your checkmarks are added, existing ones stay.',
     'The link is a snapshot. For new checkmarks, just create a new link.',

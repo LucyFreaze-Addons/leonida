@@ -36,7 +36,8 @@ body.hasbg .view .item.sub{background:rgb(26 20 40 / var(--kasten,.65))}
 #bgPrev{position:relative;margin-top:6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background-size:cover}
 #bgPrev i{position:absolute;inset:0;background:#14101c}#bgPrev span{position:absolute;left:5%;right:5%;top:6%;height:16%;border-radius:6px;border:1px solid var(--line);background:rgb(31 24 48 / var(--kasten,.65))}
 #bgPrev span:nth-of-type(2){top:27%}#bgPrev span:nth-of-type(3){top:48%}
-.wlq{width:min(260px,70vw);margin:12px auto;border-radius:10px;overflow:hidden;line-height:0}.wlc{text-align:center;font-size:24px;font-weight:800;letter-spacing:2px;user-select:all}.wls{min-height:24px;text-align:center;font-weight:700;margin-top:10px}.wli{display:block;width:100%;font-size:22px;text-align:center;letter-spacing:2px;text-transform:uppercase;padding:10px;margin:10px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg3);color:inherit}
+.wlq{width:min(260px,70vw);margin:12px auto;border-radius:10px;overflow:hidden;line-height:0}.wlc{text-align:center;font-size:24px;font-weight:800;letter-spacing:2px;user-select:all}.wlb{display:block;height:10px;max-width:320px;margin:6px auto 4px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}.wlb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ff4fa0,#ff9a3c)}
+.wls{min-height:24px;text-align:center;font-weight:700;margin-top:10px}.wli{display:block;width:100%;font-size:22px;text-align:center;letter-spacing:2px;text-transform:uppercase;padding:10px;margin:10px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg3);color:inherit}
 .howto{margin:6px 0;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.howto summary{cursor:pointer;font-weight:700}.howto p{margin:8px 0 2px;line-height:1.55}
 .bgts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:14px}
 .bgt{border:2px solid var(--line);border-radius:10px;overflow:hidden;padding:0;background:var(--bg3);text-align:left}.bgt.on{border-color:var(--pink)}
@@ -844,6 +845,7 @@ function readBackup(t){
     if (!d || d.format !== 'LEONIDA-FOTOS1' || !Array.isArray(d.fotos)) throw new Error(T('keine Foto-Sicherung','not a photo backup'));
     const have = new Set(Object.values(myPics).flat().map(v => v.id + '|' + v.t));
     const neu = d.fotos.filter(x => x.id && x.d && String(x.d).startsWith('data:image/') && !have.has(x.id + '|' + x.t));
+    { const weg = LS.get('fotoWeg', {}); for (const x of neu) delete weg[x.id + '|' + x.t]; LS.set('fotoWeg', weg); }
     return Promise.all(neu.map(x => { const v = {k: x.id + '|' + x.t, id: x.id, d: x.d, t: x.t}; return PDB.put(v).then(() => (myPics[x.id] = myPics[x.id] || []).push(v)); })).then(() => { toast(T(`✓ ${neu.length} Fotos eingelesen`, `✓ ${neu.length} photos imported`)); refreshViews(); });
 }
 /* Android: aus WhatsApp & Co. über „Teilen“ geschickte Datei (sw.js legt sie ab), erst nachfragen, dann einlesen */
@@ -929,7 +931,8 @@ document.addEventListener('click', e => { const sb = e.target.closest('[data-src
 document.addEventListener('click', e => { const im = e.target.closest('.pics img'); if (im) { e.stopPropagation(); showPic(im.dataset.big, im.dataset.own); } }, true);
 $('#vdel').onclick = e => {
   e.stopPropagation(); const k = $('#vdel').dataset.k; if (!k) return;
-  ask(T('Dieses eigene Foto löschen?','Delete this photo?'), () => PDB.del(k).then(() => { for (const id in myPics) myPics[id] = myPics[id].filter(v => v.k !== k); $('#viewer').style.display = 'none'; toast(T('Foto gelöscht','Photo deleted')); refreshViews(); }));
+  ask(T('Dieses eigene Foto löschen?','Delete this photo?'), () => PDB.del(k).then(() => { const weg = LS.get('fotoWeg', {}); for (const v of Object.values(myPics).flat()) if (v.k === k) weg[v.id + '|' + v.t] = Date.now(); LS.set('fotoWeg', weg);   /* kommt beim WLAN-Abgleich nicht zurück */
+    for (const id in myPics) myPics[id] = myPics[id].filter(v => v.k !== k); $('#viewer').style.display = 'none'; toast(T('Foto gelöscht','Photo deleted')); refreshViews(); }));
 };
 $('#viewer').onclick = () => $('#viewer').style.display='none';
 /* Community-Fotos: „📷 Foto: Wunschname“ (community.js, COMMUNITY_FOTOS: Pfad oder Ordner → Name) */
@@ -2050,7 +2053,9 @@ function renderData(msg){
   </div>
   ${bgCard()}
   <div class="card"><h2>📷 ${T('Meine Fotos','My photos')}</h2>
-    <p>${T(`${myPicCount()} eigene Fotos. Bei jedem Fundort gibt es den Knopf 📷: Mach im Spiel einen Screenshot (z. B. mit der Share-Taste), hol ihn aufs Handy und wähle ihn aus. Die Fotos bleiben nur auf diesem Gerät.`, `${myPicCount()} own photos. Every spot has a 📷 button: take a screenshot in the game (e.g. with the Share button), get it onto your phone and pick it. Photos stay on this device only.`)}</p>
+    <p>${T(`${myPicCount()} eigene Fotos. Bei jedem Fundort gibt es den Knopf 📷: Mach im Spiel einen Screenshot (z. B. mit der Share-Taste), hol ihn aufs Handy und wähle ihn aus. Die Fotos sind nur auf diesem Gerät gespeichert.`, `${myPicCount()} own photos. Every spot has a 📷 button: take a screenshot in the game (e.g. with the Share button), get it onto your phone and pick it. Photos stay on this device only.`)}</p>
+    <p class="small">📶 ${T('<b>Aufs andere Gerät per WLAN:</b> Am PC hier klicken und den QR-Code mit der Handy-Kamera scannen. Fehlende Fotos gehen in beide Richtungen, es wird keines gelöscht. Beide müssen im selben WLAN und online sein.','<b>To another device via Wi-Fi:</b> click here on your PC and scan the QR code with your phone’s camera. Missing photos go both ways, none are deleted. Both must be online and on the same Wi-Fi.')}</p>
+    <button class="btn main" id="wlPic">📶 ${T('Fotos per WLAN abgleichen','Sync photos via Wi-Fi')}</button><button class="btn" id="wlPicIn">🔢 ${T('Code eingeben','Enter code')}</button>
     <p class="small">${T('Mit „Fotos sichern“ entsteht eine Datei. Damit nimmst du die Fotos aufs neue Handy mit oder schickst sie für das gemeinsame Foto-Paket ein. Schick nur Fotos, die du selbst gemacht hast.','"Back up photos" creates a file. Use it to move your photos to a new phone or to send them in for the shared photo pack. Only send photos you took yourself.')}</p>
     <button class="btn" id="fsave">${T('Fotos sichern (Datei)','Back up photos (file)')}</button>
     <button class="btn" id="fload">${T('Fotos einlesen','Import photos')}</button>
@@ -2067,6 +2072,7 @@ function renderData(msg){
   $('#upd').onclick = () => startUpdate(false);
   $('#fsave').onclick = savePhotos;
   $('#plink').onclick = shareProgressLink;
+  $('#wlPic').onclick = () => wlPic().catch(wlFail); $('#wlPicIn').onclick = () => wlAsk('p');
   $('#wlSync').onclick = () => wlSync().catch(wlFail); $('#wlSyncIn').onclick = () => wlAsk('h');
   $('#fload').onclick = () => { const i = $('#fotoIn'); i.value = ''; i.click(); };
   if ($('#auto')) $('#auto').onchange = e => LS.set('autoUpdate', e.target.checked);
@@ -2207,7 +2213,7 @@ async function takeProgressFromLink(){
 }
 window.addEventListener('hashchange', takeProgressFromLink); window.addEventListener('hashchange', wlFromLink);
 /* ---------- Begrüßung beim Start (abwählbar) ---------- */
-const viaLink = /^#[fwh]=/.test(location.hash) || /[?&]geteilt=/.test(location.search);   // beim Laden merken, der Link wird gleich aufgeräumt
+const viaLink = /^#[fwhp]=/.test(location.hash) || /[?&]geteilt=/.test(location.search);   // beim Laden merken, der Link wird gleich aufgeräumt
 function showWelcome(){
   if (LS.get('welcomeOff', false) || viaLink) return;
   const w = $('#welcome'); $('#wOff').checked = false; w.style.display = 'flex';

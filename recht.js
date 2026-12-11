@@ -44,13 +44,13 @@ window.RECHT = {
         'Ob und wie du den Link oder eine Sicherung (Text oder Fotodatei) weitergibst, entscheidest du. Beim Versand per WhatsApp, Mail usw. gelten die Datenschutzbestimmungen dieser Dienste.'
       ]],
       ['5a. Übertragen per WLAN', [
-        'Wenn du „Per WLAN senden“, „Per WLAN holen“ oder „Haken per WLAN abgleichen“ benutzt (und nur dann), gehen deine Hintergrund- und Missionsbilder oder deine Haken, Trophäen-Zähler und verschobenen Missionen verschlüsselt direkt von einem Gerät zum anderen (WebRTC). Sie liegen dabei auf keinem Server.',
+        'Wenn du „Per WLAN senden“, „Per WLAN holen“, „Haken per WLAN abgleichen“ oder „Fotos per WLAN abgleichen“ benutzt (und nur dann), gehen deine Hintergrund- und Missionsbilder, deine eigenen Fotos oder deine Haken, Trophäen-Zähler und verschobenen Missionen verschlüsselt direkt von einem Gerät zum anderen (WebRTC). Sie liegen dabei auf keinem Server.',
         'Damit sich die Geräte finden, gibt der Vermittlungsdienst ntfy.sh (ntfy LLC, USA) kurz die technischen Kontaktdaten weiter. Sie sind mit dem Code aus dem QR-Code verschlüsselt, und wir bitten den Dienst, sie nicht zwischenzuspeichern. Außerdem fragt der Browser einen Server von Cloudflare (stun.cloudflare.com, Cloudflare Inc., USA), unter welcher Adresse das Gerät erreichbar ist. Beide Dienste sehen dabei deine IP-Adresse. Das andere Gerät sieht sie ebenfalls.',
         'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und f DSGVO (die von dir gewünschte Übertragung). Dabei können Daten in die USA übertragen werden. Möchtest du das nicht, nimm die ZIP-Datei oder den Fortschritt-Link.',
         'Mehr dazu: https://docs.ntfy.sh/privacy/ und https://www.cloudflare.com/privacypolicy/'
       ]],
       ['6. Eigene Fotos und Foto-Paket', [
-        'Fotos, die du über 📷 hinzufügst, bleiben auf deinem Gerät.',
+        'Fotos, die du über 📷 hinzufügst, bleiben auf deinem Gerät, außer du überträgst oder verschickst sie selbst (Punkt 5a und unten).',
         'Schickst du uns freiwillig eine Fotosicherung für das gemeinsame Foto-Paket, nutzen wir die Fotos nur dafür. Sie werden dann in der App veröffentlicht. Schick nur Screenshots, die du selbst gemacht hast und auf denen keine Personen oder persönlichen Daten zu sehen sind. Auf Wunsch entfernen wir dein Foto wieder.',
         'Community-Bilder: Schickst du einen eigenen Screenshot per PN an LucyFreaze auf trophies.de, zeigen wir ihn in der App zusammen mit deinem selbst gewählten Spitznamen und der Mission (Seite „Danke an die Community“ unter „Daten“). Nutze keinen echten Namen. Auf Wunsch löschen wir Bild und Namen.',
         'Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit widerrufen.'

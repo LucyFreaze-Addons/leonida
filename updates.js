@@ -125,5 +125,6 @@ window.UPDATES = [
 ['11.12.','16:00','v','Haken per WLAN abgleichen: weggenommene Haken verschwinden jetzt auch am anderen Gerät','Sync checkmarks via Wi-Fi: removed checkmarks now disappear on the other device too'],
 ['11.12.','17:00','f','Haken gingen verloren, wenn Leonida auf einem Gerät zweimal offen war, zum Beispiel nach dem QR-Code','Checkmarks got lost when Leonida was open twice on one device, e.g. after the QR code'],
 ['11.12.','18:00','t','Haken per WLAN abgleichen mit PC und Android-Handy: neue und weggenommene Haken, selbst getestet, klappt','Syncing checkmarks via Wi-Fi between PC and Android phone: new and removed checkmarks, tested ourselves, works'],
-['11.12.','18:00','f','Listen: Die Zahl oben („0 / 130 gefunden“) zählt beim Abhaken jetzt sofort mit','Lists: the count at the top ("0 / 130 found") now updates right away when you tick something']
+['11.12.','18:00','f','Listen: Die Zahl oben („0 / 130 gefunden“) zählt beim Abhaken jetzt sofort mit','Lists: the count at the top ("0 / 130 found") now updates right away when you tick something'],
+['11.12.','19:00','n','Eigene Fotos von Fundorten per WLAN abgleichen: QR-Code scannen, fehlende Fotos gehen in beide Richtungen, mit Fortschritt „Foto 2 von 5“','Sync your own spot photos via Wi-Fi: scan the QR code, missing photos go both ways, with progress "photo 2 of 5"']
 ];

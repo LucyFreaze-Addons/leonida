@@ -36,7 +36,7 @@ window.ANLEITUNG = [
     'Im Spiel einen Screenshot machen (z. B. mit der Share-Taste) und aufs Handy holen.',
     'Beim Fundort auf 📷 tippen und das Bild auswählen. Eigene Fotos haben einen grünen Rahmen.',
     'Foto antippen zeigt es groß. Dort kann man es auch löschen.',
-    'Die Fotos bleiben nur auf deinem Gerät. „Fotos sichern“ macht eine Datei, „Fotos einlesen“ holt sie zurück (z. B. auf dem PC oder einem neuen Handy).',
+    'Die Fotos sind nur auf deinem Gerät gespeichert. Aufs andere Gerät: unter „Daten“ → „Meine Fotos“ auf „Fotos per WLAN abgleichen“ klicken und den QR-Code mit dem Handy scannen. Fehlende Fotos gehen in beide Richtungen. Löschst du ein Foto, bleibt es am anderen Gerät, kommt aber hier beim Abgleich nicht zurück. Oder als Datei: „Fotos sichern“ macht eine Datei, „Fotos einlesen“ holt sie zurück (z. B. auf dem PC oder einem neuen Handy).',
     '🖼️ „Fotos bei Fextralife/MeowDB“ öffnet die Fan-Seite, auf der es Bilder zu diesem Fundort gibt.'
   ]],
   ['🖼️ Eigene Hintergründe und Missionsbilder', [
@@ -50,7 +50,7 @@ window.ANLEITUNG = [
   ]],
   ['🔗 Fortschritt aufs andere Gerät', [
     'Am schnellsten per WLAN: am PC unter „Daten“ auf „Haken per WLAN abgleichen“ klicken, den QR-Code mit der Handy-Kamera scannen und „Abgleichen“ tippen. Neue und weggenommene Haken, Trophäen-Zähler und verschobene Missionen gehen in beide Richtungen. Beide Geräte müssen im selben WLAN und online sein.',
-    'Gut zu wissen: Für jeden Haken gilt, was du zuletzt gemacht hast. Nimmst du am PC einen Haken weg, verschwindet er nach dem Abgleich auch am Handy. Wurde etwas weggenommen, holt „Letzten Stand wiederherstellen“ es zurück. Bei Trophäen-Zählern gilt der höhere Wert. „Alles zurücksetzen“ gilt nur für das eine Gerät: Beim nächsten Abgleich kommen die Haken vom anderen zurück. Eigene Fotos sind nicht dabei.',
+    'Gut zu wissen: Für jeden Haken gilt, was du zuletzt gemacht hast. Nimmst du am PC einen Haken weg, verschwindet er nach dem Abgleich auch am Handy. Wurde etwas weggenommen, holt „Letzten Stand wiederherstellen“ es zurück. Bei Trophäen-Zählern gilt der höhere Wert. „Alles zurücksetzen“ gilt nur für das eine Gerät: Beim nächsten Abgleich kommen die Haken vom anderen zurück. Eigene Fotos haben einen eigenen Knopf unter „Meine Fotos“.',
     'Ohne gemeinsames WLAN: unter „Daten“ auf „🔗 Fortschritt-Link“ tippen und den Link an dich selbst schicken (Mail, WhatsApp).',
     'Am anderen Gerät den Link öffnen und die Rückfrage bestätigen. Deine Haken kommen dazu, vorhandene bleiben.',
     'Der Link ist eine Momentaufnahme. Für neue Haken einfach einen neuen Link machen.',
