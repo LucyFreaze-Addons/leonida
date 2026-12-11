@@ -45,9 +45,9 @@ window.RECHT = {
         'Whether and how you pass on the link or a backup (text or photo file) is your decision. When sending via WhatsApp, mail, etc., the privacy policies of these services apply.'
       ]],
       ['5a. Transfer via Wi-Fi', [
-        'If you use "Send via Wi-Fi" or "Get via Wi-Fi" (and only then), your background and mission pictures go encrypted directly from one device to the other (WebRTC). They are not stored on any server.',
+        'If you use "Send via Wi-Fi", "Get via Wi-Fi" or "Sync checkmarks via Wi-Fi" (and only then), your background and mission pictures, or your checkmarks, trophy counters and moved missions, go encrypted directly from one device to the other (WebRTC). They are not stored on any server.',
         'So that the devices can find each other, the relay service ntfy.sh (ntfy LLC, USA) briefly passes on the technical contact data. It is encrypted with the code from the QR code, and we ask the service not to cache it. The browser also asks a Cloudflare server (stun.cloudflare.com, Cloudflare Inc., USA) at which address the device can be reached. Both services see your IP address. The other device sees it as well.',
-        'The legal basis is Art. 6(1)(b) and (f) GDPR (the transfer you requested). Data may be transferred to the USA. If you do not want this, use the ZIP file.',
+        'The legal basis is Art. 6(1)(b) and (f) GDPR (the transfer you requested). Data may be transferred to the USA. If you do not want this, use the ZIP file or the progress link.',
         'More: https://docs.ntfy.sh/privacy/ and https://www.cloudflare.com/privacypolicy/'
       ]],
       ['6. Own photos and photo pack', [

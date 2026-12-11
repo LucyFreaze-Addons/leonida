@@ -44,9 +44,9 @@ window.RECHT = {
         'Ob und wie du den Link oder eine Sicherung (Text oder Fotodatei) weitergibst, entscheidest du. Beim Versand per WhatsApp, Mail usw. gelten die Datenschutzbestimmungen dieser Dienste.'
       ]],
       ['5a. Übertragen per WLAN', [
-        'Wenn du „Per WLAN senden“ oder „Per WLAN holen“ benutzt (und nur dann), gehen deine Hintergrund- und Missionsbilder verschlüsselt direkt von einem Gerät zum anderen (WebRTC). Sie liegen dabei auf keinem Server.',
+        'Wenn du „Per WLAN senden“, „Per WLAN holen“ oder „Haken per WLAN abgleichen“ benutzt (und nur dann), gehen deine Hintergrund- und Missionsbilder oder deine Haken, Trophäen-Zähler und verschobenen Missionen verschlüsselt direkt von einem Gerät zum anderen (WebRTC). Sie liegen dabei auf keinem Server.',
         'Damit sich die Geräte finden, gibt der Vermittlungsdienst ntfy.sh (ntfy LLC, USA) kurz die technischen Kontaktdaten weiter. Sie sind mit dem Code aus dem QR-Code verschlüsselt, und wir bitten den Dienst, sie nicht zwischenzuspeichern. Außerdem fragt der Browser einen Server von Cloudflare (stun.cloudflare.com, Cloudflare Inc., USA), unter welcher Adresse das Gerät erreichbar ist. Beide Dienste sehen dabei deine IP-Adresse. Das andere Gerät sieht sie ebenfalls.',
-        'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und f DSGVO (die von dir gewünschte Übertragung). Dabei können Daten in die USA übertragen werden. Möchtest du das nicht, nimm die ZIP-Datei.',
+        'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und f DSGVO (die von dir gewünschte Übertragung). Dabei können Daten in die USA übertragen werden. Möchtest du das nicht, nimm die ZIP-Datei oder den Fortschritt-Link.',
         'Mehr dazu: https://docs.ntfy.sh/privacy/ und https://www.cloudflare.com/privacypolicy/'
       ]],
       ['6. Eigene Fotos und Foto-Paket', [

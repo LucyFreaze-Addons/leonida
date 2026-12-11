@@ -49,7 +49,9 @@ window.ANLEITUNG = [
     'Vom PC aufs Handy: am schnellsten per WLAN. Am PC „Per WLAN senden“ klicken, den QR-Code mit der Handy-Kamera scannen und „Holen“ tippen. Beide Geräte müssen im selben WLAN und online sein. Oder als Datei: auf „Alle Bilder als ZIP“ klicken und die Datei in WhatsApp an dich selbst schicken. Android: Solid Explorer aus dem Play Store installieren, in WhatsApp lange auf die Datei drücken → „Teilen“ → Solid Explorer → im Ordner „Download“ speichern. iPhone: Datei öffnen → Teilen-Symbol → „In Dateien sichern“. Danach in der App „ZIP einlesen“ wählen. Entpacken musst du nichts, deine Haken bleiben, wie sie sind. Die Bilder sind nicht im Fortschritt-Link und nicht in „Fotos sichern“.'
   ]],
   ['🔗 Fortschritt aufs andere Gerät', [
-    'Unter „Daten“ auf „🔗 Fortschritt-Link“ tippen und den Link an dich selbst schicken (Mail, WhatsApp).',
+    'Am schnellsten per WLAN: am PC unter „Daten“ auf „Haken per WLAN abgleichen“ klicken, den QR-Code mit der Handy-Kamera scannen und „Abgleichen“ tippen. Neue Haken, Trophäen-Zähler und verschobene Missionen gehen in beide Richtungen. Beide Geräte müssen im selben WLAN und online sein.',
+    'Gut zu wissen: Es kommt immer nur dazu. Nimmst du einen Haken weg, mach das auf beiden Geräten, sonst kommt er beim nächsten Abgleich zurück. Eigene Fotos sind nicht dabei.',
+    'Ohne gemeinsames WLAN: unter „Daten“ auf „🔗 Fortschritt-Link“ tippen und den Link an dich selbst schicken (Mail, WhatsApp).',
     'Am anderen Gerät den Link öffnen und die Rückfrage bestätigen. Deine Haken kommen dazu, vorhandene bleiben.',
     'Der Link ist eine Momentaufnahme. Für neue Haken einfach einen neuen Link machen.',
     'Der Link nimmt auch deine Trophäen-Zähler mit.',

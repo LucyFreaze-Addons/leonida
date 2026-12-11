@@ -662,7 +662,7 @@ function bgWire(){
   on('bgPos', 'oninput', e => { const m = LS.get('bgPosM', {}); m[bgSel] = +e.target.value; LS.set('bgPosM', m); bgApply(); });
   for (const k of ['bgHell','bgKasten']) on(k, 'oninput', e => { LS.set(k, +e.target.value); bgApply(); });
   on('mtOn', 'onchange', e => LS.set('mtOff', !e.target.checked));
-  on('wlSend', 'onclick', () => wlSend().catch(bad)); on('wlGet', 'onclick', wlAsk);
+  on('wlSend', 'onclick', () => wlSend().catch(bad)); on('wlGet', 'onclick', () => wlAsk('b'));
   on('fpSave', 'onclick', () => fpSave().catch(bad));
   on('fpLoad', 'onclick', () => { const i = $('#fpIn'); i.value = ''; i.click(); });
   on('dkSave', 'onclick', saveDeko);
@@ -2024,8 +2024,10 @@ function renderData(msg){
     ${added.length?`<div class="newl"><p>${T('Zuletzt neu dazugekommen','Recently added')} (${added.length}):</p>${added.slice(0,60).map(id=>`<button data-id="${esc(id)}">${catIcon(byId[id].category,'')} ${esc(byId[id]._de||byId[id].title)}</button>`).join('')}</div>`:''}
   </div>
   <div class="card"><h2>💾 ${T('Mein Fortschritt','My progress')}</h2>
-    <p>${T(`${nf} Punkte als gefunden markiert. Der Fortschritt bleibt nur auf diesem Handy gespeichert.`, `${nf} spots marked as found. Your progress is only stored on this device.`)}</p>
-    <button class="btn main" id="plink">🔗 ${T('Fortschritt-Link','Progress link')}</button>
+    <p>${T(`${nf} Punkte als gefunden markiert. Der Fortschritt ist nur auf diesem Gerät gespeichert.`, `${nf} spots marked as found. Your progress is only stored on this device.`)}</p>
+    <p class="small">📶 ${T('<b>Am schnellsten per WLAN:</b> Am PC hier klicken und den QR-Code mit der Handy-Kamera scannen. Neue Haken gehen in beide Richtungen, danach haben beide Geräte dieselben. Es wird nichts gelöscht. Beide müssen im selben WLAN und online sein.','<b>The fastest way, via Wi-Fi:</b> click here on your PC and scan the QR code with your phone’s camera. New checkmarks go both ways, so both devices end up with the same ones. Nothing is deleted. Both must be online and on the same Wi-Fi.')}</p>
+    <button class="btn main" id="wlSync">📶 ${T('Haken per WLAN abgleichen','Sync checkmarks via Wi-Fi')}</button><button class="btn" id="wlSyncIn">🔢 ${T('Code eingeben','Enter code')}</button>
+    <button class="btn" id="plink">🔗 ${T('Fortschritt-Link','Progress link')}</button>
     <p class="small">${T('Schick dir den Link (z. B. per WhatsApp oder Mail) und öffne ihn am anderen Gerät, PC oder Handy. Die Haken werden dort nach einer Rückfrage dazugenommen. Der Link enthält nur deine Haken und geht nicht über einen Server. Nicht öffentlich posten, sonst übernimmt jemand anderes deine Haken.','Send yourself the link (e.g. by WhatsApp or mail) and open it on the other device, PC or phone. After a confirmation, the checkmarks are added there. The link only contains your checkmarks and does not go through a server. Do not post it publicly, or someone else takes over your checkmarks.')}</p>
     <button class="btn" id="exp">${T('Sichern / Teilen (Text)','Back up / share (text)')}</button>
     <textarea id="imp" placeholder="${T('Gesicherten Text hier einfügen …','Paste backup text here …')}"></textarea>
@@ -2056,6 +2058,7 @@ function renderData(msg){
   $('#upd').onclick = () => startUpdate(false);
   $('#fsave').onclick = savePhotos;
   $('#plink').onclick = shareProgressLink;
+  $('#wlSync').onclick = () => wlSync().catch(wlFail); $('#wlSyncIn').onclick = () => wlAsk('h');
   $('#fload').onclick = () => { const i = $('#fotoIn'); i.value = ''; i.click(); };
   if ($('#auto')) $('#auto').onchange = e => LS.set('autoUpdate', e.target.checked);
   $('#showen').onchange = e => LS.set('showEn', e.target.checked);
@@ -2140,28 +2143,37 @@ async function sendProgressLink(keys){
   if (navigator.clipboard) { try { await navigator.clipboard.writeText(url); toast(T('🔗 Link kopiert, jetzt z. B. per Mail an dich schicken','🔗 Link copied, now send it to yourself, e.g. by mail')); return; } catch (e) {} }
   $('#imp').value = url; toast(T('Link steht im Textfeld, bitte kopieren','The link is in the text box, please copy it'));
 }
+/* Haken, Zähler und verschobene Missionen trennen; nur was hier noch fehlt */
+const progressEmpty = () => !Object.keys(found).length && !Object.keys(trProg).length && !Object.keys(msMove).length;
+function splitProgress(ids){
+  const tps = ids.filter(x => x.startsWith('tp:')).map(x => { const p = x.split(':'); return [p[1], +p[2] || 0]; }).filter(([k, v]) => v > (+trProg[k] || 0));
+  const mvs = ids.filter(x => x.startsWith('mv:')).map(x => { const p = x.slice(3), n = p.split(':')[0]; return [p.slice(n.length + 1), +n]; }).filter(([k]) => msMove[k] === undefined);
+  const haken = ids.filter(x => !x.startsWith('tp:') && !x.startsWith('mv:'));
+  return {tps, mvs, haken, neu: haken.filter(id => !found[id])};
+}
+function applyProgress({neu, tps, mvs}){
+  for (const [k, v] of tps) trProg[k] = v; if (tps.length) LS.set('trProg', trProg);
+  for (const [k, n] of mvs) msMove[k] = n; if (mvs.length) LS.set('msMove', msMove);
+  const t = Date.now(); for (const id of neu) found[id] = t;
+  LS.set('found', found); updateHeader(); refreshViews(); if (curView === 'vMap') drawMarkers();
+  return neu.length;
+}
 async function takeProgressFromLink(){
   const h = location.hash; if (!h.startsWith('#f=')) return;
   history.replaceState(null, '', location.pathname + location.search);
   let ids;
   try { ids = await unpackProgress(h.slice(3)); } catch (e) { toast(T('Der Fortschritt-Link ist kaputt oder unvollständig. Bitte den Link neu erstellen und als Ganzes schicken.','The progress link is broken or incomplete. Please create a new link and send it in one piece.')); return; }
   const linkCut = !!ids.cut;
-  const tps = ids.filter(x => x.startsWith('tp:')).map(x => { const p = x.split(':'); return [p[1], +p[2] || 0]; }).filter(([k, v]) => v > (+trProg[k] || 0));
-  const mvs = ids.filter(x => x.startsWith('mv:')).map(x => { const p = x.slice(3), n = p.split(':')[0]; return [p.slice(n.length + 1), +n]; }).filter(([k]) => msMove[k] === undefined);
-  ids = ids.filter(x => !x.startsWith('tp:') && !x.startsWith('mv:'));
-  const neu = ids.filter(id => !found[id]);
+  const z = splitProgress(ids), {neu, tps, mvs} = z; ids = z.haken;
   if (!neu.length && !tps.length && !mvs.length) { if (linkCut) ask(T('⚠️ Der Link ist abgeschnitten. Alles, was noch drin ist, hast du schon, aber ein paar Haken fehlen.<br>Bitte am anderen Gerät unter „Daten“ mit „Sichern / Teilen (Text)“ den ganzen Text kopieren und hier einfügen, oder den Link per Mail schicken.','⚠️ The link is cut off. You already have everything that is still in it, but some checkmarks are missing.<br>On the other device use “Back up / share (text)” under “Data”, copy the whole text and paste it here, or send the link by mail.'), () => {}); else toast(T('✓ Alles aus dem Link ist schon da','✓ Everything from the link is already here')); return; }
   ask(T(`Fortschritt aus dem Link übernehmen?<br><b>${neu.length}</b> neue Haken kommen dazu (${ids.length} im Link)${tps.length ? `<br><b>${tps.length}</b> Trophäen-Zähler werden erhöht` : ''}.<br>Deine bisherigen Haken bleiben.${linkCut ? '<br>⚠️ Der Link war abgeschnitten, ein paar ältere Haken fehlen vielleicht (meist hast du die schon).' : ''}`, `Take over the progress from the link?<br><b>${neu.length}</b> new checkmarks will be added (${ids.length} in the link)${tps.length ? `<br><b>${tps.length}</b> trophy counters will be raised` : ''}.<br>Your existing checkmarks stay.${linkCut ? '<br>⚠️ The link was cut off, a few older checkmarks may be missing (you usually have them already).' : ''}`), () => {
-    for (const [k, v] of tps) trProg[k] = v; if (tps.length) LS.set('trProg', trProg);
-    for (const [k, n] of mvs) msMove[k] = n; if (mvs.length) LS.set('msMove', msMove);
-    const t = Date.now(); for (const id of neu) found[id] = t;
-    LS.set('found', found); updateHeader(); refreshViews(); if (curView === 'vMap') drawMarkers();
+    applyProgress(z);
     toast(T(`✓ ${neu.length} Haken übernommen${tps.length ? `, ${tps.length} Zähler` : ''}`, `✓ ${neu.length} checkmarks added${tps.length ? `, ${tps.length} counters` : ''}`));
   });
 }
 window.addEventListener('hashchange', takeProgressFromLink); window.addEventListener('hashchange', wlFromLink);
 /* ---------- Begrüßung beim Start (abwählbar) ---------- */
-const viaLink = /^#[fw]=/.test(location.hash) || /[?&]geteilt=/.test(location.search);   // beim Laden merken, der Link wird gleich aufgeräumt
+const viaLink = /^#[fwh]=/.test(location.hash) || /[?&]geteilt=/.test(location.search);   // beim Laden merken, der Link wird gleich aufgeräumt
 function showWelcome(){
   if (LS.get('welcomeOff', false) || viaLink) return;
   const w = $('#welcome'); $('#wOff').checked = false; w.style.display = 'flex';
