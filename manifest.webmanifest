@@ -30,6 +30,7 @@
     {
      "name": "datei",
      "accept": [
+      "image/*",
       "application/json",
       ".json",
       "text/plain",

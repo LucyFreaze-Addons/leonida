@@ -638,7 +638,7 @@ function bgCard(){
     <p class="small">${T('Unter „Kapitel“ bei einer Mission auf 🖼️ tippen und ein Bild wählen, z. B. Raul.','Under "Chapters", tap 🖼️ next to a mission and choose a picture, e.g. Raul.')}</p>
     <h3 style="margin:16px 0 4px;font-size:15px">📱 ${T('Aufs andere Gerät','To another device')}</h3>
     <p class="small">${T('So kommen deine Bilder per WhatsApp vom PC aufs Handy, ohne Dateien zu suchen. Deine Haken bleiben, wie sie sind. Nur für dich, bitte nicht weitergeben.','This gets your pictures from PC to phone via WhatsApp, without searching for files. Your checkmarks stay as they are. For your own use only, please do not pass them on.')}</p>
-    <p class="small">${T('<b>1.</b> Am PC hier auf „Fotos fürs Handy“ klicken.<br><b>2.</b> Jedes Foto mit „Kopieren“ und Strg + V in WhatsApp an dich selbst schicken.<br><b>3.</b> Am Handy hier auf „Aus Galerie holen“ tippen und sie auswählen. Die App sortiert sie von selbst ein.','<b>1.</b> On your PC, click "Photos for your phone" here.<br><b>2.</b> Send each photo to yourself on WhatsApp with "Copy" and Ctrl + V.<br><b>3.</b> On your phone, tap "Get from gallery" here and choose them. The app sorts them in by itself.')}</p>
+    <p class="small">${T('<b>1.</b> Am PC hier auf „Fotos fürs Handy“ klicken.<br><b>2.</b> Jedes Foto mit „Kopieren“ und Strg + V in WhatsApp an dich selbst schicken.<br><b>3.</b> Am Handy in WhatsApp alle Fotos markieren, „Teilen“ und „Leonida“ wählen. Die App sortiert sie von selbst ein.<br>„Leonida“ fehlt beim Teilen (z. B. am iPhone)? Dann die Fotos in WhatsApp erst sichern und hier auf „Aus Galerie holen“ tippen. Ist die App schon länger installiert, lernt sie das Teilen nach 1 bis 2 Tagen von selbst.','<b>1.</b> On your PC, click "Photos for your phone" here.<br><b>2.</b> Send each photo to yourself on WhatsApp with "Copy" and Ctrl + V.<br><b>3.</b> On your phone, select all photos in WhatsApp and choose "Share" and "Leonida". The app sorts them in by itself.<br>"Leonida" is not offered (e.g. on iPhone)? Then save the photos in WhatsApp first and tap "Get from gallery" here. If the app has been installed for a while, it learns sharing by itself after 1 to 2 days.')}</p>
     ${any ? `<button class="btn" id="fpSave">📤 ${T('Fotos fürs Handy','Photos for your phone')}</button>` : ''}<button class="btn" id="fpLoad">📥 ${T('Aus Galerie holen','Get from gallery')}</button>
     <details class="small" style="margin-top:10px"><summary style="cursor:pointer">${T('Andere Möglichkeit: alles in einer Datei','Another way: everything in one file')}</summary>
     <p class="small">${T('Gut als Sicherung am PC. Die Datei kannst du auch an dich selbst mailen und am Handy herunterladen.','Good as a backup on your PC. You can also email the file to yourself and download it on your phone.')}</p>
@@ -760,7 +760,7 @@ function fpShow(files){
     <p>${canShare ? T('Auf „Alle teilen“ tippen und WhatsApp wählen, an dich selbst.','Tap "Share all" and choose WhatsApp, to yourself.') : canCopy ? T('Öffne WhatsApp auf dem PC mit dem Chat an dich selbst. Dann für jedes Foto: <b>„Kopieren“</b> klicken, in WhatsApp <b>Strg + V</b> drücken und senden.','Open WhatsApp on your PC with the chat to yourself. Then for each photo: click <b>"Copy"</b>, press <b>Ctrl + V</b> in WhatsApp and send.') : T('Fotos einzeln speichern und als Fotos an dich selbst schicken.','Save the photos one by one and send them to yourself as photos.')}</p>
     ${canShare ? `<button class="btn main" data-all>${T('Alle teilen','Share all')}</button>` : ''}
     <div class="fpl">${urls.map((u, i) => `<div><img src="${u}" alt="${T('Foto','Photo')} ${i + 1}">${canCopy && !canShare ? `<button class="btn main" data-c="${i}">📋 ${T('Kopieren','Copy')}</button>` : ''}<a class="btn" href="${u}" download="${files[i].name}">💾 ${T('Speichern','Save')}</a></div>`).join('')}</div>
-    <p class="small">${T('Danach am Handy in der App: „Daten“ → „Aus Galerie holen“.','Then in the app on your phone: "Data" → "Get from gallery".')}</p></div>`;
+    <p class="small">${T('Danach am Handy in WhatsApp: alle Fotos markieren → „Teilen“ → „Leonida“.','Then in WhatsApp on your phone: select all photos → "Share" → "Leonida".')}</p></div>`;
   const close = () => { box.remove(); document.removeEventListener('keydown', esc1); urls.forEach(u => URL.revokeObjectURL(u)); }, esc1 = e => { if (e.key === 'Escape') close(); };
   document.addEventListener('keydown', esc1); box.querySelector('.fpx').onclick = close; box.onclick = e => { if (e.target === box) close(); };
   const all = box.querySelector('[data-all]'); if (all) all.onclick = () => navigator.share({files}).catch(err => { if (err.name !== 'AbortError') toast(T('Teilen ging nicht: ','Sharing failed: ') + err.message); });
@@ -816,8 +816,15 @@ async function takeShared(){
   const q = new URLSearchParams(location.search); if (!q.has('geteilt')) return;
   history.replaceState(null, '', location.pathname);
   try {
-    const c = await caches.open('geteilt'), r = await c.match('geteilte-datei'); if (!r) throw new Error(T('keine Datei angekommen','no file received'));
-    const t = await r.text(); await c.delete('geteilte-datei');
+    const c = await caches.open('geteilt'), l = []; for (let i = 0; i < 60; i++) { const r = await c.match('geteilt-' + i); if (!r) break; l.push(await r.blob()); } await caches.delete('geteilt');
+    if (!l.length) throw new Error(T('keine Datei angekommen','no file received'));
+    const pics = l.filter(b => b.type.startsWith('image/'));
+    if (pics.length) {
+      const ok = []; for (const b of pics) if (await fpRead(b).catch(() => null)) ok.push(b);
+      if (ok.length) return ask(T(`<b>${ok.length}</b> ${ok.length === 1 ? 'Leonida-Foto' : 'Leonida-Fotos'} mit Hintergründen und Missionsbildern einlesen?<br>Bilder für dieselben Bereiche werden ersetzt.`, `Import <b>${ok.length}</b> Leonida photo${ok.length === 1 ? '' : 's'} with backgrounds and mission pictures?<br>Pictures for the same sections will be replaced.`), () => fpLoad(ok).catch(backupBad), null, T('Einlesen','Import'));
+      return ask(T('Dieses Foto als Hintergrund für alle Seiten nehmen?','Use this photo as the background for all pages?'), () => shrinkImage(pics[0], 1920).then(d => dekoPut(BG_KEY, d)).then(() => { refreshViews(); toast(T('✓ Hintergrund gesetzt','✓ Background set')); }).catch(backupBad), null, T('Ja','Yes'));
+    }
+    const t = await l[0].text();
     const d = JSON.parse(t), n = d && (d.format === 'LEONIDA-BILDER1' ? d.bilder : d.format === 'LEONIDA-FOTOS1' ? d.fotos : null);
     if (!Array.isArray(n)) throw new Error(T('das ist keine Leonida-Datei','this is not a Leonida file'));
     ask(T(`<b>${n.length}</b> ${d.format === 'LEONIDA-BILDER1' ? 'Hintergründe und Missionsbilder' : 'eigene Fotos'} aus der geteilten Datei einlesen?${d.format === 'LEONIDA-BILDER1' ? '<br>Bilder für dieselben Bereiche werden ersetzt.' : ''}`, `Import <b>${n.length}</b> ${d.format === 'LEONIDA-BILDER1' ? 'backgrounds and mission pictures' : 'own photos'} from the shared file?${d.format === 'LEONIDA-BILDER1' ? '<br>Pictures for the same sections will be replaced.' : ''}`),
