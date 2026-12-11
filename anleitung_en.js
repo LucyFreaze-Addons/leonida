@@ -47,7 +47,7 @@ window.ANLEITUNG = [
     '"Move picture" only has an effect if the picture is larger than the screen: left and right on a phone, up and down on a PC.',
     'Missions: under "Chapters", tap 🖼️ next to a mission. The picture can also apply to all missions from the same person. Tap it to see it large, change it or remove it.',
     'Official GTA 6 pictures are behind the buttons "Artwork at Rockstar" and "Screenshots at Rockstar". For a phone, take the size "Phone".',
-    'From PC to phone: click "Photos for your phone", send each photo to yourself on WhatsApp with "Copy" and Ctrl + V, then select them all in WhatsApp on your phone and choose "Share" and "Leonida" (not offered: save the photos first, then "Get from gallery" in the app). The app sorts them in by itself. Your checkmarks stay as they are. The pictures are not part of the progress link or "Back up photos".'
+    'From PC to phone: click "All pictures as ZIP", send the file to yourself on WhatsApp, save it to "Downloads" on your phone and choose "Import ZIP" in the app. No need to unpack it, and your checkmarks stay as they are. The pictures are not part of the progress link or "Back up photos".'
   ]],
   ['🔗 Progress to another device', [
     'Under "Data", tap "🔗 Progress link" and send the link to yourself (mail, WhatsApp).',

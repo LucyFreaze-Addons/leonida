@@ -31,6 +31,9 @@
      "name": "datei",
      "accept": [
       "image/*",
+      "application/zip",
+      "application/x-zip-compressed",
+      ".zip",
       "application/json",
       ".json",
       "text/plain",

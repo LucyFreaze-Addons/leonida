@@ -298,7 +298,7 @@ details.steps li{margin-bottom:3px}
 <div class="small" style="margin-top:6px">Die Anleitung findest du immer unten unter „Daten“.</div></div></div>
 <div id="series"><button class="sx" id="serX">✕</button><div class="st" id="serT"></div><img id="serImg" alt=""><div class="sb"><button id="serP">◀</button><button id="serN">▶</button></div></div>
 <div id="viewer"><img alt=""><button id="vdel" class="btn warn" style="display:none;max-width:280px">🗑 Eigenes Foto löschen</button><div>Antippen zum Schließen</div></div>
-<input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="bgIn" accept="image/*" style="display:none"><input type="file" id="fpIn" accept="image/*" multiple style="display:none"><input type="file" id="fotoIn" accept=".json,application/json,text/plain,application/octet-stream" style="display:none">
+<input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="bgIn" accept="image/*" style="display:none"><input type="file" id="fpIn" accept="image/*" multiple style="display:none"><input type="file" id="fotoIn" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain,application/octet-stream" style="display:none">
 
 <script>window.__EN = (function(){ try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'de' || q === 'en') return q === 'en'; var v = JSON.parse(localStorage.getItem('ls_lang')); if (v === 'de' || v === 'en') return v === 'en'; } catch (e) {} return !/^de/i.test(navigator.language || 'de'); })();
 function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '') + '.js"><\/script>'); }</script>
@@ -637,12 +637,12 @@ function bgCard(){
     <label class="tog"><input type="checkbox" id="mtOn"${LS.get('mtOff', false) ? '' : ' checked'}>${T('Bild-Knopf 🖼️ bei den Missionen zeigen','Show the picture button 🖼️ for missions')}</label>
     <p class="small">${T('Unter „Kapitel“ bei einer Mission auf 🖼️ tippen und ein Bild wählen, z. B. Raul.','Under "Chapters", tap 🖼️ next to a mission and choose a picture, e.g. Raul.')}</p>
     <h3 style="margin:16px 0 4px;font-size:15px">📱 ${T('Aufs andere Gerät','To another device')}</h3>
-    <p class="small">${T('So kommen deine Bilder per WhatsApp vom PC aufs Handy, ohne Dateien zu suchen. Deine Haken bleiben, wie sie sind. Nur für dich, bitte nicht weitergeben.','This gets your pictures from PC to phone via WhatsApp, without searching for files. Your checkmarks stay as they are. For your own use only, please do not pass them on.')}</p>
-    <p class="small">${T('<b>1.</b> Am PC hier auf „Fotos fürs Handy“ klicken.<br><b>2.</b> Jedes Foto mit „Kopieren“ und Strg + V in WhatsApp an dich selbst schicken.<br><b>3.</b> Am Handy in WhatsApp alle Fotos markieren, „Teilen“ und „Leonida“ wählen. Die App sortiert sie von selbst ein.<br>„Leonida“ fehlt beim Teilen (z. B. am iPhone)? Dann in WhatsApp jedes Foto öffnen, oben auf ⬇ tippen und hier auf „Aus Galerie holen“ tippen. Ist die App schon länger installiert, lernt sie das Teilen nach 1 bis 2 Tagen von selbst.','<b>1.</b> On your PC, click "Photos for your phone" here.<br><b>2.</b> Send each photo to yourself on WhatsApp with "Copy" and Ctrl + V.<br><b>3.</b> On your phone, select all photos in WhatsApp and choose "Share" and "Leonida". The app sorts them in by itself.<br>"Leonida" is not offered (e.g. on iPhone)? Then open each photo in WhatsApp, tap ⬇ at the top and tap "Get from gallery" here. If the app has been installed for a while, it learns sharing by itself after 1 to 2 days.')}</p>
-    ${any ? `<button class="btn" id="fpSave">📤 ${T('Fotos fürs Handy','Photos for your phone')}</button>` : ''}<button class="btn" id="fpLoad">📥 ${T('Aus Galerie holen','Get from gallery')}</button>
-    <details class="small" style="margin-top:10px"><summary style="cursor:pointer">${T('Andere Möglichkeit: alles in einer Datei','Another way: everything in one file')}</summary>
-    <p class="small">${T('Gut als Sicherung am PC. Die Datei kannst du auch an dich selbst mailen und am Handy herunterladen.','Good as a backup on your PC. You can also email the file to yourself and download it on your phone.')}</p>
-    ${any ? `<button class="btn" id="dkSave">${T('Datei speichern','Save file')}</button>` : ''}<button class="btn" id="dkLoad">${T('Datei einlesen','Import file')}</button></details>
+    <p class="small">${T('So kommen alle deine Bilder auf einmal vom PC aufs Handy. Deine Haken bleiben, wie sie sind. Nur für dich, bitte nicht weitergeben.','This gets all your pictures from PC to phone at once. Your checkmarks stay as they are. For your own use only, please do not pass them on.')}</p>
+    <p class="small">${T('<b>1.</b> Am PC auf „Alle Bilder als ZIP“ klicken und die Datei zum Beispiel auf dem Desktop speichern.<br><b>2.</b> Die Datei in WhatsApp an dich selbst schicken.<br><b>3.</b> Am Handy die Datei in WhatsApp antippen und im Ordner „Downloads“ speichern. Entpacken musst du nichts.<br><b>4.</b> Hier auf „ZIP einlesen“ tippen und sie auswählen.','<b>1.</b> On your PC, click "All pictures as ZIP" and save the file, for example on your desktop.<br><b>2.</b> Send the file to yourself on WhatsApp.<br><b>3.</b> On your phone, tap the file in WhatsApp and save it to the "Downloads" folder. No need to unpack it.<br><b>4.</b> Tap "Import ZIP" here and choose it.')}</p>
+    ${any ? `<button class="btn" id="dkSave">📦 ${T('Alle Bilder als ZIP','All pictures as ZIP')}</button>` : ''}<button class="btn" id="dkLoad">📥 ${T('ZIP einlesen','Import ZIP')}</button>
+    <details class="small" style="margin-top:10px"><summary style="cursor:pointer">${T('Nur wenige Bilder? Einzeln als Fotos schicken','Only a few pictures? Send them one by one as photos')}</summary>
+    <p class="small">${T('Am PC „Fotos fürs Handy“ klicken, jedes Foto mit „Kopieren“ und Strg + V in WhatsApp an dich selbst schicken. Am Handy jedes Foto öffnen, oben auf ⬇ tippen und hier „Aus Galerie holen“ wählen.','On your PC, click "Photos for your phone" and send each photo to yourself on WhatsApp with "Copy" and Ctrl + V. On your phone, open each photo, tap ⬇ at the top and choose "Get from gallery" here.')}</p>
+    ${any ? `<button class="btn" id="fpSave">📤 ${T('Fotos fürs Handy','Photos for your phone')}</button>` : ''}<button class="btn" id="fpLoad">${T('Aus Galerie holen','Get from gallery')}</button></details>
   </div>`;
 }
 function bgWire(){
@@ -687,10 +687,34 @@ function msThumbTap(key){
     () => pickDeko(mine), () => dekoDel(k).then(() => { refreshViews(); toast(T('Bild entfernt','Picture removed')); }).catch(err => toast(T('Ging nicht: ','Failed: ') + err.message)), T('Ändern','Change'), all ? T('Bei allen entfernen','Remove from all') : T('Entfernen','Remove'));
   $('#mtX').onclick = () => $('#dlg').style.display = 'none';
 }
+/* Kleines ZIP mit genau einer Datei: Handys öffnen und speichern ZIP aus WhatsApp, JSON dagegen nicht */
+const pipeThru = (u, S) => new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer().then(b => new Uint8Array(b));
+async function zipMake(name, txt){
+  const enc = new TextEncoder(), raw = enc.encode(txt), nm = enc.encode(name), z = window.CompressionStream ? await pipeThru(raw, new CompressionStream('deflate-raw')).catch(() => null) : null, data = z || raw;
+  const d = new Date(), tm = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, dt = d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate(), crc = fpCrc(raw);
+  const pack = l => { const v = new DataView(new ArrayBuffer(l.reduce((n, x) => n + x[0], 0))); let o = 0; for (const [n, x] of l) { n === 2 ? v.setUint16(o, x, true) : v.setUint32(o, x, true); o += n; } return new Uint8Array(v.buffer); };
+  const meta = [[2, 20], [2, 2048], [2, z ? 8 : 0], [2, tm], [2, dt], [4, crc], [4, data.length], [4, raw.length], [2, nm.length], [2, 0]];
+  const loc = pack([[4, 0x04034b50], ...meta]), cen = pack([[4, 0x02014b50], [2, 20], ...meta, [2, 0], [2, 0], [2, 0], [4, 0], [4, 0]]), at = loc.length + nm.length + data.length;
+  return new Blob([loc, nm, data, cen, nm, pack([[4, 0x06054b50], [2, 0], [2, 0], [2, 1], [2, 1], [4, cen.length + nm.length], [4, at], [2, 0]])], {type: 'application/zip'});
+}
+/* Text aus einer Datei holen: normale Textdatei oder ZIP (auch von Windows oder vom Handy gepackt) */
+async function backupText(file){
+  const u = new Uint8Array(await file.arrayBuffer()), v = new DataView(u.buffer), dec = new TextDecoder();
+  if (u.length < 22 || v.getUint32(0, true) !== 0x04034b50) return dec.decode(u);
+  let e = u.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error(T('die ZIP-Datei ist unvollständig','the ZIP file is incomplete'));
+  for (let n = v.getUint16(e + 10, true), o = v.getUint32(e + 16, true); n-- > 0; ) {
+    const m = v.getUint16(o + 10, true), len = v.getUint32(o + 20, true), nl = v.getUint16(o + 28, true), at = v.getUint32(o + 42, true), name = dec.decode(u.subarray(o + 46, o + 46 + nl));
+    if (/\.(json|txt)$/i.test(name) && !/^__MACOSX/.test(name)) { const b = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true), d = u.subarray(b, b + len); return dec.decode(m === 8 ? await pipeThru(d, new DecompressionStream('deflate-raw')) : d); }
+    o += 46 + nl + v.getUint16(o + 30, true) + v.getUint16(o + 32, true);
+  }
+  throw new Error(T('in der ZIP-Datei sind keine Leonida-Bilder','there are no Leonida pictures in the ZIP file'));
+}
 function saveDeko(){
   PDB.deko().then(l => {
     if (!l.length) return;
-    saveFile('leonida-bilder-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({format: 'LEONIDA-BILDER1', t: Date.now(), pos: LS.get('bgPosM', {}), hell: LS.get('bgHell', 70), kasten: LS.get('bgKasten', 35), bilder: l.map(v => ({k: v.k, d: v.d}))}), l.length);
+    const name = 'leonida-bilder-' + new Date().toISOString().slice(0, 10), txt = JSON.stringify({format: 'LEONIDA-BILDER1', t: Date.now(), pos: LS.get('bgPosM', {}), hell: LS.get('bgHell', 70), kasten: LS.get('bgKasten', 35), bilder: l.map(v => ({k: v.k, d: v.d}))});
+    return window.Android && Android.saveFile ? saveFile(name + '.json', txt, l.length) : saveFile(name + '.zip', zipMake(name + '.json', txt), l.length);
   }).catch(err => toast(T('Ging nicht: ','Failed: ') + err.message));
 }
 function readDeko(d){
@@ -760,11 +784,9 @@ function fpShow(files){
     <p>${canShare ? T('Auf „Alle teilen“ tippen und WhatsApp wählen, an dich selbst.','Tap "Share all" and choose WhatsApp, to yourself.') : canCopy ? T('Öffne WhatsApp auf dem PC mit dem Chat an dich selbst. Dann für jedes Foto: <b>„Kopieren“</b> klicken, in WhatsApp <b>Strg + V</b> drücken und senden.','Open WhatsApp on your PC with the chat to yourself. Then for each photo: click <b>"Copy"</b>, press <b>Ctrl + V</b> in WhatsApp and send.') : T('Fotos einzeln speichern und als Fotos an dich selbst schicken.','Save the photos one by one and send them to yourself as photos.')}</p>
     ${canShare ? `<button class="btn main" data-all>${T('Alle teilen','Share all')}</button>` : ''}
     <div class="fpl">${urls.map((u, i) => `<div><img src="${u}" alt="${T('Foto','Photo')} ${i + 1}">${canCopy && !canShare ? `<button class="btn main" data-c="${i}">📋 ${T('Kopieren','Copy')}</button>` : ''}<a class="btn" href="${u}" download="${files[i].name}">💾 ${T('Speichern','Save')}</a></div>`).join('')}</div>
-    ${n > 1 && !canShare ? `<p style="margin-top:14px"><b>${T('Viele Bilder?','Many pictures?')}</b> ${T('Dann nimm alle auf einmal in einer Datei. Speicher sie zum Beispiel auf dem Desktop und zieh sie mit der Maus in den WhatsApp-Chat. Am Handy: Datei lange drücken → „Teilen“ → „Leonida“.','Then take them all at once in one file. Save it to your desktop, for example, and drag it into the WhatsApp chat. On your phone: press and hold the file → "Share" → "Leonida".')}</p><button class="btn" data-one>📦 ${T('Alle auf einmal (eine Datei)','All at once (one file)')}</button>` : ''}
-    <p class="small">${T('Fotos am Handy: in WhatsApp alle markieren → „Teilen“ → „Leonida“. Fehlt „Leonida“ dort: jedes Foto öffnen, oben auf ⬇ tippen und in der App „Aus Galerie holen“.','Photos on your phone: select all in WhatsApp → "Share" → "Leonida". If "Leonida" is missing there: open each photo, tap ⬇ at the top and use "Get from gallery" in the app.')}</p></div>`;
+    <p class="small">${T('Am Handy: jedes Foto in WhatsApp öffnen, oben auf ⬇ tippen und in der App „Aus Galerie holen“ wählen. Viele Bilder? Dann nimm lieber „Alle Bilder als ZIP“.','On your phone: open each photo in WhatsApp, tap ⬇ at the top and choose "Get from gallery" in the app. Many pictures? Then better use "All pictures as ZIP".')}</p></div>`;
   const close = () => { box.remove(); document.removeEventListener('keydown', esc1); urls.forEach(u => URL.revokeObjectURL(u)); }, esc1 = e => { if (e.key === 'Escape') close(); };
   document.addEventListener('keydown', esc1); box.querySelector('.fpx').onclick = close; box.onclick = e => { if (e.target === box) close(); };
-  const one = box.querySelector('[data-one]'); if (one) one.onclick = saveDeko;
   const all = box.querySelector('[data-all]'); if (all) all.onclick = () => navigator.share({files}).catch(err => { if (err.name !== 'AbortError') toast(T('Teilen ging nicht: ','Sharing failed: ') + err.message); });
   box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
     const i = +b.dataset.c, png = loadImg(urls[i]).then(im => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); return new Promise(r => c.toBlob(r, 'image/png')); });
@@ -801,7 +823,7 @@ $('#camIn').onchange = e => {
 };
 $('#fpIn').onchange = e => { const l = [...e.target.files]; if (l.length) fpLoad(l).catch(backupBad); };
 $('#fotoIn').onchange = e => {
-  const f = e.target.files && e.target.files[0]; if (f) f.text().then(readBackup).catch(backupBad);
+  const f = e.target.files && e.target.files[0]; if (f) backupText(f).then(readBackup).catch(backupBad);
 };
 }
 const backupBad = err => toast(T('Einlesen ging nicht: ','Import failed: ') + (err instanceof SyntaxError ? T('das ist keine Leonida-Datei','this is not a Leonida file') : err.message));
@@ -826,7 +848,7 @@ async function takeShared(){
       if (ok.length) return ask(T(`<b>${ok.length}</b> ${ok.length === 1 ? 'Leonida-Foto' : 'Leonida-Fotos'} mit Hintergründen und Missionsbildern einlesen?<br>Bilder für dieselben Bereiche werden ersetzt.`, `Import <b>${ok.length}</b> Leonida photo${ok.length === 1 ? '' : 's'} with backgrounds and mission pictures?<br>Pictures for the same sections will be replaced.`), () => fpLoad(ok).catch(backupBad), null, T('Einlesen','Import'));
       return ask(T('Dieses Foto als Hintergrund für alle Seiten nehmen?','Use this photo as the background for all pages?'), () => shrinkImage(pics[0], 1920).then(d => dekoPut(BG_KEY, d)).then(() => { refreshViews(); toast(T('✓ Hintergrund gesetzt','✓ Background set')); }).catch(backupBad), null, T('Ja','Yes'));
     }
-    const t = await l[0].text();
+    const t = await backupText(l[0]);
     const d = JSON.parse(t), n = d && (d.format === 'LEONIDA-BILDER1' ? d.bilder : d.format === 'LEONIDA-FOTOS1' ? d.fotos : null);
     if (!Array.isArray(n)) throw new Error(T('das ist keine Leonida-Datei','this is not a Leonida file'));
     ask(T(`<b>${n.length}</b> ${d.format === 'LEONIDA-BILDER1' ? 'Hintergründe und Missionsbilder' : 'eigene Fotos'} aus der geteilten Datei einlesen?${d.format === 'LEONIDA-BILDER1' ? '<br>Bilder für dieselben Bereiche werden ersetzt.' : ''}`, `Import <b>${n.length}</b> ${d.format === 'LEONIDA-BILDER1' ? 'backgrounds and mission pictures' : 'own photos'} from the shared file?${d.format === 'LEONIDA-BILDER1' ? '<br>Pictures for the same sections will be replaced.' : ''}`),
@@ -842,11 +864,11 @@ function saveFile(name, txt, n){
   if (window.Android && Android.saveFile) { const r = Android.saveFile(name, txt); toast(r ? r : T(`✓ ${n} Bilder in „Download/${name}“ gespeichert`, `✓ ${n} pictures saved to "Download/${name}"`)); return; }
   const ok = () => toast(T(`✓ ${n} Bilder in „${name}“ gespeichert`, `✓ ${n} pictures saved in "${name}"`));
   if (window.showSaveFilePicker && matchMedia('(pointer:fine)').matches) {   // PC: Ort selbst wählen, dann weiß man, wo die Datei liegt
-    showSaveFilePicker({suggestedName: name, types: [{description: 'Leonida', accept: {'application/json': ['.json']}}]}).then(h => h.createWritable()).then(w => w.write(txt).then(() => w.close())).then(ok)
+    showSaveFilePicker({suggestedName: name, types: [{description: 'Leonida', accept: name.endsWith('.zip') ? {'application/zip': ['.zip']} : {'application/json': ['.json']}}]}).then(h => h.createWritable()).then(async w => w.write(await txt).then(() => w.close())).then(ok)
       .catch(err => { if (err.name !== 'AbortError') toast(T('Speichern ging nicht: ','Saving failed: ') + err.message); });
     return;
   }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'application/json'})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  Promise.resolve(txt).then(x => { const a = document.createElement('a'); a.href = URL.createObjectURL(x instanceof Blob ? x : new Blob([x], {type:'application/json'})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); });
 }
 
 function showEn(){ return LS.get('showEn', false); }
