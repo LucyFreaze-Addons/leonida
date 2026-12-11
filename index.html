@@ -294,7 +294,7 @@ details.steps li{margin-bottom:3px}
 <div class="small" style="margin-top:6px">Die Anleitung findest du immer unten unter „Daten“.</div></div></div>
 <div id="series"><button class="sx" id="serX">✕</button><div class="st" id="serT"></div><img id="serImg" alt=""><div class="sb"><button id="serP">◀</button><button id="serN">▶</button></div></div>
 <div id="viewer"><img alt=""><button id="vdel" class="btn warn" style="display:none;max-width:280px">🗑 Eigenes Foto löschen</button><div>Antippen zum Schließen</div></div>
-<input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="bgIn" accept="image/*" style="display:none"><input type="file" id="fotoIn" accept=".json,application/json,text/plain,application/octet-stream" style="display:none">
+<input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="bgIn" accept="image/*" style="display:none"><input type="file" id="fpIn" accept="image/*" multiple style="display:none"><input type="file" id="fotoIn" accept=".json,application/json,text/plain,application/octet-stream" style="display:none">
 
 <script>window.__EN = (function(){ try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'de' || q === 'en') return q === 'en'; var v = JSON.parse(localStorage.getItem('ls_lang')); if (v === 'de' || v === 'en') return v === 'en'; } catch (e) {} return !/^de/i.test(navigator.language || 'de'); })();
 function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '') + '.js"><\/script>'); }</script>
@@ -633,9 +633,12 @@ function bgCard(){
     <label class="tog"><input type="checkbox" id="mtOn"${LS.get('mtOff', false) ? '' : ' checked'}>${T('Bild-Knopf 🖼️ bei den Missionen zeigen','Show the picture button 🖼️ for missions')}</label>
     <p class="small">${T('Unter „Kapitel“ bei einer Mission auf 🖼️ tippen und ein Bild wählen, z. B. Raul.','Under "Chapters", tap 🖼️ next to a mission and choose a picture, e.g. Raul.')}</p>
     <h3 style="margin:16px 0 4px;font-size:15px">📱 ${T('Aufs andere Gerät','To another device')}</h3>
-    <p class="small">${T('Macht eine Datei mit allen Hintergründen und Missionsbildern. Nur für dich, bitte nicht weitergeben.','Creates a file with all backgrounds and mission pictures. For your own use only, please do not pass it on.')}</p>
-    <p class="small">${T('<b>Am einfachsten:</b> Wähle deine Bilder direkt am Handy aus, dann brauchst du keine Datei. <b>Alles auf einmal vom PC:</b> Datei an dich selbst mailen, am Handy herunterladen und hier auf „Bilder einlesen“ tippen. Bietet dein Android-Handy beim Teilen „Leonida“ an, geht es auch direkt aus WhatsApp. Deine Haken haben damit nichts zu tun und bleiben immer, wie sie sind.','<b>The easy way:</b> choose your pictures directly on your phone, then you need no file. <b>Everything at once from your PC:</b> email the file to yourself, download it on your phone and tap "Import pictures" here. If your Android phone offers "Leonida" when sharing, it also works straight from WhatsApp. Your checkmarks are not involved and always stay as they are.')}</p>
-    ${any ? `<button class="btn" id="dkSave">${T('Bilder sichern (Datei)','Back up pictures (file)')}</button>` : ''}<button class="btn" id="dkLoad">${T('Bilder einlesen','Import pictures')}</button>
+    <p class="small">${T('So kommen deine Bilder per WhatsApp vom PC aufs Handy, ohne Dateien zu suchen. Deine Haken bleiben, wie sie sind. Nur für dich, bitte nicht weitergeben.','This gets your pictures from PC to phone via WhatsApp, without searching for files. Your checkmarks stay as they are. For your own use only, please do not pass them on.')}</p>
+    <p class="small">${T('<b>1.</b> Hier auf „Als Fotos speichern“ tippen.<br><b>2.</b> Alle Fotos „leonida-…“ in WhatsApp <b>als Fotos</b> an dich selbst schicken.<br><b>3.</b> Am Handy „Fotos einlesen“ tippen und sie in der Galerie auswählen. Die App sortiert sie von selbst ein.','<b>1.</b> Tap "Save as photos" here.<br><b>2.</b> Send all "leonida-…" photos to yourself on WhatsApp <b>as photos</b>.<br><b>3.</b> On your phone, tap "Import photos" and choose them in your gallery. The app sorts them in by itself.')}</p>
+    ${any ? `<button class="btn" id="fpSave">📤 ${T('Als Fotos speichern','Save as photos')}</button>` : ''}<button class="btn" id="fpLoad">📥 ${T('Fotos einlesen','Import photos')}</button>
+    <details class="small" style="margin-top:10px"><summary style="cursor:pointer">${T('Andere Möglichkeit: alles in einer Datei','Another way: everything in one file')}</summary>
+    <p class="small">${T('Gut als Sicherung am PC. Die Datei kannst du auch an dich selbst mailen und am Handy herunterladen.','Good as a backup on your PC. You can also email the file to yourself and download it on your phone.')}</p>
+    ${any ? `<button class="btn" id="dkSave">${T('Datei speichern','Save file')}</button>` : ''}<button class="btn" id="dkLoad">${T('Datei einlesen','Import file')}</button></details>
   </div>`;
 }
 function bgWire(){
@@ -646,6 +649,8 @@ function bgWire(){
   on('bgPos', 'oninput', e => { const m = LS.get('bgPosM', {}); m[bgSel] = +e.target.value; LS.set('bgPosM', m); bgApply(); });
   for (const k of ['bgHell','bgKasten']) on(k, 'oninput', e => { LS.set(k, +e.target.value); bgApply(); });
   on('mtOn', 'onchange', e => LS.set('mtOff', !e.target.checked));
+  on('fpSave', 'onclick', () => fpSave().catch(bad));
+  on('fpLoad', 'onclick', () => { const i = $('#fpIn'); i.value = ''; i.click(); });
   on('dkSave', 'onclick', saveDeko);
   on('dkLoad', 'onclick', () => { const i = $('#fotoIn'); i.value = ''; i.click(); });
   bgPrev();
@@ -693,6 +698,61 @@ function readDeko(d){
     refreshViews(); toast(T(`✓ ${l.length} Bilder eingelesen`, `✓ ${l.length} pictures imported`));
   });
 }
+/* Bilder als Fotos verschicken: jedes Foto trägt oben einen Klötzchen-Code (Bereich, Ausschnitt, Maße), der auch nach dem
+   Verkleinern durch WhatsApp lesbar bleibt. Maße gelten für 1600 Breite, 1 Klötzchen = 10, 16 Byte je Zeile, Rand 160. */
+const FP = {W: 1600, C: 10, X: 160, N: 16};
+const fpCrc = u => { let c = ~0; for (const b of u) { c ^= b; for (let i = 0; i < 8; i++) c = c >>> 1 ^ (c & 1 ? 0xEDB88320 : 0); } return ~c >>> 0; };
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error(T('Bild nicht lesbar','image not readable'))); i.src = src; });
+async function fpSheet(list, set){
+  const imgs = []; for (const v of list) imgs.push(await loadImg(v.d));
+  const enc = rects => new TextEncoder().encode(JSON.stringify({...set, i: list.map((v, i) => [v.k, v.k.startsWith('__bg') ? bgPosOf(v.k === BG_KEY ? 'all' : v.k.slice(5)) : 50, ...rects[i]])}));
+  const rows = Math.ceil((10 + enc(list.map(() => [1000, 1000, 1000, 1000])).length) / FP.N), top = (rows + 2) * FP.C + 50;
+  const cols = list.length > 1 ? 3 : 1, lines = Math.ceil(list.length / cols), cw = FP.W / cols, ch = (FP.W - top) / lines;
+  const rects = imgs.map((im, i) => { const sc = Math.min((cw - 10) / im.width, (ch - 10) / im.height), w = Math.round(im.width * sc), h = Math.round(im.height * sc);
+    return [Math.round(i % cols * cw + (cw - w) / 2), Math.round(top + Math.floor(i / cols) * ch), w, h]; });
+  const data = enc(rects), u = new Uint8Array(10 + data.length), dv = new DataView(u.buffer);
+  u.set([76, 69, 79, 49]); dv.setUint16(4, data.length); dv.setUint32(6, fpCrc(data)); u.set(data, 10);
+  const c = document.createElement('canvas'); c.width = FP.W; c.height = Math.max(...rects.map(q => q[1] + q[3])) + 10;
+  const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#fff';
+  for (let b = 0; b < u.length * 8; b++) if (u[b >> 3] >> (7 - b % 8) & 1) x.fillRect(FP.X + b % (FP.N * 8) * FP.C, (1 + Math.floor(b / (FP.N * 8))) * FP.C, FP.C, FP.C);
+  const flat = [['all', T('Alle Seiten','All pages')], ...bgAreas().flatMap(g => g[1])], a = list[0].k.startsWith('__bg') ? (flat.find(q => bgKey(q[0]) === list[0].k) || ['', ''])[1] : T('Missionsbilder','Mission pictures');
+  x.font = '28px sans-serif'; x.textAlign = 'center'; x.fillText('Leonida-Sammler: ' + a, FP.W / 2, top - 16);
+  imgs.forEach((im, i) => x.drawImage(im, ...rects[i]));
+  return new Promise(res => c.toBlob(res, 'image/jpeg', 0.92));
+}
+async function fpRead(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await loadImg(url), s = im.width / FP.W, c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+    const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0);
+    const hh = Math.min(im.height, Math.ceil(im.width / 2)), px = x.getImageData(0, 0, im.width, hh).data, r = Math.max(1, Math.floor(FP.C * s / 5));
+    const bit = b => { const cx = Math.round((FP.X + (b % (FP.N * 8) + .5) * FP.C) * s), cy = Math.round((1.5 + Math.floor(b / (FP.N * 8))) * FP.C * s); let sum = 0, n = 0;
+      for (let yy = cy - r; yy <= cy + r; yy++) for (let xx = cx - r; xx <= cx + r; xx++) { if (yy >= hh || yy < 0) return 0; const o = (yy * im.width + xx) * 4; sum += px[o] + px[o + 1] + px[o + 2]; n += 3; } return sum / n > 127 ? 1 : 0; };
+    const byte = i => { let v = 0; for (let k = 0; k < 8; k++) v = v << 1 | bit(i * 8 + k); return v; }, take = (a, n) => Uint8Array.from({length: n}, (_, i) => byte(a + i));
+    const h = take(0, 10), dv = new DataView(h.buffer); if (h[0] !== 76 || h[1] !== 69 || h[2] !== 79 || h[3] !== 49) return null;
+    const n = dv.getUint16(4); if (n > 4000) return null; const data = take(10, n); if (fpCrc(data) !== dv.getUint32(6)) return null;
+    const d = JSON.parse(new TextDecoder().decode(data)), out = {pos: {}, hell: d.h, kasten: d.b, bilder: []};
+    for (const [k, pos, X, Y, w, hgt] of d.i) {
+      const q = document.createElement('canvas'), e = 1 / s; q.width = Math.round(w * s - 2); q.height = Math.round(hgt * s - 2);
+      q.getContext('2d').drawImage(im, (X + e) * s, (Y + e) * s, q.width, q.height, 0, 0, q.width, q.height);
+      out.bilder.push({k, d: q.toDataURL('image/jpeg', 0.88)}); if (k.startsWith('__bg')) out.pos[k === BG_KEY ? 'all' : k.slice(5)] = pos;
+    }
+    return out;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function fpSave(){
+  const l = await PDB.deko(), set = {h: LS.get('bgHell', 70), b: LS.get('bgKasten', 35)}, bg = l.filter(v => v.k.startsWith('__bg')), mi = l.filter(v => !v.k.startsWith('__bg')), packs = bg.map(v => [v]);
+  for (let i = 0; i < mi.length; i += 9) packs.push(mi.slice(i, i + 9));
+  const files = []; for (const p of packs) files.push(new File([await fpSheet(p, set)], `leonida-${files.length + 1}.jpg`, {type: 'image/jpeg'}));
+  for (const f of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); await new Promise(r => setTimeout(r, 500)); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+  toast(T(`✓ ${files.length} Fotos gespeichert. Jetzt alle als Fotos an dich selbst schicken.`, `✓ ${files.length} photos saved. Now send them all to yourself as photos.`));
+}
+async function fpLoad(files){
+  const all = {pos: {}, bilder: []}; let bad = 0; toast(T('⏳ Fotos werden gelesen …','⏳ Reading photos …'));
+  for (const f of files) { const d = await fpRead(f).catch(() => null); if (!d) { bad++; continue; } Object.assign(all.pos, d.pos); all.hell = d.hell; all.kasten = d.kasten; all.bilder.push(...d.bilder); }
+  if (!all.bilder.length) throw new Error(T('kein Leonida-Foto dabei (man erkennt sie am Punktmuster oben)','no Leonida photo among them (they have a dot pattern at the top)'));
+  await readDeko(all); if (bad) toast(T(`✓ ${all.bilder.length} Bilder eingelesen, ${bad} andere Fotos übersprungen`, `✓ ${all.bilder.length} pictures imported, ${bad} other photos skipped`));
+}
 function shrinkImage(file, max = 1280){
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), img = new Image();
@@ -714,6 +774,7 @@ $('#camIn').onchange = e => {
   shrinkImage(f).then(d => { const v = {k: id + '|' + Date.now(), id, d, t: Date.now()}; return PDB.put(v).then(() => { (myPics[id] = myPics[id] || []).push(v); toast(T('📷 Foto gespeichert','📷 Photo saved')); refreshViews(); }); })
     .catch(err => toast(T('Foto ging nicht: ','Photo failed: ') + err.message));
 };
+$('#fpIn').onchange = e => { const l = [...e.target.files]; if (l.length) fpLoad(l).catch(backupBad); };
 $('#fotoIn').onchange = e => {
   const f = e.target.files && e.target.files[0]; if (f) f.text().then(readBackup).catch(backupBad);
 };
