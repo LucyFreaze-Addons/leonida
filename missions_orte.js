@@ -356,6 +356,8 @@ window.MISSION_SERIES = {
   "hustler-32": { title: "Vapid Hustler (1932)", dir: "serien/hustler-32/", n: 13, date: "04.12.", ns: 1, pics: [1,4,8,12] },
   "Randy: Invetero Coquette D10": { title: "Coquette D10 für Randy", dir: "serien/randy-coquette/", n: 30, date: "06.12.", ns: 1 },
   "Randy: Buckingham Windsor Drop": { title: "Buckingham Windsor für Randy", dir: "serien/randy-windsor/", n: 30, date: "06.12.", ns: 1 },
+  "Randy: Pegassi '96 Infernus": { title: "Pegassi Infernus ’96 für Randy", dir: "serien/randy-infernus/", n: 33, date: "11.12.", ns: 1 },
+  "Take Out Kitty Litter#crosstown": { mission: "Take Out Kitty Litter", step: 5, label: ["Labor in Crosstown", "Lab in Crosstown"], title: "Labor in Crosstown (Garage hinter dem Tattoostudio)", dir: "serien/labor-crosstown/", n: 23, date: "11.12.", ns: 1 },
   "Randy: Buckingham Jubilee": { title: "Buckingham Jubilee für Randy", dir: "serien/randy-jubilee/", n: 28, date: "06.12.", ns: 1 },
 "spinnennetz-coquette": { title: "Spinnennetz-Coquette (Partyhaus)", dir: "serien/spinnennetz-coquette/", n: 30, date: "06.12.", pics: [11,26,28,30] },
 "teniente-manana": { title: "Teniente Mañana vom Schrottplatz", dir: "serien/teniente-manana/", n: 30, date: "05.12.", ns: 1, pics: [10,11,15,26] },

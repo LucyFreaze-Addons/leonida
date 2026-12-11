@@ -314,7 +314,7 @@ Object.assign(window.MISSION_STEPS, {
   '✅ Tipp: Jedes Auto vor dem Abgeben reparieren. Die Tankstelle RON Gas in Balsero liegt kurz vor Randy. So gibt es den vollen Preis plus Zustandsbonus (bei uns 7.500 $).',
   'Manche Autos gibt es erst nach Randys Tipp (Suchgebiet auf der Karte): nach jeder Abgabe mit Randy reden. Die anderen stehen bei Autohäusern, Villen, Autotreffen oder fahren herum.',
   'Beispiel Pegassi Vitello: Villa im Süden von Waning Sands bei Dwindle Wood, übers Tor, Garage rechts, Leckerli für den Hund mitnehmen.',
-  'Beispiel Pegassi Infernus ’96: 7. Stock im Polizei-Parkhaus im Südwesten von Crosstown, gelber Aufzug in der Südwestecke oder Treppenhaus mit Code 5270.',
+  'Beispiel Pegassi Infernus ’96: 7. Stock im Polizei-Parkhaus im Südwesten von Crosstown, gelber Aufzug in der Südwestecke oder Treppenhaus mit Code 5270. ✅ Selbst geholt (11.12.), Bilder beim Eintrag „Randy: Pegassi ’96 Infernus“.',
   'Jedes Auto sofort in Randys Showroom in Balsero bringen.'],
   t:'Die meisten Autos haben einen Peilsender: direkt hinfahren. Schaden kostet Geld, guter Zustand gibt Bonus. Nördlich vom Showroom ist eine Tankstelle zum Reparieren. Nach ein paar Autos kommen Randys Folgeaufträge.'},
 'Dale Mamba':{s:[
@@ -371,8 +371,9 @@ Object.assign(window.MISSION_STEPS, {
   'Erstes Labor: Wohnwagen im südlichen Mittelblock mit rosa Rauch, gelben Schläuchen und zwei Wachen.',
   'Balsero (3): Garage im Norden mit drei Bewaffneten, Garage im Hauptgebäude hinter Tastenfeld (Code 1999, steht auf einer Werbetafel), zweiter Wohnwagen von Süden mit „Spin On This“-Lieferwagen.',
   'Central Rockridge: Garage in der Mitte, Zugang über die Gasse im Westen. Crosstown (3): Wohnung im 1. Stock auf der Nordseite, Garage hinter Cross My Heart Tattoos, Garage an der Ostseite.',
+  '✅ Selbst getestet (11.12.) „Labor in Crosstown“ (Garage Mitte-Crosstown): In das Tattoostudio gehen und hinten die verschlossene Tür knacken. Im Hof steht eine Wache. Das Labor ist die Garage mit der aufgemalten Katze an der Wand und rosa Rauch auf dem Dach: Rolltor öffnen, drinnen liegen 145 $ Bargeld. Auf die Glasgeräte im Regal schießen, dann brennt es: sofort raus! Bargeld vorher einsammeln. Danach 2.000 $ über BuckMe.',
   'Weitere Labore in Decor District, Little Cuba, Salton, Tequesta und Vice-Dale. Neue Orte gibt es bei Tyrone und Dook, man kann die Gebiete aber auch selbst absuchen.'],
-  t:'2.000–2.500 $ pro Labor über BuckMe. Gastanks oder Benzinkanister anschießen oder einen Molotow durch die Tür werfen. ✅ Selbst getestet (06.12.) mit Jason: Labor 1 ist der Wohnwagen Ost-La Perle („Zerstöre das Drogenlabor“). Danach ruft Dook an („is’ nur ein Spot, die haben garantiert noch mehr“, er hat etwas von einer Wäscherei namens Spin On This gehört). Dann werden Labor 2 (Garage Süd-Balsero) und Labor 3 (Wohnung Salton) angezeigt. Ob danach noch weitere angezeigt werden, folgt. Vor den 📍-Knöpfen kannst du jedes Labor abhaken. Unterwegs bei Labor 2 in Balsero kam der Anwalt im Müllcontainer (Easter Eggs).'},
+  t:'2.000–2.500 $ pro Labor über BuckMe. Gastanks oder Benzinkanister anschießen oder einen Molotow durch die Tür werfen. ✅ Selbst getestet (06.12.) mit Jason: Labor 1 ist der Wohnwagen Ost-La Perle („Zerstöre das Drogenlabor“). Danach ruft Dook an („is’ nur ein Spot, die haben garantiert noch mehr“, er hat etwas von einer Wäscherei namens Spin On This gehört). Dann werden Labor 2 (Garage Süd-Balsero) und Labor 3 (Wohnung Salton) angezeigt. Danach kommen weitere Suchgebiete auf die Karte, zum Beispiel „Labor in Crosstown“ (11.12. erledigt). Vor den 📍-Knöpfen kannst du jedes Labor abhaken. Unterwegs bei Labor 2 in Balsero kam der Anwalt im Müllcontainer (Easter Eggs).'},
 'Spin On This':{s:[
   'Genug Labore zerstören. Start im Diner außerhalb von Grayson in Lummox County. Vorher Schutzweste und Gewehr ausrüsten, man sitzt danach gleich im Auto.',
   'Zum Motel östlich vom Diner.',
