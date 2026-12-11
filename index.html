@@ -1228,7 +1228,7 @@ function missionBtns(x){
   if (!x.ms) return '';
   return `<div class="links">${x.ms.map(b => { const m = MISSIONS.find(y => mBase(y.name) === b); return `<button data-jm="${esc(b)}">📜 ${esc(m ? (m.de || m.name) : b)}${m ? ' · ' + (m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')) : ''}</button>`; }).join('')}</div>`;
 }
-function serBtn(k, s){ return `<button class="serbtn" data-series="${esc(k)}">📸 ${T('Eigene Bilderserie','Own photo series')} (${s.n} ${T('Bilder','pictures')}${s.ns ? '' : ', ' + T('Spoiler!','spoilers!')})${fotoBy(s.dir) ? ' · 📷 ' + esc(fotoBy(s.dir)) : ''}</button>`; }
+function serBtn(k, s){ return `<button class="serbtn" data-series="${esc(k)}">📸 ${s.label ? esc(T(s.label[0], s.label[1])) : T('Eigene Bilderserie','Own photo series')} (${s.n} ${T('Bilder','pictures')}${s.ns ? '' : ', ' + T('Spoiler!','spoilers!')})${fotoBy(s.dir) ? ' · 📷 ' + esc(fotoBy(s.dir)) : ''}</button>`; }
 const FZ_SERIE = {'fz-hustler32':'hustler-32'};
 /* Kartenpunkte mit eigener Bilderserie (Schlüssel in MISSION_SERIES) */
 const MARKER_SER = {'casa-guardia':'raub-casa-guardia','safe-casa-guardia':'raub-casa-guardia','robbery-opportunity-the-guardia-brothers-024':'raub-saber-anlage','safe-saber-shipping-facility':'raub-saber-anlage','robbery-opportunity-the-guardia-brothers-022':'raub-saber-werft','office-safe-saber-shipping-facility':'raub-saber-werft'};
