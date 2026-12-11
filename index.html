@@ -234,11 +234,15 @@ details.steps li{margin-bottom:3px}
 .links button{font-size:12px;padding:5px 9px;border-radius:999px;background:#13304a;color:#bfe9ff;border:1px solid #23577e}
 .item.flash{outline:2px solid var(--pink);outline-offset:2px}
 #welcome{position:fixed;inset:0;background:#000b;z-index:21;display:none;align-items:center;justify-content:center;padding:20px}
-#welcome>div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:380px;width:100%}
+#welcome>div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:380px;width:100%;max-height:100%;overflow:auto;box-sizing:border-box}
 #welcome h2{margin:0 0 8px;font-size:18px}
 #welcome p{font-size:14px;line-height:1.45;margin:0 0 8px;color:#e6dcf7}
-#welcome .btn{display:block;width:100%;margin-top:8px}
+#welcome .btn{display:block;width:100%;box-sizing:border-box;margin:8px 0 0}
 #welcome .tog{margin-top:12px}
+#statAsk{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+#statAsk:empty{display:none}
+#statAsk .row2{display:flex;gap:8px}
+#statAsk .row2 .btn{flex:1;margin:0;text-align:center}
 #fpBox{position:fixed;inset:0;background:#000c;z-index:20;overflow:auto;padding:20px 14px}
 #fpBox>div{position:relative;max-width:820px;margin:0 auto;background:var(--bg2,#1f1830);border:1px solid var(--line);border-radius:16px;padding:18px}
 #fpBox .fpx{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--bg3);font-size:16px}
@@ -295,6 +299,7 @@ details.steps li{margin-bottom:3px}
 <div id="welcome"><div><h2>👋 Willkommen beim Leonida-Sammler</h2>
 <p>Hier hakst du alles ab, was du in GTA 6 gefunden hast: Sammelobjekte, Missionen, Extras und Trophäen.</p>
 <p>Neu hier? Die Anleitung erklärt in kurzen Schritten, wie alles geht.</p>
+<div id="statAsk"></div>
 <button class="btn main" id="wHelp">❓ Zur Anleitung</button>
 <button class="btn" id="wGo">Los geht’s</button>
 <label class="tog"><input type="checkbox" id="wOff">Nicht mehr anzeigen</label>
@@ -340,15 +345,35 @@ const EN = LANG === 'en';
 const T = (de, en) => EN ? en : de;
 const LOC = EN ? 'en-US' : 'de-DE';
 function setLang(l){ try { localStorage.setItem('ls_lang', JSON.stringify(l)); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.toString()); }
-/* Anonymer Besucherzähler (GoatCounter, ohne Cookies). Nur online auf GitHub Pages, abschaltbar unter Daten. */
-(function(){
-  try { if (JSON.parse(localStorage.getItem('ls_noStat')) === true) return; } catch (e) {}
-  if (!/github\.io$/.test(location.hostname)) return;
-  window.goatcounter = { path: '/leonida/' + LANG };
+/* Anonymer Besucherzähler (GoatCounter, ohne Cookies). Nur mit Einwilligung (ls_stat = 'ja', Frage beim Start, Schalter unter Daten)
+   und nur einmal je Gerät (Merker gc-bereitsgezaehlt, erst nach gelungener Zählung). Ohne Antwort wird nichts geladen. */
+const STAT_FLAG = 'gc-bereitsgezaehlt';
+function statAnswer(){   // 'ja' | 'nein' | null (noch nicht gefragt); altes „Zähler aus“ gilt als Nein
+  try { const v = JSON.parse(localStorage.getItem('ls_stat')); if (v === 'ja' || v === 'nein') return v; } catch (e) {}
+  try { if (JSON.parse(localStorage.getItem('ls_noStat')) === true) return 'nein'; } catch (e) {}
+  return null;
+}
+function statCount(){
+  if (statAnswer() !== 'ja' || !/github\.io$/.test(location.hostname) || window.__statRun) return;
+  try { if (localStorage.getItem(STAT_FLAG) === '1') return; } catch (e) { return; }
+  window.__statRun = true;
+  const send = () => {
+    const gc = window.goatcounter;
+    if (statAnswer() !== 'ja' || !gc.url || gc.filter()) { window.__statRun = false; return; }
+    fetch(gc.url(), {method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true}).then(() => { if (statAnswer() === 'ja') localStorage.setItem(STAT_FLAG, '1'); }).catch(() => {}).finally(() => { window.__statRun = false; });
+  };
+  if (window.goatcounter && window.goatcounter.url) { send(); return; }
+  window.goatcounter = { path: '/leonida/geraete-' + LANG, no_onload: true, no_events: true };
   const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js';
   s.dataset.goatcounter = 'https://leonida-sammler.goatcounter.com/count';
+  s.onload = send; s.onerror = () => { window.__statRun = false; s.remove(); };
   document.head.appendChild(s);
-})();
+}
+function setStat(ja){
+  try { localStorage.setItem('ls_stat', JSON.stringify(ja ? 'ja' : 'nein')); localStorage.removeItem('ls_noStat'); if (!ja) localStorage.removeItem(STAT_FLAG); } catch (e) {}
+  if (ja) statCount();
+}
+statCount();
 const FAN_MAP = 'https://gta6-maps.net/?m=';
 const LOCAL_MAX_Z = 7; // alle Kartenteile kommen aus der App selbst (kein fremder Server)
 const TILE_BOUNDS = {minX:-12032, maxX:5120, minY:-10240, maxY:12032};
@@ -1599,6 +1624,7 @@ $('#vKap').addEventListener('click', e => {
   $('#welcome').firstElementChild.innerHTML = `<h2>👋 Welcome to Leonida-Sammler</h2>
 <p>Check off everything you found in GTA 6: collectibles, missions, extras and trophies.</p>
 <p>New here? The guide explains everything in short steps.</p>
+<div id="statAsk"></div>
 <button class="btn main" id="wHelp">❓ Open the guide</button>
 <button class="btn" id="wGo">Let’s go</button>
 <label class="tog"><input type="checkbox" id="wOff">Don’t show again</label>
@@ -2056,7 +2082,7 @@ function renderData(msg){
   const added = lastAdded.filter(id => byId[id]);
   const H = (window.ANLEITUNG || []).filter(a => !a[2] || CLEAN);
   const langCard = `<div class="card"><h2>🌐 Sprache / Language</h2><div class="langrow"><button class="btn${EN?'':' main'}" data-lang="de">🇩🇪 Deutsch</button><button class="btn${EN?' main':''}" data-lang="en">🇬🇧 English</button></div></div>
-  <div class="card"><h2>📊 ${T('Besucherzähler','Visitor counter')}</h2><label class="tog"><input type="checkbox" id="statOn"${LS.get('noStat', false)?'':' checked'}>${T('Meinen Besuch anonym mitzählen','Count my visit anonymously')}</label><p class="small">${T('Zählt nur, wie oft die App geöffnet wird (ohne Cookies, ohne IP-Speicherung). Deine Haken und Fotos werden nie gesendet. Mehr unter Datenschutz.','Only counts how often the app is opened (no cookies, no IP storage). Your checkmarks and photos are never sent. More under Privacy.')}</p></div>${(() => { const U = window.UPDATES || []; if (!U.length) return ''; const A = {n:['✨',T('Neu','New')], v:['🔧',T('Verbessert','Improved')], f:['🐞',T('Fehler behoben','Bug fixed')], t:['✅',T('Selbst getestet','Tested myself')]};
+  <div class="card"><h2>📊 ${T('Besucherzähler','Visitor counter')}</h2><label class="tog"><input type="checkbox" id="statOn"${statAnswer() === 'ja' ? ' checked' : ''}>${T('Mein Gerät einmal anonym mitzählen','Count my device once, anonymously')}</label><p class="small">${T('Freiwillig und nur mit deinem Ja: Dein Gerät wird ein einziges Mal gezählt (ohne Cookies, ohne IP-Speicherung). Deine Haken und Fotos werden nie gesendet. Du kannst es hier jederzeit ändern. Mehr unter Datenschutz.','Voluntary and only with your yes: your device is counted a single time (no cookies, no IP storage). Your checkmarks and photos are never sent. You can change this here at any time. More under Privacy.')}</p></div>${(() => { const U = window.UPDATES || []; if (!U.length) return ''; const A = {n:['✨',T('Neu','New')], v:['🔧',T('Verbessert','Improved')], f:['🐞',T('Fehler behoben','Bug fixed')], t:['✅',T('Selbst getestet','Tested myself')]};
     const days = []; for (const u of U.slice().reverse()) { let d = days.find(x => x[0] === u[0]); if (!d) days.push(d = [u[0], []]); d[1].push(u); }
     const cnt = k => U.filter(u => u[2] === k).length;
     return `<div class="card"><h2>📝 ${T('Liste der Updates','List of updates')}</h2><p class="small">${U.length} ${T('Updates seit dem','updates since')} ${esc(U[0][0])} · ${Object.keys(A).map(k => `${A[k][0]} ${cnt(k)} ${A[k][1]}`).join(' · ')}</p>${days.map((d, i) => `<details class="help"${i ? '' : ' open'}><summary>${esc(d[0])} · ${d[1].length} ${d[1].length === 1 ? 'Update' : 'Updates'}</summary><ul>${d[1].map(u => `<li title="${esc(A[u[2]][1])}">${A[u[2]][0]} ${u[1] ? `<span class="small">${esc(u[1])}</span> ` : ''}${esc(EN ? u[4] : u[3])}</li>`).join('')}</ul></details>`).join('')}</div>`; })()}`;
@@ -2106,7 +2132,7 @@ function renderData(msg){
     ${CLEAN ? T('Fotos: eigene Screenshots der Spieler.','Photos: players\' own screenshots.') : 'Nur für den privaten Gebrauch. Kein offizielles Rockstar-Produkt.'}
     <div class="legall">${window.IMPRESSUM ? '<a href="#" data-legal="impressum">Impressum</a>' : ''}<a href="#" data-legal="datenschutz">${T('Datenschutz','Privacy')}</a><a href="#" data-legal="hinweise">${T('Hinweise und Haftung','Notes and liability')}</a></div>
   </div>`;
-  $('#statOn').onchange = e => { LS.set('noStat', !e.target.checked); toast(e.target.checked ? T('Zähler an','Counter on') : T('Zähler aus, ab dem nächsten Start','Counter off from next start')); };
+  $('#statOn').onchange = e => { setStat(e.target.checked); toast(e.target.checked ? T('Danke! Zähler an','Thanks! Counter on') : T('Zähler aus','Counter off')); };
   $('#vData').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { if (b.dataset.lang !== LANG) setLang(b.dataset.lang); });
   $('#upd').onclick = () => startUpdate(false);
   $('#fsave').onclick = savePhotos;
@@ -2253,9 +2279,24 @@ async function takeProgressFromLink(){
 window.addEventListener('hashchange', takeProgressFromLink); window.addEventListener('hashchange', wlFromLink);
 /* ---------- Begrüßung beim Start (abwählbar) ---------- */
 const viaLink = /^#[fwhp]=/.test(location.hash) || /[?&]geteilt=/.test(location.search);   // beim Laden merken, der Link wird gleich aufgeräumt
+const statAskHtml = () => `<p><b>📊 ${T('Darf ich dein Gerät einmal anonym mitzählen?','May I count your device once, anonymously?')}</b></p><p class="small">${T('So sehe ich, wie viele Leute die App nutzen. Freiwillig, ohne Cookies. Gesendet werden nur Sprache, Herkunftsseite, Browser, System, Bildschirmbreite und Land. Auf deinem Gerät wird nur gemerkt, dass schon gezählt wurde. Ändern kannst du das jederzeit unter „Daten“.','This shows me how many people use the app. Voluntary, no cookies. Only language, referring page, browser, system, screen width and country are sent. Your device only remembers that it was already counted. You can change this any time under “Data”.')} <a href="#" id="statInfo">${T('Datenschutz','Privacy')}</a></p><div class="row2"><button class="btn" id="statJa">${T('Ja','Yes')}</button><button class="btn" id="statNein">${T('Nein','No')}</button></div>`;
+function askStat(box, done){   // Ja/Nein-Frage, nichts vorausgewählt
+  box.innerHTML = statAskHtml();
+  $('#statInfo').onclick = e => { e.preventDefault(); showLegal('datenschutz'); };
+  const go = ja => { setStat(ja); if ($('#statOn')) $('#statOn').checked = ja; done(ja); };
+  $('#statJa').onclick = () => go(true); $('#statNein').onclick = () => go(false);
+}
 function showWelcome(){
-  if (LS.get('welcomeOff', false) || viaLink) return;
-  const w = $('#welcome'); $('#wOff').checked = false; w.style.display = 'flex';
+  if (viaLink) return;
+  const w = $('#welcome');
+  if (LS.get('welcomeOff', false)) {   // Begrüßung abgewählt: nur die kurze Frage, und nur bis zur ersten Antwort
+    if (statAnswer()) return;
+    w.firstElementChild.innerHTML = '<div id="statAsk" style="border:0;padding:0;margin:0"></div>'; w.style.display = 'flex';
+    askStat($('#statAsk'), ja => { w.style.display = 'none'; toast(ja ? T('Danke! 💜','Thanks! 💜') : T('Alles klar, es wird nicht gezählt','Alright, nothing is counted')); });
+    return;
+  }
+  $('#wOff').checked = false; w.style.display = 'flex';
+  if (!statAnswer()) askStat($('#statAsk'), ja => { $('#statAsk').innerHTML = `<p style="margin:0">${ja ? T('✓ Danke! 💜','✓ Thanks! 💜') : T('✓ Alles klar, es wird nicht gezählt.','✓ Alright, nothing is counted.')}</p>`; });
   const close = () => { if ($('#wOff').checked) LS.set('welcomeOff', true); w.style.display = 'none'; };
   $('#wGo').onclick = close;
   $('#wHelp').onclick = () => { close(); show('vData'); setTimeout(() => { const h = $('#help'); if (h) { h.scrollIntoView({block: 'start'}); const d = h.querySelector('details'); if (d) d.open = true; } }, 50); };

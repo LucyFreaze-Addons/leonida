@@ -14,7 +14,7 @@ window.RECHT = {
       ['In short', [
         'This is a translation for convenience. The German version is legally binding.',
         'The app does not collect any data about you. There is no account, no cookies, no advertising and no cross-site tracking.',
-        'An anonymous visitor counter (GoatCounter) only counts how often the app is opened. You can switch it off under "Data".',
+        'Only if you agree, an anonymous visitor counter (GoatCounter) counts your device a single time. You can change this at any time under "Data".',
         'Your checkmarks, settings and own photos stay on your device. We do not receive them.'
       ]],
       ['1. Controller', [
@@ -27,17 +27,19 @@ window.RECHT = {
         'More on this in GitHub\'s privacy statement: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement'
       ]],
       ['3. Anonymous visitor counter (GoatCounter)', [
-        'To see how often the app is used, we use GoatCounter, a service of Martin Tournoij, Ireland (goatcounter.com). The data is stored on servers of Hetzner Online GmbH in Finland and Germany.',
-        'When you open the app, the following is sent once: the page and language (e.g. /leonida/en), the page you came from (e.g. YouTube), browser and system, screen width and the country (derived from the IP address).',
-        'GoatCounter does not store IP addresses, does not set cookies and does not store anything on your device. Only totals per hour or day are stored, which cannot be linked to a person. To detect repeat visits, GoatCounter keeps IP and browser identifier in memory only, for up to 8 hours. Nothing is shared with third parties.',
+        'To see on how many devices the app is used, we use GoatCounter, a service of Martin Tournoij, Ireland (goatcounter.com). The data is stored on servers of Hetzner Online GmbH in Finland and Germany.',
+        'The counter only runs if you answer the question at the start with "Yes" or switch it on under "Data". Without an answer or with "No" it is not loaded. The app works the same either way.',
+        'After your "Yes" the following is sent once: the page and language (e.g. /leonida/geraete-en), the page you came from (e.g. YouTube), browser and system, screen width and the country (derived from the IP address).',
+        'GoatCounter does not store IP addresses and does not set cookies. Only totals per hour or day are stored, which cannot be linked to a person. To detect repeat visits, GoatCounter keeps IP and browser identifier in memory only, for up to 8 hours. Nothing is shared with third parties.',
         'Your checkmarks, settings and photos are never sent.',
-        'The legal basis is Art. 6(1)(f) GDPR (legitimate interest in anonymously measuring the reach of the free app).',
-        'Switch off: under "Data" → "Visitor counter", untick the box. From the next start nothing is counted. Ad or content blockers also block the counter.',
+        'So that your device is not counted more than once, the app stores a marker (gc-bereitsgezaehlt = 1) in the browser on your device after counting. It contains no identifier, is never sent and stays until you switch the counter off or delete the website data.',
+        'The legal basis is your consent (Section 25(1) TDDDG and Art. 6(1)(a) GDPR). Your answer (yes or no) is only stored on your device so that we do not ask again.',
+        'Withdraw: you can withdraw your consent for the future at any time, under "Data" → "Visitor counter" untick the box. Then nothing more is counted and the marker is deleted. A count that has already been made cannot be taken out because it is not linked to any device. Ad or content blockers also block the counter.',
         'More: https://www.goatcounter.com/help/privacy'
       ]],
       ['4. Storage on your device', [
         'For the app to work, it stores in the browser on your device: your checkmarks and settings (localStorage), your own photos and your background and mission pictures (IndexedDB) and the app files including map tiles for use without internet (service worker, cache).',
-        'This data does not leave your device unless you transfer or share it yourself (sections 5 and 5a). The storage is strictly necessary for the function you requested (Section 25(2) No. 2 TDDDG).',
+        'This data does not leave your device unless you transfer or share it yourself (sections 5 and 5a). The storage is strictly necessary for the function you requested (Section 25(2) No. 2 TDDDG). The exception is the marker of the visitor counter, which only exists with your consent (section 3).',
         'Deletion: delete the website data of this site in the browser settings or remove the app from the home screen. After that, checkmarks and photos are gone.'
       ]],
       ['5. Progress link and backups', [

@@ -60,7 +60,7 @@ window.ANLEITUNG = [
   ]],
   ['🔒 Daten und Datenschutz', [
     'Haken und Fotos liegen nur auf deinem Gerät. Es gibt kein Konto und keinen Server.',
-    'Ein anonymer Besucherzähler zählt nur, wie oft die App geöffnet wird (ohne Cookies). Abschalten unter Daten → Besucherzähler.',
+    'Nur mit deinem Ja wird dein Gerät einmal anonym mitgezählt (ohne Cookies). Ändern unter Daten → Besucherzähler.',
     'Wer die Browserdaten löscht, löscht auch die Haken. Darum ab und zu einen Fortschritt-Link an dich schicken.',
     '„Alles zurücksetzen“ sichert vorher den alten Stand. „Letzten Stand wiederherstellen“ holt ihn zurück.'
   ]]

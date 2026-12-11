@@ -13,7 +13,7 @@ window.RECHT = {
     teile: [
       ['Kurz gesagt', [
         'Die App sammelt keine Daten über dich. Es gibt kein Konto, keine Cookies, keine Werbung und kein Tracking über andere Seiten.',
-        'Ein anonymer Besucherzähler (GoatCounter) zählt nur, wie oft die App geöffnet wird. Du kannst ihn unter „Daten“ abschalten.',
+        'Nur wenn du zustimmst, zählt ein anonymer Besucherzähler (GoatCounter) dein Gerät ein einziges Mal. Du kannst das jederzeit unter „Daten“ ändern.',
         'Deine Haken, Einstellungen und eigenen Fotos bleiben auf deinem Gerät. Wir bekommen sie nicht.'
       ]],
       ['1. Verantwortlich', [
@@ -26,17 +26,19 @@ window.RECHT = {
         'Mehr dazu in der Datenschutzerklärung von GitHub: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement'
       ]],
       ['3. Anonymer Besucherzähler (GoatCounter)', [
-        'Um zu sehen, wie oft die App genutzt wird, verwenden wir GoatCounter, einen Dienst von Martin Tournoij, Irland (goatcounter.com). Die Daten liegen auf Servern der Hetzner Online GmbH in Finnland und Deutschland.',
-        'Beim Öffnen der App wird einmal übermittelt: die aufgerufene Seite und Sprache (z. B. /leonida/de), die Seite, von der du kommst (z. B. YouTube), Browser und System, Bildschirmbreite und das Land (aus der IP-Adresse ermittelt).',
-        'GoatCounter speichert keine IP-Adressen, setzt keine Cookies und legt nichts auf deinem Gerät ab. Es werden nur Gesamtzahlen pro Stunde oder Tag gespeichert, die sich keiner Person zuordnen lassen. Um doppelte Besuche zu erkennen, hält GoatCounter IP und Browserkennung bis zu 8 Stunden nur im Arbeitsspeicher. Es gibt keine Weitergabe an Dritte.',
+        'Um zu sehen, auf wie vielen Geräten die App genutzt wird, verwenden wir GoatCounter, einen Dienst von Martin Tournoij, Irland (goatcounter.com). Die Daten liegen auf Servern der Hetzner Online GmbH in Finnland und Deutschland.',
+        'Der Zähler läuft nur, wenn du die Frage beim Start mit „Ja“ beantwortest oder ihn unter „Daten“ einschaltest. Ohne Antwort oder bei „Nein“ wird er nicht geladen. Die App funktioniert in jedem Fall gleich.',
+        'Nach deinem „Ja“ wird einmal übermittelt: die aufgerufene Seite und Sprache (z. B. /leonida/geraete-de), die Seite, von der du kommst (z. B. YouTube), Browser und System, Bildschirmbreite und das Land (aus der IP-Adresse ermittelt).',
+        'GoatCounter speichert keine IP-Adressen und setzt keine Cookies. Es werden nur Gesamtzahlen pro Stunde oder Tag gespeichert, die sich keiner Person zuordnen lassen. Um doppelte Besuche zu erkennen, hält GoatCounter IP und Browserkennung bis zu 8 Stunden nur im Arbeitsspeicher. Es gibt keine Weitergabe an Dritte.',
         'Deine Haken, Einstellungen und Fotos werden nie gesendet.',
-        'Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, die Reichweite der kostenlosen App anonym zu messen).',
-        'Abschalten: unter „Daten“ → „Besucherzähler“ den Haken entfernen. Dann wird ab dem nächsten Start nichts mehr gezählt. Werbe- oder Inhaltsblocker verhindern den Zähler ebenfalls.',
+        'Damit dein Gerät nicht mehrfach gezählt wird, speichert die App nach der Zählung einen Merker (gc-bereitsgezaehlt = 1) im Browser auf deinem Gerät. Er enthält keine Kennung, wird nie gesendet und bleibt, bis du den Zähler abschaltest oder die Website-Daten löschst.',
+        'Rechtsgrundlage ist deine Einwilligung (§ 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO). Deine Antwort (Ja oder Nein) wird nur auf deinem Gerät gespeichert, damit wir dich nicht erneut fragen.',
+        'Widerrufen: Du kannst deine Einwilligung jederzeit für die Zukunft widerrufen, unter „Daten“ → „Besucherzähler“ den Haken entfernen. Dann wird nichts mehr gezählt und der Merker gelöscht. Eine schon erfolgte Zählung lässt sich nicht herausnehmen, weil sie keinem Gerät zugeordnet ist. Werbe- oder Inhaltsblocker verhindern den Zähler ebenfalls.',
         'Mehr dazu: https://www.goatcounter.com/help/privacy'
       ]],
       ['4. Speicher auf deinem Gerät', [
         'Damit die App funktioniert, speichert sie im Browser auf deinem Gerät: deine Haken und Einstellungen (localStorage), deine eigenen Fotos und deine Hintergrund- und Missionsbilder (IndexedDB) und die App-Dateien samt Kartenteilen für die Nutzung ohne Internet (Service Worker, Cache).',
-        'Diese Daten verlassen dein Gerät nicht, außer du überträgst oder teilst sie selbst (Punkt 5 und 5a). Das Speichern ist für die von dir gewünschte Funktion unbedingt nötig (§ 25 Abs. 2 Nr. 2 TDDDG).',
+        'Diese Daten verlassen dein Gerät nicht, außer du überträgst oder teilst sie selbst (Punkt 5 und 5a). Das Speichern ist für die von dir gewünschte Funktion unbedingt nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Ausnahme ist der Merker des Besucherzählers, den es nur mit deiner Einwilligung gibt (Punkt 3).',
         'Löschen: in den Browser-Einstellungen die Website-Daten dieser Seite löschen oder die App vom Home-Bildschirm entfernen. Danach sind Haken und Fotos weg.'
       ]],
       ['5. Fortschritt-Link und Sicherungen', [
