@@ -977,6 +977,11 @@ function noteGone(v){
   goneSnap = Object.keys(v); if (ch) LS.set('gone', gone);
 }
 let found = LS.get('found',{});
+if (found['x:medi-aufstieg-z']) { const t = found['x:medi-aufstieg-z']; found['x:medi-aufstieg-j'] = found['x:medi-aufstieg-j'] || t; found['x:medi-aufstieg-l'] = found['x:medi-aufstieg-l'] || t; delete found['x:medi-aufstieg-z']; try { localStorage.setItem('ls_found', JSON.stringify(found)); } catch (e) {} }   // Aufstieg: früher ein gemeinsamer Haken, jetzt je einer für Jason und Lucia (12.12.)
+/* Meditationen zählen: je Figur eine, außer eins:1 (Aufstieg zusammen = eine, wenn beide abgehakt) */
+const mediWer = q => q.wer === 'jl' ? ['j','l'] : [q.wer];
+const mediZahl = q => q.eins ? 1 : mediWer(q).length;
+const mediDone = q => { const n = mediWer(q).filter(w => found['x:medi-'+q.id+'-'+w]).length; return q.eins ? (n === mediWer(q).length ? 1 : 0) : n; };
 /* Laptop-Haken „Growler geholt“ ist jetzt derselbe wie das Gratis-Auto (x:growler + Kartenpunkt) */
 if (found['x:laptop-growler']) { const t = found['x:laptop-growler']; found['x:growler'] = found['x:growler'] || t; found['pfister-growler-vanessa-s'] = found['pfister-growler-vanessa-s'] || t; delete found['x:laptop-growler']; LS.set('found', found); }
 let newIds = LS.get('newIds',{});
@@ -1507,9 +1512,8 @@ function renderExtra(){
     h += `<div class="c" style="margin-top:8px">${T('Haken = Cheat freigeschaltet. Quelle: gtabase.com, abgeglichen mit redbull.com.','Checkmark = cheat unlocked. Source: gtabase.com, checked against redbull.com.')}</div>`;
   } else if (ex.tab === 'medi' && E.medi) {
     const D = E.medi, NAME = {j:'Jason', l:'Lucia', z:'Jason + Lucia'};
-    const wer = q => q.wer === 'jl' ? ['j','l'] : [q.wer];
-    const slots = D.list.flatMap(q => wer(q).map(w => 'x:medi-'+q.id+'-'+w));
-    h += `<div class="sum"><div class="big">${slots.filter(k=>found[k]).length} / ${slots.length}</div><div class="c">${T('Meditationen geschafft (für 100 % reichen 15)','meditations done (15 are enough for 100%)')}</div></div>`;
+    const wer = mediWer;
+    h += `<div class="sum"><div class="big">${D.list.reduce((a, q) => a + mediDone(q), 0)} / ${D.list.reduce((a, q) => a + mediZahl(q), 0)}</div><div class="c">${T('Meditationen geschafft (für 100 % reichen 15)','meditations done (15 are enough for 100%)')}</div></div>`;
     h += `<div class="card lap"><h2>${T('Freischalten','Unlock')}</h2><ul>${D.frei.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><h2>${T('So geht’s','How it works')}</h2><ol>${D.wie.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="tip">${esc(D.tipp)}</div><div class="s">🎁 ${esc(D.belohnung)}</div></div>`;
     h += sbox(T('Meditationsplatz oder Ort suchen (z. B. Strand, Lucia)','Search spot or place (e.g. beach, Lucia)'));
     const ml = D.list.filter(q => hit(q.t, q.ort, q.hinweis, wer(q).map(w => NAME[w]).join(' ')));
@@ -1568,7 +1572,7 @@ $('#vExtra').addEventListener('click', e => {
   if (mk) {
     const k = 'x:' + mk.dataset.mk; if (found[k]) delete found[k]; else found[k] = Date.now();
     const q = (window.EXTRAS.medi.list || []).find(y => y.m === mk.dataset.mm);
-    if (q) { const ws = q.wer === 'jl' ? ['j','l'] : [q.wer]; if (ws.every(w => found['x:medi-'+q.id+'-'+w])) found[q.m] = found[q.m] || Date.now(); else delete found[q.m]; }
+    if (q) { const ws = mediWer(q); if (ws.every(w => found['x:medi-'+q.id+'-'+w])) found[q.m] = found[q.m] || Date.now(); else delete found[q.m]; }
     LS.set('found', found); updateHeader(); renderExtra(); return;
   }
   const it = e.target.closest('.item'); if (!it || !it.dataset.xid) return;
@@ -2344,7 +2348,7 @@ let trProg = LS.get('trProg', {});
 function wDone(w){ return w[6].length ? isFound(w[6][0]) : !!found['x:' + w[0]]; }
 function trAuto(kind){
   const E = window.EXTRAS || {};
-  if (kind === 'medi' && E.medi) return E.medi.list.reduce((a, q) => a + (q.wer === 'jl' ? ['j','l'] : [q.wer]).filter(w => found['x:medi-'+q.id+'-'+w]).length, 0);
+  if (kind === 'medi' && E.medi) return E.medi.list.reduce((a, q) => a + mediDone(q), 0);
   if (kind === 'cards') { const sets = {}; for (const m of (byCat['collectible-cards'] || [])) { const k = m._set || ''; sets[k] = sets[k] || [0, 0]; sets[k][1]++; if (isFound(m.id)) sets[k][0]++; } return Object.values(sets).filter(x => x[1] && x[0] === x[1]).length; }
   if (kind === 'waink') return ['waink-landmarks','waink-curiosities','waink-sculptures'].reduce((a, c) => a + (byCat[c] || []).filter(m => isFound(m.id)).length, 0);
   if (kind === 'garagen' && E.garagen) return E.garagen.filter(g => g.art === 'kauf' && found['x:'+g.id]).length;

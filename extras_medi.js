@@ -1,5 +1,5 @@
 /* Meditationsplätze (eigene Zusammenfassung nach gtabase.com, Artikel vom 26.11.2026).
-   18 Meditationen = 8 Plätze je einmal mit Jason und Lucia + Jasons Haus (nur Jason) + Aufstieg (beide zusammen). */
+   18 Meditationen = 8 Plätze je einmal mit Jason und Lucia + Jasons Haus (nur Jason) + Aufstieg (beide zusammen, je ein Haken für Jason und Lucia, zählt als eine; eins:1). */
 window.EXTRAS = window.EXTRAS || {};
 window.EXTRAS.medi = {
   frei: [
@@ -24,7 +24,7 @@ window.EXTRAS.medi = {
     {id:'wasserfall', m:'waterfall-meditation', t:'Wasserfall', ort:'Bei einem Wasserfall nordwestlich von Tallaloko.', wer:'jl'},
     {id:'klippe', m:'jutting-cliff-meditation', t:'Vorspringende Klippe', ort:'Auf einer Klippe neben einem Turm am Mount Kalaga.', wer:'jl'},
     {id:'rad', m:'water-wheel-meditation', t:'Wasserrad', ort:'Neben dem alten Wasserrad bei der Papierfabrik Lawton Co.', wer:'jl'},
-    {id:'aufstieg', m:'ascent-meditation', t:'Aufstieg', ort:'Im Steinkreis auf dem Gipfel des Mount Kalaga.', wer:'z', hinweis:'Geht nur mit Jason und Lucia zusammen.'}
+    {id:'aufstieg', m:'ascent-meditation', t:'Aufstieg', ort:'Im Steinkreis auf dem Gipfel des Mount Kalaga.', wer:'jl', eins:1, hinweis:'Geht nur mit Jason und Lucia zusammen. Für beide abhaken, zählt dann als eine Meditation.'}
   ],
   extra: {m:'meditation-spot', t:'Weiterer Meditationspunkt der Fan-Karte', ort:'Steht auf der Fan-Karte, aber nicht in der GTAbase-Liste der 18. Zählt hier nicht mit.'}
 };

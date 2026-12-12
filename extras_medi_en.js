@@ -1,5 +1,5 @@
 /* Meditation spots (own summary based on gtabase.com, article from 26.11.2026).
-   18 meditations = 8 spots once each with Jason and Lucia + Jason's house (Jason only) + Ascent (both together). */
+   18 meditations = 8 spots once each with Jason and Lucia + Jason's house (Jason only) + Ascent (both together, one checkmark each for Jason and Lucia, counts as one; eins:1). */
 window.EXTRAS = window.EXTRAS || {};
 window.EXTRAS.medi = {
   frei: [
@@ -24,7 +24,7 @@ window.EXTRAS.medi = {
     {id:'wasserfall', m:'waterfall-meditation', t:'Waterfall', ort:'At a waterfall northwest of Tallaloko.', wer:'jl'},
     {id:'klippe', m:'jutting-cliff-meditation', t:'Jutting Cliff', ort:'On a cliff next to a tower on Mount Kalaga.', wer:'jl'},
     {id:'rad', m:'water-wheel-meditation', t:'Water Wheel', ort:'Next to the old water wheel at the Lawton Co. paper mill.', wer:'jl'},
-    {id:'aufstieg', m:'ascent-meditation', t:'Ascent', ort:'In the stone circle on the summit of Mount Kalaga.', wer:'z', hinweis:'Only works with Jason and Lucia together.'}
+    {id:'aufstieg', m:'ascent-meditation', t:'Ascent', ort:'In the stone circle on the summit of Mount Kalaga.', wer:'jl', eins:1, hinweis:'Only works with Jason and Lucia together. Check it off for both, then it counts as one meditation.'}
   ],
   extra: {m:'meditation-spot', t:'Additional meditation spot from the fan map', ort:'On the fan map, but not in the GTAbase list of 18. Not counted here.'}
 };
