@@ -1418,6 +1418,7 @@ function renderExtra(){
     h += `<div class="small">${T('Quellen','Sources')}: ${esc(E.radioQ)}</div>`;
   } else if (ex.tab === 'stats' && E.stats) {
     h += `<div class="tip">${esc(E.statsInfo)}</div>`;
+    h += `<div class="sum">${serPicsHtml('training-fitness')}</div>`;
     h += sbox(T('Suchen (z. B. Ausdauer, Fokus, Kapitel 2)','Search (e.g. stamina, focus, chapter 2)'));
     const VB = {w:['🔁',T('immer wieder','repeatable'),'#4ade80'], '1':['1×',T('einmalig','one-time'),'#ffd54f'], x:['⚠️',T('verpassbar','missable'),'#ff6b8b']};
     const l = E.stats.filter(x => hit(x.t, x.stat, x.wer, x.wann, x.hinweis, x.s.join(' ')));
@@ -1530,7 +1531,7 @@ function renderExtra(){
     for (const q of ml) {
       const ws = wer(q), all = ws.every(w => found['x:medi-'+q.id+'-'+w]);
       const btns = mediBtns(q);
-      h += `<div class="item${all?' found':''}" data-xid="medi-${q.id}"><div class="txt"><div class="t">🧘 ${esc(q.t)}</div><div class="s">📍 ${esc(q.ort)}</div><div class="links">${btns}</div>${q.hinweis?`<div class="tip">${esc(q.hinweis)}</div>`:''}${picsHtml(q.m)}</div>${byId[q.m]?`<div class="act"><button class="go" data-m="${q.m}">🗺️</button></div>`:''}</div>`;
+      h += `<div class="item${all?' found':''}" data-xid="medi-${q.id}"><div class="txt"><div class="t">🧘 ${esc(q.t)}</div><div class="s">📍 ${esc(q.ort)}</div><div class="links">${btns}</div>${q.hinweis?`<div class="tip">${esc(q.hinweis)}</div>`:''}${q.serie && (window.MISSION_SERIES||{})[q.serie] ? `<div class="links">${serBtn(q.serie, window.MISSION_SERIES[q.serie])}</div>` : ''}${picsHtml(q.m)}</div>${byId[q.m]?`<div class="act"><button class="go" data-m="${q.m}">🗺️</button></div>`:''}</div>`;
     }
     const X = D.extra;
     if (X && byId[X.m] && hit(X.t, X.ort)) h += `<div class="set">${T('Sonstiges','Other')}<span></span></div><div class="item" data-xid="medi-extra"><div class="txt"><div class="t">${esc(X.t)}</div><div class="s">${esc(X.ort)}</div></div><div class="act"><button class="go" data-m="${X.m}">🗺️</button></div></div>`;

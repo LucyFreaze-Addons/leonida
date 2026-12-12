@@ -16,14 +16,14 @@ window.EXTRAS.medi = {
   belohnung: 'Jede Meditation verbessert den Fokus der Figur. Für 100 % reichen 15 von 18. Für die Trophäe „Positive mentale Einstellung“ braucht man alle 18.',
   list: [
     {id:'haus', m:'jason-s-house-meditation', t:'Jasons Haus', ort:'Balkon von Jasons Haus, nach „Down to Earth“ in Kapitel 1.', wer:'j', hinweis:'⚠️ Verpassbar, nur in Kapitel 1 und nur für Jason.'},
-    {id:'sumpf', m:'swamp-meditation', t:'Sumpf', ort:'Buckskin Swamp, auf einem Holzsteg an einem Aussichtsturm.', wer:'jl'},
+    {id:'sumpf', m:'swamp-meditation', t:'Sumpf', ort:'Buckskin Swamp, auf einem Holzsteg an einem Aussichtsturm.', wer:'jl', serie:'medi-sumpf-lucia', hinweis:'✅ Selbst getestet (12.12.) mit Lucia: Holzsteg im Sumpf, man kommt mit dem Pickup durchs flache Wasser hin.'},
     {id:'stein', m:'worn-stone-meditation', t:'Verwitterter Stein', ort:'Am Ufer des Emerald River im Camp Moonflower.', wer:'jl'},
     {id:'sand', m:'smooth-sand-meditation', t:'Glatter Sand', ort:'Im Norden einer kleinen Insel nordwestlich von Capri.', wer:'jl'},
     {id:'felsen', m:'red-rocks-meditation', t:'Rote Felsen', ort:'Im Manifest Canyon.', wer:'jl'},
     {id:'meer', m:'seaside-meditation', t:'Am Meer', ort:'Am Strand östlich von Waning Sands.', wer:'jl'},
     {id:'wasserfall', m:'waterfall-meditation', t:'Wasserfall', ort:'Bei einem Wasserfall nordwestlich von Tallaloko.', wer:'jl'},
     {id:'klippe', m:'jutting-cliff-meditation', t:'Vorspringende Klippe', ort:'Auf einer Klippe neben einem Turm am Mount Kalaga.', wer:'jl'},
-    {id:'rad', m:'water-wheel-meditation', t:'Wasserrad', ort:'Neben dem alten Wasserrad bei der Papierfabrik Lawton Co.', wer:'jl'},
+    {id:'rad', m:'water-wheel-meditation', t:'Wasserrad', ort:'Neben dem alten Wasserrad bei der Papierfabrik Lawton Co.', wer:'jl', serie:'medi-wasserrad-jason', hinweis:'✅ Selbst getestet (12.12.) mit Jason und Lucia: Kerzen und Klangschale direkt vor dem Wasserrad.'},
     {id:'aufstieg', m:'ascent-meditation', t:'Aufstieg', ort:'Im Steinkreis auf dem Gipfel des Mount Kalaga.', wer:'jl', eins:1, hinweis:'Geht nur mit Jason und Lucia zusammen. Für beide abhaken, zählt dann als eine Meditation.'}
   ],
   extra: {m:'meditation-spot', t:'Weiterer Meditationspunkt der Fan-Karte', ort:'Steht auf der Fan-Karte, aber nicht in der GTAbase-Liste der 18. Zählt hier nicht mit.'}
