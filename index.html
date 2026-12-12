@@ -982,6 +982,14 @@ if (found['x:medi-aufstieg-z']) { const t = found['x:medi-aufstieg-z']; found['x
 const mediWer = q => q.wer === 'jl' ? ['j','l'] : [q.wer];
 const mediZahl = q => q.eins ? 1 : mediWer(q).length;
 const mediDone = q => { const n = mediWer(q).filter(w => found['x:medi-'+q.id+'-'+w]).length; return q.eins ? (n === mediWer(q).length ? 1 : 0) : n; };
+/* Meditation: Knöpfe je Figur, auch in der Liste und im Karten-Fenster (Wunsch Cheffe 12.12.) */
+const mediOf = id => (((window.EXTRAS || {}).medi || {}).list || []).find(q => q.m === id);
+const mediBtns = q => mediWer(q).map(w => { const k = 'medi-'+q.id+'-'+w, on = !!found['x:'+k]; return `<button class="mk${on?' on':''}" data-mk="${k}" data-mm="${q.m}">${on?'✓':'○'} ${{j:'Jason', l:'Lucia', z:'Jason + Lucia'}[w]}</button>`; }).join('');
+function mediToggle(k, mm){   // ein Figuren-Haken; der Kartenpunkt gilt als gefunden, wenn alle Figuren durch sind
+  k = 'x:' + k; if (found[k]) delete found[k]; else found[k] = Date.now();
+  const q = mediOf(mm); if (q) { if (mediWer(q).every(w => found['x:medi-'+q.id+'-'+w])) found[q.m] = found[q.m] || Date.now(); else delete found[q.m]; }
+  LS.set('found', found); updateHeader();
+}
 /* Laptop-Haken „Growler geholt“ ist jetzt derselbe wie das Gratis-Auto (x:growler + Kartenpunkt) */
 if (found['x:laptop-growler']) { const t = found['x:laptop-growler']; found['x:growler'] = found['x:growler'] || t; found['pfister-growler-vanessa-s'] = found['pfister-growler-vanessa-s'] || t; delete found['x:laptop-growler']; LS.set('found', found); }
 let newIds = LS.get('newIds',{});
@@ -1107,6 +1115,7 @@ function isFound(id){ const m = byId[id]; return !!found[m && m._dupOf || id]; }
 function setFound(id, v){
   const dm = byId[id]; if (dm && dm._dupOf) id = dm._dupOf;
   if (v) found[id] = Date.now(); else delete found[id];
+  const mq = mediOf(id); if (mq) mediWer(mq).forEach(w => { const k = 'x:medi-'+mq.id+'-'+w; if (v) found[k] = found[k] || Date.now(); else delete found[k]; });   // ganzer Platz = alle Figuren
   delete newIds[id];
   LS.set('found', found); LS.set('newIds', newIds);
   updateHeader();
@@ -1520,7 +1529,7 @@ function renderExtra(){
     if (sq && !ml.length) h += none('Keinen Platz gefunden.','No spot found.');
     for (const q of ml) {
       const ws = wer(q), all = ws.every(w => found['x:medi-'+q.id+'-'+w]);
-      const btns = ws.map(w => { const k = 'medi-'+q.id+'-'+w, on = !!found['x:'+k]; return `<button class="mk${on?' on':''}" data-mk="${k}" data-mm="${q.m}">${on?'✓':'○'} ${NAME[w]}</button>`; }).join('');
+      const btns = mediBtns(q);
       h += `<div class="item${all?' found':''}" data-xid="medi-${q.id}"><div class="txt"><div class="t">🧘 ${esc(q.t)}</div><div class="s">📍 ${esc(q.ort)}</div><div class="links">${btns}</div>${q.hinweis?`<div class="tip">${esc(q.hinweis)}</div>`:''}${picsHtml(q.m)}</div>${byId[q.m]?`<div class="act"><button class="go" data-m="${q.m}">🗺️</button></div>`:''}</div>`;
     }
     const X = D.extra;
@@ -1570,10 +1579,7 @@ $('#vExtra').addEventListener('click', e => {
   }
   const mk = e.target.closest('[data-mk]');
   if (mk) {
-    const k = 'x:' + mk.dataset.mk; if (found[k]) delete found[k]; else found[k] = Date.now();
-    const q = (window.EXTRAS.medi.list || []).find(y => y.m === mk.dataset.mm);
-    if (q) { const ws = mediWer(q); if (ws.every(w => found['x:medi-'+q.id+'-'+w])) found[q.m] = found[q.m] || Date.now(); else delete found[q.m]; }
-    LS.set('found', found); updateHeader(); renderExtra(); return;
+    mediToggle(mk.dataset.mk, mk.dataset.mm); renderExtra(); drawMarkers(); return;
   }
   const it = e.target.closest('.item'); if (!it || !it.dataset.xid) return;
   if (it.dataset.wm && e.target.closest('.chk')) { setFound(it.dataset.wm, !isFound(it.dataset.wm)); drawMarkers(); renderExtra(); return; }
@@ -1724,6 +1730,7 @@ function itemHtml(m){
     <button class="chk" aria-label="${T('gefunden','found')}">✓</button>
     <div class="txt"><div class="t">${esc(m._de||m.title)}${newIds[m.id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
       <div class="s">${list.mode==='search'?esc(catInfo(m.category)[1])+' · ':''}${esc(reg)}</div>
+      ${mediOf(m.id)?`<div class="links">${mediBtns(mediOf(m.id))}</div>`:''}
       ${canOwn(m)?ownBtn(m.id):''}${autoOfMarker(m.id)?`<button class="ownb" data-xjump="autos" data-xq="${esc(autoOfMarker(m.id).t)}">🆓 ${T('Gratis-Auto: Anleitung','Free car: guide')}</button>`:''}${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${markerSer(m.id)}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
     <div class="act"><button class="go" title="${T('Auf meiner Karte','On my map')}">🗺️</button><button class="cam" title="${T('Eigenes Foto','Own photo')}">📷</button><button class="web" title="${T('Fan-Karte im Browser','Fan map in browser')}">🌐</button></div></div>`;
 }
@@ -1799,9 +1806,11 @@ $('#vList').addEventListener('click', e => {
   const id = it.dataset.id;
   const jp = e.target.closest('[data-jp]'); if (jp) { focusOnMap(jp.dataset.jp); return; }
   const xj = e.target.closest('[data-xjump]'); if (xj) { ex.tab = 'autos'; ex.q = (xj.dataset.xq || '').split(' (')[0]; ex.kl = 'Alle'; LS.set('exTab', 'autos'); show('vExtra'); $('#vExtra').scrollTop = 0; return; }
+  const mkb = e.target.closest('[data-mk]'); if (mkb) { mediToggle(mkb.dataset.mk, mkb.dataset.mm); it.outerHTML = itemHtml(byId[id]); renderItems.count(); drawMarkers(); return; }
   if (e.target.closest('.ownb')) { const v = !isOwned(id); setOwned(id, v); if (v && !isFound(id)) { setFound(id, true); it.classList.add('found'); } const b = e.target.closest('.ownb'); b.outerHTML = ownBtn(id); renderItems.count(); return; }
   if (e.target.closest('.chk')) {
     const v = !isFound(id); setFound(id, v); it.classList.toggle('found', v); renderItems.count();
+    if (mediOf(id)) { it.outerHTML = itemHtml(byId[id]); drawMarkers(); return; }
     const b = it.querySelector('.badge'); if (b) b.remove();
     drawMarkers();
   } else if (e.target.closest('.go')) { focusOnMap(id); }
@@ -1974,12 +1983,13 @@ function openPopup(id){
   const p = $('#popup');
   p.innerHTML = `<button class="x">✕</button><div class="t">${esc(m._de||m.title)}${newIds[id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
     <div class="small">${catIcon(m.category,'')} ${esc(catInfo(m.category)[1])} · ${esc(reg)}</div>
-    ${kapHint(id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${markerSer(m.id)}${descHtml(m)}${fundHtml(id)}${picsHtml(id)}${srcHtml(id)}
+    ${mediOf(id)?`<div class="links">${mediBtns(mediOf(id))}</div>`:''}${kapHint(id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${markerSer(m.id)}${descHtml(m)}${fundHtml(id)}${picsHtml(id)}${srcHtml(id)}
     <div class="row"><button class="${f?'':'ok'}" id="pf">${f?T('↺ Doch nicht gefunden','↺ Not found after all'):T('✓ Gefunden','✓ Found')}</button><button id="pc">📷 ${T('Foto','Photo')}</button><button id="pw">🌐 ${T('Fan-Karte','Fan map')}</button><button id="pl">📋 ${T('Liste','List')}</button></div>${canOwn(m)?`<div class="row"><button id="po"${isOwned(id)?' class="ok"':''}>${isOwned(id)?'🔑 ✓ '+T('In Besitz','Owned'):'🔑 '+T('Als „In Besitz“ markieren','Mark as owned')}</button></div>`:''}`;
   p.querySelector('.small img') && (p.querySelector('.small img').style.cssText='width:16px;height:16px;vertical-align:-3px');
   p.style.display='block';
   p.querySelector('.x').onclick = closePopup;
   $('#pf').onclick = () => { setFound(id, !isFound(id)); openPopup(id); drawMarkers(); };
+  p.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => { mediToggle(b.dataset.mk, b.dataset.mm); openPopup(id); drawMarkers(); });
   const po = $('#po'); if (po) po.onclick = () => { const v = !isOwned(id); setOwned(id, v); if (v && !isFound(id)) setFound(id, true); openPopup(id); drawMarkers(); };
   $('#pc').onclick = () => pickPhoto(id);
   $('#pw').onclick = () => openUrl(FAN_MAP + encodeURIComponent(id));

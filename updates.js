@@ -143,5 +143,6 @@ window.UPDATES = [
 ["11.12.", "19:02", "v", "Besucherzähler nur noch mit deinem Ja und nur einmal je Gerät, Datenschutz angepasst", "Visitor counter only with your yes and only once per device, privacy policy updated"],
 ["11.12.", "19:06", "v", "Besucherzähler-Frage: deine Auswahl wird farbig hervorgehoben", "Visitor counter question: your choice is highlighted in colour"],
 ["11.12.", "19:21", "v", "Besucherzähler-Frage: Schutz gegen versehentliches Antippen", "Visitor counter question: protection against accidental taps"],
-["12.12.", "14:05", "v", "Meditation „Aufstieg“: je ein Haken für Jason und Lucia (zählt als eine)", "Meditation \"Ascent\": one checkmark each for Jason and Lucia (counts as one)"]
+["12.12.", "14:05", "v", "Meditation „Aufstieg“: je ein Haken für Jason und Lucia (zählt als eine)", "Meditation \"Ascent\": one checkmark each for Jason and Lucia (counts as one)"],
+["12.12.", "14:14", "v", "Meditationsplätze: Haken für Jason und Lucia jetzt auch in der Liste und auf der Karte", "Meditation spots: checkmarks for Jason and Lucia now also in the list and on the map"]
 ];
