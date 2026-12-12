@@ -146,5 +146,6 @@ window.UPDATES = [
 ["12.12.", "14:05", "v", "Meditation „Aufstieg“: je ein Haken für Jason und Lucia (zählt als eine)", "Meditation \"Ascent\": one checkmark each for Jason and Lucia (counts as one)"],
 ["12.12.", "14:14", "v", "Meditationsplätze: Haken für Jason und Lucia jetzt auch in der Liste und auf der Karte", "Meditation spots: checkmarks for Jason and Lucia now also in the list and on the map"],
 ["12.12.", "18:16", "n", "Neue eigene Bilderserien: 3 Labore (Crosstown-Wohnung, Vice City, Salton), Randy (Hellfire mit Anruf, Tempesta, Vitello, Furia), Training, Meditation Wasserrad und Sumpf; Fotos für Serena-Karte und Cowboy-Buch", "New own photo series: 3 labs (Crosstown apartment, Vice City, Salton), Randy (Hellfire with call, Tempesta, Vitello, Furia), workout, Water Wheel and Swamp meditation; photos for the Serena card and the cowboy book"],
-["12.12.", "18:19", "v", "Technik: Bestätigungsdatei für die Google-Suche (Search Console)", "Technical: verification file for Google Search (Search Console)"]
+["12.12.", "18:19", "v", "Technik: Bestätigungsdatei für die Google-Suche (Search Console)", "Technical: verification file for Google Search (Search Console)"],
+["12.12.", "18:23", "v", "Buch „The Cowboy's Prayer Is to Die Young“: selbst gefunden direkt beim Tempesta am Lake Tallaloko, Fotos nur noch dort", "Book \"The Cowboy's Prayer Is to Die Young\": found ourselves right by the Tempesta at Lake Tallaloko, photos only there now"]
 ];

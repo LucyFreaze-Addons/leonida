@@ -4,14 +4,6 @@ window.PACK_PHOTOS = {
 "book-the-cowboy-s-prayer-107-1797080900000.jpg",
 "book-the-cowboy-s-prayer-107-1797080901000.jpg"
 ],
-"book-the-cowboy-s-prayer-bar": [
-"book-the-cowboy-s-prayer-bar-1797080900000.jpg",
-"book-the-cowboy-s-prayer-bar-1797080901000.jpg"
-],
-"book-the-cowboy-s-prayer-motel-reception": [
-"book-the-cowboy-s-prayer-motel-reception-1797080900000.jpg",
-"book-the-cowboy-s-prayer-motel-reception-1797080901000.jpg"
-],
 "casa-guardia": [
 "casa-guardia-1796610142000.jpg"
 ],
@@ -98,14 +90,6 @@ window.PACK_PHOTOS = {
 "swamp-meditation": [
 "swamp-meditation-1797080010000.jpg",
 "swamp-meditation-1797080011000.jpg"
-],
-"the-cowboy-s-prayer-030": [
-"the-cowboy-s-prayer-030-1797080900000.jpg",
-"the-cowboy-s-prayer-030-1797080901000.jpg"
-],
-"the-cowboy-s-prayer-054": [
-"the-cowboy-s-prayer-054-1797080900000.jpg",
-"the-cowboy-s-prayer-054-1797080901000.jpg"
 ],
 "the-legends-of-ratface-card-swallow": [
 "the-legends-of-ratface-card-swallow-1796516899000.jpg"
