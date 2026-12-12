@@ -346,6 +346,45 @@ $('#vExtra').addEventListener('click', e => {
 /* ---------- Extras-Reiter (aus renderExtra) ---------- */
 W.extra = tab => tab === 'notiz' ? notesTab() : tab === 'tattoo' && window.WZ_TATTOO ? window.WZ_TATTOO() : '';
 
+/* ---------- 🖋️ Tattoos (tattoos.js) ---------- */
+const TCAT = {s: [T('Studio-Motive', 'Signature designs'), '🎨'], n: [T('Standard-Motive', 'Standard designs'), '🖋️'], e: [T('Electric Fang (nur Ultimate Edition)', 'Electric Fang (Ultimate Edition only)'), '⚡'], z: [T('Magazin-Tattoos (WAiNK-Scan)', 'Magazine tattoos (WAiNK scan)'), '📰'], m: [T('Andenken (Mementos)', 'Mementos'), '💝'], p: [T('Spezial', 'Special'), '✨'], a: [T('Auszeichnung (Award)', 'Award'), '🏅'], c: [T('Partner-Tattoo', 'Partner tattoo'), '🤝']};
+const TZONE = {ra: T('rechter Arm', 'right arm'), la: T('linker Arm', 'left arm'), b: T('Rücken', 'back'), t: T('Oberkörper', 'torso'), rl: T('rechtes Bein', 'right leg'), ll: T('linkes Bein', 'left leg'), h: T('Kopf und Hals', 'head & neck'), bll: T('linkes Bein hinten', 'back left leg'), brl: T('rechtes Bein hinten', 'back right leg'), fl: T('Beine vorne', 'front legs'), bl: T('Beine hinten', 'back legs'), ha: T('Hand', 'hand')};
+const TWHO = {J: 'Jason', L: 'Lucia', B: 'Jason + Lucia', '?': T('Figur nicht angegeben', 'character not stated')};
+window.WZ_TATTOO = function(){
+  const D = window.TATTOOS; if (!D) return '';
+  const tw = ex.tw || (ex.tw = LS.get('tatW', 'J')), tc = ex.tc || 'alle', tst = ex.tst || '', q = (ex.q || '').toLowerCase().trim();
+  const isD = r => !!found['x:tat-' + r[0]];
+  const mine = D.list.filter(r => r[1] === tw || r[1] === 'B' || r[1] === '?');
+  const stName = r => r[5].map(p => p === '*' ? T('alle normalen Studios', 'all regular parlours') : p === '+' ? T('jedes Studio', 'any parlour') : p === '?' ? '?' : p).join(', ');
+  let h = `<div class="sum"><div class="big">🖋️ ${mine.filter(isD).length} / ${mine.length}</div><div class="c">${T('Tattoos von', 'tattoos of')} ${TWHO[tw]} · Jason ${D.list.filter(r => r[1] === 'J' && isD(r)).length}/${D.list.filter(r => r[1] === 'J').length} · Lucia ${D.list.filter(r => r[1] === 'L' && isD(r)).length}/${D.list.filter(r => r[1] === 'L').length}</div></div>`;
+  h += `<div class="chips"><button class="chip${tw === 'J' ? ' on' : ''}" data-tw="J">👨 Jason</button><button class="chip${tw === 'L' ? ' on' : ''}" data-tw="L">👩 Lucia</button></div>`;
+  h += `<div class="chips"><button class="chip${tc === 'alle' ? ' on' : ''}" data-tc="alle">${T('Alle', 'All')}</button>${Object.keys(TCAT).filter(c => mine.some(r => r[2] === c)).map(c => `<button class="chip${tc === c ? ' on' : ''}" data-tc="${c}">${TCAT[c][1]} ${esc(TCAT[c][0])} (${mine.filter(r => r[2] === c).length})</button>`).join('')}</div>`;
+  h += `<details class="help"><summary>🏪 ${T('Die 11 Tattoo-Studios', 'The 11 tattoo parlours')}${tst ? ' · ' + esc(tst) : ''}</summary><div class="links" style="margin:6px 0"><button data-tst=""${tst ? '' : ' class="on"'}>${T('Alle Studios', 'All parlours')}</button>${D.studios.map(p => `<button data-tst="${esc(p[0])}">${tst === p[0] ? '✓ ' : ''}${esc(p[0])}</button>`).join('')}</div>${D.studios.map(p => `<div class="s" style="margin:4px 0">🖋️ <b>${esc(p[0])}</b> · ${esc(p[2])} · ${esc(p[3])}${p[1] && byId[p[1]] ? ` <button class="ownb" data-jp="${p[1]}">🗺️ ${T('Karte', 'Map')}</button>` : ''}</div>`).join('')}<div class="c">${T('Electric Fang gibt es nur mit der Ultimate Edition. Jedes normale Studio hat eigene Motive (Stil steht dahinter) plus die Standard-Motive.', 'Electric Fang is Ultimate Edition only. Each regular parlour has its own designs (style listed) plus the standard designs.')}</div></details>`;
+  h += `<input class="search" id="xq" type="search" placeholder="${T('🔍 Tattoo suchen (z. B. Rose, Rücken, Tarot)', '🔍 Search tattoo (e.g. rose, back, tarot)')}" value="${esc(ex.q || '')}">`;
+  const l = mine.filter(r => (tc === 'alle' || r[2] === tc) && (!tst || r[5].includes(tst) || (r[2] === 'n' && r[5].includes('*') && tst !== 'Electric Fang Tattoo') || r[5].includes('+')) && (!q || [r[3], TZONE[r[4]], stName(r), r[8], TCAT[r[2]][0]].join(' ').toLowerCase().includes(q)));
+  if (!l.length) h += `<div class="empty">${T('Kein Tattoo gefunden.', 'No tattoo found.')}</div>`;
+  const shown = l.slice(0, 400);
+  let last = '';
+  for (const r of shown) {
+    const g = TCAT[r[2]][1] + ' ' + TCAT[r[2]][0];
+    if (g !== last) { last = g; h += `<div class="set">${esc(g)}<span>${l.filter(x => x[2] === r[2]).filter(isD).length} / ${l.filter(x => x[2] === r[2]).length}</span></div>`; }
+    const info = r[2] === 'z' ? `<div class="fund">📰 ${T('Tattoo-Magazin mit der WAiNK-App scannen. Fundort', 'Scan the tattoo magazine with the WAiNK app. Location')}: ${esc(r[8])}</div>`
+      : r[2] === 'c' ? `<div class="fund">🤝 ${T('Beziehung auf Stufe 4 „Hot Together“ bringen, dann die Einladung des Partners in ein Studio annehmen und mit dem Tätowierer reden. Kostenlos, als Zwischensequenz, nicht verpassbar.', 'Reach relationship level 4 "Hot Together", accept your partner’s invitation to a parlour and talk to the tattoo artist. Free, as a cutscene, not missable.')}</div>`
+      : ['m', 'p', 'a'].includes(r[2]) ? `<div class="s">🔒 ${T('Wie man es freischaltet, steht in keiner Quelle.', 'No source says how to unlock it.')}</div>` : '';
+    h += `<div class="item${isD(r) ? ' found' : ''}" data-xid="tat-${r[0]}"><button class="chk">✓</button><div class="txt"><div class="t">${esc(r[3])}${r[7] ? ` <span class="sdb">${T('nur hier', 'exclusive')}</span>` : ''}</div><div class="s">${esc(TZONE[r[4]] || '')} · ${esc(stName(r))}${r[6] ? ' · ' + esc(r[6]) : ''}${r[1] === '?' || r[1] === 'B' ? ' · ' + TWHO[r[1]] : ''}</div>${info}</div></div>`;
+  }
+  if (l.length > shown.length) h += `<div class="c">${T(`… und ${l.length - shown.length} weitere. Bitte Art oder Studio wählen oder suchen.`, `… and ${l.length - shown.length} more. Please pick a type or parlour, or search.`)}</div>`;
+  h += `<div class="c" style="margin-top:8px">${T('Haken = Tattoo gekauft oder freigeschaltet. Namen wie im Spiel. Jasons Preise sind die Rabattpreise aus dem Studio-Menü (ohne Rabatt etwa 10 % mehr). Eine offizielle Gesamtzahl gibt es nicht, die Listen der Fanseiten weichen voneinander ab.', 'Checkmark = tattoo bought or unlocked. Names as in the game. Jason’s prices are the sale prices from the parlour menu (about 10% more without the sale). There is no official total; fan site lists differ.')} ${T('Quellen', 'Sources')}: ${D.src.map(u => `<a href="#" data-src="${esc(u)}">${esc(u.replace(/^https:\/\/(www\.)?/, '').split('/')[0])}</a>`).filter((x, i, a) => a.indexOf(x) === i).join(', ')}.</div>`;
+  return h;
+};
+$('#vExtra').addEventListener('click', e => {
+  const b = e.target.closest('[data-tw],[data-tc],[data-tst]'); if (!b) return;
+  if (b.dataset.tw) { ex.tw = b.dataset.tw; LS.set('tatW', ex.tw); }
+  if (b.dataset.tc) ex.tc = b.dataset.tc;
+  if (b.dataset.tst !== undefined) ex.tst = b.dataset.tst;
+  renderExtra();
+});
+
 /* ---------- 🏆 Trophäen-Rückverweise ---------- */
 let TRL = null;
 function trl(){
