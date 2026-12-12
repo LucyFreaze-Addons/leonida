@@ -1,0 +1,448 @@
+/* Werkzeuge für die Karte und Anzeige (Wünsche Cheffe 12.12.):
+   📍 Was ist in der Nähe (Umkreis), 🎲 Zufallsziel, 📝 eigene Notiz-Pins, 🧭 Mini-Routenplaner,
+   ☀️ Display wach halten, ▤ Kompaktmodus, 🏆 Trophäen-Rückverweise, ⬆️ Lage (oben/unten/Wasser) aus den Fundort-Texten.
+   Läuft nach dem Hauptskript in index.html und nutzt dessen Funktionen (map, byId, found, isFound …).
+   Alles bleibt nur auf diesem Gerät (localStorage), nichts geht an einen Server. */
+(function(){
+'use strict';
+const RADIEN = [100, 250, 500, 1000, 2000];
+const W = window.WZ = {
+  mode: null,                                   // 'near' | 'note' | 'start' (wartet auf Tippen in die Karte)
+  pt: LS.get('wzPt', null),                     // gewählter Standort {x, y}
+  r: LS.get('wzR', 500),
+  all: LS.get('wzAll', false),                  // alle Kategorien statt nur „Was zeigen?“
+  sheet: null,                                  // 'menu' | 'near' | 'route' | 'notes'
+  back: null,                                   // Popup → zurück zu dieser Liste
+  rand: null,
+  notes: LS.get('notes', []),
+  route: LS.get('route', []),
+  wake: null
+};
+const saveNotes = () => LS.set('notes', W.notes);
+const saveRoute = () => { LS.set('route', W.route); LS.set('routeT', Date.now()); };
+/* Gelöschte Notizen mit Zeitpunkt merken, damit der WLAN-Abgleich sie auch am anderen Gerät löscht */
+function delNote(n){ const g = LS.get('notesGone', {}); g[n.id] = Date.now(); LS.set('notesGone', g); W.notes = W.notes.filter(x => x !== n); W.route = W.route.filter(x => x !== 'wz-note:' + n.id); saveNotes(); saveRoute(); }
+const fmtM = d => d >= 1000 ? (d / 1000).toLocaleString(LOC, {maximumFractionDigits: 1}) + ' km' : Math.round(d / 10) * 10 + ' m';
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const noteOf = id => W.notes.find(n => 'wz-note:' + n.id === id);
+function posOf(id){ if (String(id).startsWith('wz-note:')) { const n = noteOf(id); return n ? {x: n.x, y: n.y} : null; } const m = byId[id]; return m ? {x: m.x, y: m.y} : null; }
+function nameOf(id){ if (String(id).startsWith('wz-note:')) { const n = noteOf(id); return n ? '📝 ' + n.txt.split('\n')[0].slice(0, 60) : '?'; } const m = byId[id]; return m ? (m._de || m.title) : '?'; }
+function doneOf(id){ if (String(id).startsWith('wz-note:')) { const n = noteOf(id); return !n || !!n.done; } return isFound(id); }
+
+/* ---------- Oberfläche (wird hier gebaut, damit index.html klein bleibt) ---------- */
+const css = document.createElement('style');
+css.textContent = `
+#ztools{top:210px;font-size:21px}#ztools.on{color:#ffd23f;border-color:#ffd23f}
+#wzSheet{position:absolute;left:10px;right:10px;bottom:10px;z-index:6;background:#1f1830f5;border:1px solid var(--line);border-radius:14px;padding:12px;display:none;max-height:58%;overflow:auto}
+#wzSheet h3{margin:0 0 8px;font-size:16px;padding-right:28px}
+#wzSheet .x{position:absolute;right:8px;top:6px;font-size:20px;color:var(--dim)}
+#wzSheet .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#wzSheet .g2 button,.wzb{padding:10px;border-radius:10px;background:var(--bg3);text-align:left}
+.wzb.on{background:var(--pink);color:#fff;font-weight:700}
+#wzSheet .chipr{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+#wzSheet .chipr button{padding:6px 10px;border-radius:16px;background:var(--bg3);font-size:13px}
+#wzSheet .chipr button.on{background:var(--pink);color:#fff;font-weight:700}
+.wzr{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--bg3)}
+.wzr .n{flex:1;min-width:0;text-align:left}.wzr .n b{font-weight:600}.wzr .n small{display:block;color:var(--dim);font-size:12px}
+.wzr .n img{width:16px;height:16px;vertical-align:-3px}
+.wzr button.k{flex:none;width:36px;height:34px;border-radius:9px;background:var(--bg3)}
+.wzr button.k.on{background:var(--green);color:#06210f}
+.wzr.done{opacity:.5}
+.wzr .nr{flex:none;width:24px;height:24px;border-radius:12px;background:var(--pink);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+#wzHint{position:absolute;left:10px;right:64px;top:58px;z-index:6;background:#3a1f10f2;border:1px solid var(--orange);border-radius:12px;padding:8px 10px;font-size:14px;display:none}
+#wzHint .row{display:flex;gap:6px;margin-top:6px}#wzHint button{padding:7px 10px;border-radius:9px;background:var(--bg3)}
+#wzHint button.ok{background:var(--pink);color:#fff;font-weight:700}
+#wzCross{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:5;pointer-events:none;display:none;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #000a}
+#wzCross::before,#wzCross::after{content:'';position:absolute;background:#fff;box-shadow:0 0 2px #000}
+#wzCross::before{left:15px;top:-10px;width:2px;height:52px}#wzCross::after{top:15px;left:-10px;height:2px;width:52px}
+.wzl{display:inline-block;margin-top:4px;font-size:12px;padding:2px 7px;border-radius:10px;background:#20324a;color:#cfe6ff}
+.wzl.down{background:#3b2a1a;color:#ffd9b0}.wzl.water{background:#123a44;color:#b9f3ff}
+.wznote{background:var(--bg2);border:1px solid var(--line);border-left:4px solid #ffd23f;border-radius:12px;padding:10px;margin-bottom:8px}
+.wznote.done{opacity:.55}.wznote .tx{white-space:pre-wrap;word-wrap:break-word}
+.wznote .links button{margin-top:6px}
+#wzTxt{width:100%;min-height:90px;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:8px;font:inherit}
+/* Kompaktmodus: Listen zeigen nur Name und Haken, Tippen auf den Namen klappt Details auf */
+body.kompakt .item{padding:5px 7px;margin-bottom:3px;gap:7px;border-radius:9px}
+body.kompakt .item .chk{width:26px;height:26px;font-size:14px;border-radius:7px}
+body.kompakt .item .txt .t{font-size:14px}
+body.kompakt .item:not(.auf) :is(.pics,.desc,.fund,.tip,.mdesc,.fcred,.src,.alt,.troph-orig,.wzl){display:none}
+body.kompakt .item:not(.auf) .txt>.s~.s{display:none}
+body.kompakt .item:not(.auf) :is(.links,.ownb,.act .cam,.act .web){display:none}
+body.kompakt .item .act button{padding:3px;font-size:15px}
+body.kompakt .card{padding:10px;margin-bottom:8px}
+body.kompakt .sum{padding:8px;margin-bottom:8px}
+body.kompakt .item .txt .t{cursor:pointer}`;
+document.head.appendChild(css);
+const vMap = $('#vMap');
+vMap.insertAdjacentHTML('beforeend', `<button class="mbtn" id="ztools" aria-label="${T('Werkzeuge','Tools')}">🧭</button><div id="wzSheet"></div><div id="wzHint"></div><div id="wzCross"></div>`);
+const sheet = $('#wzSheet'), hint = $('#wzHint');
+$('#ztools').onclick = () => W.sheet ? closeSheet() : openMenu();
+
+function closeSheet(){ W.sheet = null; sheet.style.display = 'none'; $('#ztools').classList.remove('on'); drawMarkers(); }
+function openSheet(kind, html){
+  W.sheet = kind; sheet.innerHTML = `<button class="x">✕</button>` + html; sheet.style.display = 'block'; $('#ztools').classList.add('on');
+  $('#popup').style.display = 'none'; map.sel = null;
+  sheet.querySelector('.x').onclick = closeSheet;
+  drawMarkers();
+}
+function center(){ if (M3D.open && window.Karte3D) { const v = window.Karte3D.getView(); return {x: v.x, y: v.y}; } return {x: map.cx, y: map.cy}; }
+function goTo(p, z){ if (M3D.open && window.Karte3D) window.Karte3D.setView({x: p.x, y: p.y}); else { map.cx = p.x; map.cy = p.y; if (z) map.z = Math.max(map.z, z); renderMap(); } }
+
+/* ---------- Tippen in die Karte abwarten ---------- */
+function waitTap(mode){
+  W.mode = mode; closeSheet();
+  const txt = {near: T('📍 Tippe auf deine Position in der Karte.', '📍 Tap your position on the map.'),
+               note: T('📝 Tippe dorthin, wo die Notiz hin soll.', '📝 Tap where the note should go.'),
+               start: T('🏁 Tippe auf den Startpunkt der Route.', '🏁 Tap the starting point of the route.')}[mode];
+  hint.innerHTML = `${txt}<div class="small" style="color:var(--dim)">${T('Oder die Karte verschieben und das Fadenkreuz nehmen.', 'Or move the map and use the crosshair.')}</div><div class="row"><button class="ok" id="wzMid">⊕ ${T('Fadenkreuz nehmen', 'Use crosshair')}</button><button id="wzNo">${T('Abbrechen', 'Cancel')}</button></div>`;
+  hint.style.display = 'block'; $('#wzCross').style.display = 'block';
+  $('#wzMid').onclick = () => tapDone(center());
+  $('#wzNo').onclick = () => { stopWait(); };
+}
+function stopWait(){ W.mode = null; hint.style.display = 'none'; $('#wzCross').style.display = 'none'; }
+function tapDone(p){
+  const mode = W.mode; stopWait();
+  if (mode === 'near') { W.pt = p; LS.set('wzPt', p); openNear(); }
+  else if (mode === 'start') { W.pt = p; LS.set('wzPt', p); openRoute(); }
+  else if (mode === 'note') editNote(null, p);
+}
+/* aus tapAt() in index.html: true = erledigt, sonst normal weiter */
+W.tap = function(px, py){
+  const s = k(), p = {x: map.cx + (px - map.W / 2) / s, y: map.cy - (py - map.H / 2) / s};
+  if (W.mode) { tapDone(p); return true; }
+  for (const n of W.notes) { const [x, y] = toScreen(n.x, n.y); if (Math.hypot(x - px, y - py) < 20) { openNote('wz-note:' + n.id); return true; } }
+  return false;
+};
+
+/* ---------- Werkzeug-Menü ---------- */
+function openMenu(){
+  const nOpen = W.notes.filter(n => !n.done).length, nr = W.route.filter(id => !doneOf(id)).length;
+  openSheet('menu', `<h3>🧭 ${T('Werkzeuge', 'Tools')}</h3><div class="g2">
+    <button id="wmNear">📍 ${T('Was ist in der Nähe?', 'What is nearby?')}</button>
+    <button id="wmRand">🎲 ${T('Zufallsziel', 'Random target')}</button>
+    <button id="wmNote">📝 ${T('Notiz-Pin setzen', 'Place a note pin')}</button>
+    <button id="wmNotes">📒 ${T('Meine Notizen', 'My notes')} (${nOpen})</button>
+    <button id="wmRoute">🧭 ${T('Route', 'Route')} (${nr} ${T('Stopps', 'stops')})</button>
+    <button id="wmWake" class="${W.wakeOn() ? 'on wzb' : ''}">☀️ ${T('Display an lassen', 'Keep screen on')}: ${W.wakeOn() ? T('an', 'on') : T('aus', 'off')}</button>
+  </div><div class="small" style="margin-top:8px;color:var(--dim)">${T('Gesucht wird in den Kategorien von „Was zeigen?“. Nur Offenes wird gezeigt. Notizen und Route bleiben auf diesem Gerät.', 'Searches the categories from "What to show?". Only open things are shown. Notes and route stay on this device.')}</div>`);
+  $('#wmNear').onclick = () => W.pt ? openNear() : waitTap('near');
+  $('#wmRand').onclick = () => randomPick(false);
+  $('#wmNote').onclick = () => waitTap('note');
+  $('#wmNotes').onclick = () => { closeSheet(); ex.tab = 'notiz'; LS.set('exTab', 'notiz'); show('vExtra'); };
+  $('#wmRoute').onclick = openRoute;
+  $('#wmWake').onclick = () => W.setWake(!W.wakeOn()).then(openMenu);
+}
+
+/* ---------- 📍 In der Nähe ---------- */
+function pool(){
+  const seen = new Set(), out = [];
+  const cats = W.all ? Object.keys(byCat) : [...mapCats];
+  for (const c of cats) for (const m of (byCat[c] || []).concat(altByCat[c] || [])) {
+    const key = m._dupOf || m.id; if (seen.has(key) || isFound(m.id)) continue; seen.add(key); out.push(m);
+  }
+  return out;
+}
+function nearList(){ return W.pt ? pool().map(m => [m, dist(m, W.pt)]).filter(a => a[1] <= W.r).sort((a, b) => a[1] - b[1]) : []; }
+function rowHtml(m, d, nr){
+  const inR = W.route.includes(m.id), L = lageOf(m.id);
+  return `<div class="wzr${isFound(m.id) ? ' done' : ''}" data-wid="${esc(m.id)}">${nr ? `<span class="nr">${nr}</span>` : ''}<button class="n" data-wgo="${esc(m.id)}"><b>${catIcon(m.category, '')} ${esc(m._de || m.title)}</b><small>${esc(catInfo(m.category)[1])}${d != null ? ' · ' + fmtM(d) : ''}${L ? ' · ' + L.ic + ' ' + esc(L.w) : ''}</small></button><button class="k${isFound(m.id) ? ' on' : ''}" data-wf="${esc(m.id)}" title="${T('Gefunden', 'Found')}">✓</button>${nr ? `<button class="k" data-wrm="${esc(m.id)}" title="${T('Aus der Route', 'Remove from route')}">✕</button>` : `<button class="k${inR ? ' on' : ''}" data-wr="${esc(m.id)}" title="${T('Zur Route', 'Add to route')}">${inR ? '🧭' : '➕'}</button>`}</div>`;
+}
+function openNear(){
+  const l = nearList(), byC = {};
+  for (const a of l) (byC[a[0].category] = byC[a[0].category] || []).push(a);
+  let h = `<h3>📍 ${T('In der Nähe: noch offen', 'Nearby: still open')} (${l.length})</h3>
+    <div class="chipr">${RADIEN.map(r => `<button data-wrad="${r}"${r === W.r ? ' class="on"' : ''}>${fmtM(r)}</button>`).join('')}</div>
+    <label class="tog" style="font-size:13px"><input type="checkbox" id="wzAll"${W.all ? ' checked' : ''}>${T('Alle Kategorien (nicht nur „Was zeigen?“)', 'All categories (not only "What to show?")')}</label>
+    <div class="g2" style="margin:8px 0"><button id="wnRand">🎲 ${T('Zufällig von hier', 'Random from here')}</button><button id="wnAll">➕ ${T('Alle in die Route', 'All into the route')}</button><button id="wnPos">📍 ${T('Position ändern', 'Change position')}</button><button id="wnRoute">🧭 ${T('Route zeigen', 'Show route')}</button></div>`;
+  if (!l.length) h += `<div class="empty">${T('Hier ist im Umkreis nichts mehr offen 🎉 Größeren Umkreis wählen oder „Alle Kategorien“.', 'Nothing open within this radius 🎉 Choose a bigger radius or "All categories".')}</div>`;
+  const order = Object.keys(byC).sort((a, b) => byC[a][0][1] - byC[b][0][1]);
+  for (const c of order) {
+    h += `<div class="set">${catIcon(c, '')} ${esc(catInfo(c)[1])}<span>${byC[c].length}</span></div>`;
+    for (const [m, d] of byC[c].slice(0, 60)) h += rowHtml(m, d);
+  }
+  openSheet('near', h);
+  sheet.querySelectorAll('[data-wrad]').forEach(b => b.onclick = () => { W.r = +b.dataset.wrad; LS.set('wzR', W.r); openNear(); });
+  $('#wzAll').onchange = e => { W.all = e.target.checked; LS.set('wzAll', W.all); openNear(); };
+  $('#wnRand').onclick = () => randomPick(true);
+  $('#wnAll').onclick = () => { let n = 0; for (const [m] of l.slice(0, 40)) if (!W.route.includes(m.id)) { W.route.push(m.id); n++; } saveRoute(); toast(T(`🧭 ${n} Stopps in die Route`, `🧭 ${n} stops added to the route`)); openNear(); };
+  $('#wnPos').onclick = () => waitTap('near');
+  $('#wnRoute').onclick = openRoute;
+  // Karte so zoomen, dass der Kreis passt
+  if (!M3D.open && W.pt) { const want = Math.log2(Math.min(map.W, map.H) * 0.42 / W.r * 128); map.cx = W.pt.x; map.cy = W.pt.y - W.r * 0.35; map.z = Math.min(5.8, Math.max(2.5, want)); renderMap(); }
+}
+sheet.addEventListener('click', e => {
+  const go = e.target.closest('[data-wgo]'); if (go) { const id = go.dataset.wgo; W.back = W.sheet; if (String(id).startsWith('wz-note:')) { openNote(id); return; } sheet.style.display = 'none'; W.sheet = null; map.hl = id; const m = byId[id]; goTo(m, 5); openPopup(id); return; }
+  const f = e.target.closest('[data-wf]'); if (f) { const id = f.dataset.wf; if (String(id).startsWith('wz-note:')) { const n = noteOf(id); if (n) { n.done = !n.done; n.e = Date.now(); saveNotes(); } } else setFound(id, !isFound(id)); refresh(); return; }
+  const r = e.target.closest('[data-wr]'); if (r) { const id = r.dataset.wr, i = W.route.indexOf(id); if (i >= 0) W.route.splice(i, 1); else W.route.push(id); saveRoute(); refresh(); return; }
+  const rm = e.target.closest('[data-wrm]'); if (rm) { W.route = W.route.filter(x => x !== rm.dataset.wrm); saveRoute(); refresh(); return; }
+});
+function refresh(){ const st = sheet.scrollTop; if (W.sheet === 'near') openNear(); else if (W.sheet === 'route') openRoute(true); sheet.scrollTop = st; drawMarkers(); }
+
+/* ---------- 🎲 Zufallsziel ---------- */
+function randomPick(near){
+  const l = near && W.pt ? nearList().map(a => a[0]) : pool();
+  if (!l.length) { toast(T('Nichts Offenes gefunden 🎉', 'Nothing open found 🎉')); return; }
+  let m = l[Math.floor(Math.random() * l.length)];
+  if (l.length > 1 && m.id === W.rand) m = l[(l.indexOf(m) + 1) % l.length];
+  W.rand = m.id; W.randNear = near; W.back = null; closeSheet();
+  map.hl = m.id; goTo(m, 5.2); openPopup(m.id);
+  toast(`🎲 ${catInfo(m.category)[1]}${W.pt ? ' · ' + fmtM(dist(m, W.pt)) : ''}`);
+}
+
+/* ---------- Popup-Zusätze (aus openPopup) ---------- */
+W.popup = function(id, p){
+  if (W.sheet) { W.back = W.sheet; sheet.style.display = 'none'; W.sheet = null; $('#ztools').classList.remove('on'); }
+  const L = lageOf(id);
+  if (L) { const sm = p.querySelector('.small'); if (sm) sm.insertAdjacentHTML('afterend', `<div class="wzl ${L.k}">${L.ic} ${esc(L.lab)}</div>`); }
+  const inR = W.route.includes(id);
+  let h = `<button id="wpR"${inR ? ' class="ok"' : ''}>${inR ? '🧭 ✓ ' + T('In der Route', 'In route') : '➕ ' + T('Zur Route', 'Add to route')}</button>`;
+  if (W.rand === id) h += `<button id="wpRand">🎲 ${T('Noch eins', 'Another one')}</button>`;
+  if (W.back) h += `<button id="wpBack">↩ ${T('Zur Liste', 'Back to list')}</button>`;
+  p.insertAdjacentHTML('beforeend', `<div class="row">${h}</div>`);
+  $('#wpR').onclick = () => { const i = W.route.indexOf(id); if (i >= 0) W.route.splice(i, 1); else W.route.push(id); saveRoute(); openPopup(id); };
+  const rb = $('#wpRand'); if (rb) rb.onclick = () => randomPick(W.randNear);
+  const bb = $('#wpBack'); if (bb) bb.onclick = () => { const b = W.back; W.back = null; $('#popup').style.display = 'none'; map.sel = null; b === 'route' ? openRoute() : b === 'notes' ? (ex.tab = 'notiz', show('vExtra')) : openNear(); };
+};
+
+/* ---------- 🧭 Mini-Routenplaner: nächster Nachbar + 2-opt ---------- */
+function ordered(){
+  const ids = W.route.filter(id => posOf(id)); if (ids.length < 2) return ids;
+  const P = ids.map(posOf);
+  let cur = W.pt || P[0]; const left = ids.map((_, i) => i), ord = [];
+  while (left.length) { let bi = 0, bd = Infinity; left.forEach((i, j) => { const d = dist(cur, P[i]); if (d < bd) { bd = d; bi = j; } }); const i = left.splice(bi, 1)[0]; ord.push(i); cur = P[i]; }
+  // 2-opt für einen offenen Weg (Start fest, Ende frei)
+  const S = W.pt, pt = i => i < 0 ? S : P[ord[i]], dd = (a, b) => (a && b) ? dist(a, b) : 0;
+  for (let run = 0, better = true; better && run < 40; run++) {
+    better = false;
+    for (let i = S ? 0 : 1; i < ord.length - 1; i++) for (let j = i + 1; j < ord.length; j++) {
+      const a = pt(i - 1), b = pt(i), c = pt(j), d = j + 1 < ord.length ? pt(j + 1) : null;
+      if (dd(a, c) + dd(b, d) + 1e-6 < dd(a, b) + dd(c, d)) { ord.splice(i, j - i + 1, ...ord.slice(i, j + 1).reverse()); better = true; }
+    }
+  }
+  return ord.map(i => ids[i]);
+}
+function openRoute(keep){
+  W.route = W.route.filter(id => posOf(id)); saveRoute();
+  const ord = ordered(), open = ord.filter(id => !doneOf(id));
+  let total = 0, prev = W.pt, legs = {};
+  for (const id of open) { const p = posOf(id); if (prev) { legs[id] = dist(prev, p); total += legs[id]; } prev = p; }
+  W.ord = open;
+  let h = `<h3>🧭 ${T('Route', 'Route')}: ${open.length} ${T('Stopps', 'stops')}${total ? ' · ' + T('ca. ', 'approx. ') + fmtM(total) + T(' Luftlinie', ' as the crow flies') : ''}</h3>
+    <div class="g2" style="margin-bottom:8px"><button id="wrStart">🏁 ${W.pt ? T('Start ändern', 'Change start') : T('Start setzen', 'Set start')}</button><button id="wrFit">🗺️ ${T('Ganze Route zeigen', 'Show whole route')}</button><button id="wrClean">🧹 ${T('Erledigte raus', 'Remove done')} (${ord.length - open.length})</button><button id="wrClear">🗑 ${T('Route leeren', 'Clear route')}</button></div>`;
+  if (!ord.length) h += `<div class="empty">${T('Noch keine Stopps. Bei jedem Punkt auf der Karte gibt es „➕ Zur Route“, und in „Was ist in der Nähe?“ die ➕-Knöpfe.', 'No stops yet. Every map spot has "➕ Add to route", and "What is nearby?" has ➕ buttons.')}</div>`;
+  open.forEach((id, i) => { if (String(id).startsWith('wz-note:')) { const n = noteOf(id); h += `<div class="wzr" data-wid="${esc(id)}"><span class="nr">${i + 1}</span><button class="n" data-wgo="${esc(id)}"><b>${esc(nameOf(id))}</b><small>${T('Eigene Notiz', 'Own note')}${legs[id] ? ' · ' + fmtM(legs[id]) : ''}</small></button><button class="k" data-wf="${esc(id)}">✓</button><button class="k" data-wrm="${esc(id)}">✕</button></div>`; } else h += rowHtml(byId[id], legs[id], i + 1); });
+  if (open.length) h += `<div class="small" style="margin-top:8px;color:var(--dim)">${T('Die Reihenfolge rechnet die App selbst: immer zum nächsten Stopp, danach Umwege glätten. Abgehakte Stopps fallen aus der Linie.', 'The app works out the order itself: always the nearest stop next, then smooths detours. Checked stops drop out of the line.')}</div>`;
+  openSheet('route', h);
+  $('#wrStart').onclick = () => waitTap('start');
+  $('#wrFit').onclick = fitRoute;
+  $('#wrClean').onclick = () => { W.route = W.route.filter(id => !doneOf(id)); saveRoute(); openRoute(); };
+  $('#wrClear').onclick = () => ask(T('Alle Stopps aus der Route nehmen?', 'Remove all stops from the route?'), () => { W.route = []; saveRoute(); openRoute(); });
+  if (!keep) fitRoute();
+}
+function fitRoute(){
+  const P = (W.ord || []).map(posOf).filter(Boolean).concat(W.pt ? [W.pt] : []); if (!P.length) return;
+  if (M3D.open) leave3D();
+  const xs = P.map(p => p.x), ys = P.map(p => p.y), w = Math.max(200, Math.max(...xs) - Math.min(...xs)), hh = Math.max(200, Math.max(...ys) - Math.min(...ys));
+  map.cx = (Math.max(...xs) + Math.min(...xs)) / 2; map.cy = (Math.max(...ys) + Math.min(...ys)) / 2 - hh * 0.35;
+  map.z = Math.min(5.8, Math.max(2, Math.log2(Math.min(map.W / (w * 1.25), map.H * 0.5 / hh) * 128)));
+  renderMap();
+}
+
+/* ---------- Zeichnen (am Ende von drawMarkers) ---------- */
+W.draw = function(){
+  if (!map.W || curView !== 'vMap') return;
+  const r = map.z < 3.5 ? 3.5 : map.z < 5 ? 5.5 : 8;
+  // Umkreis
+  if (W.pt && W.sheet === 'near') {
+    const [x, y] = toScreen(W.pt.x, W.pt.y), rr = W.r * k();
+    ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fillStyle = '#3fd6e022'; ctx.fill(); ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.strokeStyle = '#3fd6e0'; ctx.stroke(); ctx.setLineDash([]);
+  }
+  // Route
+  if (W.route.length) {
+    const ids = W.sheet === 'route' && W.ord ? W.ord : ordered().filter(id => !doneOf(id));
+    const P = ids.map(posOf).filter(Boolean), pts = (W.pt ? [W.pt] : []).concat(P).map(p => toScreen(p.x, p.y));
+    if (pts.length > 1) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.lineWidth = 4; ctx.strokeStyle = '#000a'; ctx.stroke(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#ff4fa3'; ctx.setLineDash([9, 6]); ctx.stroke(); ctx.setLineDash([]); }
+    P.forEach((p, i) => { const [x, y] = toScreen(p.x, p.y); ctx.beginPath(); ctx.arc(x, y - r - 11, 9, 0, 7); ctx.fillStyle = '#ff4fa3'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), x, y - r - 7); ctx.textAlign = 'start'; });
+  }
+  // Standort
+  if (W.pt && (W.sheet === 'near' || W.sheet === 'route' || W.route.length)) { const [x, y] = toScreen(W.pt.x, W.pt.y); ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.fillStyle = '#2f7cff'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); }
+  // Notiz-Pins
+  for (const n of W.notes) {
+    const [x, y] = toScreen(n.x, n.y); if (x < -30 || y < -30 || x > map.W + 30 || y > map.H + 30) continue;
+    ctx.globalAlpha = n.done ? 0.45 : 1;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 7, y - 14); ctx.lineTo(x + 7, y - 14); ctx.closePath(); ctx.fillStyle = '#ffd23f'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y - 18, 11, 0, 7); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#000b'; ctx.stroke();
+    ctx.font = '13px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#000'; ctx.fillText('📝', x, y - 13); ctx.textAlign = 'start';
+    if (map.z >= 5) { ctx.font = 'bold 12px sans-serif'; const t = n.txt.split('\n')[0].slice(0, 28); ctx.lineWidth = 3; ctx.strokeStyle = '#000c'; ctx.strokeText(t, x + 14, y - 14); ctx.fillStyle = '#ffe680'; ctx.fillText(t, x + 14, y - 14); }
+    ctx.globalAlpha = 1;
+  }
+};
+/* 3D: Notizen als gelbe Punkte mitgeben */
+W.m3d = () => W.notes.filter(n => !n.done || !hideFound).map(n => ({id: 'wz-note:' + n.id, x: n.x, y: n.y, category: 'wz-note'}));
+W.pick = id => { if (String(id).startsWith('wz-note:')) { openNote(id); return true; } return false; };
+
+/* ---------- 📝 Notizen ---------- */
+function editNote(id, p){
+  const n = id ? noteOf(id) : null;
+  ask(`<b>📝 ${n ? T('Notiz ändern', 'Edit note') : T('Neue Notiz', 'New note')}</b><textarea id="wzTxt" maxlength="500" placeholder="${T('z. B. Tattoo-Studio mit dem Drachen-Motiv, Truhe auf dem Dach …', 'e.g. tattoo parlor with the dragon design, chest on the roof …')}">${n ? esc(n.txt) : ''}</textarea>`, () => {
+    const t = ($('#wzTxt').value || '').trim(); if (!t) { toast(T('Leere Notiz nicht gespeichert', 'Empty note not saved')); return; }
+    if (n) { n.txt = t; n.e = Date.now(); } else W.notes.push({id: Date.now().toString(36), x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10, txt: t, t: Date.now()});
+    saveNotes(); toast(T('📝 Notiz gespeichert', '📝 Note saved')); drawMarkers(); if (curView === 'vExtra') renderExtra();
+  }, null, T('Speichern', 'Save'));
+  setTimeout(() => { const ta = $('#wzTxt'); if (ta) ta.focus(); }, 50);
+}
+function openNote(id){
+  const n = noteOf(id); if (!n) return;
+  if (curView !== 'vMap') { show('vMap'); }
+  const p = $('#popup'); map.sel = null;
+  if (W.sheet) { W.back = W.back || W.sheet; sheet.style.display = 'none'; W.sheet = null; }
+  p.innerHTML = `<button class="x">✕</button><div class="t">📝 ${T('Meine Notiz', 'My note')}</div><div class="small">${new Date(n.t).toLocaleString(LOC, {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'})}${W.pt ? ' · ' + fmtM(dist(n, W.pt)) : ''}</div>
+    <div class="fund" style="white-space:pre-wrap">${esc(n.txt)}</div>
+    <div class="row"><button id="wnD"${n.done ? '' : ' class="ok"'}>${n.done ? T('↺ Wieder offen', '↺ Open again') : T('✓ Erledigt', '✓ Done')}</button><button id="wnE">✏️ ${T('Ändern', 'Edit')}</button><button id="wnX">🗑 ${T('Löschen', 'Delete')}</button></div>
+    <div class="row"><button id="wnR">${W.route.includes(id) ? '🧭 ✓ ' + T('In der Route', 'In route') : '➕ ' + T('Zur Route', 'Add to route')}</button><button id="wnL">📒 ${T('Alle Notizen', 'All notes')}</button>${W.back ? `<button id="wnB">↩ ${T('Zur Liste', 'Back to list')}</button>` : ''}</div>`;
+  p.style.display = 'block';
+  p.querySelector('.x').onclick = () => { p.style.display = 'none'; };
+  $('#wnD').onclick = () => { n.done = !n.done; n.e = Date.now(); saveNotes(); openNote(id); drawMarkers(); };
+  $('#wnE').onclick = () => editNote(id);
+  $('#wnX').onclick = () => ask(T('Diese Notiz löschen?', 'Delete this note?'), () => { delNote(n); p.style.display = 'none'; drawMarkers(); toast(T('Notiz gelöscht', 'Note deleted')); });
+  $('#wnR').onclick = () => { const i = W.route.indexOf(id); if (i >= 0) W.route.splice(i, 1); else W.route.push(id); saveRoute(); openNote(id); drawMarkers(); };
+  $('#wnL').onclick = () => { p.style.display = 'none'; ex.tab = 'notiz'; LS.set('exTab', 'notiz'); show('vExtra'); };
+  const bb = $('#wnB'); if (bb) bb.onclick = () => { const b = W.back; W.back = null; p.style.display = 'none'; b === 'route' ? openRoute() : openNear(); };
+  goTo(n); drawMarkers();
+}
+function notesTab(){
+  const open = W.notes.filter(n => !n.done), done = W.notes.filter(n => n.done);
+  let h = `<div class="sum"><div class="big">📝 ${open.length} ${T('offen', 'open')}${done.length ? ` · ${done.length} ${T('erledigt', 'done')}` : ''}</div><div class="c">${T('Eigene Merker auf der Karte, z. B. „hier gibt es das Tattoo“. Neue setzt du auf der Karte mit 🧭 → „Notiz-Pin setzen“.', 'Your own markers on the map, e.g. "this is where the tattoo is". Place new ones on the map with 🧭 → "Place a note pin".')}</div></div>
+    <button class="btn main" data-wnn="1">📝 ${T('Neue Notiz auf der Karte setzen', 'Place a new note on the map')}</button>`;
+  if (!W.notes.length) h += `<div class="empty">${T('Noch keine Notizen.', 'No notes yet.')}</div>`;
+  for (const n of open.concat(done).sort((a, b) => (a.done - b.done) || b.t - a.t)) {
+    const id = 'wz-note:' + n.id;
+    h += `<div class="wznote${n.done ? ' done' : ''}"><div class="tx">${esc(n.txt)}</div><div class="small" style="color:var(--dim);margin-top:4px">${new Date(n.t).toLocaleDateString(LOC)}${n.done ? ' · ✓ ' + T('erledigt', 'done') : ''}</div>
+      <div class="links"><button data-wnmap="${id}">🗺️ ${T('Auf der Karte', 'On the map')}</button><button data-wnd="${id}">${n.done ? '↺ ' + T('Wieder offen', 'Open again') : '✓ ' + T('Erledigt', 'Done')}</button><button data-wne="${id}">✏️ ${T('Ändern', 'Edit')}</button><button data-wnr="${id}">${W.route.includes(id) ? '🧭 ✓' : '➕ ' + T('Route', 'Route')}</button><button data-wnx="${id}">🗑</button></div></div>`;
+  }
+  h += `<div class="card" style="margin-top:12px"><h2>💾 ${T('Notizen mitnehmen', 'Take notes along')}</h2><p class="small">${T('Notizen sind nur auf diesem Gerät. Zum Mitnehmen kopieren und am anderen Gerät hier einfügen.', 'Notes are only on this device. To move them, copy and paste them here on the other device.')}</p>
+    <button class="btn" data-wnexp="1">📋 ${T('Notizen kopieren', 'Copy notes')}</button><textarea id="wzImp" placeholder="${T('Kopierte Notizen hier einfügen …', 'Paste copied notes here …')}"></textarea><button class="btn" data-wnimp="1">${T('Einlesen', 'Import')}</button></div>`;
+  return h;
+}
+$('#vExtra').addEventListener('click', e => {
+  const b = e.target.closest('[data-wnn],[data-wnmap],[data-wnd],[data-wne],[data-wnr],[data-wnx],[data-wnexp],[data-wnimp]'); if (!b) return;
+  const d = b.dataset, id = d.wnmap || d.wnd || d.wne || d.wnr || d.wnx, n = id && noteOf(id);
+  if (d.wnn) { show('vMap'); waitTap('note'); return; }
+  if (d.wnmap) { W.back = null; show('vMap'); openNote(id); return; }
+  if (d.wnd && n) { n.done = !n.done; n.e = Date.now(); saveNotes(); renderExtra(); return; }
+  if (d.wne && n) { editNote(id); return; }
+  if (d.wnr) { const i = W.route.indexOf(id); if (i >= 0) W.route.splice(i, 1); else W.route.push(id); saveRoute(); renderExtra(); return; }
+  if (d.wnx && n) { ask(T('Diese Notiz löschen?', 'Delete this note?'), () => { delNote(n); renderExtra(); }); return; }
+  if (d.wnexp) { const t = 'LEONIDA-NOTIZEN1:' + JSON.stringify(W.notes); if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(T('In die Zwischenablage kopiert', 'Copied to clipboard')), () => { $('#wzImp').value = t; }); else $('#wzImp').value = t; return; }
+  if (d.wnimp) {
+    const t = ($('#wzImp').value || '').trim(); let l = null;
+    try { if (t.startsWith('LEONIDA-NOTIZEN1:')) l = JSON.parse(t.slice(17)); } catch (err) {}
+    if (!Array.isArray(l)) { toast(T('Das sind keine kopierten Notizen', 'These are not copied notes')); return; }
+    let c = 0; for (const x of l) if (x && x.id && typeof x.txt === 'string' && isFinite(x.x) && isFinite(x.y) && !W.notes.some(o => o.id === x.id)) { W.notes.push({id: String(x.id).slice(0, 20), x: +x.x, y: +x.y, txt: x.txt.slice(0, 500), t: +x.t || Date.now(), done: !!x.done}); c++; }
+    saveNotes(); toast(T(`✓ ${c} Notizen dazu`, `✓ ${c} notes added`)); renderExtra();
+  }
+});
+
+/* ---------- Extras-Reiter (aus renderExtra) ---------- */
+W.extra = tab => tab === 'notiz' ? notesTab() : tab === 'tattoo' && window.WZ_TATTOO ? window.WZ_TATTOO() : '';
+
+/* ---------- 🏆 Trophäen-Rückverweise ---------- */
+let TRL = null;
+function trl(){
+  if (TRL) return TRL; TRL = {cat: {}, ms: {}, tab: {}};
+  const TR = (window.EXTRAS || {}).trophaeen; if (!TR) return TRL;
+  for (const g of TR.gruppen) for (const t of g[1]) { const l = t[6] || {};
+    for (const c of l.cat || []) (TRL.cat[c] = TRL.cat[c] || []).push(t);
+    for (const m of l.ms || []) (TRL.ms[m] = TRL.ms[m] || []).push(t);
+    if (l.tab) (TRL.tab[l.tab] = TRL.tab[l.tab] || []).push(t); }
+  return TRL;
+}
+const ST = {P: '🏆', G: '🥇', S: '🥈', B: '🥉'};
+const trBtns = l => l && l.length ? `<div class="links">${l.map(t => `<button data-trj="${esc(t[0])}">${ST[t[3]] || '🏆'} ${T('Trophäe', 'Trophy')}: ${esc(t[1])}${found['x:tr-' + t[0]] ? ' ✓' : ''}</button>`).join('')}</div>` : '';
+W.trCat = cat => trBtns(trl().cat[cat]);
+W.trMs = name => trBtns(trl().ms[mBase(name)]);
+W.trTab = tab => trBtns(trl().tab[tab]);
+document.addEventListener('click', e => { const b = e.target.closest('[data-trj]'); if (!b) return; e.stopPropagation(); gotoExtra('troph', 'tr-' + b.dataset.trj); }, true);
+
+/* ---------- ⬆️ Lage aus den eigenen Fundort-Texten ---------- */
+const LAGE_CAT = {'underwater-discoveries': ['water', '🌊', T('Unter Wasser', 'Underwater')], 'shipwrecks': ['water', '🌊', T('Unter Wasser (Wrack)', 'Underwater (wreck)')], 'base-jumps': ['up', '⬆️', T('Hoch oben (Absprung)', 'High up (jump point)')]};
+const RX = [
+  ['water', '🌊', /\b(unter Wasser|Unterwasser|Meeresgrund|Seegrund|auf dem Grund|Wrack)/i],
+  ['up', '⬆️', /\b(Dachterrasse|Flachdach|Steinvordach|Vordach|Dächern|Dach|Obergeschoss|oberste[nmr]? (?:Stock|Etage|Deck)|\d+\. (?:Stock|Etage|OG)|Balkon|Wasserturm|Leuchtturm|Turm|Kran|Empore|Hochsitz|Mast)/],
+  ['down', '⬇️', /\b(Keller|Untergeschoss|unterirdisch\w*|Bunker|Höhlentunnel|Höhle|Kanalisation(?!s-Tür)|Abwasserkanal|Tunnel)/]
+];
+const LAB = {up: T('Oben', 'High up'), down: T('Unten', 'Below ground'), water: T('Im Wasser', 'In water')};
+const lageCache = {};
+function lageOf(id){
+  if (id in lageCache) return lageCache[id];
+  const m = byId[id]; let r = null;
+  if (m && LAGE_CAT[m.category]) { const c = LAGE_CAT[m.category]; r = {k: c[0], ic: c[1], w: c[2], lab: c[2]}; }
+  else {
+    const txt = [(window.CARD_TXT || {})[id], TIPS[id]].filter(Boolean).join(' ');
+    for (const [kk, ic, rx] of RX) { const h = txt.match(rx); if (h) { const w = EN ? LAB[kk] : h[1]; r = {k: kk, ic, w, lab: EN ? LAB[kk] + ' (per spot text)' : `${LAB[kk]}: ${h[1]} (laut Fundort-Text)`}; break; } }
+  }
+  return lageCache[id] = r;
+}
+W.lage = id => { const L = lageOf(id); return L ? `<div class="wzl ${L.k}">${L.ic} ${esc(L.lab)}</div>` : ''; };
+
+/* ---------- 📶 WLAN-Abgleich und zweites Fenster: Notizen und Route ---------- */
+W.reload = () => { W.notes = LS.get('notes', []); W.route = LS.get('route', []); };
+W.syncOut = () => { W.reload(); return {n: W.notes, ng: LS.get('notesGone', {}), r: W.route, rt: LS.get('routeT', 0)}; };
+W.syncIn = function(d, off){
+  W.reload(); off = off || 0;
+  const now = Date.now(), at = v => Math.min(now, Math.max(1, (+v || 1) + off)), gone = LS.get('notesGone', {}); let add = 0;
+  for (const id in d.ng || {}) { const t = at(d.ng[id]); gone[id] = Math.max(gone[id] || 0, t); }
+  const byN = {}; for (const n of W.notes) byN[n.id] = n;
+  for (const x of Array.isArray(d.n) ? d.n : []) {
+    if (!x || !x.id || typeof x.txt !== 'string' || !isFinite(x.x) || !isFinite(x.y)) continue;
+    const id = String(x.id).slice(0, 20), tx = at(x.e || x.t);
+    if ((gone[id] || 0) >= tx) continue;
+    const y = {id, x: +x.x, y: +x.y, txt: x.txt.slice(0, 500), t: at(x.t), done: !!x.done}; if (x.e) y.e = tx;
+    const o = byN[id];
+    if (!o) { W.notes.push(y); add++; } else if (tx > (o.e || o.t)) Object.assign(o, y);
+  }
+  W.notes = W.notes.filter(n => !((gone[n.id] || 0) >= (n.e || n.t)));
+  LS.set('notesGone', gone); LS.set('notes', W.notes);
+  if (Array.isArray(d.r) && at(d.rt) > LS.get('routeT', 0)) { W.route = d.r.filter(x => typeof x === 'string').slice(0, 200); LS.set('route', W.route); LS.set('routeT', at(d.rt)); }
+  W.route = W.route.filter(id => posOf(id)); LS.set('route', W.route);
+  if (curView === 'vMap') drawMarkers(); if (curView === 'vExtra' && ex.tab === 'notiz') renderExtra();
+  return add;
+};
+window.addEventListener('storage', e => { if (/^ls_(notes|route)$/.test(e.key || '')) { W.reload(); if (curView === 'vMap') drawMarkers(); } });
+
+/* ---------- ☀️ Display wach halten (Screen Wake Lock) ---------- */
+W.wakeOn = () => !!LS.get('wach', false);
+async function grab(){
+  if (!W.wakeOn() || document.hidden || W.wake) return true;
+  try { W.wake = await navigator.wakeLock.request('screen'); W.wake.addEventListener('release', () => { W.wake = null; }); return true; } catch (e) { return false; }
+}
+W.setWake = async function(v){
+  if (v && !('wakeLock' in navigator)) { toast(T('Display an lassen geht in diesem Browser leider nicht.', 'Keeping the screen on does not work in this browser.')); LS.set('wach', false); return false; }
+  LS.set('wach', v);
+  if (v) { const ok = await grab(); if (!ok) { LS.set('wach', false); toast(T('Display an lassen ging gerade nicht (z. B. Akku-Sparmodus).', 'Could not keep the screen on (e.g. battery saver).')); return false; } toast(T('☀️ Display bleibt an, solange die App offen ist', '☀️ Screen stays on while the app is open')); }
+  else { if (W.wake) { try { await W.wake.release(); } catch (e) {} W.wake = null; } toast(T('Display geht wieder normal aus', 'Screen turns off normally again')); }
+  return true;
+};
+/* Der Browser gibt die Sperre frei, sobald die App kurz im Hintergrund ist (Sicherheit): beim Zurückkommen neu holen,
+   zur Not beim nächsten Tippen (manche Browser wollen dafür eine Berührung) */
+document.addEventListener('visibilitychange', () => { if (!document.hidden) grab(); else W.notes = LS.get('notes', W.notes); });
+window.addEventListener('focus', () => grab());
+window.addEventListener('pageshow', () => grab());
+document.addEventListener('pointerdown', () => { if (W.wakeOn() && !W.wake) grab(); }, true);
+if (W.wakeOn()) grab();
+
+/* ---------- ▤ Kompaktmodus ---------- */
+W.kompakt = () => !!LS.get('kompakt', false);
+document.body.classList.toggle('kompakt', W.kompakt());
+document.addEventListener('click', e => { if (!document.body.classList.contains('kompakt')) return; const t = e.target.closest('.item .txt > .t'); if (!t || e.target.closest('button,a,input')) return; t.closest('.item').classList.toggle('auf'); });
+
+/* ---------- Einstellungen (aus renderData) ---------- */
+W.settingsCard = () => `<div class="card"><h2>⚙️ ${T('Anzeige', 'Display')}</h2>
+  <label class="tog"><input type="checkbox" id="wzKomp"${W.kompakt() ? ' checked' : ''}>▤ ${T('Kompaktmodus: Listen nur mit Namen und Haken (Tippen auf den Namen zeigt Details)', 'Compact mode: lists only with names and checkmarks (tap a name for details)')}</label>
+  <label class="tog" style="margin-top:6px"><input type="checkbox" id="wzWach"${W.wakeOn() ? ' checked' : ''}>☀️ ${T('Display an lassen, solange die App offen ist (braucht mehr Akku)', 'Keep the screen on while the app is open (uses more battery)')}</label>
+  <p class="small" style="color:var(--dim)">${T('Auf der Karte gibt es außerdem 🧭 Werkzeuge: Was ist in der Nähe, Zufallsziel, Notiz-Pins und Route.', 'The map also has 🧭 tools: what is nearby, random target, note pins and route.')}</p></div>`;
+W.bindSettings = () => {
+  const kb = $('#wzKomp'); if (kb) kb.onchange = e => { LS.set('kompakt', e.target.checked); document.body.classList.toggle('kompakt', e.target.checked); };
+  const wb = $('#wzWach'); if (wb) wb.onchange = e => W.setWake(e.target.checked).then(() => { wb.checked = W.wakeOn(); });
+};
+})();

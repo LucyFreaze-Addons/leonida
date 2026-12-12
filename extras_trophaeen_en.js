@@ -33,14 +33,14 @@ window.EXTRAS.trophaeen = {
     ]],
     ['Side Activities', [
       ['stunts', 'Cunning Stunts', 'Cunning Stunts', 'S', 'Complete 250 stunts.', 'Any 250 of 397: stunt jumps, flights under bridges, knife flights, BASE jumps. Flying under bridges is fastest. For 100% you need 300.', {cat:['under-the-bridge','stunt-jumps']}],
-      ['scharfschuetze', 'The Shootist', 'The Shootist', 'S', 'Get gold in all shooting range challenges.', '42 gold medals at 12 shooting ranges. Also raises your focus, which helps with "Gunslinger".'],
+      ['scharfschuetze', 'The Shootist', 'The Shootist', 'S', 'Get gold in all shooting range challenges.', '42 gold medals at 12 shooting ranges. Also raises your focus, which helps with "Gunslinger".', {cat:['shooting-ranges']}],
       ['deck', "Don't Touch My Deck", "Don't Touch My Deck", 'S', 'Complete three collectible card sets.', 'Any 3 sets will do. Under Progress > Collections you can see the status of each set.', {cat:['collectible-cards']}],
       ['wainker', 'You WAiNKer!', 'You WAiNKer!', 'S', 'Use the WAiNK feature at 100 locations.', 'Scan with the WAiNK app (hold D-pad ↑, then R1). Landmarks, curiosities, sculptures and No Flusher signs count.', {cat:['waink-landmarks','waink-curiosities','waink-sculptures']}],
       ['von-allem', 'Master of None', 'Master of None', 'B', 'Try every type of activity once.', 'All 9: fishing, hunting, golf, shooting range, pool, basketball (one basket), an arcade game, win a race, one stunt. Progress > Activities shows what is missing.'],
       ['top-fun', 'Top Fun', 'Top Fun', 'B', 'Win a Top Fun drone race at every location.', 'One win at each of the 14 locations. For 100% you need all 42 races.', {cat:['drone-races']}],
       ['kudos', 'Earn Cash, Not Kudos', 'Earn Cash, Not Kudos', 'B', 'Win 20 different races.', '20 of 40 races. Winning the same race twice does not count.', {cat:['races']}],
       ['aal', 'Baited My Tackle', 'Baited My Tackle', 'B', 'Beat Cal in a fishing challenge.', 'After "Feng Shui", Cal texts you and marks a fishing spot.', {ms:['Catch a Bigger Fish']}],
-      ['joystick', 'Stick Fiddler', 'Stick Fiddler', 'B', 'Beat an arcade game.', 'Three games run on the TV at home (Tenebrae Lux, Street Trash III, Time Jackers Rewind), "Bang For Your Buck" on arcade machines in Leonida.'],
+      ['joystick', 'Stick Fiddler', 'Stick Fiddler', 'B', 'Beat an arcade game.', 'Three games run on the TV at home (Tenebrae Lux, Street Trash III, Time Jackers Rewind), "Bang For Your Buck" on arcade machines in Leonida.', {cat:['arcades']}],
       ['meditation', 'Positive Mental Attitude', 'Positive Mental Attitude', 'B', 'Meditate at all meditation spots.', '⚠️ Possibly missable: the meditation with Lucia in Jason\'s house is only in Chapter 1. 18 meditations in total.', {ms:['Meditate with Lucia'], tab:'medi'}],
       ['freiwild', 'Fair Game', 'Fair Game', 'B', 'Hunt a unique animal for Bret.', 'Jason only. Bret\'s hunting jobs start after "Coffee Break". The unique animals come in the last jobs.', {ms:['Veteran Hunted',"Bret's Hunting Decks"]}],
       ['letzte-sache', 'One Last Thing', 'One Last Thing', 'B', 'Complete 50 challenges.', 'Many get done on their own while playing. Progress > Challenges shows the status.'],
@@ -58,18 +58,18 @@ window.EXTRAS.trophaeen = {
       ['blitz', 'A Classic Blitz Play', 'A Classic Blitz Play', 'B', 'Rob a security van and escape.', 'A bank vault counts too. Or box in the van, put a sticky bomb on the rear doors, loot it and escape.', {ms:['Twist Wrist, Smash, Grab','Tail the Security Van']}],
       ['schaedling', 'Pest Control', 'Pest Control', 'B', 'Rob an illegal operation from every gang.', 'One operation from each of the 9 gangs (yellow icons). Progress > Gangs keeps count. For 100% all 39.', {cat:['illegal-operations']}],
       ['catch', 'Catch Me If You Can', 'Catch Me If You Can', 'B', 'Make an "unscheduled departure" at VCIA.', 'Steal a large passenger plane parked at a jet bridge (not on the apron). Reverse, take off and get about 1 km away. Easiest at gate E3 or E4.'],
-      ['capital', 'Capital Offense', 'Capital Offense', 'B', 'Break out of a dealership showroom in a vehicle.', 'Exact condition still unconfirmed: drive a car through the window of a car dealership.'],
+      ['capital', 'Capital Offense', 'Capital Offense', 'B', 'Break out of a dealership showroom in a vehicle.', 'Exact condition still unconfirmed: drive a car through the window of a car dealership.', {cat:['car-dealers']}],
       ['panzer', 'Challenging Tank', 'Challenging Tank', 'B', 'Take out enemies with a tank.', 'Steal a tank at Mile Zero Air Station (southwest island of Mariana County, south end of the base) and take out enemies with it until the trophy pops.']
     ]],
     ['Money, Cars and Property', [
-      ['autos', 'Whip It Good', 'Whip It Good', 'B', 'Discover 100 different vehicles.', 'Scan traffic on a busy street with the WAiNK app, you don\'t have to drive them. For 100% you need 200.'],
+      ['autos', 'Whip It Good', 'Whip It Good', 'B', 'Discover 100 different vehicles.', 'Scan traffic on a busy street with the WAiNK app, you don\'t have to drive them. For 100% you need 200.', {tab:'gfz'}],
       ['waschen', 'Dime on the Dollar', 'Dime on the Dollar', 'B', 'Launder $250,000 in marked bills through contacts.', 'After "Credit Check" you get the dye pack jammer. Sell loot from banks and payday loan stores, Yasmani pays best.', {ms:["Yasmani's ATM Jobs","Yasmani's Payday Loan Jobs"]}],
       ['goenn', 'Treat Yo Self', 'Treat Yo Self', 'B', 'Spend $100,000 in stores.', 'Counts across all stores combined. Weapons, tuning and tattoos are fastest.'],
       ['boxen', 'Little Boxes', 'Little Boxes', 'B', 'Buy all garages.', 'The 8 garages in the "Vice City Real Estate" app (from "Daily Driver"), about $160,000 in total. The story garages don\'t count.', {tab:'garagen'}],
       ['sofort', 'On the Spot', 'On the Spot', 'B', 'Register ten vehicles in the Scooter Bros app.', 'Respray and register stolen cars at Moses\', from Chapter 3 also with a tracker at Pay \'n\' Spray. Needs free garage spaces and costs money.', {ms:['Steal Vehicles for Moses']}]
     ]],
     ['Mystery Trophies', [
-      ['bestleistung', 'Personal Best', 'Personal Best', 'B', 'Max out strength for Jason and Lucia.', 'Train at the gym with your partner, then the other one trains too. After the story it also works at home. Status: Pause menu > Jason & Lucia > Strength.'],
+      ['bestleistung', 'Personal Best', 'Personal Best', 'B', 'Max out strength for Jason and Lucia.', 'Train at the gym with your partner, then the other one trains too. After the story it also works at home. Status: Pause menu > Jason & Lucia > Strength.', {tab:'stats'}],
       ['taten', 'Actions Speak Louder', 'Actions Speak Louder', 'B', '500 actions that change your criminal profile.', 'Usually comes on its own. Turn on the criminal profile hints under Settings > Interface. Don\'t deliberately play towards "Incorrigible", that sticks.'],
       ['pech', 'Bad Luck, I Guess', 'Bad Luck, I Guess', 'B', 'Still unknown.', '"Second time\'s the charm": succeed at something on the second try. Exact condition still unconfirmed.'],
       ['wahrheit', 'The Truth Is Out There', 'The Truth Is Out There', 'B', 'Still unknown.', 'Probably a strange event or Easter egg. Possibly something with UFOs, still unconfirmed.']

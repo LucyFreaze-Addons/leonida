@@ -1235,7 +1235,7 @@ function renderKap(){
           h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
             <div class="txt">${msThumb(m)}<div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
             <div class="s"><span style="color:${t[1]}">${t[0]}</span>${dash(m.who)?' · 👤 '+esc(m.who):''}${dash(m.giver)?' · 📍 '+esc(m.giver):''}</div>
-            ${mWann(m)}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
+            ${mWann(m)}${window.WZ?WZ.trMs(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
         }
       }
       h += '</div>';
@@ -1320,13 +1320,14 @@ function stepsHtml(m){
 /* ---------- Extras ---------- */
 const ex = { tab: LS.get('exTab','autos'), q:'', openOnly: false, fk: LS.get('exFk','') };
 function eur(n){ return n ? (EN ? '$' + n.toLocaleString('en-US') : n.toLocaleString('de-DE') + ' $') : T('gratis','free'); }
-function exTabs(){ return [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['fort',T('📊 Fortschritt','📊 Progress')]]; }
+function exTabs(){ return [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['notiz',T('📝 Notizen','📝 Notes')],['fort',T('📊 Fortschritt','📊 Progress')]]; }
 function renderExtra(){
   bgApply();
   const E = window.EXTRAS; const el = $('#vExtra');
   if (!E) { el.innerHTML = `<div class="empty">${T('Keine Extras geladen.','No extras loaded.')}</div>`; return; }
   const tabs = exTabs();
   let h = `<div class="chips">${tabs.map(t=>`<button class="chip${ex.tab===t[0]?' on':''}" data-x="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+  if (window.WZ) h += WZ.trTab(ex.tab);   /* 🏆 passende Trophäen (werkzeuge.js) */
   const done = id => !!found['x:'+id] || (() => { const m = autoM(id); return m ? isFound(m) : false; })();
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
   const un = x => x.u ? `<span class="unsure">${T('nicht sicher','not confirmed')}</span>` : '';
@@ -1514,7 +1515,7 @@ function renderExtra(){
       h += `<div class="set">${esc(gname)}<span>${list0.filter(t => done('tr-'+t[0])).length} / ${list0.length}</span></div>`;
       for (const [id, de, en, st, wie, tipp, L] of list) {
         const l = L || {};
-        const extra = (l.tab ? `<button data-xt="${l.tab}">${l.tab === 'medi' ? '🧘 Meditation' : l.tab === 'garagen' ? T('🏠 Garagen','🏠 Garages') : esc(l.tab)}</button>` : '')
+        const extra = (l.tab ? `<button data-xt="${l.tab}">${esc((exTabs().find(t => t[0] === l.tab) || [0, l.tab])[1])}</button>` : '')
           + (l.cat || []).map(c => `<button data-cat="${esc(c)}">${catIcon(c,'')} ${esc(catInfo(c)[1])}</button>`).join('');
         h += row('tr-'+id, `<div class="t">${ST[st][0]} ${esc(de)}</div>${en !== de ? `<div class="troph-orig">${esc(en)} · ${ST[st][1]}</div>` : `<div class="troph-orig">${ST[st][1]}</div>`}<div class="fund">🎯 ${esc(wie)}</div>${tipp ? `<div class="s">${esc(tipp)}</div>` : ''}${progHtml(id)}${l.ms ? missionBtns({ms: l.ms}) : ''}${extra ? `<div class="links">${extra}</div>` : ''}`);
       }
@@ -1548,6 +1549,8 @@ function renderExtra(){
     }
     const X = D.extra;
     if (X && byId[X.m] && hit(X.t, X.ort)) h += `<div class="set">${T('Sonstiges','Other')}<span></span></div><div class="item" data-xid="medi-extra"><div class="txt"><div class="t">${esc(X.t)}</div><div class="s">${esc(X.ort)}</div></div><div class="act"><button class="go" data-m="${X.m}">🗺️</button></div></div>`;
+  } else if ((ex.tab === 'notiz' || ex.tab === 'tattoo') && window.WZ) {
+    h += WZ.extra(ex.tab);
   } else {
     const L = E.laptop, id = 'growler';
     h += `<div class="card lap"><h2>${esc(L.titel)}</h2><ol>${L.schritte.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="tip">${esc(L.hinweis)}</div>${L.serie && (window.MISSION_SERIES||{})[L.serie] ? `<div class="links">${serBtn(L.serie, window.MISSION_SERIES[L.serie])}</div>` : ''}${picsHtml(L.m)}</div>`;
@@ -1745,7 +1748,7 @@ function itemHtml(m){
     <div class="txt"><div class="t">${esc(m._de||m.title)}${newIds[m.id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
       <div class="s">${list.mode==='search'?esc(catInfo(m.category)[1])+' · ':''}${esc(reg)}</div>
       ${mediOf(m.id)?`<div class="links">${mediBtns(mediOf(m.id))}</div>`:''}
-      ${canOwn(m)?ownBtn(m.id):''}${autoOfMarker(m.id)?`<button class="ownb" data-xjump="autos" data-xq="${esc(autoOfMarker(m.id).t)}">🆓 ${T('Gratis-Auto: Anleitung','Free car: guide')}</button>`:''}${kapHint(m.id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${markerSer(m.id)}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
+      ${canOwn(m)?ownBtn(m.id):''}${autoOfMarker(m.id)?`<button class="ownb" data-xjump="autos" data-xq="${esc(autoOfMarker(m.id).t)}">🆓 ${T('Gratis-Auto: Anleitung','Free car: guide')}</button>`:''}${kapHint(m.id)}${window.WZ?WZ.lage(m.id):''}${tip?`<div class="tip">${esc(tip)}</div>`:''}${markerSer(m.id)}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
     <div class="act"><button class="go" title="${T('Auf meiner Karte','On my map')}">🗺️</button><button class="cam" title="${T('Eigenes Foto','Own photo')}">📷</button><button class="web" title="${T('Fan-Karte im Browser','Fan map in browser')}">🌐</button></div></div>`;
 }
 function renderItems(el, partial){
@@ -1779,7 +1782,7 @@ function renderItems(el, partial){
     const fn = fw.length && window.FAHRZEUGE ? window.FAHRZEUGE.filter(r => { const t = fzText(r).toLowerCase().replace(/[’']/g, ''); return fw.every(w => t.includes(w)); }).length : 0;
     if (fn) body = `<button class="ownb" data-fzq="${esc(fq.trim())}">🚙 ${T(`${fn} Fahrzeug${fn>1?'e':''} ohne Kartenpunkt: unter Extras → Alle Fahrzeuge`, `${fn} vehicle${fn>1?'s':''} without map spot: Extras → All vehicles`)}</button>` + (shown.length ? body : ''); }
   const readInfo = () => list.mode !== 'items' ? '' : (list.cat === 'magazines' || list.cat === 'book-swaps') ? (() => { const a = countCat('magazines')[0], b = countCat('book-swaps')[0]; return `<div class="c" style="margin-top:4px">📚 ${T(`Für 100 % brauchst du 30 von 34: 27 Zeitschriften, Bücher und Comics plus 7 Bücher-Tausch. Ein zweites Exemplar zählt nicht. Du hast ${a + b} von 34${a + b >= 30 ? ' ✓' : ''}.`, `For 100% you need 30 of 34: 27 magazines, books and comics plus 7 book swaps. A second copy does not count. You have ${a + b} of 34${a + b >= 30 ? ' ✓' : ''}.`)}</div>`; })() : list.cat === 'reading-extra' ? `<div class="c" style="margin-top:4px">${T('Zählt nicht für 100 %. Styling- und Tattoo-Magazine schalten Frisuren, Make-up und Tattoos frei (im Spiel unter den entdeckten Styles).','Does not count for 100%. Styling and tattoo magazines unlock hairstyles, make-up and tattoos (in the game under discovered styles).')}</div>` : '';
-  const sumNow = () => { const [f,t] = list.mode==='items' ? countCat(list.cat) : [items.filter(m=>isFound(m.id)).length, items.length]; return `<div class="big">${title}</div><div class="c">${f} / ${t} ${T('gefunden','found')}${(()=>{ const own = items.filter(m => canOwn(m) && isOwned(m.id)).length; return items.some(canOwn) ? ` · 🔑 ${own} ${T('in Besitz','owned')}` : ''; })()}</div>${readInfo()}<div class="bar"><i style="width:${t?f/t*100:0}%"></i></div>`; }, sumHtml = sumNow();
+  const sumNow = () => { const [f,t] = list.mode==='items' ? countCat(list.cat) : [items.filter(m=>isFound(m.id)).length, items.length]; return `<div class="big">${title}</div>${list.mode==='items' && window.WZ ? WZ.trCat(list.cat) : ''}<div class="c">${f} / ${t} ${T('gefunden','found')}${(()=>{ const own = items.filter(m => canOwn(m) && isOwned(m.id)).length; return items.some(canOwn) ? ` · 🔑 ${own} ${T('in Besitz','owned')}` : ''; })()}</div>${readInfo()}<div class="bar"><i style="width:${t?f/t*100:0}%"></i></div>`; }, sumHtml = sumNow();
   /* Nach jedem Haken die Zahlen oben und je Kartensatz mitzählen, ohne die Liste neu zu zeichnen */
   renderItems.count = () => { const b = $('#isum'); if (b) b.innerHTML = sumNow(); if (isCards) el.querySelectorAll('[data-set]').forEach(x => { const l = items.filter(m => m._set === x.dataset.set); x.lastElementChild.textContent = `${l.filter(m => isFound(m.id)).length} / ${l.length}`; }); };
   if (list.mode === 'search') { const mw = list.q.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
@@ -1929,6 +1932,7 @@ function drawMarkers(){
     ctx.beginPath(); ctx.arc(x,y,r+10,0,7); ctx.lineWidth=3; ctx.strokeStyle='#ff4fa3'; ctx.stroke();
     ctx.beginPath(); ctx.arc(x,y,r+15,0,7); ctx.lineWidth=1.5; ctx.strokeStyle='#ffffffaa'; ctx.stroke();
   }
+  if (window.WZ) WZ.draw();   /* Werkzeuge: Umkreis, Route, Notiz-Pins (werkzeuge.js) */
 }
 function iconFor(name){
   let i = iconImgs[name];
@@ -1984,6 +1988,7 @@ mapEl.addEventListener('pointerup', endPtr);
 mapEl.addEventListener('pointercancel', endPtr);
 mapEl.addEventListener('wheel', e => { e.preventDefault(); const r=mapEl.getBoundingClientRect(); zoomAt(e.deltaY<0?0.5:-0.5, e.clientX-r.left, e.clientY-r.top); }, {passive:false});
 function tapAt(px, py){
+  if (window.WZ && WZ.tap(px, py)) return;
   let best=null, bd=26;
   for (const [m,x,y] of (map._vis||[])) { const d=Math.hypot(x-px,y-py); if (d<bd) { bd=d; best=m; } }
   if (best) openPopup(best.id); else closePopup();
@@ -2008,6 +2013,7 @@ function openPopup(id){
   $('#pc').onclick = () => pickPhoto(id);
   $('#pw').onclick = () => openUrl(FAN_MAP + encodeURIComponent(id));
   $('#pl').onclick = () => { closePopup(); list.mode='items'; list.cat=m.category; list.q=''; list.region=''; list.limit=100000; list.scrollTo=id; show('vList'); };
+  if (window.WZ) WZ.popup(id, p);
   drawMarkers();
 }
 function closePopup(){ $('#popup').style.display='none'; map.sel=null; drawMarkers(); }
@@ -2024,7 +2030,7 @@ const M3D = { on: LS.get('map3d', true), open: false, busy: false, mod: null, si
 const ZOOM_3D = 6;
 function m3dBtn(){ $('#z3d').classList.toggle('on', !!M3D.on); }
 function m3dHl(){ return [...new Set([map.hl, map.sel].filter(Boolean))]; }
-function m3dMarkers(){ return visibleMarkers().map(m => ({id: m.id, x: m.x, y: m.y, category: m.category})); }
+function m3dMarkers(){ return visibleMarkers().map(m => ({id: m.id, x: m.x, y: m.y, category: m.category})).concat(window.WZ ? WZ.m3d() : []); }
 async function enter3D(){
   if (M3D.open || M3D.busy || !M3D.on || curView !== 'vMap') return;
   M3D.busy = true; $('#m3dload').style.display = 'block';
@@ -2034,9 +2040,9 @@ async function enter3D(){
     el.classList.add('on');
     await K.open(el, {x: map.cx, y: map.cy, zoom: map.z, rot: 0}, m3dMarkers(), {
       iconUrl: cat => { const c = catInfo(cat); return c[3] ? `icons/${c[3]}.webp` : null; },
-      color: cat => catInfo(cat)[2],
+      color: cat => cat === 'wz-note' ? '#ffd23f' : catInfo(cat)[2],
       ownIconsOnly: CLEAN,
-      onPick: id => openPopup(id),
+      onPick: id => (window.WZ && WZ.pick(id)) || openPopup(id),
       onLeave: v => leave3D(v),
       tileUrl: (z, x, y) => tileUrl(z, x, y),
       leaveZoom: 5.5,
@@ -2119,7 +2125,7 @@ function renderData(msg){
     const cnt = k => U.filter(u => u[2] === k).length;
     return `<div class="card"><h2>📝 ${T('Liste der Updates','List of updates')}</h2><p class="small">${U.length} ${T('Updates seit dem','updates since')} ${esc(U[0][0])} · ${Object.keys(A).map(k => `${A[k][0]} ${cnt(k)} ${A[k][1]}`).join(' · ')}</p>${days.map((d, i) => `<details class="help"${i ? '' : ' open'}><summary>${esc(d[0])} · ${d[1].length} ${d[1].length === 1 ? 'Update' : 'Updates'}</summary><ul>${d[1].map(u => `<li title="${esc(A[u[2]][1])}">${A[u[2]][0]} ${u[1] ? `<span class="small">${esc(u[1])}</span> ` : ''}${esc(EN ? u[4] : u[3])}</li>`).join('')}</ul></details>`).join('')}</div>`; })()}`;
   const help = H.length ? `<div class="card" id="help"><h2>❓ ${T('Anleitung','Guide')}</h2><label class="tog" style="margin-bottom:8px"><input type="checkbox" id="wOn"${LS.get('welcomeOff', false)?'':' checked'}>${T('Begrüßung beim Start zeigen','Show welcome at start')}</label>${H.map(a => `<details class="help"><summary>${esc(a[0])}</summary><ul>${a[1].map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}</div>` : '';
-  $('#vData').innerHTML = langCard + help + `
+  $('#vData').innerHTML = langCard + (window.WZ ? WZ.settingsCard() : '') + help + `
   ${WEB ? `<div class="card"><h2>🔄 ${T('App aktualisieren','Update the app')}</h2>
     <p>${T('Neue Fundorte, Missionen und Funktionen kommen mit neuen Versionen der App. Normalerweise lädt die App sie beim Öffnen von selbst.','New spots, missions and features come with new versions of the app. Usually the app loads them by itself when you open it.')}</p>
     <p>${T('App-Stand','App version')}: <b>${esc(buildText())}</b><br>${T('Fundorte','Spots')}: <b>${markers.length}</b>${T(' Punkte','')}<br>${T('Zuletzt geprüft','Last checked')}: <b>${fmtDate(LS.get('lastCheck',0))}</b></p>
@@ -2178,7 +2184,7 @@ function renderData(msg){
   $('#vData').querySelectorAll('.newl button').forEach(b => b.onclick = () => focusOnMap(b.dataset.id));
   $('#vData').querySelectorAll('[data-legal]').forEach(a => a.onclick = e => { e.preventDefault(); showLegal(a.dataset.legal); });
   { const tb = $('#thanks'); if (tb) tb.onclick = showThanks; }
-  bgWire();
+  bgWire(); if (window.WZ) WZ.bindSettings();
   $('#vData').querySelectorAll('a[data-u]').forEach(a => a.onclick = e => { e.preventDefault(); openUrl(a.dataset.u); });
   $('#exp').onclick = () => {
     const txt = 'LEONIDA1:' + Object.keys(found).join(',');
@@ -2281,7 +2287,7 @@ window.addEventListener('storage', e => { if (!e.key || /^ls_(found|gone|trProg|
 document.addEventListener('visibilitychange', () => { if (!document.hidden) freshen(true); });
 window.addEventListener('pageshow', e => { if (e.persisted) freshen(true); });
 /* WLAN-Abgleich: je Haken gilt, was zuletzt gemacht wurde (abgehakt oder weggenommen) */
-const syncData = () => freshen() || JSON.stringify({now: Date.now(), f: found, g: gone, tp: trProg, mv: msMove});
+const syncData = () => freshen() || JSON.stringify({now: Date.now(), f: found, g: gone, tp: trProg, mv: msMove, w: window.WZ ? WZ.syncOut() : null});   /* w = Notizen und Route (werkzeuge.js) */
 function applySync(d){
   freshen();
   const now = Date.now(), diff = now - (+d.now || now), off = Math.abs(diff) > 3000 ? diff : 0, at = v => Math.min(now, Math.max(1, (+v || 1) + off));
@@ -2291,6 +2297,7 @@ function applySync(d){
   for (const k in d.tp || {}) if (+d.tp[k] > (+trProg[k] || 0)) trProg[k] = +d.tp[k];
   for (const k in d.mv || {}) if (msMove[k] === undefined) msMove[k] = +d.mv[k];
   if (del) LS.set('backupFound', {t: now, found: old});
+  if (d.w && window.WZ) try { add += WZ.syncIn(d.w, off); } catch (e) {}
   goneSnap = null; LS.set('gone', gone); LS.set('trProg', trProg); LS.set('msMove', msMove); LS.set('found', found);
   updateHeader(); refreshViews(); if (curView === 'vMap') drawMarkers();
   return {add, del};
@@ -2461,5 +2468,6 @@ loadRaw().then(txt => {
 if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (window.__reloaded) return; window.__reloaded = true; const go = () => $('#fpBox') || $('#dlg').style.display === 'flex' ? setTimeout(go, 1500) : location.reload(); go(); });
 if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
+<script src="werkzeuge.js"></script>
 </body>
 </html>
