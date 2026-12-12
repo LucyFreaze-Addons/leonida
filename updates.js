@@ -148,5 +148,6 @@ window.UPDATES = [
 ["12.12.", "18:16", "n", "Neue eigene Bilderserien: 3 Labore (Crosstown-Wohnung, Vice City, Salton), Randy (Hellfire mit Anruf, Tempesta, Vitello, Furia), Training, Meditation Wasserrad und Sumpf; Fotos für Serena-Karte und Cowboy-Buch", "New own photo series: 3 labs (Crosstown apartment, Vice City, Salton), Randy (Hellfire with call, Tempesta, Vitello, Furia), workout, Water Wheel and Swamp meditation; photos for the Serena card and the cowboy book"],
 ["12.12.", "18:19", "v", "Technik: Bestätigungsdatei für die Google-Suche (Search Console)", "Technical: verification file for Google Search (Search Console)"],
 ["12.12.", "18:23", "v", "Buch „The Cowboy's Prayer Is to Die Young“: selbst gefunden direkt beim Tempesta am Lake Tallaloko, Fotos nur noch dort", "Book \"The Cowboy's Prayer Is to Die Young\": found ourselves right by the Tempesta at Lake Tallaloko, photos only there now"],
-["12.12.", "18:28", "v", "Google-Suche: besserer Titel, Beschreibung und Sitemap", "Google Search: better title, description and sitemap"]
+["12.12.", "18:28", "v", "Google-Suche: besserer Titel, Beschreibung und Sitemap", "Google Search: better title, description and sitemap"],
+["12.12.", "18:41", "v", "Google-Suche: 3D-Karte in Titel und Beschreibung", "Google Search: 3D map in title and description"]
 ];
