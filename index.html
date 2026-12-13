@@ -469,7 +469,8 @@ const CATS = {
  'mod-shops':['v','Tuning-Werkstätten','#e64a19','mod-shop'],
  'pay-n-spray':['v',"Pay 'n' Spray",'#6200ea','pay-n-spray'],
  'car-washes':['v','Waschanlagen','#0288d1','car-wash'],
- 'gas-stations':['v','Tankstellen','#fb8c00','gas-station'],
+ 'gas-shops':['v','Tankstellen mit Minimarkt','#ff6d00','gas-station'],
+ 'gas-stations':['v','Tankstellen ohne Laden','#fb8c00','gas-station'],
  'ev-chargers':['v','Ladesäulen','#263238','ev-charger'],
  'gun-stores':['s','Waffenläden','#b71c1c','ammu-nation'],
  'clothing-stores':['s','Kleidung','#7b1fa2','clothing'],
@@ -1012,6 +1013,7 @@ function mediToggle(k, mm){   // ein Figuren-Haken; der Kartenpunkt gilt als gef
 if (found['x:laptop-growler']) { const t = found['x:laptop-growler']; found['x:growler'] = found['x:growler'] || t; found['pfister-growler-vanessa-s'] = found['pfister-growler-vanessa-s'] || t; delete found['x:laptop-growler']; LS.set('found', found); }
 let newIds = LS.get('newIds',{});
 let mapCats = new Set(LS.get('mapCats',DEFAULT_MAP_CATS));
+if (mapCats.has('gas-stations') && !LS.get('gasShopsMig', false)) { mapCats.add('gas-shops'); LS.set('gasShopsMig', true); }
 let hideFound = LS.get('hideFound',false);
 let onlyFound = LS.get('onlyFound',false); // Liste: nur gesammelte zeigen (Wunsch Cheffe 06.12.)
 let markers = [], byId = {}, byCat = {}, altByCat = {};
@@ -1095,6 +1097,15 @@ function applyData(txt){
     if (m._dupOf && m.category === 'collectible-cards') m._hide = true;
   }
   const DL_TIP = T("Anwalt im Müllcontainer (auch „Mann im Müllcontainer“), als Jason oder Lucia. Er springt aus einem von über 20 Müllcontainern in Vice City, oft wenn du vor der Polizei fliehst, und will Pillen. Gib ihm Zombix oder andere Drogen, dann bekommst du einen Rechtstipp. Beim 3. Treffen mit Drogen schenkt er dir die Pistole „Dumpster K17 MCD“ (Müllcontainer K17 MCD). Danach kann er dich bei niedriger Fahndungsstufe in seinem Container verstecken. Hast du Schmuck dabei, will er manchmal den statt Drogen. Alle Container: unter Easter Eggs. Quelle: gtabase.com", "Dumpster Lawyer (also “Dumpster Man”), as Jason or Lucia. He pops out of one of more than 20 dumpsters in Vice City, often while you flee from the police, and asks for pills. Give him Zombix or other drugs and you get a bit of legal advice. At the 3rd meeting with drugs he gives you the pistol “Dumpster K17 MCD”. After that he can hide you in his dumpster at a low wanted level. If you carry jewelry he sometimes wants that instead. All dumpsters: under Easter Eggs. Source: gtabase.com");
+  /* Tankstellen mit Minimarkt (Wunsch Cheffe 13.12.): nur dort gibt es eine Kasse zum Überfallen.
+     Laden-Punkt (Kategorie Läden) höchstens 60 m neben der Tankstelle = Minimarkt. */
+  { const ST = markers.filter(m => m.category === 'stores');
+    for (const m of markers) if (m.category === 'gas-stations') {
+      let best = null, bd = 1e9; for (const s of ST) { const d = Math.hypot(s.x - m.x, s.y - m.y); if (d < bd) { bd = d; best = s; } }
+      if (best && bd <= 60) { m.category = 'gas-shops'; m._shop = best.title;
+        TIPS[m.id] = TIPS[m.id] || T(`🛒 Mit Minimarkt („${best.title}“): Hier gibt es eine Kasse zum Überfallen. Sauber überfallen senkt das Verbrecherprofil (siehe Extras → Verbrecherprofil).`, `🛒 With mini-mart ("${best.title}"): there is a till to rob here. A clean robbery lowers your criminal profile (see Extras → Criminal profile).`); }
+      else TIPS[m.id] = TIPS[m.id] || T('⛽ Laut Karte kein Laden neben dieser Tankstelle, hier gibt es nichts zu überfallen.', '⛽ According to the map there is no shop at this gas station, nothing to rob here.');
+    } }
   for (const m of markers) {
     byId[m.id] = m;
     /* Anwalt im Müllcontainer: auf der Fan-Karte Zufallsereignis, bei uns Easter Egg (Wunsch Cheffe 06.12.) */
@@ -1459,6 +1470,7 @@ function renderExtra(){
   } else if (ex.tab === 'profil' && E.profil) {
     const P = E.profil, li = a => `<ul style="margin:4px 0 0 18px;padding:0">${a.map(x => `<li style="margin:3px 0">${esc(x)}</li>`).join('')}</ul>`;
     h += `<div class="tip">${esc(P.info)}</div>`;
+    if (P.selbst) h += `<div class="tip" style="border-color:#4ade80">${esc(P.selbst)}</div>`;
     h += `<div class="set">${T('Die 5 Stufen (von gut nach schlecht)','The 5 tiers (best to worst)')}<span></span></div>`;
     for (const [n, c, d] of P.stufen) h += `<div class="item"><div class="txt"><div class="t"><span style="color:${c}">●</span> ${esc(n)}</div><div class="s">${esc(d)}</div></div></div>`;
     h += `<div class="card"><h2>👍 ${T('Profil verbessern','Improve your profile')}</h2>${li(P.besser)}</div>`;
@@ -1759,7 +1771,7 @@ function renderCats(el){
   $('#gq').onsearch = $('#gq').onkeydown.bind(null,{key:'Enter',target:$('#gq')});
 }
 /* Ortsangabe für einen Fundort: Gebiet + nächster benannter Ort (Laden, Tankstelle, Bar …) */
-const PLACE_CATS = new Set(['stores','clothing-stores','gas-stations','bars','cafes','restaurants','hotels','landmarks','smash-and-grabs','illegal-operations','cinemas','street-food']);
+const PLACE_CATS = new Set(['stores','clothing-stores','gas-shops','gas-stations','bars','cafes','restaurants','hotels','landmarks','smash-and-grabs','illegal-operations','cinemas','street-food']);
 let placeIdx = null;
 function placeName(m){
   if (!placeIdx) placeIdx = markers.filter(x => x.named && PLACE_CATS.has(x.category) && !x._dupOf);
