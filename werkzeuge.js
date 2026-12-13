@@ -196,7 +196,7 @@ function randomPick(near){
   if (l.length > 1 && m.id === W.rand) m = l[(l.indexOf(m) + 1) % l.length];
   W.rand = m.id; W.randNear = near; W.back = null; closeSheet();
   map.hl = m.id; goTo(m, 5.2); openPopup(m.id);
-  const g = geb(m.id); toast(`🎲 ${catInfo(m.category)[1]}${g && (g.n || g.l) ? ' · ' + (g.n || g.l) : ''}${W.pt ? ' · ' + fmtM(dist(m, W.pt)) : ''}`);
+  const g = geb(m.id); toast(`🎲 ${catInfo(m.category)[1]}${g ? ' · ' + dn(g.n || g.l || g.c) : ''}${W.pt ? ' · ' + fmtM(dist(m, W.pt)) : ''}`);
 }
 
 /* ---------- Popup-Zusätze (aus openPopup) ---------- */
@@ -209,7 +209,7 @@ W.popup = function(id, p){
   const inR = W.route.includes(id);
   let h = `<button id="wpR"${inR ? ' class="ok"' : ''}>${inR ? '🧭 ✓ ' + T('In der Route', 'In route') : '➕ ' + T('Zur Route', 'Add to route')}</button>`;
   if (W.rand === id) h += `<button id="wpRand">🎲 ${T('Noch eins', 'Another one')}</button>`;
-  if (G && (G.n || G.l || G.c)) h += `<button id="wpGeb">🗺️ ${esc(G.n || G.l || G.c)}</button>`;
+  if (G && (G.n || G.l || G.c)) h += `<button id="wpGeb">🗺️ ${esc(dn(G.n || G.l || G.c))}</button>`;
   if (W.back) h += `<button id="wpBack">↩ ${T('Zur Liste', 'Back to list')}</button>`;
   p.insertAdjacentHTML('beforeend', `<div class="row">${h}</div>`);
   $('#wpR').onclick = () => { const i = W.route.indexOf(id); if (i >= 0) W.route.splice(i, 1); else W.route.push(id); saveRoute(); openPopup(id); };
@@ -445,13 +445,15 @@ W.ar = LS.get('wzAr', null);
 W.gebNamen = () => LS.get('wzGebN', true) !== false;
 function geb(id){
   if (!GB) return null; const m = byId[id]; const a = GB.d[id] || (m && m._dupOf && GB.d[m._dupOf]); if (!a) return null;
-  const s = i => i >= 0 ? GB.s[i] : null; return {n: s(a[0]), l: s(a[1]), c: s(a[2]), h: a[3]};
+  const s = i => i >= 0 && GB.s[i] !== 'Unknown' ? GB.s[i] : null; return {n: s(a[0]), l: s(a[1]), c: s(a[2]) || '~', h: a[3]};
 }
 W.geb = geb;
+/* '~' = kein County bei gtadb: offenes Meer, Riffe und kleine Inseln außerhalb der Countys */
+const dn = nm => nm === '~' ? T('🌊 Meer und außerhalb', '🌊 Sea and outside') : nm;
 const fmtH = h => (EN ? h.toFixed(1) : h.toFixed(1).replace('.', ',')) + ' m';
 function gebLine(G){
-  const w = [G.n, G.l, G.c].filter(Boolean);
-  const h = G.h != null ? `${w.length ? ' · ' : ''}⛰️ ${T('Gelände', 'Ground')} ${fmtH(G.h)} ${T('ü. Meer', 'above sea')}` : '';
+  const w = [G.n, G.l, G.c].filter(Boolean).map(dn);
+  const h = G.h == null ? '' : (w.length ? ' · ' : '') + (G.h >= 0 ? `⛰️ ${T('Gelände', 'Ground')} ${fmtH(G.h)} ${T('ü. Meer', 'above sea')}` : G.h <= -299.5 ? T('🌊 Grund: 300 m oder mehr unter dem Meeresspiegel', '🌊 Bottom: 300 m or more below sea level') : `🌊 ${T('Grund', 'Bottom')} ${fmtH(-G.h)} ${T('unter dem Meeresspiegel', 'below sea level')}`);
   return w.length || h ? `<div class="wzl geb" title="${T('Gebiet und Geländehöhe: GTADB.ORG und Mitwirkende, CC BY 4.0', 'Area and ground height: GTADB.ORG and contributors, CC BY 4.0')}">🗺️ ${esc(w.join(' · '))}${h}</div>` : '';
 }
 /* Gebiets-Verzeichnis: je Stufe Name → {ids, x, y (Mitte), box, Eltern} */
@@ -484,26 +486,26 @@ function openArea(keep){
   if (W.ar && !areas()[W.ar.lv][W.ar.name]) W.ar = null;
   const A = areas(), P = pool(), openIn = ar => P.filter(m => inArea(m.id, ar)).length;
   let h = `<h3>🗺️ ${T('Gebiet wählen', 'Choose an area')}</h3><div class="crumb"><button data-ga="">🌴 Leonida</button>`;
-  if (W.ar) for (const c of crumb(W.ar)) h += `› ${c.lv === W.ar.lv && c.name === W.ar.name ? `<b>${esc(c.name)}</b>` : `<button data-ga="${c.lv}|${esc(c.name)}">${esc(c.name)}</button>`}`;
+  if (W.ar) for (const c of crumb(W.ar)) h += `› ${c.lv === W.ar.lv && c.name === W.ar.name ? `<b>${esc(dn(c.name))}</b>` : `<button data-ga="${c.lv}|${esc(c.name)}">${esc(dn(c.name))}</button>`}`;
   h += `</div><label class="tog" style="font-size:13px"><input type="checkbox" id="wzAll"${W.all ? ' checked' : ''}>${T('Alle Kategorien (nicht nur „Was zeigen?“)', 'All categories (not only "What to show?")')}</label>`;
   const ch = W.ar ? kids(W.ar) : Object.keys(A.c).map(nm => ['c', nm]);
   if (ch.length) {
-    const rows = ch.map(([lv, nm]) => [lv, nm, openIn({lv, name: nm})]).sort((a, b) => b[2] - a[2]);
-    h += `<div class="set">${W.ar ? (W.ar.lv === 'c' ? T('Orte darin', 'Towns in it') : T('Viertel darin', 'Neighborhoods in it')) : 'Countys'}<span>${T('offen', 'open')}</span></div><div class="gl">${rows.map(([lv, nm, n]) => `<button data-ga="${lv}|${esc(nm)}"><span>${esc(nm)}</span><small>${n}</small></button>`).join('')}</div>`;
+    const rows = ch.map(([lv, nm]) => [lv, nm, openIn({lv, name: nm})]).sort((a, b) => (a[1] === '~') - (b[1] === '~') || b[2] - a[2]);
+    h += `<div class="set">${W.ar ? (W.ar.lv === 'c' ? T('Orte darin', 'Towns in it') : T('Viertel darin', 'Neighborhoods in it')) : 'Countys'}<span>${T('offen', 'open')}</span></div><div class="gl">${rows.map(([lv, nm, n]) => `<button data-ga="${lv}|${esc(nm)}"><span>${esc(dn(nm))}</span><small>${n}</small></button>`).join('')}</div>`;
   }
   if (W.ar) {
     const l = areaList(), byC = {};
     if (W.pt) l.sort((a, b) => dist(a, W.pt) - dist(b, W.pt));
     for (const m of l) (byC[m.category] = byC[m.category] || []).push(m);
     h += `<div class="g2" style="margin:8px 0"><button id="gaRand">🎲 ${T('Zufällig hier', 'Random here')}</button><button id="gaAll">➕ ${T('Alle in die Route', 'All into the route')}</button><button id="gaFit">🔍 ${T('Auf der Karte zeigen', 'Show on map')}</button><button id="gaRoute">🧭 ${T('Route zeigen', 'Show route')}</button></div>`;
-    h += `<div class="set">${esc(LVN[W.ar.lv])} ${esc(W.ar.name)}: ${T('noch offen', 'still open')}<span>${l.length}</span></div>`;
+    h += `<div class="set">${W.ar.name === '~' ? '' : esc(LVN[W.ar.lv]) + ' '}${esc(dn(W.ar.name))}: ${T('noch offen', 'still open')}<span>${l.length}</span></div>`;
     if (!l.length) h += `<div class="empty">${T('Hier ist nichts mehr offen 🎉 Oder „Alle Kategorien“ anhaken.', 'Nothing open here 🎉 Or tick "All categories".')}</div>`;
     for (const c of Object.keys(byC).sort((a, b) => byC[b].length - byC[a].length)) {
       h += `<div class="set">${catIcon(c, '')} ${esc(catInfo(c)[1])}<span>${byC[c].length}</span></div>`;
       for (const m of byC[c].slice(0, 60)) h += rowHtml(m, W.pt ? dist(m, W.pt) : null);
     }
   }
-  h += `<div class="small" style="margin-top:10px;color:var(--dim)">${T('Gebiete und Geländehöhe: GTADB.ORG und Mitwirkende, CC BY 4.0. Nicht jeder Fundort hat ein Viertel oder einen Ort, dann zählt er nur zum County. Die Höhe ist die des Geländes, nicht die des Fundorts (z. B. auf einem Dach).', 'Areas and ground height: GTADB.ORG and contributors, CC BY 4.0. Not every spot has a neighborhood or town; then it only counts for the county. The height is the ground, not the spot itself (e.g. on a roof).')}</div>`;
+  h += `<div class="small" style="margin-top:10px;color:var(--dim)">${T('Gebiete und Geländehöhe: GTADB.ORG und Mitwirkende, CC BY 4.0. Nicht jeder Fundort hat ein Viertel oder einen Ort, dann zählt er nur zum County. Fundorte ohne County (offenes Meer, Riffe, kleine Inseln) stehen unter „🌊 Meer und außerhalb“. Die Höhe ist die des Geländes, nicht die des Fundorts (z. B. auf einem Dach).', 'Areas and ground height: GTADB.ORG and contributors, CC BY 4.0. Not every spot has a neighborhood or town; then it only counts for the county. Spots without a county (open sea, reefs, small islands) are under "🌊 Sea and outside". The height is the ground, not the spot itself (e.g. on a roof).')}</div>`;
   openSheet('area', h);
   sheet.querySelectorAll('[data-ga]').forEach(b => b.onclick = () => { const v = b.dataset.ga; W.ar = v ? {lv: v.split('|')[0], name: v.slice(2)} : null; LS.set('wzAr', W.ar); openArea(); });
   $('#wzAll').onchange = e => { W.all = e.target.checked; LS.set('wzAll', W.all); openArea(true); };
@@ -538,7 +540,7 @@ function hull(ar){
 function drawAreas(){
   W._lab = [];
   if (!GB) return;
-  if (W.ar && W.sheet === 'area') {
+  if (W.ar && W.sheet === 'area' && W.ar.name !== '~') {
     const H = hull(W.ar).map(p => toScreen(p[0], p[1]));
     if (H.length > 2) { ctx.beginPath(); H.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fillStyle = '#3fd6e01c'; ctx.fill(); ctx.lineWidth = 2; ctx.setLineDash([7, 5]); ctx.strokeStyle = '#3fd6e0'; ctx.stroke(); ctx.setLineDash([]); }
   }
@@ -550,7 +552,7 @@ function drawAreas(){
   for (const L of lv) for (const nm in A[L]) {
     const a = A[L][nm];
     if (L === 'l' && lv.length > 1 && Object.keys(A.n).some(n => A.n[n].par[nm])) continue; // Ort mit Vierteln: dann die Viertel zeigen
-    if (a.ids.length < 4) continue;
+    if (a.ids.length < 4 || nm === '~') continue;
     const [x, y] = toScreen(a.x, a.y); if (x < -80 || y < -20 || x > map.W + 80 || y > map.H + 20) continue;
     const t = (L === 'c' ? nm.replace(' County', '') : nm).toUpperCase(), w = ctx.measureText(t).width;
     const box = [x - w / 2 - 4, y - fs - 2, x + w / 2 + 4, y + 4];
