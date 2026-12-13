@@ -429,12 +429,120 @@ const RX = [
 ];
 const LAB = {up: T('Oben', 'High up'), down: T('Unten', 'Below ground'), water: T('Im Wasser', 'In water')};
 const lageCache = {};
-/* 🕐 Zeit-Bedingungen (nur mit Quelle) – id: [DE, EN] */
-const ZEIT = (() => {
-  const gs = ['🕐 Nur nachts: Leuchtturm-Geister nach 22 Uhr, Wrack-Tauchgang gegen 1:30 Uhr, Geisterschiff nur kurz zwischen etwa 1:30 und 3 Uhr (laut PC Games)', '🕐 Night only: lighthouse ghosts after 10 pm, wreck dive around 1:30 am, ghost ship only briefly between about 1:30 and 3 am (according to PC Games)'];
-  return {'st-lucia-lighthouse-ghosts': gs, 'ghost-ship-lighthouse': gs, 'the-ghost-ship': gs, 'cursed-knife': gs};
-})();
-const zeitHtml = id => ZEIT[id] ? `<div class="wzl zeit">${esc(T(ZEIT[id][0], ZEIT[id][1]))}</div>` : '';
+/* 🕐 Bedingungen (Uhrzeit, Wetter, Kapitel, Figur, verpassbar) – nur mit Quelle. id: [DE, EN, Quelle] */
+const ZEIT = {
+"st-lucia-lighthouse-ghosts": [
+"🕐 Nur nachts: Leuchtturm-Geister nach 22 Uhr, Tauchgang gegen 1:30 Uhr, Geisterschiff nur kurz etwa 1:30–3 Uhr (nicht bei Sonnenuntergang) · 🌫️ Nebel kommt von selbst · 🎒 Tauchausrüstung, Metalldetektor, Fernglas · 📖 jedes Kapitel (Boot am Steg erst ab Kapitel 3)",
+"🕐 Night only: lighthouse ghosts after 10 pm, dive around 1:30 am, ghost ship only briefly about 1:30–3 am (not at sunset) · 🌫️ fog comes by itself · 🎒 scuba gear, metal detector, binoculars · 📖 any chapter (boat at the jetty only from chapter 3)",
+"PC Games + conquestcapped.com"
+],
+"ghost-ship-lighthouse": [
+"🕐 Nur nachts: Leuchtturm-Geister nach 22 Uhr, Tauchgang gegen 1:30 Uhr, Geisterschiff nur kurz etwa 1:30–3 Uhr (nicht bei Sonnenuntergang) · 🌫️ Nebel kommt von selbst · 🎒 Tauchausrüstung, Metalldetektor, Fernglas · 📖 jedes Kapitel (Boot am Steg erst ab Kapitel 3)",
+"🕐 Night only: lighthouse ghosts after 10 pm, dive around 1:30 am, ghost ship only briefly about 1:30–3 am (not at sunset) · 🌫️ fog comes by itself · 🎒 scuba gear, metal detector, binoculars · 📖 any chapter (boat at the jetty only from chapter 3)",
+"PC Games + conquestcapped.com"
+],
+"the-ghost-ship": [
+"🕐 Nur nachts: Leuchtturm-Geister nach 22 Uhr, Tauchgang gegen 1:30 Uhr, Geisterschiff nur kurz etwa 1:30–3 Uhr (nicht bei Sonnenuntergang) · 🌫️ Nebel kommt von selbst · 🎒 Tauchausrüstung, Metalldetektor, Fernglas · 📖 jedes Kapitel (Boot am Steg erst ab Kapitel 3)",
+"🕐 Night only: lighthouse ghosts after 10 pm, dive around 1:30 am, ghost ship only briefly about 1:30–3 am (not at sunset) · 🌫️ fog comes by itself · 🎒 scuba gear, metal detector, binoculars · 📖 any chapter (boat at the jetty only from chapter 3)",
+"PC Games + conquestcapped.com"
+],
+"cursed-knife": [
+"🕐 Nur nachts: Leuchtturm-Geister nach 22 Uhr, Tauchgang gegen 1:30 Uhr, Geisterschiff nur kurz etwa 1:30–3 Uhr (nicht bei Sonnenuntergang) · 🌫️ Nebel kommt von selbst · 🎒 Tauchausrüstung, Metalldetektor, Fernglas · 📖 jedes Kapitel (Boot am Steg erst ab Kapitel 3)",
+"🕐 Night only: lighthouse ghosts after 10 pm, dive around 1:30 am, ghost ship only briefly about 1:30–3 am (not at sunset) · 🌫️ fog comes by itself · 🎒 scuba gear, metal detector, binoculars · 📖 any chapter (boat at the jetty only from chapter 3)",
+"PC Games + conquestcapped.com"
+],
+"vice-city-portal-step-1": [
+"🕐 Portal nur von 19 bis 6 Uhr offen · ⚠️ Tod, Verhaftung, Schnellreise, Reparatur oder Figurwechsel beim Umspannwerk-Lauf setzen die Kette zurück",
+"🕐 Portal only open 7 pm to 6 am · ⚠️ death, arrest, fast travel, repairing or switching character during the substation run resets the chain",
+"conquestcapped.com"
+],
+"vice-city-portal-step-2": [
+"🕐 Portal nur von 19 bis 6 Uhr offen · ⚠️ Tod, Verhaftung, Schnellreise, Reparatur oder Figurwechsel beim Umspannwerk-Lauf setzen die Kette zurück",
+"🕐 Portal only open 7 pm to 6 am · ⚠️ death, arrest, fast travel, repairing or switching character during the substation run resets the chain",
+"conquestcapped.com"
+],
+"vice-city-portal-step-3": [
+"🕐 Portal nur von 19 bis 6 Uhr offen · ⚠️ Tod, Verhaftung, Schnellreise, Reparatur oder Figurwechsel beim Umspannwerk-Lauf setzen die Kette zurück",
+"🕐 Portal only open 7 pm to 6 am · ⚠️ death, arrest, fast travel, repairing or switching character during the substation run resets the chain",
+"conquestcapped.com"
+],
+"vice-city-portal-final-step": [
+"🕐 Portal nur von 19 bis 6 Uhr offen · ⚠️ Tod, Verhaftung, Schnellreise, Reparatur oder Figurwechsel beim Umspannwerk-Lauf setzen die Kette zurück",
+"🕐 Portal only open 7 pm to 6 am · ⚠️ death, arrest, fast travel, repairing or switching character during the substation run resets the chain",
+"conquestcapped.com"
+],
+"skunk-ape-flyer": [
+"🕐 Nachts (Hubschrauber-Jagd) · 📖 ab der letzten Mission von Kapitel 1 · Start über den Flyer in Skeeter's Bar oder im Rusty Anchor",
+"🕐 At night (helicopter hunt) · 📖 from the last mission of chapter 1 · start via the flyer in Skeeter's Bar or the Rusty Anchor",
+"conquestcapped.com"
+],
+"easter-egg-satan": [
+"🕐 Garagenlicht ab ca. 22 Uhr, sicher zwischen 0 und 4 Uhr · 📖 ab Kapitel 2 · 👤 allein, freundlich mit den zwei Rockern in der roten Garage reden",
+"🕐 Garage light from about 10 pm, reliably between midnight and 4 am · 📖 chapter 2 or later · 👤 alone, talk friendly to the two bikers in the red garage",
+"conquestcapped.com"
+],
+"mushroom-trip": [
+"👤 Die Figur, die die Belohnung bekommen soll, muss die Kiste öffnen · 📖 ab Kapitel 1",
+"👤 The character who should get the reward must open the chest · 📖 from chapter 1",
+"conquestcapped.com"
+],
+"hyde-island-kidnap-challenge": [
+"👤 Nur allein unterwegs · Anfahrt mit dem Boot den Moreau River hinunter",
+"👤 Only when roaming alone · approach by boat down the Moreau River",
+"conquestcapped.com"
+],
+"scarface": [
+"🕐 Nur zwischen 12 und 13 Uhr · danach ins Zimmer zurück, um die Beute zu holen",
+"🕐 Only between noon and 1 pm · afterwards go back into the room for the loot",
+"conquestcapped.com"
+],
+"easter-egg-haunted-marbelle-hotel": [
+"🌫️ Der Nebel verschwindet, wenn du den Tresor öffnest, weit wegfährst oder die Figur wechselst",
+"🌫️ The fog lifts when you open the safe, travel far away or switch character",
+"conquestcapped.com"
+],
+"super-mario-block": [
+"👤 Mütze je nach Figur: J für Jason, L für Lucia",
+"👤 Cap depends on the character: J for Jason, L for Lucia",
+"conquestcapped.com"
+],
+"teenage-mutant-ninja-turtles-reference": [
+"🕐 Nachts",
+"🕐 At night",
+"conquestcapped.com"
+],
+"ghost-foggy-road": [
+"🕐 Nachts, auf beliebiger Straße · 🌫️ Nebel zieht auf",
+"🕐 At night, on any road · 🌫️ fog rolls in",
+"conquestcapped.com"
+],
+"invincible-stalker": [
+"🕐 Nachts",
+"🕐 At night",
+"conquestcapped.com"
+],
+"easter-egg-sex-doll-warehouse": [
+"🕐 Nachts",
+"🕐 At night",
+"conquestcapped.com"
+],
+"man-underwater-kraken-sculpture": [
+"🎒 Tauchausrüstung nötig (tiefes Wasser südöstlich von Gloriana Key)",
+"🎒 Scuba gear needed (deep water south-east of Gloriana Key)",
+"conquestcapped.com"
+],
+"michael-de-santa-s-boat": [
+"⚠️ Verpassbar: nur in Kapitel 1, danach nicht mehr erreichbar",
+"⚠️ Missable: only in chapter 1, unreachable afterwards",
+"conquestcapped.com"
+],
+"four-horses-monument-globe": [
+"🌩️ Bei Gewitter kann ein Blitz die goldene Kugel entzünden",
+"🌩️ In a thunderstorm, lightning can set the golden globe on fire",
+"conquestcapped.com"
+]
+};
+const zeitHtml = id => ZEIT[id] ? `<div class="wzl zeit">${esc(T(ZEIT[id][0], ZEIT[id][1]))} <small style="opacity:.75;font-weight:400">(${T('laut', 'per')} ${esc(ZEIT[id][2])})</small></div>` : '';
 W.zeit = zeitHtml;
 /* Texte, die mehrere Orte beschreiben (Anleitungen): keine Lage daraus raten */
 const LAGE_AUS = new Set(['st-lucia-lighthouse-ghosts', 'ghost-ship-lighthouse', 'the-ghost-ship', 'cursed-knife']);
