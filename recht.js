@@ -88,6 +88,7 @@ window.RECHT = {
       ]],
       ['Quellen und Lizenzen', [
         'Karte und Ortsdaten: gtadb.org und Mitwirkende, Lizenz CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.de). Die Kartenteile wurden von gta6-maps.net neu zugeschnitten und hier unverändert übernommen.',
+        'Gebiete (County, Ort, Viertel) und Geländehöhe je Fundort: api.gtadb.org, GTADB.ORG und Mitwirkende, Lizenz CC BY 4.0. Einmal abgefragt und in der App gespeichert, die App fragt dort nichts nach.',
         'Fundort-Liste: gta6-maps.net.',
         'Tipps, Missions-Schritte, Fundort-Texte und Übersetzungen: in eigenen Worten geschrieben.',
         'Fotos im Foto-Paket: eigene Screenshots der Spieler, mit deren Zustimmung.'

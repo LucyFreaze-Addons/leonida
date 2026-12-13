@@ -90,6 +90,7 @@ window.RECHT = {
       ]],
       ['Sources and licenses', [
         'Map and location data: gtadb.org and contributors, license CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.de). The map tiles were re-cut by gta6-maps.net and are used here unchanged.',
+        'Areas (county, town, neighborhood) and ground height per spot: api.gtadb.org, GTADB.ORG and contributors, license CC BY 4.0. Fetched once and stored in the app; the app does not query it.',
         'Location list: gta6-maps.net.',
         'Tips, mission steps, location texts and translations: written in our own words.',
         'Photos in the photo pack: players\' own screenshots, with their consent.'

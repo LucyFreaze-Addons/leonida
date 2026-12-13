@@ -42,6 +42,9 @@ css.textContent = `
 #wzSheet .chipr{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 #wzSheet .chipr button{padding:6px 10px;border-radius:16px;background:var(--bg3);font-size:13px}
 #wzSheet .chipr button.on{background:var(--pink);color:#fff;font-weight:700}
+.wzl.geb{background:#3fd6e01a;color:#9be9ef}
+#wzSheet .crumb{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:13px;margin:4px 0}#wzSheet .crumb button{padding:4px 8px;border-radius:12px;background:var(--bg3)}#wzSheet .crumb b{padding:4px 8px}
+#wzSheet .gl button{display:flex;justify-content:space-between;width:100%;padding:10px;margin:4px 0;border-radius:10px;background:var(--bg3);text-align:left}#wzSheet .gl small{color:var(--dim)}
 .wzr{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--bg3)}
 .wzr .n{flex:1;min-width:0;text-align:left}.wzr .n b{font-weight:600}.wzr .n small{display:block;color:var(--dim);font-size:12px}
 .wzr .n img{width:16px;height:16px;vertical-align:-3px}
@@ -111,6 +114,11 @@ W.tap = function(px, py){
   const s = k(), p = {x: map.cx + (px - map.W / 2) / s, y: map.cy - (py - map.H / 2) / s};
   if (W.mode) { tapDone(p); return true; }
   for (const n of W.notes) { const [x, y] = toScreen(n.x, n.y); if (Math.hypot(x - px, y - py) < 20) { openNote('wz-note:' + n.id); return true; } }
+  // Gebietsname angetippt? Nur wenn kein Fundort direkt darunter liegt
+  if (W._lab && W._lab.length && !(map._vis || []).some(([m, x, y]) => Math.hypot(x - px, y - py) < 13)) {
+    const L = W._lab.find(b => px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3]);
+    if (L) { W.ar = {lv: L[4], name: L[5]}; LS.set('wzAr', W.ar); openArea(); return true; }
+  }
   return false;
 };
 
@@ -119,6 +127,7 @@ function openMenu(){
   const nOpen = W.notes.filter(n => !n.done).length, nr = W.route.filter(id => !doneOf(id)).length;
   openSheet('menu', `<h3>🧭 ${T('Werkzeuge', 'Tools')}</h3><div class="g2">
     <button id="wmNear">📍 ${T('Was ist in der Nähe?', 'What is nearby?')}</button>
+    <button id="wmArea">🗺️ ${T('Gebiet wählen', 'Choose an area')}</button>
     <button id="wmRand">🎲 ${T('Zufallsziel', 'Random target')}</button>
     <button id="wmNote">📝 ${T('Notiz-Pin setzen', 'Place a note pin')}</button>
     <button id="wmNotes">📒 ${T('Meine Notizen', 'My notes')} (${nOpen})</button>
@@ -127,6 +136,7 @@ function openMenu(){
   </div><div class="small" style="margin-top:8px;color:var(--dim)">${T('Gesucht wird in den Kategorien von „Was zeigen?“. Nur Offenes wird gezeigt. Notizen und Route bleiben auf diesem Gerät.', 'Searches the categories from "What to show?". Only open things are shown. Notes and route stay on this device.')}</div>`);
   $('#wmNear').onclick = () => W.pt ? openNear() : waitTap('near');
   $('#wmRand').onclick = () => randomPick(false);
+  $('#wmArea').onclick = () => openArea();
   $('#wmNote').onclick = () => waitTap('note');
   $('#wmNotes').onclick = () => { closeSheet(); ex.tab = 'notiz'; LS.set('exTab', 'notiz'); show('vExtra'); };
   $('#wmRoute').onclick = openRoute;
@@ -176,17 +186,17 @@ sheet.addEventListener('click', e => {
   const r = e.target.closest('[data-wr]'); if (r) { const id = r.dataset.wr, i = W.route.indexOf(id); if (i >= 0) W.route.splice(i, 1); else W.route.push(id); saveRoute(); refresh(); return; }
   const rm = e.target.closest('[data-wrm]'); if (rm) { W.route = W.route.filter(x => x !== rm.dataset.wrm); saveRoute(); refresh(); return; }
 });
-function refresh(){ const st = sheet.scrollTop; if (W.sheet === 'near') openNear(); else if (W.sheet === 'route') openRoute(true); sheet.scrollTop = st; drawMarkers(); }
+function refresh(){ const st = sheet.scrollTop; if (W.sheet === 'near') openNear(); else if (W.sheet === 'route') openRoute(true); else if (W.sheet === 'area') openArea(true); sheet.scrollTop = st; drawMarkers(); }
 
 /* ---------- 🎲 Zufallsziel ---------- */
 function randomPick(near){
-  const l = near && W.pt ? nearList().map(a => a[0]) : pool();
+  const l = near === 'area' ? areaList() : near && W.pt ? nearList().map(a => a[0]) : pool();
   if (!l.length) { toast(T('Nichts Offenes gefunden 🎉', 'Nothing open found 🎉')); return; }
   let m = l[Math.floor(Math.random() * l.length)];
   if (l.length > 1 && m.id === W.rand) m = l[(l.indexOf(m) + 1) % l.length];
   W.rand = m.id; W.randNear = near; W.back = null; closeSheet();
   map.hl = m.id; goTo(m, 5.2); openPopup(m.id);
-  toast(`🎲 ${catInfo(m.category)[1]}${W.pt ? ' · ' + fmtM(dist(m, W.pt)) : ''}`);
+  const g = geb(m.id); toast(`🎲 ${catInfo(m.category)[1]}${g && (g.n || g.l) ? ' · ' + (g.n || g.l) : ''}${W.pt ? ' · ' + fmtM(dist(m, W.pt)) : ''}`);
 }
 
 /* ---------- Popup-Zusätze (aus openPopup) ---------- */
@@ -194,14 +204,18 @@ W.popup = function(id, p){
   if (W.sheet) { W.back = W.sheet; sheet.style.display = 'none'; W.sheet = null; $('#ztools').classList.remove('on'); }
   const L = lageOf(id);
   if (L) { const sm = p.querySelector('.small'); if (sm) sm.insertAdjacentHTML('afterend', `<div class="wzl ${L.k}">${L.ic} ${esc(L.lab)}</div>`); }
+  const G = geb(id);
+  if (G) { const sm = p.querySelector('.small'); if (sm) sm.insertAdjacentHTML('afterend', gebLine(G)); }
   const inR = W.route.includes(id);
   let h = `<button id="wpR"${inR ? ' class="ok"' : ''}>${inR ? '🧭 ✓ ' + T('In der Route', 'In route') : '➕ ' + T('Zur Route', 'Add to route')}</button>`;
   if (W.rand === id) h += `<button id="wpRand">🎲 ${T('Noch eins', 'Another one')}</button>`;
+  if (G && (G.n || G.l || G.c)) h += `<button id="wpGeb">🗺️ ${esc(G.n || G.l || G.c)}</button>`;
   if (W.back) h += `<button id="wpBack">↩ ${T('Zur Liste', 'Back to list')}</button>`;
   p.insertAdjacentHTML('beforeend', `<div class="row">${h}</div>`);
   $('#wpR').onclick = () => { const i = W.route.indexOf(id); if (i >= 0) W.route.splice(i, 1); else W.route.push(id); saveRoute(); openPopup(id); };
+  const gb = $('#wpGeb'); if (gb) gb.onclick = () => { closePopupWZ(); W.ar = G.n ? {lv: 'n', name: G.n} : G.l ? {lv: 'l', name: G.l} : {lv: 'c', name: G.c}; LS.set('wzAr', W.ar); openArea(); };
   const rb = $('#wpRand'); if (rb) rb.onclick = () => randomPick(W.randNear);
-  const bb = $('#wpBack'); if (bb) bb.onclick = () => { const b = W.back; W.back = null; $('#popup').style.display = 'none'; map.sel = null; b === 'route' ? openRoute() : b === 'notes' ? (ex.tab = 'notiz', show('vExtra')) : openNear(); };
+  const bb = $('#wpBack'); if (bb) bb.onclick = () => { const b = W.back; W.back = null; $('#popup').style.display = 'none'; map.sel = null; b === 'route' ? openRoute() : b === 'area' ? openArea(true) : b === 'notes' ? (ex.tab = 'notiz', show('vExtra')) : openNear(); };
 };
 
 /* ---------- 🧭 Mini-Routenplaner: nächster Nachbar + 2-opt ---------- */
@@ -252,6 +266,7 @@ function fitRoute(){
 W.draw = function(){
   if (!map.W || curView !== 'vMap') return;
   const r = map.z < 3.5 ? 3.5 : map.z < 5 ? 5.5 : 8;
+  drawAreas();
   // Umkreis
   if (W.pt && W.sheet === 'near') {
     const [x, y] = toScreen(W.pt.x, W.pt.y), rr = W.r * k();
@@ -307,7 +322,7 @@ function openNote(id){
   $('#wnX').onclick = () => ask(T('Diese Notiz löschen?', 'Delete this note?'), () => { delNote(n); p.style.display = 'none'; drawMarkers(); toast(T('Notiz gelöscht', 'Note deleted')); });
   $('#wnR').onclick = () => { const i = W.route.indexOf(id); if (i >= 0) W.route.splice(i, 1); else W.route.push(id); saveRoute(); openNote(id); drawMarkers(); };
   $('#wnL').onclick = () => { p.style.display = 'none'; ex.tab = 'notiz'; LS.set('exTab', 'notiz'); show('vExtra'); };
-  const bb = $('#wnB'); if (bb) bb.onclick = () => { const b = W.back; W.back = null; p.style.display = 'none'; b === 'route' ? openRoute() : openNear(); };
+  const bb = $('#wnB'); if (bb) bb.onclick = () => { const b = W.back; W.back = null; p.style.display = 'none'; b === 'route' ? openRoute() : b === 'area' ? openArea(true) : openNear(); };
   goTo(n); drawMarkers();
 }
 function notesTab(){
@@ -422,7 +437,131 @@ function lageOf(id){
   }
   return lageCache[id] = r;
 }
-W.lage = id => { const L = lageOf(id); return L ? `<div class="wzl ${L.k}">${L.ic} ${esc(L.lab)}</div>` : ''; };
+W.lage = id => { const L = lageOf(id), G = geb(id); return (L ? `<div class="wzl ${L.k}">${L.ic} ${esc(L.lab)}</div>` : '') + (G ? gebLine(G) : ''); };
+
+/* ---------- 🗺️ Gebiete: County › Ort › Viertel und Geländehöhe (Daten © GTADB.ORG und Mitwirkende, CC BY 4.0) ---------- */
+const GB = window.GEBIETE, LVN = {c: 'County', l: T('Ort', 'Town'), n: T('Viertel', 'Neighborhood')};
+W.ar = LS.get('wzAr', null);
+W.gebNamen = () => LS.get('wzGebN', true) !== false;
+function geb(id){
+  if (!GB) return null; const m = byId[id]; const a = GB.d[id] || (m && m._dupOf && GB.d[m._dupOf]); if (!a) return null;
+  const s = i => i >= 0 ? GB.s[i] : null; return {n: s(a[0]), l: s(a[1]), c: s(a[2]), h: a[3]};
+}
+W.geb = geb;
+const fmtH = h => (EN ? h.toFixed(1) : h.toFixed(1).replace('.', ',')) + ' m';
+function gebLine(G){
+  const w = [G.n, G.l, G.c].filter(Boolean);
+  const h = G.h != null ? `${w.length ? ' · ' : ''}⛰️ ${T('Gelände', 'Ground')} ${fmtH(G.h)} ${T('ü. Meer', 'above sea')}` : '';
+  return w.length || h ? `<div class="wzl geb" title="${T('Gebiet und Geländehöhe: GTADB.ORG und Mitwirkende, CC BY 4.0', 'Area and ground height: GTADB.ORG and contributors, CC BY 4.0')}">🗺️ ${esc(w.join(' · '))}${h}</div>` : '';
+}
+/* Gebiets-Verzeichnis: je Stufe Name → {ids, x, y (Mitte), box, Eltern} */
+let AREAS = null;
+function areas(){
+  if (AREAS) return AREAS; AREAS = {c: {}, l: {}, n: {}};
+  for (const id in byId) { const m = byId[id]; if (m._dupOf) continue; const G = geb(id); if (!G) continue;
+    for (const lv of ['c', 'l', 'n']) { const nm = G[lv]; if (!nm) continue;
+      const a = AREAS[lv][nm] = AREAS[lv][nm] || {ids: [], xs: [], ys: [], par: {}};
+      a.ids.push(id); a.xs.push(m.x); a.ys.push(m.y);
+      const pa = lv === 'n' ? G.l : lv === 'l' ? G.c : null; if (pa) a.par[pa] = (a.par[pa] || 0) + 1; } }
+  const med = v => { const s = v.slice().sort((a, b) => a - b); return s[s.length >> 1]; };
+  for (const lv in AREAS) for (const nm in AREAS[lv]) { const a = AREAS[lv][nm]; a.x = med(a.xs); a.y = med(a.ys);
+    a.box = [Math.min(...a.xs), Math.min(...a.ys), Math.max(...a.xs), Math.max(...a.ys)];
+    a.p = Object.keys(a.par).sort((x, y) => a.par[y] - a.par[x])[0] || null; }
+  return AREAS;
+}
+const inArea = (id, ar) => { const G = geb(id); return !!(G && ar && G[ar.lv] === ar.name); };
+function areaList(){ return W.ar ? pool().filter(m => inArea(m.id, W.ar)) : []; }
+function kids(ar){ const A = areas(), lv = ar.lv === 'c' ? 'l' : ar.lv === 'l' ? 'n' : null; if (!lv) return [];
+  return Object.keys(A[lv]).filter(nm => A[lv][nm].par[ar.name]).map(nm => [lv, nm]); }
+function crumb(ar){
+  const A = areas(), out = []; let cur = ar;
+  while (cur) { out.unshift(cur); const a = A[cur.lv][cur.name]; const up = cur.lv === 'n' ? 'l' : cur.lv === 'l' ? 'c' : null; cur = up && a && a.p ? {lv: up, name: a.p} : null; }
+  return out;
+}
+function closePopupWZ(){ $('#popup').style.display = 'none'; map.sel = null; }
+function openArea(keep){
+  if (!GB) { toast(T('Gebietsdaten fehlen', 'Area data missing')); return; }
+  if (W.ar && !areas()[W.ar.lv][W.ar.name]) W.ar = null;
+  const A = areas(), P = pool(), openIn = ar => P.filter(m => inArea(m.id, ar)).length;
+  let h = `<h3>🗺️ ${T('Gebiet wählen', 'Choose an area')}</h3><div class="crumb"><button data-ga="">🌴 Leonida</button>`;
+  if (W.ar) for (const c of crumb(W.ar)) h += `› ${c.lv === W.ar.lv && c.name === W.ar.name ? `<b>${esc(c.name)}</b>` : `<button data-ga="${c.lv}|${esc(c.name)}">${esc(c.name)}</button>`}`;
+  h += `</div><label class="tog" style="font-size:13px"><input type="checkbox" id="wzAll"${W.all ? ' checked' : ''}>${T('Alle Kategorien (nicht nur „Was zeigen?“)', 'All categories (not only "What to show?")')}</label>`;
+  const ch = W.ar ? kids(W.ar) : Object.keys(A.c).map(nm => ['c', nm]);
+  if (ch.length) {
+    const rows = ch.map(([lv, nm]) => [lv, nm, openIn({lv, name: nm})]).sort((a, b) => b[2] - a[2]);
+    h += `<div class="set">${W.ar ? (W.ar.lv === 'c' ? T('Orte darin', 'Towns in it') : T('Viertel darin', 'Neighborhoods in it')) : 'Countys'}<span>${T('offen', 'open')}</span></div><div class="gl">${rows.map(([lv, nm, n]) => `<button data-ga="${lv}|${esc(nm)}"><span>${esc(nm)}</span><small>${n}</small></button>`).join('')}</div>`;
+  }
+  if (W.ar) {
+    const l = areaList(), byC = {};
+    if (W.pt) l.sort((a, b) => dist(a, W.pt) - dist(b, W.pt));
+    for (const m of l) (byC[m.category] = byC[m.category] || []).push(m);
+    h += `<div class="g2" style="margin:8px 0"><button id="gaRand">🎲 ${T('Zufällig hier', 'Random here')}</button><button id="gaAll">➕ ${T('Alle in die Route', 'All into the route')}</button><button id="gaFit">🔍 ${T('Auf der Karte zeigen', 'Show on map')}</button><button id="gaRoute">🧭 ${T('Route zeigen', 'Show route')}</button></div>`;
+    h += `<div class="set">${esc(LVN[W.ar.lv])} ${esc(W.ar.name)}: ${T('noch offen', 'still open')}<span>${l.length}</span></div>`;
+    if (!l.length) h += `<div class="empty">${T('Hier ist nichts mehr offen 🎉 Oder „Alle Kategorien“ anhaken.', 'Nothing open here 🎉 Or tick "All categories".')}</div>`;
+    for (const c of Object.keys(byC).sort((a, b) => byC[b].length - byC[a].length)) {
+      h += `<div class="set">${catIcon(c, '')} ${esc(catInfo(c)[1])}<span>${byC[c].length}</span></div>`;
+      for (const m of byC[c].slice(0, 60)) h += rowHtml(m, W.pt ? dist(m, W.pt) : null);
+    }
+  }
+  h += `<div class="small" style="margin-top:10px;color:var(--dim)">${T('Gebiete und Geländehöhe: GTADB.ORG und Mitwirkende, CC BY 4.0. Nicht jeder Fundort hat ein Viertel oder einen Ort, dann zählt er nur zum County. Die Höhe ist die des Geländes, nicht die des Fundorts (z. B. auf einem Dach).', 'Areas and ground height: GTADB.ORG and contributors, CC BY 4.0. Not every spot has a neighborhood or town; then it only counts for the county. The height is the ground, not the spot itself (e.g. on a roof).')}</div>`;
+  openSheet('area', h);
+  sheet.querySelectorAll('[data-ga]').forEach(b => b.onclick = () => { const v = b.dataset.ga; W.ar = v ? {lv: v.split('|')[0], name: v.slice(2)} : null; LS.set('wzAr', W.ar); openArea(); });
+  $('#wzAll').onchange = e => { W.all = e.target.checked; LS.set('wzAll', W.all); openArea(true); };
+  if (W.ar) {
+    $('#gaRand').onclick = () => randomPick('area');
+    $('#gaAll').onclick = () => { let n = 0; for (const m of areaList().slice(0, 40)) if (!W.route.includes(m.id)) { W.route.push(m.id); n++; } saveRoute(); toast(T(`🧭 ${n} Stopps in die Route`, `🧭 ${n} stops added to the route`)); openArea(true); };
+    $('#gaFit').onclick = () => fitArea();
+    $('#gaRoute').onclick = () => openRoute();
+  }
+  if (!keep) fitArea();
+}
+function fitArea(){
+  const a = W.ar && areas()[W.ar.lv][W.ar.name]; if (!a) { drawMarkers(); return; }
+  if (M3D.open) leave3D();
+  const [x0, y0, x1, y1] = a.box, w = Math.max(300, x1 - x0), hh = Math.max(300, y1 - y0);
+  map.cx = (x0 + x1) / 2; map.cy = (y0 + y1) / 2 - hh * 0.35;
+  map.z = Math.min(5.8, Math.max(1.8, Math.log2(Math.min(map.W / (w * 1.2), map.H * 0.5 / hh) * 128)));
+  renderMap();
+}
+/* Umriss des gewählten Gebiets (Hülle um seine Fundorte) und Gebietsnamen */
+const hullC = {};
+function hull(ar){
+  const key = ar.lv + '|' + ar.name; if (hullC[key]) return hullC[key];
+  const a = areas()[ar.lv][ar.name]; if (!a) return hullC[key] = [];
+  const P = a.xs.map((x, i) => [x, a.ys[i]]).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const cr = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+  const lo = [], up = [];
+  for (const p of P) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (const p of P.slice().reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  return hullC[key] = lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function drawAreas(){
+  W._lab = [];
+  if (!GB) return;
+  if (W.ar && W.sheet === 'area') {
+    const H = hull(W.ar).map(p => toScreen(p[0], p[1]));
+    if (H.length > 2) { ctx.beginPath(); H.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fillStyle = '#3fd6e01c'; ctx.fill(); ctx.lineWidth = 2; ctx.setLineDash([7, 5]); ctx.strokeStyle = '#3fd6e0'; ctx.stroke(); ctx.setLineDash([]); }
+  }
+  if (!W.gebNamen()) return;
+  const A = areas(), z = map.z;
+  const lv = z < 3.2 ? ['c'] : z < 4.5 ? ['l'] : ['n', 'l'];
+  const fs = z < 3.2 ? 13 : z < 4.5 ? 12 : 11;
+  ctx.font = `bold ${fs}px sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = 3.5;
+  for (const L of lv) for (const nm in A[L]) {
+    const a = A[L][nm];
+    if (L === 'l' && lv.length > 1 && Object.keys(A.n).some(n => A.n[n].par[nm])) continue; // Ort mit Vierteln: dann die Viertel zeigen
+    if (a.ids.length < 4) continue;
+    const [x, y] = toScreen(a.x, a.y); if (x < -80 || y < -20 || x > map.W + 80 || y > map.H + 20) continue;
+    const t = (L === 'c' ? nm.replace(' County', '') : nm).toUpperCase(), w = ctx.measureText(t).width;
+    const box = [x - w / 2 - 4, y - fs - 2, x + w / 2 + 4, y + 4];
+    if (W._lab.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) continue; // nicht übereinander
+    const sel = W.ar && W.ar.lv === L && W.ar.name === nm;
+    ctx.globalAlpha = sel ? 1 : 0.82;
+    ctx.strokeStyle = '#000c'; ctx.strokeText(t, x, y); ctx.fillStyle = sel ? '#3fd6e0' : L === 'n' ? '#f3e7c4' : '#ffffff'; ctx.fillText(t, x, y);
+    ctx.globalAlpha = 1; W._lab.push(box.concat([L, nm]));
+  }
+  ctx.textAlign = 'start';
+}
 
 /* ---------- 📶 WLAN-Abgleich und zweites Fenster: Notizen und Route ---------- */
 W.reload = () => { W.notes = LS.get('notes', []); W.route = LS.get('route', []); };
@@ -479,9 +618,11 @@ document.addEventListener('click', e => { if (!document.body.classList.contains(
 W.settingsCard = () => `<div class="card"><h2>⚙️ ${T('Anzeige', 'Display')}</h2>
   <label class="tog"><input type="checkbox" id="wzKomp"${W.kompakt() ? ' checked' : ''}>▤ ${T('Kompaktmodus: Listen nur mit Namen und Haken (Tippen auf den Namen zeigt Details)', 'Compact mode: lists only with names and checkmarks (tap a name for details)')}</label>
   <label class="tog" style="margin-top:6px"><input type="checkbox" id="wzWach"${W.wakeOn() ? ' checked' : ''}>☀️ ${T('Display an lassen, solange die App offen ist (braucht mehr Akku)', 'Keep the screen on while the app is open (uses more battery)')}</label>
+  <label class="tog" style="margin-top:6px"><input type="checkbox" id="wzGebN"${W.gebNamen() ? ' checked' : ''}>🗺️ ${T('Gebietsnamen auf der Karte zeigen (antippen = Gebiet wählen)', 'Show area names on the map (tap = choose area)')}</label>
   <p class="small" style="color:var(--dim)">${T('Auf der Karte gibt es außerdem 🧭 Werkzeuge: Was ist in der Nähe, Zufallsziel, Notiz-Pins und Route.', 'The map also has 🧭 tools: what is nearby, random target, note pins and route.')}</p></div>`;
 W.bindSettings = () => {
   const kb = $('#wzKomp'); if (kb) kb.onchange = e => { LS.set('kompakt', e.target.checked); document.body.classList.toggle('kompakt', e.target.checked); };
+  const gn = $('#wzGebN'); if (gn) gn.onchange = e => { LS.set('wzGebN', e.target.checked); };
   const wb = $('#wzWach'); if (wb) wb.onchange = e => W.setWake(e.target.checked).then(() => { wb.checked = W.wakeOn(); });
 };
 })();
