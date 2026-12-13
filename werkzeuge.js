@@ -204,7 +204,7 @@ W.popup = function(id, p){
   if (W.sheet) { W.back = W.sheet; sheet.style.display = 'none'; W.sheet = null; $('#ztools').classList.remove('on'); }
   const L = lageOf(id);
   if (L) { const sm = p.querySelector('.small'); if (sm) sm.insertAdjacentHTML('afterend', `<div class="wzl ${L.k}">${L.ic} ${esc(L.lab)}</div>`); }
-  const G = geb(id);
+  const G = geb(id); if (G) G.uw = uw(id);
   if (G) { const sm = p.querySelector('.small'); if (sm) sm.insertAdjacentHTML('afterend', gebLine(G)); }
   const inR = W.route.includes(id);
   let h = `<button id="wpR"${inR ? ' class="ok"' : ''}>${inR ? '🧭 ✓ ' + T('In der Route', 'In route') : '➕ ' + T('Zur Route', 'Add to route')}</button>`;
@@ -437,7 +437,7 @@ function lageOf(id){
   }
   return lageCache[id] = r;
 }
-W.lage = id => { const L = lageOf(id), G = geb(id); return (L ? `<div class="wzl ${L.k}">${L.ic} ${esc(L.lab)}</div>` : '') + (G ? gebLine(G) : ''); };
+W.lage = id => { const L = lageOf(id), G = geb(id); if (G) G.uw = uw(id); return (L ? `<div class="wzl ${L.k}">${L.ic} ${esc(L.lab)}</div>` : '') + (G ? gebLine(G) : ''); };
 
 /* ---------- 🗺️ Gebiete: County › Ort › Viertel und Geländehöhe (Daten © GTADB.ORG und Mitwirkende, CC BY 4.0) ---------- */
 const GB = window.GEBIETE, LVN = {c: 'County', l: T('Ort', 'Town'), n: T('Viertel', 'Neighborhood')};
@@ -451,9 +451,17 @@ W.geb = geb;
 /* '~' = kein County bei gtadb: offenes Meer, Riffe und kleine Inseln außerhalb der Countys */
 const dn = nm => nm === '~' ? T('🌊 Meer und außerhalb', '🌊 Sea and outside') : nm;
 const fmtH = h => (EN ? h.toFixed(1) : h.toFixed(1).replace('.', ',')) + ' m';
+/* Liegt der Fund selbst unter Wasser? Nur wenn ein Text das sagt (eigene Fundort-Texte oder die Beschreibung),
+   denn negative Geländehöhe heißt nur „hier ist Wasser“ – der Fund kann auf Brücke, Steg oder Boot liegen. */
+const UWRX = /underwater|under water|\bdiv(e|ing)\b|sea ?floor|seabed|ocean floor|submerged|wreck|bottom of/i;
+function uw(id){
+  const L = lageOf(id); if (L && L.k === 'water') return true;
+  const m = byId[id]; return !!(m && UWRX.test([m.title, m.description].filter(Boolean).join(' ')));
+}
+W.uw = id => { const G = geb(id); return !!(G && G.h != null && G.h <= -0.5 && uw(id)); };
 function gebLine(G){
   const w = [G.n, G.l, G.c].filter(Boolean).map(dn);
-  const h = G.h == null ? '' : (w.length ? ' · ' : '') + (G.h > -0.5 ? `⛰️ ${T('Gelände', 'Ground')} ${fmtH(Math.max(0, G.h))} ${T('ü. Meer', 'above sea')}` : G.h <= -299.5 ? T('🤿 Tauchen: Grund 300 m oder tiefer', '🤿 Diving: bottom 300 m or deeper') : G.h <= -4 ? `🤿 ${T('Tauchen: Grund', 'Diving: bottom')} ${fmtH(-G.h)} ${T('tief', 'deep')}` : `🏊 ${T('Flach: Grund', 'Shallow: bottom')} ${fmtH(-G.h)} ${T('tief, Schwimmen oder Boot reicht', 'deep, swimming or a boat is enough')}`);
+  const h = G.h == null ? '' : (w.length ? ' · ' : '') + (G.h > -0.5 ? `⛰️ ${T('Gelände', 'Ground')} ${fmtH(Math.max(0, G.h))} ${T('ü. Meer', 'above sea')}` : !G.uw ? `🌊 ${T('Hier ist Wasser, Grund', 'Water here, bottom')} ${G.h <= -299.5 ? '300+ m' : fmtH(-G.h)} ${T('tief', 'deep')}` : G.h <= -299.5 ? T('🤿 Tauchen: Grund 300 m oder tiefer', '🤿 Diving: bottom 300 m or deeper') : G.h <= -4 ? `🤿 ${T('Tauchen: Grund', 'Diving: bottom')} ${fmtH(-G.h)} ${T('tief', 'deep')}` : `🏊 ${T('Flach: Grund', 'Shallow: bottom')} ${fmtH(-G.h)} ${T('tief, Schwimmen oder Boot reicht', 'deep, swimming or a boat is enough')}`);
   return w.length || h ? `<div class="wzl geb" title="${T('Gebiet und Geländehöhe: GTADB.ORG und Mitwirkende, CC BY 4.0', 'Area and ground height: GTADB.ORG and contributors, CC BY 4.0')}">🗺️ ${esc(w.join(' · '))}${h}</div>` : '';
 }
 /* Gebiets-Verzeichnis: je Stufe Name → {ids, x, y (Mitte), box, Eltern} */
