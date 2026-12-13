@@ -38,7 +38,7 @@ Object.assign(window.MISSION_STEPS, {
   c:'Mr. Mangrove erschießen: 10.000 $ über BuckMe, aber der Hubschrauber stürzt danach ab. Kirk erschießen oder niemanden: Mr. Mangrove trägt Kirk in den Sumpf, kein Geld. Jedes Ende zählt für die Trophäe.',
   t:'Mit Jason oder Lucia spielbar, nur nachts.'},
 'The Final Flush':{s:[
-  'Ein „Stop, Don’t Flush!“-Plakat in einer öffentlichen Toilette finden. ✅ Selbst gefunden (13.12.): in der Herren- und der Damentoilette im kleinen Gebäude an den Stegen der Shoeless Keys, wo auch die Karte Christian Delgado liegt (Knopf oben). Weitere Plakate laut Quelle: Herrentoilette im einzigen Gebäude auf Corsair Key, Campingplatz-Toiletten an der Ostseite der Watson Bay oder Damentoilette im Nine1Nine in Salton.',
+  'Ein „Stop, Don’t Flush!“-Plakat in einer öffentlichen Toilette finden. ✅ Selbst gefunden (13.12.): in der Herren- und der Damentoilette im kleinen Gebäude an den Stegen der Shoeless Keys, gleich neben der Karte Christian Delgado (Knopf oben). Weitere Plakate laut Quelle: Herrentoilette im einzigen Gebäude auf Corsair Key, Campingplatz-Toiletten an der Ostseite der Watson Bay oder Damentoilette im Nine1Nine in Salton.',
   'QR-Code mit der WAiNK-App scannen und mit „TRUTH/WAHRHEIT“ antworten. Den Code aus der zweiten SMS merken: 00-00-02.',
   'Nachts zu Frank’s Waffles in Tequesta (tagsüber gesperrt). Der Mann sitzt in einer Nische bei den Toiletten: beim Ansehen die Dialogtaste halten und die Code-Antwort wählen.',
   'Den Forschungs-Van von Dr. Merle nach seinen Ansagen fahren (zuerst Süden, dann Osten, dann Highway) bis zum Klärwerk auf Gloriana Key.',
@@ -109,7 +109,7 @@ Object.assign(window.MISSION_DESC, {
 'Steal Vehicles for Moses':'Moses hat eine Liste mit sechs Fahrzeugen, die er gestohlen in seiner Werkstatt haben will, eins nach dem anderen.'
 });
 Object.assign(window.MISSION_PLACES, {
-'The Final Flush':[['liberty-city-swingers-card-christian-delgado','✅ Plakat in Herren- und Damentoilette (Stege Shoeless Keys)'],['nine1nine','Plakat in der Damentoilette (Nine1Nine)'],['non-flusher-movement-meeting-frank-s-waffle','Treffen: Frank’s Waffles']],
+'The Final Flush':[['qr-code','✅ Plakat in Herren- und Damentoilette (Stege Shoeless Keys)'],['nine1nine','Plakat in der Damentoilette (Nine1Nine)'],['non-flusher-movement-meeting-frank-s-waffle','Treffen: Frank’s Waffles']],
 'Check Out McKittrick Farm':[['starlet-motel','Flyer am Starlet Motel'],['crop-dusting-job-mckittrick-farm','McKittrick Farm']],
 'Collect Chemicals for Kyle':[['crop-dusting-job-mckittrick-farm','Ziel: McKittrick Farm']],
 'Buddy?':[['crop-dusting-job-mckittrick-farm','McKittrick Farm']],

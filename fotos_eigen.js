@@ -137,6 +137,10 @@ window.PACK_PHOTOS = {
 "peche-2": [
 "peche-2-1796518239000.jpg"
 ],
+"qr-code": [
+"qr-code-1797133200003.jpg",
+"qr-code-1797133205003.jpg"
+],
 "remote-strike-book-046": [
 "remote-strike-book-046-1796610935000.jpg",
 "remote-strike-book-046-1796610941000.jpg",
