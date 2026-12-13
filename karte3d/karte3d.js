@@ -10,7 +10,7 @@
  *       x, y      Weltkoordinaten der Mitte (wie in der App, y nach oben)
  *       zoom      Zoomstufe der flachen Karte (z. B. 6.2)
  *       rot       Drehung in Bogenmass (0 = Norden oben), optional
- *       markers   [{id, x, y, category}]  (weitere Felder werden ignoriert)
+ *       markers   [{id, x, y, category, h?}]  h = Bodenhoehe in m (sonst aus window.GEBIETE); h < 0 -> Tiefe unter Wasser
  *       opts      {
  *         iconUrl(cat)  -> URL oder null (null = farbiger Punkt)
  *         color(cat)    -> '#rrggbb' fuer farbige Punkte
@@ -234,7 +234,7 @@ async function open(container, view = {}, markers = [], opts = {}) {
   const o = Object.assign({ leaveZoom: 5.5, tilt: 65, tileUrl: (z, x, y) => `tiles/${z}/${x}/${y}.jpg`,
     iconUrl: () => null, color: () => '#888888', onPick: null, onLeave: null, ownIconsOnly: false, lang: 'de' }, opts);
   const en = String(o.lang).toLowerCase().startsWith('en');
-  const a = A = { container, o, chunks: new Map(), laeuft: 0, aus: false, manuell: false };
+  const a = A = { container, o, en, chunks: new Map(), laeuft: 0, aus: false, manuell: false };
 
   // DOM
   const wrap = document.createElement('div');
@@ -288,6 +288,7 @@ async function open(container, view = {}, markers = [], opts = {}) {
   // Gruppen
   a.welt = new THREE.Group(); scene.add(a.welt);
   a.punkte = new THREE.Group(); scene.add(a.punkte);
+  a.tiefe = new THREE.Group(); scene.add(a.tiefe);
 
   // Steuerung
   const controls = a.controls = new OrbitControls(camera, canvas);
@@ -808,6 +809,7 @@ function setMarkers(markers = []) {
   const nachKat = {};
   for (const m of markers) if (m && isFinite(m.x) && isFinite(m.y)) (nachKat[m.category] = nachKat[m.category] || []).push(m);
   const stiele = [];
+  const tiefen = [];
   const loader = new THREE.TextureLoader();
   for (const [kat, liste] of Object.entries(nachKat)) {
     let url = a.o.iconUrl(kat);
@@ -820,6 +822,8 @@ function setMarkers(markers = []) {
       arr.push(m.x, y, -m.y);
       stiele.push(m.x, yb, -m.y, m.x, y, -m.y);
       a.liste.push({ id: m.id, v: new THREE.Vector3(m.x, y, -m.y), yb, gross: geld });
+      const h = bodenTiefe(m);
+      if (h != null) tiefen.push({ x: m.x, z: -m.y, yb, h });
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
@@ -844,7 +848,88 @@ function setMarkers(markers = []) {
     a.punkte.add(l);
     a.stiele = l;
   }
+  tiefeSetzen(a, tiefen);
   if (a.hlIds && a.hlIds.length) setHighlight(a.hlIds);
+}
+
+/* ------------------------------------------------------------------ Fundorte unter Wasser: Tiefe zeigen
+   Bodenhoehe h (m) aus dem Marker oder aus window.GEBIETE (gtadb.org, CC BY 4.0). -300 = Messgrenze -> "300+ m". */
+function bodenTiefe(m) {
+  let h = m.h;
+  if (h == null) { const d = window.GEBIETE && window.GEBIETE.d && window.GEBIETE.d[m.id]; h = d ? d[3] : null; }
+  h = Number(h);
+  return h != null && isFinite(h) && h < -0.5 ? h : null;
+}
+function tiefeText(h, en) {
+  const t = h <= -299.5 ? '300+' : String(Math.max(1, Math.round(-h)));
+  return t + (en ? ' m deep' : ' m tief');
+}
+let TIEF_PUNKT = null;
+function tiefeSchild(text) {
+  const cv = document.createElement('canvas'), g = cv.getContext('2d');
+  const f = 'bold 26px system-ui,sans-serif';
+  g.font = f;
+  const w = Math.ceil(g.measureText(text).width) + 28;
+  cv.width = w; cv.height = 40;
+  g.font = f;
+  g.fillStyle = 'rgba(8,40,70,0.82)';
+  g.beginPath(); g.roundRect(1, 1, w - 2, 38, 19); g.fill();
+  g.lineWidth = 2; g.strokeStyle = '#9fe8ff'; g.stroke();
+  g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, w / 2, 21);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+  return { t, seite: w / 40 };
+}
+function tiefeSetzen(a, liste) {
+  const weg = new Set();
+  for (const o of [...a.tiefe.children]) {
+    a.tiefe.remove(o);
+    if (!o.isSprite) o.geometry.dispose();
+    if (o.material.map && o.material.map !== TIEF_PUNKT && !weg.has(o.material.map)) { weg.add(o.material.map); o.material.map.dispose(); }
+    o.material.dispose();
+  }
+  a.schilder = [];
+  if (!liste.length) return;
+  // gestrichelter Strich von der Oberflaeche bis zum Grund
+  const pos = [], pkt = [];
+  for (const it of liste) {
+    const yu = it.h * VEX;
+    pos.push(it.x, it.yb, it.z, it.x, yu, it.z);
+    pkt.push(it.x, yu, it.z);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  const l = new THREE.LineSegments(g, new THREE.LineDashedMaterial({ color: 0x9fe8ff, dashSize: 2.2, gapSize: 1.6,
+    transparent: true, opacity: 0.9, depthTest: false, depthWrite: false, fog: false }));
+  l.computeLineDistances();
+  l.frustumCulled = false; l.renderOrder = 8;
+  // kleiner Punkt am Grund
+  if (!TIEF_PUNKT) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 32;
+    const c = cv.getContext('2d');
+    c.fillStyle = '#9fe8ff'; c.beginPath(); c.arc(16, 16, 10, 0, 7); c.fill();
+    c.lineWidth = 4; c.strokeStyle = '#0b2a45'; c.stroke();
+    TIEF_PUNKT = new THREE.CanvasTexture(cv); TIEF_PUNKT.colorSpace = THREE.SRGBColorSpace;
+  }
+  const pg = new THREE.BufferGeometry();
+  pg.setAttribute('position', new THREE.Float32BufferAttribute(pkt, 3));
+  const p = new THREE.Points(pg, new THREE.PointsMaterial({ size: 11, sizeAttenuation: false, map: TIEF_PUNKT,
+    transparent: true, alphaTest: 0.2, depthTest: false, depthWrite: false, fog: false }));
+  p.frustumCulled = false; p.renderOrder = 8;
+  a.tiefe.add(l, p);
+  // Schildchen "17 m tief" neben dem Punkt am Grund (nur in der Naehe sichtbar, siehe schritt)
+  const gleich = {};
+  for (const it of liste) {
+    const text = tiefeText(it.h, a.en);
+    const s = gleich[text] || (gleich[text] = tiefeSchild(text));
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: s.t, transparent: true, depthTest: false, depthWrite: false,
+      fog: false, sizeAttenuation: false }));
+    sp.center.set(-0.12, 0.5);                       // rechts neben dem Punkt
+    sp.position.set(it.x, it.h * VEX, it.z);
+    sp.userData.seite = s.seite;
+    sp.renderOrder = 8;
+    a.tiefe.add(sp); a.schilder.push(sp);
+  }
 }
 
 /* ------------------------------------------------------------------ Markierung (wie der Ring der flachen Karte) */
@@ -1026,6 +1111,16 @@ function schritt(a, dt, t) {
     a.ringPunkt.material.size = 64 * puls;
     for (const m of a.bodenRinge) m.scale.setScalar(Math.max(40, dist * 0.11) * puls);
   }
+  // Tiefen-Schildchen: feste Groesse am Bildschirm, nur bei Fundorten in der Naehe
+  if (a.schilder && a.schilder.length) {
+    const hp = a.container.clientHeight || 600;
+    const k = 2 * Math.tan(THREE.MathUtils.degToRad(a.camera.fov / 2)) / hp * 22;   // 22 px hoch
+    const weit = Math.max(900, dist * 1.4);
+    for (const sp of a.schilder) {
+      sp.visible = z >= 6.3 && Math.hypot(sp.position.x - tg.x, sp.position.z - tg.z) < weit;
+      if (sp.visible) sp.scale.set(k * sp.userData.seite, k, 1);
+    }
+  }
   // Punktgroesse nach Zoom
   const ps = Math.max(10, Math.min(24, 10 + (z - 5.5) * 7));
   for (const o of a.punkte.children) if (o.isPoints) o.material.size = o.material.userData.gross ? ps * 1.6 + 6 : ps;
@@ -1051,7 +1146,7 @@ function close() {
   for (const key of [...a.chunks.keys()]) stueckWeg(a, key);
   a.scene.traverse(o => {
     if (o.geometry && !geteilt(o.geometry)) o.geometry.dispose();
-    if (o.material && !geteiltMat(o.material)) { if (o.material.map && o.material.map !== HELI_TEX && !Object.values(BILDER).includes(o.material.map)) o.material.map.dispose(); o.material.dispose(); }
+    if (o.material && !geteiltMat(o.material)) { if (o.material.map && o.material.map !== HELI_TEX && o.material.map !== TIEF_PUNKT && !Object.values(BILDER).includes(o.material.map)) o.material.map.dispose(); o.material.dispose(); }
   });
   a.controls.dispose();
   a.renderer.dispose();
