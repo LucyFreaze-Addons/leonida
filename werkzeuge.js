@@ -42,6 +42,7 @@ css.textContent = `
 #wzSheet .chipr{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 #wzSheet .chipr button{padding:6px 10px;border-radius:16px;background:var(--bg3);font-size:13px}
 #wzSheet .chipr button.on{background:var(--pink);color:#fff;font-weight:700}
+.wzl.zeit{background:#7b5cff26;color:#c9b8ff;font-weight:600}
 .wzl.geb{background:#3fd6e01a;color:#9be9ef}
 #wzSheet .crumb{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:13px;margin:4px 0}#wzSheet .crumb button{padding:4px 8px;border-radius:12px;background:var(--bg3)}#wzSheet .crumb b{padding:4px 8px}
 #wzSheet .gl button{display:flex;justify-content:space-between;width:100%;padding:10px;margin:4px 0;border-radius:10px;background:var(--bg3);text-align:left}#wzSheet .gl small{color:var(--dim)}
@@ -206,6 +207,7 @@ W.popup = function(id, p){
   if (L) { const sm = p.querySelector('.small'); if (sm) sm.insertAdjacentHTML('afterend', `<div class="wzl ${L.k}">${L.ic} ${esc(L.lab)}</div>`); }
   const G = geb(id); if (G) G.uw = uw(id);
   if (G) { const sm = p.querySelector('.small'); if (sm) sm.insertAdjacentHTML('afterend', gebLine(G)); }
+  if (ZEIT[id]) { const sm = p.querySelector('.small'); if (sm) sm.insertAdjacentHTML('afterend', zeitHtml(id)); }
   const inR = W.route.includes(id);
   let h = `<button id="wpR"${inR ? ' class="ok"' : ''}>${inR ? '🧭 ✓ ' + T('In der Route', 'In route') : '➕ ' + T('Zur Route', 'Add to route')}</button>`;
   if (W.rand === id) h += `<button id="wpRand">🎲 ${T('Noch eins', 'Another one')}</button>`;
@@ -427,6 +429,13 @@ const RX = [
 ];
 const LAB = {up: T('Oben', 'High up'), down: T('Unten', 'Below ground'), water: T('Im Wasser', 'In water')};
 const lageCache = {};
+/* 🕐 Zeit-Bedingungen (nur mit Quelle) – id: [DE, EN] */
+const ZEIT = (() => {
+  const gs = ['🕐 Nur nachts: Leuchtturm-Geister nach 22 Uhr, Wrack-Tauchgang gegen 1:30 Uhr, Geisterschiff nur kurz zwischen etwa 1:30 und 3 Uhr (laut PC Games)', '🕐 Night only: lighthouse ghosts after 10 pm, wreck dive around 1:30 am, ghost ship only briefly between about 1:30 and 3 am (according to PC Games)'];
+  return {'st-lucia-lighthouse-ghosts': gs, 'ghost-ship-lighthouse': gs, 'the-ghost-ship': gs, 'cursed-knife': gs};
+})();
+const zeitHtml = id => ZEIT[id] ? `<div class="wzl zeit">${esc(T(ZEIT[id][0], ZEIT[id][1]))}</div>` : '';
+W.zeit = zeitHtml;
 /* Texte, die mehrere Orte beschreiben (Anleitungen): keine Lage daraus raten */
 const LAGE_AUS = new Set(['st-lucia-lighthouse-ghosts', 'ghost-ship-lighthouse', 'the-ghost-ship', 'cursed-knife']);
 function lageOf(id){
@@ -440,7 +449,7 @@ function lageOf(id){
   }
   return lageCache[id] = r;
 }
-W.lage = id => { const L = lageOf(id), G = geb(id); if (G) G.uw = uw(id); return (L ? `<div class="wzl ${L.k}">${L.ic} ${esc(L.lab)}</div>` : '') + (G ? gebLine(G) : ''); };
+W.lage = id => { const L = lageOf(id), G = geb(id); if (G) G.uw = uw(id); return zeitHtml(id) + (L ? `<div class="wzl ${L.k}">${L.ic} ${esc(L.lab)}</div>` : '') + (G ? gebLine(G) : ''); };
 
 /* ---------- 🗺️ Gebiete: County › Ort › Viertel und Geländehöhe (Daten © GTADB.ORG und Mitwirkende, CC BY 4.0) ---------- */
 const GB = window.GEBIETE, LVN = {c: 'County', l: T('Ort', 'Town'), n: T('Viertel', 'Neighborhood')};
