@@ -10,7 +10,7 @@
  *       x, y      Weltkoordinaten der Mitte (wie in der App, y nach oben)
  *       zoom      Zoomstufe der flachen Karte (z. B. 6.2)
  *       rot       Drehung in Bogenmass (0 = Norden oben), optional
- *       markers   [{id, x, y, category, h?}]  h = Bodenhoehe in m (sonst aus window.GEBIETE); h < 0 -> Tiefe unter Wasser
+ *       markers   [{id, x, y, category, h?}]  h = Bodenhoehe in m (sonst aus window.GEBIETE); Tiefe nur, wenn window.WZ.uw(id) true ist
  *       opts      {
  *         iconUrl(cat)  -> URL oder null (null = farbiger Punkt)
  *         color(cat)    -> '#rrggbb' fuer farbige Punkte
@@ -853,8 +853,11 @@ function setMarkers(markers = []) {
 }
 
 /* ------------------------------------------------------------------ Fundorte unter Wasser: Tiefe zeigen
-   Bodenhoehe h (m) aus dem Marker oder aus window.GEBIETE (gtadb.org, CC BY 4.0). -300 = Messgrenze -> "300+ m". */
+   Nur wenn window.WZ.uw(id) true ist. Bodenhoehe h (m) aus dem Marker oder aus window.GEBIETE (gtadb.org, CC BY 4.0). -300 = Messgrenze -> "300+ m". */
 function bodenTiefe(m) {
+  // negatives h heisst nur "hier ist Wasser" – zeichnen nur, wenn ein Text sagt, dass der Fund wirklich unter Wasser liegt
+  const wz = window.WZ;
+  if (!wz || typeof wz.uw !== 'function' || !wz.uw(m.id)) return null;
   let h = m.h;
   if (h == null) { const d = window.GEBIETE && window.GEBIETE.d && window.GEBIETE.d[m.id]; h = d ? d[3] : null; }
   h = Number(h);
