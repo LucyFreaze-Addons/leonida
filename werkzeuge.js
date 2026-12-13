@@ -33,7 +33,7 @@ function doneOf(id){ if (String(id).startsWith('wz-note:')) { const n = noteOf(i
 const css = document.createElement('style');
 css.textContent = `
 #ztools{top:210px;font-size:21px}#ztools.on{color:#ffd23f;border-color:#ffd23f}
-#wzSheet{position:absolute;left:10px;right:10px;bottom:10px;z-index:6;background:#1f1830f5;border:1px solid var(--line);border-radius:14px;padding:12px;display:none;max-height:58%;overflow:auto}
+#wzSheet{position:absolute;left:10px;right:10px;bottom:10px;z-index:6;background:#1f1830f5;border:1px solid var(--line);border-radius:14px;padding:12px;display:none;max-height:45%;overflow:auto}
 #wzSheet h3{margin:0 0 8px;font-size:16px;padding-right:28px}
 #wzSheet .x{position:absolute;right:8px;top:6px;font-size:20px;color:var(--dim)}
 #wzSheet .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -179,7 +179,7 @@ function openNear(){
   $('#wnPos').onclick = () => waitTap('near');
   $('#wnRoute').onclick = openRoute;
   // Karte so zoomen, dass der Kreis passt
-  if (!M3D.open && W.pt) { const want = Math.log2(Math.min(map.W, map.H) * 0.42 / W.r * 128); map.cx = W.pt.x; map.cy = W.pt.y - W.r * 0.35; map.z = Math.min(5.8, Math.max(2.5, want)); renderMap(); }
+  if (!M3D.open && W.pt) { const want = Math.log2(Math.min(map.W * 0.45, map.H * 0.21) / W.r * 128); map.z = Math.min(5.8, Math.max(2.5, want)); map.cx = W.pt.x; map.cy = W.pt.y - map.H * 0.225 / k(); renderMap(); }
 }
 sheet.addEventListener('click', e => {
   const go = e.target.closest('[data-wgo]'); if (go) { const id = go.dataset.wgo; W.back = W.sheet; if (String(id).startsWith('wz-note:')) { openNote(id); return; } sheet.style.display = 'none'; W.sheet = null; map.hl = id; const m = byId[id]; goTo(m, 5); openPopup(id); return; }
@@ -259,8 +259,8 @@ function fitRoute(){
   const P = (W.ord || []).map(posOf).filter(Boolean).concat(W.pt ? [W.pt] : []); if (!P.length) return;
   if (M3D.open) leave3D();
   const xs = P.map(p => p.x), ys = P.map(p => p.y), w = Math.max(200, Math.max(...xs) - Math.min(...xs)), hh = Math.max(200, Math.max(...ys) - Math.min(...ys));
-  map.cx = (Math.max(...xs) + Math.min(...xs)) / 2; map.cy = (Math.max(...ys) + Math.min(...ys)) / 2 - hh * 0.35;
-  map.z = Math.min(5.8, Math.max(2, Math.log2(Math.min(map.W / (w * 1.25), map.H * 0.5 / hh) * 128)));
+  map.z = Math.min(5.8, Math.max(2, Math.log2(Math.min(map.W / (w * 1.25), map.H * 0.46 / (hh * 1.1)) * 128)));
+  map.cx = (Math.max(...xs) + Math.min(...xs)) / 2; map.cy = (Math.max(...ys) + Math.min(...ys)) / 2 - map.H * 0.225 / k();
   renderMap();
 }
 
@@ -729,8 +729,8 @@ function fitArea(){
   const a = W.ar && areas()[W.ar.lv][W.ar.name]; if (!a) { drawMarkers(); return; }
   if (M3D.open) leave3D();
   const [x0, y0, x1, y1] = a.box, w = Math.max(300, x1 - x0), hh = Math.max(300, y1 - y0);
-  map.cx = (x0 + x1) / 2; map.cy = (y0 + y1) / 2 - hh * 0.35;
-  map.z = Math.min(5.8, Math.max(1.8, Math.log2(Math.min(map.W / (w * 1.2), map.H * 0.5 / hh) * 128)));
+  map.z = Math.min(5.8, Math.max(1.8, Math.log2(Math.min(map.W / (w * 1.2), map.H * 0.46 / (hh * 1.1)) * 128)));
+  map.cx = (x0 + x1) / 2; map.cy = (y0 + y1) / 2 - map.H * 0.225 / k(); // Mitte der freien oberen Hälfte
   renderMap();
 }
 /* Umriss des gewählten Gebiets (Hülle um seine Fundorte) und Gebietsnamen */
