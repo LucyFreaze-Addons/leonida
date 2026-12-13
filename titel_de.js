@@ -1,5 +1,6 @@
 /* Von Hand übersetzte Namen (Teil 1) und Klammer-Zusätze. Gehört zu titel.js. */
 window.TITLE_DE = Object.assign(window.TITLE_DE || {}, {
+ "Vapid Brimstone Golfer (hot rod golf cart)":"Vapid Brimstone Golfer (Hot-Rod-Golfcart)",
  // Nebenaktivitäten, Beutekisten
  'Beach Volleyball':'Beachvolleyball','Car Meet':'Autotreffen','Sebring Circle Car Meet':'Autotreffen am Sebring Circle','Tennis Court':'Tennisplatz','Tennis Courts':'Tennisplätze','Tennis Stadium':'Tennisstadion',
  'Apollo Aggregates: warehouse loot & van trick':'Apollo Aggregates: Lager-Beute & Van-Trick','Black Loot Box':'Schwarze Beutekiste','Cash Box':'Geldkassette','Lockbox':'Geldkassette','Loot box':'Beutekiste','Two buried boxes':'Zwei vergrabene Kisten','Yellow Loot Boxes':'Gelbe Beutekisten',

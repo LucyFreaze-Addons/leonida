@@ -236,6 +236,7 @@ window.MISSIONS_RAW = `
 9|-|Dodo Rise (Meet with the Dodos Contact)|sf|-|Dodos Rising|Demonstranten
 9|-|Scarlet Sun (Return to Scarlet)|sf|-|Scarlet|-
 9|-|Help Kirk Find Mr. Mangrove|sf|-|Kirk|Kirk 3, nach „Suche nach Baumfiguren“, nur nachts. Mr. Mangrove erschießen gibt 10.000 $
+9|-|Vice City Portal (Malibu Club)|opt|-|Easter Egg|Funkturm, 12 Umspannwerke in fester Reihenfolge, Portal am Reaktor 2. Belohnung: Tommy Vercettis Hawaiihemd und Motorrad Western Malibu Zombie Bobber. Nicht verpassbar
 `;
 
 /* Deutsche Titel. Hauptmissionen nach redbull.com/de-de (Spielfassung), Nebenmissionen nach gtabase.com/de,
@@ -243,7 +244,7 @@ window.MISSIONS_RAW = `
 window.MISSIONS_DE = {
  'UFO Abduction':'UFO-Entführung',"Peewees' Billboards":'Peewees-Werbetafeln (Mr. Enigma)','Defeat Satan':'Besiege Satan','Manhunt':'Menschenjagd (Hyde Island)','Mushroom Trip':'Pilztrip',
  'Capri Cops':'Capri Cops (Nur auf Einladung)',"President Russo's Bunkers":'Präsident Russos Bunker','Project Rumba':'Projekt Rumba (Gehirnwäsche)',
- 'Help Kirk Find Mr. Mangrove':'Hilf Kirk, Mr. Mangrove zu finden',
+ 'Help Kirk Find Mr. Mangrove':'Hilf Kirk, Mr. Mangrove zu finden','Vice City Portal':'Vice-City-Portal (Malibu Club)',
  'Find Transgressors':'Finde Transgressors',"Wyman's '70 Riata":'Wymans ’70 Riata',"Wyman's '64 Mamba GT":'Wymans ’64 Mamba GT','Find Kit Cars':'Finde Kit Cars',"Wyman's Born Free Deviant":'Wymans Born Free Deviant',
  'Prologue':'Prolog','Gone Fishing':'Angeltour','Gear Up':'Zu den Waffen','Lab Fees':'Laborgebühren','Just a Scratch':'Nur ein Kratzer',
  'Unwanted Attention':'Unerwünschte Aufmerksamkeit','Pipework':'Rohre verlegen',"Get Shirley's Rum":'Hol Shirleys Rum','Steal the Scooter':'Den Roller stehlen',

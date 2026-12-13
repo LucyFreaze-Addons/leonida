@@ -175,7 +175,8 @@ window.MISSION_HINT_EN = {
 "Sisters of the Sea (Help Free the Orca)": "Protesters",
 "Twin Flames (Shut Down the Fracking Site)": "Protesters",
 "Dodo Rise (Meet with the Dodos Contact)": "Protesters",
-"Help Kirk Find Mr. Mangrove": "Kirk 3, after his tree-figure search, nights only. Shooting Mr. Mangrove gives $10,000"
+"Help Kirk Find Mr. Mangrove": "Kirk 3, after his tree-figure search, nights only. Shooting Mr. Mangrove gives $10,000",
+"Vice City Portal": "Radio tower, 12 substations in a fixed order, portal at Reactor 2. Reward: Tommy Vercetti's Hawaiian shirt and the Western Malibu Zombie Bobber motorcycle. Not missable"
 };
 window.MISSION_DESC_EN = {
 "Find Halifax": "Halifax vanished with the statue – search the shop for clues and find him at the motel.",
