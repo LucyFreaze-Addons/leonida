@@ -427,9 +427,12 @@ const RX = [
 ];
 const LAB = {up: T('Oben', 'High up'), down: T('Unten', 'Below ground'), water: T('Im Wasser', 'In water')};
 const lageCache = {};
+/* Texte, die mehrere Orte beschreiben (Anleitungen): keine Lage daraus raten */
+const LAGE_AUS = new Set(['st-lucia-lighthouse-ghosts', 'ghost-ship-lighthouse', 'the-ghost-ship', 'cursed-knife']);
 function lageOf(id){
   if (id in lageCache) return lageCache[id];
   const m = byId[id]; let r = null;
+  if (LAGE_AUS.has(id)) return lageCache[id] = null;
   if (m && LAGE_CAT[m.category]) { const c = LAGE_CAT[m.category]; r = {k: c[0], ic: c[1], w: c[2], lab: c[2]}; }
   else {
     const txt = [(window.CARD_TXT || {})[id], TIPS[id]].filter(Boolean).join(' ');
