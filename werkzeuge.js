@@ -540,6 +540,86 @@ const ZEIT = {
 "🌩️ Bei Gewitter kann ein Blitz die goldene Kugel entzünden",
 "🌩️ In a thunderstorm, lightning can set the golden globe on fire",
 "conquestcapped.com"
+],
+"dog-on-a-jetski": [
+"🚤 Mit dem Boot raus in die offene See der Gambit Bay, dann weg vom Boot und von den Inseln schwimmen",
+"🚤 Take a boat out into the open sea of Gambit Bay, then swim away from the boat and the islands",
+"conquestcapped.com"
+],
+"cool-dog-on-a-jet-ski": [
+"🚤 Mit dem Boot raus in die offene See der Gambit Bay, dann weg vom Boot und von den Inseln schwimmen",
+"🚤 Take a boat out into the open sea of Gambit Bay, then swim away from the boat and the islands",
+"conquestcapped.com"
+],
+"capri-cops-kidnap-you": [
+"📖 Erst nach der Kapitel-2-Mission „Coffee Break“ · 🚔 gesucht werden und sich der Streife ergeben",
+"📖 Only after the chapter 2 mission \"Coffee Break\" · 🚔 get a wanted level and surrender to the patrol",
+"conquestcapped.com"
+],
+"fox-furry-cornered-by-police": [
+"🕐 Nachts · ⚠️ Verpassbar: vorbei, wenn die Polizei den Fuchs zuerst erschießt · 🚐 Furry-Transporter nötig",
+"🕐 At night · ⚠️ Missable: over if the police shoot the fox first · 🚐 furry van needed",
+"conquestcapped.com"
+],
+"the-ritual-of-sacrifice": [
+"👤 Eine bewusstlose Person aufs Pentagramm werfen · 🔥 Den Dämon tötet nur ein Molotowcocktail oder Benzin",
+"👤 Throw an unconscious person onto the pentagram · 🔥 only a Molotov or petrol kills the demon",
+"conquestcapped.com"
+],
+"spaceship-house": [
+"🕐 Nach 2 Uhr · Leiter an der Hausrückseite hoch und auf den Stuhl setzen",
+"🕐 After 2 am · climb the ladder at the back of the house and sit on the chair",
+"conquestcapped.com"
+],
+"ufo-event-suspicious-car": [
+"🕐 Ab ca. 22 Uhr, am zuverlässigsten nach 2 Uhr · 👤 allein im Auto · 📖 jedes Kapitel · das verlassene Auto erscheint nicht immer",
+"🕐 From about 10 pm, most reliable after 2 am · 👤 alone in the car · 📖 any chapter · the abandoned car does not always appear",
+"conquestcapped.com"
+],
+"donnie-s-aviators": [
+"⚠️ Verpassbar: nur in Kapitel 1, gibt es nur einmal",
+"⚠️ Missable: only in chapter 1, only once",
+"conquestcapped.com"
+],
+"yard-sale-arthur-morgan-hat": [
+"🕐 Tagsüber · 📖 ab Kapitel 2 (vorher ist der Flohmarkt leer) · ⚠️ verpassbar · 35 $",
+"🕐 Daytime · 📖 from chapter 2 (the yard sale is empty before) · ⚠️ missable · $35",
+"conquestcapped.com"
+],
+"exotic-animals-front-hidden-stash": [
+"⚔️ Erst die bewaffneten Männer erledigen · ⚠️ Das Geld ist weg, wenn du den Ort verlässt",
+"⚔️ Take out the armed men first · ⚠️ the money is gone if you leave the area",
+"conquestcapped.com"
+],
+"president-russo-s-pistol": [
+"🔦 Taschenlampe mitnehmen: Die Bunker haben am Anfang keinen Strom",
+"🔦 Bring a flashlight: the bunkers start without power",
+"conquestcapped.com"
+],
+"brainwasher-1922": [
+"🔦 Taschenlampe mitnehmen · 📖 Gehirnwäsche-Rätsel im versteckten Raum des zweiten Bunkers, erst nach dem Bunker des Präsidenten",
+"🔦 Bring a flashlight · 📖 brainwash puzzle in the hidden room of the second bunker, only after the president's bunker",
+"conquestcapped.com"
+],
+"the-sniper-of-la-perle-1": [
+"📖 Kapitel 3: Flyer „Last Sniper of La Perle“ scannen, dann gibt es die geheime Playlist",
+"📖 Chapter 3: scan the \"Last Sniper of La Perle\" flyer to unlock the secret playlist",
+"conquestcapped.com"
+],
+"the-sniper-of-la-perle-2": [
+"📖 Kapitel 3: Flyer „Last Sniper of La Perle“ scannen, dann gibt es die geheime Playlist",
+"📖 Chapter 3: scan the \"Last Sniper of La Perle\" flyer to unlock the secret playlist",
+"conquestcapped.com"
+],
+"the-sniper-of-la-perle-3": [
+"📖 Kapitel 3: Flyer „Last Sniper of La Perle“ scannen, dann gibt es die geheime Playlist",
+"📖 Chapter 3: scan the \"Last Sniper of La Perle\" flyer to unlock the secret playlist",
+"conquestcapped.com"
+],
+"the-sniper-of-la-perle-4": [
+"📖 Kapitel 3: Flyer „Last Sniper of La Perle“ scannen, dann gibt es die geheime Playlist",
+"📖 Chapter 3: scan the \"Last Sniper of La Perle\" flyer to unlock the secret playlist",
+"conquestcapped.com"
 ]
 };
 const zeitHtml = id => ZEIT[id] ? `<div class="wzl zeit">${esc(T(ZEIT[id][0], ZEIT[id][1]))} <small style="opacity:.75;font-weight:400">(${T('laut', 'per')} ${esc(ZEIT[id][2])})</small></div>` : '';
