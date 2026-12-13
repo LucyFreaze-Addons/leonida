@@ -1346,7 +1346,7 @@ function stepsHtml(m){
 /* ---------- Extras ---------- */
 const ex = { tab: LS.get('exTab','autos'), q:'', openOnly: false, fk: LS.get('exFk','') };
 function eur(n){ return n ? (EN ? '$' + n.toLocaleString('en-US') : n.toLocaleString('de-DE') + ' $') : T('gratis','free'); }
-function exTabs(){ return [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['notiz',T('📝 Notizen','📝 Notes')],...(window.TATTOOS ? [['tattoo','🖋️ Tattoos']] : []),['fort',T('📊 Fortschritt','📊 Progress')]]; }
+function exTabs(){ return [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['profil',T('😈 Verbrecherprofil','😈 Criminal profile')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['notiz',T('📝 Notizen','📝 Notes')],...(window.TATTOOS ? [['tattoo','🖋️ Tattoos']] : []),['fort',T('📊 Fortschritt','📊 Progress')]]; }
 function renderExtra(){
   bgApply();
   const E = window.EXTRAS; const el = $('#vExtra');
@@ -1456,6 +1456,15 @@ function renderExtra(){
     for (const x of l) h += row(x.id, `<div class="t">${x.geheim ? '🔒 ' : '📻 '}${esc(x.t)} <span class="small">${esc(x.f)}</span></div><div class="s">🎵 ${esc(x.g)}</div>${x.mo ? `<div class="c">🎙️ ${esc(x.mo)}</div>` : ''}${x.wie ? `<div class="tip">${esc(x.wie)}</div>` : ''}`, x.m);
     if (sq && !l.length) h += none('Nichts gefunden.','Nothing found.');
     h += `<div class="small">${T('Quellen','Sources')}: ${esc(E.radioQ)}</div>`;
+  } else if (ex.tab === 'profil' && E.profil) {
+    const P = E.profil, li = a => `<ul style="margin:4px 0 0 18px;padding:0">${a.map(x => `<li style="margin:3px 0">${esc(x)}</li>`).join('')}</ul>`;
+    h += `<div class="tip">${esc(P.info)}</div>`;
+    h += `<div class="set">${T('Die 5 Stufen (von gut nach schlecht)','The 5 tiers (best to worst)')}<span></span></div>`;
+    for (const [n, c, d] of P.stufen) h += `<div class="item"><div class="txt"><div class="t"><span style="color:${c}">●</span> ${esc(n)}</div><div class="s">${esc(d)}</div></div></div>`;
+    h += `<div class="card"><h2>👍 ${T('Profil verbessern','Improve your profile')}</h2>${li(P.besser)}</div>`;
+    h += `<div class="card"><h2>👎 ${T('Das macht es schlechter','This makes it worse')}</h2>${li(P.schlechter)}</div>`;
+    h += `<div class="card"><h2>⛽ ${T('Tankstellen-Route zum Senken','Gas station route to lower it')}</h2>${li(P.tank)}</div>`;
+    h += `<div class="tip">${esc(P.hinweis)}</div><div class="small">${T('Quellen','Sources')}: ${esc(P.q)}</div>`;
   } else if (ex.tab === 'stats' && E.stats) {
     h += `<div class="tip">${esc(E.statsInfo)}</div>`;
     h += `<div class="sum">${serPicsHtml('training-fitness')}</div>`;
