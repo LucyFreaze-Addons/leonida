@@ -645,7 +645,26 @@ W.ar = LS.get('wzAr', null);
 W.gebNamen = () => LS.get('wzGebN', true) !== false;
 function geb(id){
   if (!GB) return null; const m = byId[id]; const a = GB.d[id] || (m && m._dupOf && GB.d[m._dupOf]); if (!a) return null;
-  const s = i => i >= 0 && GB.s[i] !== 'Unknown' ? GB.s[i] : null; return {n: s(a[0]), l: s(a[1]), c: s(a[2]) || '~', h: a[3]};
+  const s = i => i >= 0 && GB.s[i] !== 'Unknown' ? GB.s[i] : null;
+  const r = {n: s(a[0]), l: s(a[1]), c: s(a[2]) || '~', h: a[3]};
+  if (!r.l && r.c !== '~') { const nl = nearL()[m ? (m._dupOf || id) : id]; if (nl) { r.l = nl; r.ln = true; } }
+  return r;
+}
+/* gtadb hat bei manchen Fundorten am Ortsrand nur das County. Liegt ein solcher Punkt höchstens 300 m
+   neben Fundorten eines Orts im selben County, zählt er als „bei <Ort>“ dazu. */
+let NL = null;
+function nearL(){
+  if (NL) return NL; NL = {};
+  const raw = id => { const a = GB.d[id]; if (!a) return null; const s = i => i >= 0 && GB.s[i] !== 'Unknown' ? GB.s[i] : null; return {l: s(a[1]), c: s(a[2])}; };
+  const G = 300, grid = {}, key = (x, y) => Math.floor(x / G) + ',' + Math.floor(y / G);
+  const ms = Object.values(byId).filter(m => !m._dupOf);
+  for (const m of ms) { const r = raw(m.id); if (r && r.l) (grid[key(m.x, m.y)] = grid[key(m.x, m.y)] || []).push([m, r]); }
+  for (const m of ms) { const r = raw(m.id); if (!r || r.l || !r.c) continue;
+    let best = null, bd = G; const gx = Math.floor(m.x / G), gy = Math.floor(m.y / G);
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const [o, ro] of grid[(gx + dx) + ',' + (gy + dy)] || []) {
+      if (ro.c !== r.c) continue; const d = Math.hypot(o.x - m.x, o.y - m.y); if (d < bd) { bd = d; best = ro.l; } }
+    if (best) NL[m.id] = best; }
+  return NL;
 }
 W.geb = geb;
 /* '~' = kein County bei gtadb: offenes Meer, Riffe und kleine Inseln außerhalb der Countys */
@@ -660,7 +679,7 @@ function uw(id){
 }
 W.uw = id => { const G = geb(id); return !!(G && G.h != null && G.h <= -0.5 && uw(id)); };
 function gebLine(G){
-  const w = [G.n, G.l, G.c].filter(Boolean).map(dn);
+  const w = [G.n, G.l && G.ln ? T('bei ', 'near ') + G.l : G.l, G.c].filter(Boolean).map(dn);
   const h = G.h == null ? '' : (w.length ? ' · ' : '') + (G.h > -0.5 ? `⛰️ ${T('Gelände', 'Ground')} ${fmtH(Math.max(0, G.h))} ${T('ü. Meer', 'above sea')}` : !G.uw ? `🌊 ${T('Hier ist Wasser, Grund', 'Water here, bottom')} ${G.h <= -299.5 ? '300+ m' : fmtH(-G.h)} ${T('tief', 'deep')}` : G.h <= -299.5 ? T('🤿 Tauchen: Grund 300 m oder tiefer', '🤿 Diving: bottom 300 m or deeper') : G.h <= -4 ? `🤿 ${T('Tauchen: Grund', 'Diving: bottom')} ${fmtH(-G.h)} ${T('tief', 'deep')}` : `🏊 ${T('Flach: Grund', 'Shallow: bottom')} ${Math.max(1, Math.floor(-G.h))} m ${T('tief, Schwimmen oder Boot reicht', 'deep, swimming or a boat is enough')}`);
   return w.length || h ? `<div class="wzl geb" title="${T('Gebiet und Geländehöhe: GTADB.ORG und Mitwirkende, CC BY 4.0', 'Area and ground height: GTADB.ORG and contributors, CC BY 4.0')}">🗺️ ${esc(w.join(' · '))}${h}</div>` : '';
 }
@@ -713,7 +732,7 @@ function openArea(keep){
       for (const m of byC[c].slice(0, 60)) h += rowHtml(m, W.pt ? dist(m, W.pt) : null);
     }
   }
-  h += `<div class="small" style="margin-top:10px;color:var(--dim)">${T('Gebiete und Geländehöhe: GTADB.ORG und Mitwirkende, CC BY 4.0. Nicht jeder Fundort hat ein Viertel oder einen Ort, dann zählt er nur zum County. Fundorte ohne County (offenes Meer, Riffe, kleine Inseln) stehen unter „🌊 Meer und außerhalb“. Die Höhe ist die des Geländes, nicht die des Fundorts (z. B. auf einem Dach).', 'Areas and ground height: GTADB.ORG and contributors, CC BY 4.0. Not every spot has a neighborhood or town; then it only counts for the county. Spots without a county (open sea, reefs, small islands) are under "🌊 Sea and outside". The height is the ground, not the spot itself (e.g. on a roof).')}</div>`;
+  h += `<div class="small" style="margin-top:10px;color:var(--dim)">${T('Gebiete und Geländehöhe: GTADB.ORG und Mitwirkende, CC BY 4.0. Nicht jeder Fundort hat ein Viertel oder einen Ort. Punkte ohne Ort, die höchstens 300 m neben einem Ort liegen, zählen als „bei …“ dazu, alle anderen nur zum County. Fundorte ohne County (offenes Meer, Riffe, kleine Inseln) stehen unter „🌊 Meer und außerhalb“. Die Höhe ist die des Geländes, nicht die des Fundorts (z. B. auf einem Dach).', 'Areas and ground height: GTADB.ORG and contributors, CC BY 4.0. Not every spot has a neighborhood or town. Spots without a town within 300 m of one count as "near …", all others only for the county. Spots without a county (open sea, reefs, small islands) are under "🌊 Sea and outside". The height is the ground, not the spot itself (e.g. on a roof).')}</div>`;
   openSheet('area', h);
   sheet.querySelectorAll('[data-ga]').forEach(b => b.onclick = () => { const v = b.dataset.ga; W.ar = v ? {lv: v.split('|')[0], name: v.slice(2)} : null; LS.set('wzAr', W.ar); openArea(); });
   $('#wzAll').onchange = e => { W.all = e.target.checked; LS.set('wzAll', W.all); openArea(true); };
