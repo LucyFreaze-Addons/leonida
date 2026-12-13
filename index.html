@@ -1194,7 +1194,16 @@ const MISSIONS = (window.MISSIONS_RAW||'').trim().split('\n').filter(l => l && !
   const H = EN && window.MISSION_HINT_EN || {};
   return {key:'ms:'+ch+'|'+name, ch:+ch, nr, name, de: EN ? '' : (DE[name] || DE[base] || ''), type, who, giver, note: H[name] || H[base] || note, i};
 });
-const kap = { mode: LS.get('kapMode','mis'), filter: LS.get('kapFilter','all'), open: null, openOnly: LS.get('kapOpenOnly', false), steps: LS.get('kapSteps',''), jump: true };
+const kap = { mode: LS.get('kapMode','mis'), filter: LS.get('kapFilter','all'), open: null, openOnly: LS.get('kapOpenOnly', false), steps: LS.get('kapSteps',''), jump: true, q: '' };
+/* Missionssuche (Wunsch Cheffe 13.12.): deutscher und englischer Name, Auftraggeber, Ort, Beschreibung und Schritte */
+const kNorm = t => String(t || '').toLowerCase().replace(/[’'„“"]/g, '');
+function kapHit(m){
+  const ws = kNorm(kap.q).split(/\s+/).filter(Boolean); if (!ws.length) return true;
+  if (!m._q) { const base = m.name.replace(/ \(.*\)$/,'').trim(), D = window.MISSION_DESC || {}, DE2 = window.MISSION_DESC_EN || {}, S = window.MISSION_STEPS || {}, SE = window.MISSION_STEPS_EN || {};
+    const st = x => x ? [...(x.s || []), x.t || ''].join(' ') : '';
+    m._q = kNorm([m.name, m.de, m.who, m.giver, m.note, D[m.name] || D[base], DE2[m.name] || DE2[base], st(S[m.name] || S[base]), st(SE[m.name] || SE[base])].join(' ')); }
+  return ws.every(w => m._q.includes(w));
+}
 function kapOpen(n){ return MISS.filter(x => x.ch===n && !missDone(x)).length + MISSIONS.filter(m => m.ch===n && m.type==='timed' && !found[m.key]).length; }
 function updateKapBadge(){
   const n = kapOpen(LS.get('chapter',1)), b = $('#kapBadge');
@@ -1210,6 +1219,7 @@ function renderKap(){
     <div class="chips">${[['mis',T('📜 Missionen','📜 Missions')],['miss',T('⚠️ Nicht verpassen','⚠️ Don\'t miss')]].map(m => `<button class="chip${kap.mode===m[0]?' on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>`;
   if (kap.mode==='mis') {
     h += `<div class="chips">${[['all',T('Alle','All')],['main',T('Haupt','Main')],['opt','Optional'],['sf','Strangers & Freaks'],['timed',T('⏳ Sanduhr','⏳ Timed')]].map(f => `<button class="chip${kap.filter===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+      <input class="search" id="kq" type="search" placeholder="${T('🔍 Mission suchen (z. B. Spülung, Flush, Dr. Merle)','🔍 Search mission (e.g. Flush, Dr. Merle)')}" value="${esc(kap.q)}" style="margin-top:8px">
       <label class="tog"><input type="checkbox" id="kOpen"${kap.openOnly?' checked':''}>${T('Erledigte ausblenden','Hide completed')}</label>
       <div class="c" style="margin-top:6px"><span style="color:#4ade80">🕒 ${T('geht auch später','can wait')}</span> · <span style="color:#ff6b8b">⚠️ ${T('nur in diesem Kapitel','this chapter only')}</span> · ⏳ ${T('sofort machen','do it right away')}</div>`;
     const next = MISSIONS.find(m => m.ch===cur && m.type==='main' && !found[m.key]);
@@ -1226,10 +1236,13 @@ function renderKap(){
     if (kap.mode==='mis') {
       const all = MISSIONS.filter(m => mCh(m)===c.n);
       const done = all.filter(m => found[m.key]).length;
+      const hits = kap.q.trim() ? all.filter(kapHit).length : -1;
+      if (hits === 0) continue;
+      const isOpen = hits > 0 || kap.open.has(c.n);
       h += `<div class="chap${cls}"><h2 data-tog="${c.n}"><div>${isOpen?'▾':'▸'} ${c.name}${tag}${CH_SUB[c.n]?`<div class="small">${CH_SUB[c.n]}</div>`:''}</div><span>${done} / ${all.length}</span></h2>`;
       if (isOpen) {
         if (c.lock) h += `<div class="lock">🔒 ${T('Kein Zurück ab:','No way back from:')} ${esc(c.lock)}</div>`;
-        const shown = all.filter(m => (kap.filter==='all' || m.type===kap.filter) && !(kap.openOnly && found[m.key]));
+        const shown = all.filter(m => (kap.filter==='all' || m.type===kap.filter) && !(kap.openOnly && found[m.key]) && kapHit(m));
         if (!shown.length) h += `<div class="empty">${T('Nichts offen 🎉','Nothing left 🎉')}</div>`;
         for (const m of shown) {
           const d = !!found[m.key], t = MTYPE[m.type] || ['?','#888'];
@@ -1266,8 +1279,12 @@ function renderKap(){
     }
   }
   h += `<div class="small">${T('Quellen','Sources')}: powerpyx.com, games.gg, promptowy.com, game-checklists.com, vifieldguide.com (${T('Stand','as of')} 27.11.2026). ${T('Reihenfolge und Namen weichen je nach Quelle leicht ab.','Order and names differ slightly between sources.')}</div>`;
-  const el = $('#vKap'), st = el.scrollTop;
-  el.innerHTML = h; el.scrollTop = st;
+  if (kap.mode==='mis' && kap.q.trim() && !MISSIONS.some(kapHit)) h += `<div class="empty">${T('Keine Mission gefunden','No mission found')}</div>`;
+  const el = $('#vKap'), st = el.scrollTop, oldQ = document.activeElement && document.activeElement.id === 'kq' ? document.activeElement : null;
+  el.innerHTML = h;
+  if (oldQ) { const nq = el.querySelector('#kq'); if (nq) { nq.replaceWith(oldQ); oldQ.focus(); } }
+  el.scrollTop = st;
+  { const kq = el.querySelector('#kq'); if (kq) kq.oninput = () => { kap.q = kq.value; clearTimeout(renderKap.t); renderKap.t = setTimeout(() => renderKap(), 250); }; }
   if (kap.jump && kap.steps && kap.mode === 'mis' && curView === 'vKap') { kap.jump = false; const d = el.querySelector(`details.steps[open]`); if (d) d.closest('.item').scrollIntoView({block:'start'}); }
   el.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { LS.set('chapter', +b.dataset.ch); kap.open = new Set([+b.dataset.ch]); updateKapBadge(); renderKap(); });
   el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { kap.mode = b.dataset.mode; LS.set('kapMode', kap.mode); renderKap(); });

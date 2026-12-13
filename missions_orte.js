@@ -293,8 +293,15 @@ window.MISSION_LINKS = {
 
 /* Eigene Screenshots (Randys Liste im Spiel, 03.12.2026) */
 window.MISSION_PICS = {
+"The Final Flush": [
+"fotos_eigen/noflushers-plakat-a.jpg",
+"fotos_eigen/noflushers-plakat-b.jpg"
+],
 "Randy: Ascot Paragon": [
-"fotos_eigen/randy-01-ascot-paragon.jpg"
+"fotos_eigen/randy-01-ascot-paragon.jpg",
+"fotos_eigen/randy-01-ascot-paragon-b.jpg",
+"fotos_eigen/randy-01-ascot-paragon-c.jpg",
+"fotos_eigen/randy-01-ascot-paragon-d.jpg"
 ],
 "Randy: Grotti Itali RSX": [
 "fotos_eigen/randy-02-grotti-itali-rsx.jpg"
