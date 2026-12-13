@@ -453,7 +453,7 @@ const dn = nm => nm === '~' ? T('🌊 Meer und außerhalb', '🌊 Sea and outsid
 const fmtH = h => (EN ? h.toFixed(1) : h.toFixed(1).replace('.', ',')) + ' m';
 function gebLine(G){
   const w = [G.n, G.l, G.c].filter(Boolean).map(dn);
-  const h = G.h == null ? '' : (w.length ? ' · ' : '') + (G.h >= 0 ? `⛰️ ${T('Gelände', 'Ground')} ${fmtH(G.h)} ${T('ü. Meer', 'above sea')}` : G.h <= -299.5 ? T('🌊 Grund: 300 m oder mehr unter dem Meeresspiegel', '🌊 Bottom: 300 m or more below sea level') : `🌊 ${T('Grund', 'Bottom')} ${fmtH(-G.h)} ${T('unter dem Meeresspiegel', 'below sea level')}`);
+  const h = G.h == null ? '' : (w.length ? ' · ' : '') + (G.h > -0.5 ? `⛰️ ${T('Gelände', 'Ground')} ${fmtH(Math.max(0, G.h))} ${T('ü. Meer', 'above sea')}` : G.h <= -299.5 ? T('🤿 Tauchen: Grund 300 m oder tiefer', '🤿 Diving: bottom 300 m or deeper') : G.h <= -4 ? `🤿 ${T('Tauchen: Grund', 'Diving: bottom')} ${fmtH(-G.h)} ${T('tief', 'deep')}` : `🏊 ${T('Flach: Grund', 'Shallow: bottom')} ${fmtH(-G.h)} ${T('tief, Schwimmen oder Boot reicht', 'deep, swimming or a boat is enough')}`);
   return w.length || h ? `<div class="wzl geb" title="${T('Gebiet und Geländehöhe: GTADB.ORG und Mitwirkende, CC BY 4.0', 'Area and ground height: GTADB.ORG and contributors, CC BY 4.0')}">🗺️ ${esc(w.join(' · '))}${h}</div>` : '';
 }
 /* Gebiets-Verzeichnis: je Stufe Name → {ids, x, y (Mitte), box, Eltern} */

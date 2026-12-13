@@ -861,13 +861,13 @@ function bodenTiefe(m) {
   return h != null && isFinite(h) && h < -0.5 ? h : null;
 }
 function tiefeText(h, en) {
-  const t = h <= -299.5 ? '300+' : String(Math.max(1, Math.round(-h)));
-  return t + (en ? ' m deep' : ' m tief');
+  const t = h <= -299.5 ? '300+' : String(h > -4 ? Math.max(1, Math.floor(-h)) : Math.round(-h));   // Schwimmen zeigt hoechstens 3 m
+  return (h <= -4 ? '\u{1F93F} ' : '\u{1F3CA} ') + t + (en ? ' m deep' : ' m tief');   // unter 4 m: schwimmen, ab 4 m: tauchen
 }
 let TIEF_PUNKT = null;
 function tiefeSchild(text) {
   const cv = document.createElement('canvas'), g = cv.getContext('2d');
-  const f = 'bold 26px system-ui,sans-serif';
+  const f = 'bold 26px system-ui,"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
   g.font = f;
   const w = Math.ceil(g.measureText(text).width) + 28;
   cv.width = w; cv.height = 40;
