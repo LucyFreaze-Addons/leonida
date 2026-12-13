@@ -25,7 +25,7 @@ function delNote(n){ const g = LS.get('notesGone', {}); g[n.id] = Date.now(); LS
 const fmtM = d => d >= 1000 ? (d / 1000).toLocaleString(LOC, {maximumFractionDigits: 1}) + ' km' : Math.round(d / 10) * 10 + ' m';
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const noteOf = id => W.notes.find(n => 'wz-note:' + n.id === id);
-function posOf(id){ if (String(id).startsWith('wz-note:')) { const n = noteOf(id); return n ? {x: n.x, y: n.y} : null; } const m = byId[id]; return m ? {x: m.x, y: m.y} : null; }
+function posOf(id){ if (String(id).startsWith('wz-note:')) { const n = noteOf(id); return n ? {x: n.x, y: n.y} : null; } const m = byId[id]; return m && !m._hide ? {x: m.x, y: m.y} : null; }
 function nameOf(id){ if (String(id).startsWith('wz-note:')) { const n = noteOf(id); return n ? '📝 ' + n.txt.split('\n')[0].slice(0, 60) : '?'; } const m = byId[id]; return m ? (m._de || m.title) : '?'; }
 function doneOf(id){ if (String(id).startsWith('wz-note:')) { const n = noteOf(id); return !n || !!n.done; } return isFound(id); }
 

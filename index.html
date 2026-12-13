@@ -1082,13 +1082,17 @@ function applyData(txt){
   const MERGE = new Set(['collectible-cards', 'magazines', 'reading-extra']);
   const mkey = m => m.category + '|' + (m._canon || m.title).replace(/\s*#\d+$/, '').replace(/^book:\s*/i, '').trim().toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
   const cardKeep = {};
+  /* Doppelte Sammelkarten: der Punkt, der zum Fundort-Text passt, gewinnt (Prüfung Cheffe 13.12.) */
+  const CARD_PREFER = new Set(['right-wing-america-s-hero-card-right-wing-red-035', 'los-santos-corkers-card-victor-maravilla-standard-033', 'vice-city-narcos-card-bryson-powers-standard-029']);
   for (const m of markers) if (MERGE.has(m.category)) {
     const k = cardKeep[mkey(m)];
-    if (!k || (MISS_BY_MARKER[m.id] && !MISS_BY_MARKER[k])) cardKeep[mkey(m)] = m.id;
+    if (!k || (CARD_PREFER.has(m.id) && !CARD_PREFER.has(k)) || (!CARD_PREFER.has(k) && MISS_BY_MARKER[m.id] && !MISS_BY_MARKER[k])) cardKeep[mkey(m)] = m.id;
   }
   for (const m of markers) {
-    delete m._dupOf; delete m._alt;
+    delete m._dupOf; delete m._alt; delete m._hide;
     if (MERGE.has(m.category) && cardKeep[mkey(m)] !== m.id) m._dupOf = cardKeep[mkey(m)];
+    /* Jede Sammelkarte gibt es nur einmal: der zweite Punkt führt zu nichts und kommt nicht auf die Karte */
+    if (m._dupOf && m.category === 'collectible-cards') m._hide = true;
   }
   const DL_TIP = T("Anwalt im Müllcontainer (auch „Mann im Müllcontainer“), als Jason oder Lucia. Er springt aus einem von über 20 Müllcontainern in Vice City, oft wenn du vor der Polizei fliehst, und will Pillen. Gib ihm Zombix oder andere Drogen, dann bekommst du einen Rechtstipp. Beim 3. Treffen mit Drogen schenkt er dir die Pistole „Dumpster K17 MCD“ (Müllcontainer K17 MCD). Danach kann er dich bei niedriger Fahndungsstufe in seinem Container verstecken. Hast du Schmuck dabei, will er manchmal den statt Drogen. Alle Container: unter Easter Eggs. Quelle: gtabase.com", "Dumpster Lawyer (also “Dumpster Man”), as Jason or Lucia. He pops out of one of more than 20 dumpsters in Vice City, often while you flee from the police, and asks for pills. Give him Zombix or other drugs and you get a bit of legal advice. At the 3rd meeting with drugs he gives you the pistol “Dumpster K17 MCD”. After that he can hide you in his dumpster at a low wanted level. If you carry jewelry he sometimes wants that instead. All dumpsters: under Easter Eggs. Source: gtabase.com");
   for (const m of markers) {
@@ -1099,7 +1103,7 @@ function applyData(txt){
       if (found[m.id] && !found[m._dupOf]) found[m._dupOf] = found[m.id];
       delete found[m.id];
       const de0 = window.deTitle ? deTitle(m.title) : m.title; m._de = EN ? m.title : de0; m._other = EN ? de0 : m.title; m._t = '';
-      (altByCat[m.category] = altByCat[m.category] || []).push(m);
+      if (!m._hide) (altByCat[m.category] = altByCat[m.category] || []).push(m);
       continue;
     }
     const de = window.deTitle ? deTitle(m.title) : m.title;
@@ -1110,7 +1114,7 @@ function applyData(txt){
     if (m.category === 'collectible-cards') m._set = cm ? cm[1] : T('Sonstige','Other');
     (byCat[m.category] = byCat[m.category] || []).push(m);
   }
-  for (const m of markers) if (m._dupOf && byId[m._dupOf]) (byId[m._dupOf]._alt = byId[m._dupOf]._alt || []).push(m.id);
+  for (const m of markers) if (m._dupOf && !m._hide && byId[m._dupOf]) (byId[m._dupOf]._alt = byId[m._dupOf]._alt || []).push(m.id);
   // „556 Apokalypse“ war kurz ein eigener Eintrag: Haken an die Cockroach Xtreme 556 geben
   if (found['x:w-556-apokalypse']) { found['cockroach-xtreme-556-assault-rifle'] = found['cockroach-xtreme-556-assault-rifle'] || found['x:w-556-apokalypse']; delete found['x:w-556-apokalypse']; }
   // Waffen: andere Schreibweisen (z. B. 1922/1992) mit durchsuchbar machen
@@ -2017,7 +2021,7 @@ function openPopup(id){
   const po = $('#po'); if (po) po.onclick = () => { const v = !isOwned(id); setOwned(id, v); if (v && !isFound(id)) setFound(id, true); openPopup(id); drawMarkers(); };
   $('#pc').onclick = () => pickPhoto(id);
   $('#pw').onclick = () => openUrl(FAN_MAP + encodeURIComponent(id));
-  $('#pl').onclick = () => { closePopup(); list.mode='items'; list.cat=m.category; list.q=''; list.region=''; list.limit=100000; list.scrollTo=id; show('vList'); };
+  $('#pl').onclick = () => { closePopup(); list.mode='items'; list.cat=m.category; list.q=''; list.region=''; list.limit=100000; list.scrollTo=m._dupOf||id; show('vList'); };
   if (window.WZ) WZ.popup(id, p);
   drawMarkers();
 }
