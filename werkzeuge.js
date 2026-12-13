@@ -772,6 +772,7 @@ function drawAreas(){
     if (H.length > 2) { ctx.beginPath(); H.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fillStyle = '#3fd6e01c'; ctx.fill(); ctx.lineWidth = 2; ctx.setLineDash([7, 5]); ctx.strokeStyle = '#3fd6e0'; ctx.stroke(); ctx.setLineDash([]); }
   }
   if (!W.gebNamen()) return;
+  if (W.route.some(id => posOf(id) && !doneOf(id))) return; // Route sichtbar: Namen würden die Nummern verdecken
   const A = areas(), z = map.z;
   const lv = z < 3.2 ? ['c'] : z < 4.5 ? ['l'] : ['n', 'l'];
   const fs = z < 3.2 ? 13 : z < 4.5 ? 12 : 11;
@@ -847,7 +848,7 @@ document.addEventListener('click', e => { if (!document.body.classList.contains(
 W.settingsCard = () => `<div class="card"><h2>⚙️ ${T('Anzeige', 'Display')}</h2>
   <label class="tog"><input type="checkbox" id="wzKomp"${W.kompakt() ? ' checked' : ''}>▤ ${T('Kompaktmodus: Listen nur mit Namen und Haken (Tippen auf den Namen zeigt Details)', 'Compact mode: lists only with names and checkmarks (tap a name for details)')}</label>
   <label class="tog" style="margin-top:6px"><input type="checkbox" id="wzWach"${W.wakeOn() ? ' checked' : ''}>☀️ ${T('Display an lassen, solange die App offen ist (braucht mehr Akku)', 'Keep the screen on while the app is open (uses more battery)')}</label>
-  <label class="tog" style="margin-top:6px"><input type="checkbox" id="wzGebN"${W.gebNamen() ? ' checked' : ''}>🗺️ ${T('Gebietsnamen auf der Karte zeigen (antippen = Gebiet wählen)', 'Show area names on the map (tap = choose area)')}</label>
+  <label class="tog" style="margin-top:6px"><input type="checkbox" id="wzGebN"${W.gebNamen() ? ' checked' : ''}>🗺️ ${T('Gebietsnamen auf der Karte zeigen (antippen = Gebiet wählen, ausgeblendet solange eine Route da ist)', 'Show area names on the map (tap = choose area, hidden while a route is shown)')}</label>
   <p class="small" style="color:var(--dim)">${T('Auf der Karte gibt es außerdem 🧭 Werkzeuge: Was ist in der Nähe, Zufallsziel, Notiz-Pins und Route.', 'The map also has 🧭 tools: what is nearby, random target, note pins and route.')}</p></div>`;
 W.bindSettings = () => {
   const kb = $('#wzKomp'); if (kb) kb.onchange = e => { LS.set('kompakt', e.target.checked); document.body.classList.toggle('kompakt', e.target.checked); };
