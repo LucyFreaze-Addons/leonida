@@ -38,6 +38,7 @@ window.MISSIONS_RAW = `
 1|21|Don Gone|main|Jason|Head to Donnie's Trailer|⚠️ Revolver aus Donnies Kofferraum holen, bevor das Auto zerstört wird
 1|-|Donnie's Lost Drugs|opt|Jason|-|Tasche aus dem gesunkenen Boot, 1.200 $
 1|22|Recalibration|main|Jason|Talk to Lucia|Angeln mit Cal. 💾 Danach speichern, alles Verpassbare erledigen
+1|-|Mushroom Trip (Obstacle Course)|sf|-|-|🕵️ Geheim, ab Kapitel 1 (gleich nach dem Prolog): Container am Lake Tallaloko. Belohnung: mehr Ausdauer für die Figur, die isst. ✅ Geht nur mit einer Figur, darum gut wählen. Selbst getestet (06.12.)
 1|23|Tourist Trap|main|Jason, dann Lucia|Take Up Mattia's Offer|🔒 Ab hier kein Zurück
 1|24|Home Sweet Home|main|Lucia|-|Flucht vor der Großfahndung in Key Lento
 1|25|Discharge Time|main|Lucia & Jason|-|Krankenhaus in Vice City, Ende von Kapitel 1
@@ -72,7 +73,6 @@ window.MISSIONS_RAW = `
 2|-|UFO Abduction|sf|-|-|🕵️ Geheim, ohne Markierung: ab Kapitel 2 nachts nach 22 Uhr in Kelly County. Belohnung: dauerhaft mehr Gesundheit, Ausdauer und Fokus
 2|-|Defeat Satan|sf|-|Dave und Beelzebub|🕵️ Geheim: spät nachts in Port Gellhorn. Belohnung: mehr Gesundheit, Schrotflinte, Tattoo
 2|-|Manhunt (Hyde Island)|sf|-|-|🕵️ Geheim: Hyde Island oder die Frau mit dem Sofa. Belohnung etwa 15.000 $ und Scharfschützengewehr
-2|-|Mushroom Trip (Obstacle Course)|sf|-|-|🕵️ Geheim: Container am Lake Tallaloko. Belohnung: mehr Ausdauer für die Figur, die isst. ✅ Geht nur mit einer Figur, darum gut wählen. Selbst getestet (06.12.)
 2|-|Steal Vehicles for Moses|sf|-|Moses|Zählt nicht für die Strangers-Trophäe
 2|-|Collect Moses' Gift|sf|-|Moses|Zählt nicht für die Strangers-Trophäe
 2|-|Bret's Hunting Decks|sf|-|Bret Vogel|Trophäe „Fair Game“
