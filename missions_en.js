@@ -86,7 +86,7 @@ window.MISSION_HINT_EN = {
 "Gellhorn's Missing Tourists": "Counts for the Strangers trophy",
 "Missing Person (Return to the Trophy Room)": "Counts for the Strangers trophy",
 "UFO Abduction": "🕵️ Secret, no marker: from Chapter 2, at night after 10 PM in Kelly County. Reward: permanently more health, stamina and Focus",
-"Defeat Satan": "🕵️ Secret: late at night in Port Gellhorn. Reward: more health, shotgun, tattoo",
+"Defeat Satan": "🕵️ Secret, after “Coffee Break” (Ch. 2): between 10 PM and 4 AM in Port Gellhorn, Jason or Lucia only. Reward: more health, shotgun, tattoo",
 "Manhunt (Hyde Island)": "🕵️ Secret: Hyde Island or the woman with the couch. Reward about $15,000 and a sniper rifle",
 "Mushroom Trip (Obstacle Course)": "🕵️ Secret, from Chapter 1 (right after the prologue): container at Lake Tallaloko. Reward: more stamina for the character who eats. ✅ Only works for one character, so choose carefully. Tested myself (06.12.)",
 "Steal Vehicles for Moses": "Does not count for the Strangers trophy",

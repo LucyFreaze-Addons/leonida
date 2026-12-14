@@ -477,8 +477,8 @@ const ZEIT = {
 "conquestcapped.com"
 ],
 "easter-egg-satan": [
-"🕐 Garagenlicht ab ca. 22 Uhr, sicher zwischen 0 und 4 Uhr · 📖 ab Kapitel 2 · 👤 allein, freundlich mit den zwei Rockern in der roten Garage reden",
-"🕐 Garage light from about 10 pm, reliably between midnight and 4 am · 📖 chapter 2 or later · 👤 alone, talk friendly to the two bikers in the red garage",
+"🕐 Garagenlicht ab ca. 22 Uhr, sicher zwischen 0 und 4 Uhr · 📖 ab Kapitel 2 nach „Kaffeepause“ · 👤 nur Jason oder Lucia, allein, freundlich mit den zwei Rockern in der roten Garage reden",
+"🕐 Garage light from about 10 pm, reliably between midnight and 4 am · 📖 chapter 2 after “Coffee Break” · 👤 Jason or Lucia only, alone, talk friendly to the two bikers in the red garage",
 "conquestcapped.com"
 ],
 "mushroom-trip": [
