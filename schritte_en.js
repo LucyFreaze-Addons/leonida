@@ -543,13 +543,13 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "Ride Or Die": {
 "s": [
 "Watch Dre’Quan talk to the DJ upstairs in the Eris store.",
-"Get DWNPLY's sneakers: pay $1,580 or haggle and follow the seller.",
+"Get DWNPLY's sneakers: pay $1,580 or haggle and follow the seller. If the shoes are sold out, they are in the storeroom on the ground floor by the changing rooms and can be stolen there (✅ Found myself, Dec 14).",
 "Follow Dre’Quan into the VIP lounge and give DWNPLY the shoes.",
 "Take DWNPLY's keys.",
 "Escape with Dre’Quan.",
 "Steal DWNPLY's car in the parking garage and drive to the speed shop."
 ],
-"c": "Buy the sneakers or take them."
+"c": "Buy the sneakers, take them or steal them from the storeroom (ground floor, changing rooms)."
 },
 "Raul's Next Job": {
 "s": [
