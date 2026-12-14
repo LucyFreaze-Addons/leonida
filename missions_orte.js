@@ -293,6 +293,16 @@ window.MISSION_LINKS = {
 
 /* Eigene Screenshots (Randys Liste im Spiel, 03.12.2026) */
 window.MISSION_PICS = {
+"Defeat Satan": [
+"fotos_eigen/satan-a-garage.jpg",
+"fotos_eigen/satan-b-beelzebub-dave.jpg",
+"fotos_eigen/satan-c-lieferwagen.jpg",
+"fotos_eigen/satan-d-satan.jpg",
+"fotos_eigen/satan-e-kampf.jpg",
+"fotos_eigen/satan-f-thron.jpg",
+"fotos_eigen/satan-g-belohnung.jpg",
+"fotos_eigen/satan-h-hoellenbrut.jpg"
+],
 "The Final Flush": [
 "fotos_eigen/noflushers-plakat-a.jpg",
 "fotos_eigen/noflushers-plakat-b.jpg"
