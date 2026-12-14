@@ -344,7 +344,7 @@ function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '')
 <script src="schritte.js"></script>
 <script src="missions_text.js"></script>
 <script src="missions_orte.js"></script><script src="schritte2.js"></script><script>LJS("extras_medi")</script><script>LJS("extras_cheats")</script><script>LJS("extras_raub")</script><script>LJS("extras_trophaeen")</script><script>LJS("extras_fortschritt")</script><script src="extras_waffen.js"></script><script src="updates.js"></script><script src="extras_fahrzeuge.js"></script><script src="fahrzeuge_spiel.js"></script>
-<script src="en_daten.js"></script><script src="fundorte_en.js"></script><script src="missions_en.js"></script><script src="schritte_en.js"></script><script src="schritte2_en.js"></script><script src="waffen_en.js"></script>
+<script src="en_daten.js"></script><script src="fundorte_en.js"></script><script src="missions_en.js"></script><script src="schritte_en.js"></script><script src="schritte2_en.js"></script><script src="eier.js"></script><script src="waffen_en.js"></script>
 <script src="titel.js"></script>
 <script>
 'use strict';
@@ -1123,6 +1123,7 @@ function applyData(txt){
     m._t = (m.title + ' ' + de + ' ' + (m.locality||'') + ' ' + (TIPS[m.id]||'') + ' ' + ((window.CARD_TXT||{})[m.id]||'') + ' ' + ((window.CARD_TXT_EN||{})[m.id]||'')).toLowerCase();
     const cm = /^(.*?) card: (.*)$/i.exec(m.title);
     if (m.category === 'collectible-cards') m._set = cm ? cm[1] : T('Sonstige','Other');
+    if (m.category === 'easter-eggs') { const g = (window.EGG_GROUPS || []).find(g => new RegExp(g[0], 'i').test(m.id + ' ' + m.title)); if (g) { m._set = T(g[1], g[2]); m._so = g[3]; } }
     (byCat[m.category] = byCat[m.category] || []).push(m);
   }
   for (const m of markers) if (m._dupOf && !m._hide && byId[m._dupOf]) (byId[m._dupOf]._alt = byId[m._dupOf]._alt || []).push(m.id);
@@ -1180,15 +1181,20 @@ const PONR_MISSIONS = new Set(['Tourist Trap','Checking Out','The Cartel Heist',
    Strangers & Freaks bleiben offen, auch nach der Story. Ausnahmen hier. */
 const M_NUR_KAPITEL = new Set(["Get Shirley's Rum","Steal the Scooter","Pick up Groceries & Drop Off Groceries","Buy Flowers","Buy Lucia a Necklace","Get The Chop","Get Lucia's Clothes","Meditate with Lucia","Find the Lost Drugs","Clock Out","Ring the Bell!","Pick Up A Gun","Bad Driver!"]);
 const M_SPAETER = new Set(["Peewees' Billboards"]);
+/* Easter Eggs (eier.js, Wunsch Cheffe 14.12.): verschiebbar, außer sie sind verpassbar */
+const EGG_TAG = new Set(window.EGG_TAG || []), EGG_MISS = window.EGG_MISS || {};
+function isEgg(m){ return m.type === 'egg' || EGG_TAG.has(m.name.replace(/ \(.*\)$/,'').trim()); }
 function mLater(m){
   if (m.type === 'main' || m.type === 'timed' || m.ch === 9) return false;
   const b = m.name.replace(/ \(.*\)$/,'').trim();
+  if (m.type === 'egg') return !EGG_MISS[b];
   return !M_NUR_KAPITEL.has(b) && (m.type === 'sf' || M_SPAETER.has(b));
 }
 function mWann(m){
   if (m.type === 'main' || m.type === 'timed' || m.ch === 9) return '';
   const b = m.name.replace(/ \(.*\)$/,'').trim();
   if (M_NUR_KAPITEL.has(b)) return `<div class="mw nur">⚠️ ${T('Nur in diesem Kapitel, danach weg','Only in this chapter, gone afterwards')}</div>`;
+  if (EGG_MISS[b]) return `<div class="mw nur">⚠️ ${T('Verpassbar:','Missable:')} ${esc(T(EGG_MISS[b][0], EGG_MISS[b][1]))}</div>`;
   if (!mLater(m)) return '';
   const mv = mCh(m) !== m.ch;
   const opts = [1,2,3,4,5,9].filter(n => n >= m.ch).map(n => `<option value="${n}"${mCh(m) === n ? ' selected' : ''}>${n === 9 ? T('Nach der Story / jederzeit','After the story / anytime') : T('Kapitel ','Chapter ') + n}${n === m.ch ? ' (Start)' : ''}</option>`).join('');
@@ -1198,7 +1204,7 @@ function mWann(m){
 /* Nebenmissionen auf ein späteres Kapitel verschieben (nur Planung, Haken bleibt gleich) */
 let msMove = LS.get('msMove', {});
 function mCh(m){ const n = msMove[m.key]; return n === undefined || !mLater(m) ? m.ch : n; }
-const MTYPE = {main:[T('Haupt','Main'),'#3fd6e0'], part:[T('Teil der Hauptmission','Part of main mission'),'#3fd6e0'], car:[T('🚗 Randys Wunschliste','🚗 Randy’s wish list'),'#f9a825'], opt:['Optional','#4ade80'], sf:['Strangers & Freaks','#c792ff'], timed:[T('⏳ Sanduhr','⏳ Timed'),'#ff4fa3']};
+const MTYPE = {main:[T('Haupt','Main'),'#3fd6e0'], part:[T('Teil der Hauptmission','Part of main mission'),'#3fd6e0'], car:[T('🚗 Randys Wunschliste','🚗 Randy’s wish list'),'#f9a825'], opt:['Optional','#4ade80'], sf:['Strangers & Freaks','#c792ff'], timed:[T('⏳ Sanduhr','⏳ Timed'),'#ff4fa3'], egg:[T('🥚 Easter Egg','🥚 Easter egg'),'#ffb74d']};
 const MISSIONS = (window.MISSIONS_RAW||'').trim().split('\n').filter(l => l && !l.startsWith('#')).map((l,i) => {
   const [ch,nr,name,type,who,giver,note] = l.split('|');
   const DE = window.MISSIONS_DE || {}, base = name.replace(/ \(.*\)$/,'').trim();
@@ -1229,7 +1235,7 @@ function renderKap(){
     <div class="chips" style="margin-top:6px">${CHAPTERS.map(c => `<button class="chip${c.n===cur?' on':''}" data-ch="${c.n}">${c.n?T('Kap. ','Ch. ')+c.n:T('Prolog','Prologue')}</button>`).join('')}</div>
     <div class="chips">${[['mis',T('📜 Missionen','📜 Missions')],['miss',T('⚠️ Nicht verpassen','⚠️ Don\'t miss')]].map(m => `<button class="chip${kap.mode===m[0]?' on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>`;
   if (kap.mode==='mis') {
-    h += `<div class="chips">${[['all',T('Alle','All')],['main',T('Haupt','Main')],['opt','Optional'],['sf','Strangers & Freaks'],['timed',T('⏳ Sanduhr','⏳ Timed')]].map(f => `<button class="chip${kap.filter===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+    h += `<div class="chips">${[['all',T('Alle','All')],['main',T('Haupt','Main')],['opt','Optional'],['sf','Strangers & Freaks'],['egg','🥚 Easter Eggs'],['timed',T('⏳ Sanduhr','⏳ Timed')]].map(f => `<button class="chip${kap.filter===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
       <input class="search" id="kq" type="search" placeholder="${T('🔍 Mission suchen (z. B. Spülung, Flush, Dr. Merle)','🔍 Search mission (e.g. Flush, Dr. Merle)')}" value="${esc(kap.q)}" style="margin-top:8px">
       <label class="tog"><input type="checkbox" id="kOpen"${kap.openOnly?' checked':''}>${T('Erledigte ausblenden','Hide completed')}</label>
       <div class="c" style="margin-top:6px"><span style="color:#4ade80">🕒 ${T('geht auch später','can wait')}</span> · <span style="color:#ff6b8b">⚠️ ${T('nur in diesem Kapitel','this chapter only')}</span> · ⏳ ${T('sofort machen','do it right away')}</div>`;
@@ -1253,7 +1259,7 @@ function renderKap(){
       h += `<div class="chap${cls}"><h2 data-tog="${c.n}"><div>${isOpen?'▾':'▸'} ${c.name}${tag}${CH_SUB[c.n]?`<div class="small">${CH_SUB[c.n]}</div>`:''}</div><span>${done} / ${all.length}</span></h2>`;
       if (isOpen) {
         if (c.lock) h += `<div class="lock">🔒 ${T('Kein Zurück ab:','No way back from:')} ${esc(c.lock)}</div>`;
-        const shown = all.filter(m => (kap.filter==='all' || m.type===kap.filter) && !(kap.openOnly && found[m.key]) && kapHit(m));
+        const shown = all.filter(m => (kap.filter==='all' || m.type===kap.filter || (kap.filter==='egg' && isEgg(m))) && !(kap.openOnly && found[m.key]) && kapHit(m));
         if (!shown.length) h += `<div class="empty">${T('Nichts offen 🎉','Nothing left 🎉')}</div>`;
         for (const m of shown) {
           const d = !!found[m.key], t = MTYPE[m.type] || ['?','#888'];
@@ -1267,7 +1273,7 @@ function renderKap(){
           const desc = MD[m.name] || MD[m.name.replace(/ \(.*\)$/,'').trim()] || '';
           h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
             <div class="txt">${msThumb(m)}<div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
-            <div class="s"><span style="color:${t[1]}">${t[0]}</span>${dash(m.who)?' · 👤 '+esc(m.who):''}${dash(m.giver)?' · 📍 '+esc(m.giver):''}</div>
+            <div class="s"><span style="color:${t[1]}">${t[0]}</span>${m.type!=='egg'&&isEgg(m)?` · <span style="color:#ffb74d">🥚 Easter Egg</span>`:''}${dash(m.who)?' · 👤 '+esc(m.who):''}${dash(m.giver)?' · 📍 '+esc(m.giver):''}</div>
             ${mWann(m)}${window.WZ?WZ.trMs(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
         }
       }
@@ -1787,6 +1793,13 @@ function altHtml(m){
   }
   return m._alt && m._alt.length ? `<div class="links">${m._alt.map((id, i) => `<button data-jp="${esc(id)}">📍 ${m.category === 'collectible-cards' ? T('Anderer möglicher Fundort','Other possible spot') : T('Weiteres Exemplar','Another copy')}${m._alt.length > 1 ? ' ' + (i + 2) : ''}</button>`).join('')}</div>` : '';
 }
+/* Kartenpunkt → Mission mit Anleitung (z. B. Easter Eggs, Wunsch Cheffe 14.12.) */
+let PLACE_MS = null;
+function msOfMarker(id){
+  if (!PLACE_MS) { PLACE_MS = {}; const P = window.MISSION_PLACES || {}; for (const b in P) for (const [pid] of P[b]) (PLACE_MS[pid] = PLACE_MS[pid] || []).includes(b) || PLACE_MS[pid].push(b); }
+  const l = (PLACE_MS[id] || []).map(b => MISSIONS.find(x => mBase(x.name) === b)).filter(Boolean).slice(0, 3);
+  return l.length ? `<div class="links">${l.map(x => `<button data-jm="${esc(mBase(x.name))}">📜 ${T('Anleitung:','Guide:')} ${esc(x.de || x.name)} · ${x.ch === 9 ? T('jederzeit','anytime') : x.ch ? T('Kap. ','Ch. ') + x.ch : T('Prolog','Prologue')}</button>`).join('')}</div>` : '';
+}
 function itemHtml(m){
   const reg = [REGIONS[m.region]||m.region, m.locality].filter(Boolean).join(' · ');
   const tip = TIPS[m.id];
@@ -1795,7 +1808,7 @@ function itemHtml(m){
     <div class="txt"><div class="t">${esc(m._de||m.title)}${newIds[m.id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
       <div class="s">${list.mode==='search'?esc(catInfo(m.category)[1])+' · ':''}${esc(reg)}</div>
       ${mediOf(m.id)?`<div class="links">${mediBtns(mediOf(m.id))}</div>`:''}
-      ${canOwn(m)?ownBtn(m.id):''}${autoOfMarker(m.id)?`<button class="ownb" data-xjump="autos" data-xq="${esc(autoOfMarker(m.id).t)}">🆓 ${T('Gratis-Auto: Anleitung','Free car: guide')}</button>`:''}${kapHint(m.id)}${window.WZ?WZ.lage(m.id):''}${tip?`<div class="tip">${esc(tip)}</div>`:''}${markerSer(m.id)}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
+      ${canOwn(m)?ownBtn(m.id):''}${autoOfMarker(m.id)?`<button class="ownb" data-xjump="autos" data-xq="${esc(autoOfMarker(m.id).t)}">🆓 ${T('Gratis-Auto: Anleitung','Free car: guide')}</button>`:''}${kapHint(m.id)}${msOfMarker(m.id)}${window.WZ?WZ.lage(m.id):''}${tip?`<div class="tip">${esc(tip)}</div>`:''}${markerSer(m.id)}${descHtml(m)}${fundHtml(m.id)}${altHtml(m)}${picsHtml(m.id)}${srcHtml(m.id)}</div>
     <div class="act"><button class="go" title="${T('Auf meiner Karte','On my map')}">🗺️</button><button class="cam" title="${T('Eigenes Foto','Own photo')}">📷</button><button class="web" title="${T('Fan-Karte im Browser','Fan map in browser')}">🌐</button></div></div>`;
 }
 function renderItems(el, partial){
@@ -1811,8 +1824,8 @@ function renderItems(el, partial){
   const qw = list.mode==='items' ? list.q.trim().toLowerCase().split(/\s+/).filter(Boolean) : [];
   const ownOn = list.own && items.some(canOwn);
   let shown = items.filter(m => (!hideFound || !isFound(m.id)) && (!onlyFound || isFound(m.id)) && (!ownOn || isOwned(m.id)) && (!list.region || m.region===list.region) && qw.every(w => m._t.includes(w)));
-  const isCards = list.mode==='items' && list.cat==='collectible-cards';
-  if (isCards) shown = shown.slice().sort((a,b) => a._set.localeCompare(b._set) || a.title.localeCompare(b.title));
+  const isCards = list.mode==='items' && (list.cat==='collectible-cards' || (list.cat==='easter-eggs' && (window.EGG_GROUPS||[]).length));
+  if (isCards) shown = shown.slice().sort((a,b) => (a._so||0) - (b._so||0) || String(a._set).localeCompare(String(b._set)) || String(a._de||a.title).localeCompare(String(b._de||b.title)));
   const regs = [...new Set(items.map(m=>m.region))];
   let body = '', lastSet = null, n = 0;
   const setCount = {};

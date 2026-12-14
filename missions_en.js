@@ -85,7 +85,7 @@ window.MISSION_HINT_EN = {
 "Veteran Hunted (Meet Bret)": "Bret 1, Jason only",
 "Gellhorn's Missing Tourists": "Counts for the Strangers trophy",
 "Missing Person (Return to the Trophy Room)": "Counts for the Strangers trophy",
-"UFO Abduction": "🕵️ Secret, no marker: from Chapter 2, at night after 10 PM in Kelly County. Reward: bonus to one stat",
+"UFO Abduction": "🕵️ Secret, no marker: from Chapter 2, at night after 10 PM in Kelly County. Reward: permanently more health, stamina and Focus",
 "Defeat Satan": "🕵️ Secret: late at night in Port Gellhorn. Reward: more health, shotgun, tattoo",
 "Manhunt (Hyde Island)": "🕵️ Secret: Hyde Island or the woman with the couch. Reward about $15,000 and a sniper rifle",
 "Mushroom Trip (Obstacle Course)": "🕵️ Secret: container at Lake Tallaloko. Reward: more stamina for the character who eats. ✅ Only works for one character, so choose carefully. Tested myself (06.12.)",

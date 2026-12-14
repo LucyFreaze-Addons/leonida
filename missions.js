@@ -69,7 +69,7 @@ window.MISSIONS_RAW = `
 2|-|Veteran Hunted (Meet Bret)|sf|Jason|Bret Vogel|Bret 1, nur Jason
 2|-|Gellhorn's Missing Tourists|sf|-|Alvan|Zählt für die Strangers-Trophäe
 2|-|Missing Person (Return to the Trophy Room)|sf|-|Alvan|Zählt für die Strangers-Trophäe
-2|-|UFO Abduction|sf|-|-|🕵️ Geheim, ohne Markierung: ab Kapitel 2 nachts nach 22 Uhr in Kelly County. Belohnung: Bonus auf einen Wert
+2|-|UFO Abduction|sf|-|-|🕵️ Geheim, ohne Markierung: ab Kapitel 2 nachts nach 22 Uhr in Kelly County. Belohnung: dauerhaft mehr Gesundheit, Ausdauer und Fokus
 2|-|Defeat Satan|sf|-|Dave und Beelzebub|🕵️ Geheim: spät nachts in Port Gellhorn. Belohnung: mehr Gesundheit, Schrotflinte, Tattoo
 2|-|Manhunt (Hyde Island)|sf|-|-|🕵️ Geheim: Hyde Island oder die Frau mit dem Sofa. Belohnung etwa 15.000 $ und Scharfschützengewehr
 2|-|Mushroom Trip (Obstacle Course)|sf|-|-|🕵️ Geheim: Container am Lake Tallaloko. Belohnung: mehr Ausdauer für die Figur, die isst. ✅ Geht nur mit einer Figur, darum gut wählen. Selbst getestet (06.12.)
