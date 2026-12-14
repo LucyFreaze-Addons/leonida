@@ -293,6 +293,15 @@ window.MISSION_LINKS = {
 
 /* Eigene Screenshots (Randys Liste im Spiel, 03.12.2026) */
 window.MISSION_PICS = {
+"Dexter": [
+"fotos_eigen/dexter-auto-a-parkplatz.jpg",
+"fotos_eigen/dexter-auto-b-suv.jpg",
+"fotos_eigen/dexter-auto-c-kennzeichen.jpg",
+"fotos_eigen/dexter-boot-a-treppe-zum-steg.jpg",
+"fotos_eigen/dexter-boot-b-am-steg.jpg",
+"fotos_eigen/dexter-boot-c-tauchausruestung.jpg",
+"fotos_eigen/dexter-boot-d-lure-predator.jpg"
+],
 "Defeat Satan": [
 "fotos_eigen/satan-a-garage.jpg",
 "fotos_eigen/satan-b-beelzebub-dave.jpg",
