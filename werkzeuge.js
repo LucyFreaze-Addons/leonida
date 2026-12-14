@@ -71,7 +71,11 @@ body.kompakt .item .chk{width:26px;height:26px;font-size:14px;border-radius:7px}
 body.kompakt .item .txt .t{font-size:14px}
 body.kompakt .item:not(.auf) :is(.pics,.desc,.fund,.tip,.mdesc,.fcred,.src,.alt,.troph-orig,.wzl){display:none}
 body.kompakt .item:not(.auf) .txt>.s~.s{display:none}
-body.kompakt .item:not(.auf) :is(.links,.ownb,.act .cam,.act .web){display:none}
+body.kompakt .item:not(.auf) :is(.ownb,.act .cam,.act .web){display:none}
+/* Kompakt: Sprung-Links (📍 Karte, 📜 Anleitung, 🔢/🚗 Extras, 🏆 Trophäe, Kategorie) und Haken bleiben sichtbar,
+   nur Fotos/Foto-Links erst beim Aufklappen (Wunsch Cheffe 14.12.) */
+body.kompakt .item:not(.auf) .links:not(:has([data-jp],.pchkw,[data-jm],[data-jx],[data-trj],[data-cat],[data-xt],.mk)){display:none}
+body.kompakt .item:not(.auf) .links>:not([data-jp],.pchkw,[data-jm],[data-jx],[data-trj],[data-cat],[data-xt],.mk){display:none}
 body.kompakt .item .act button{padding:3px;font-size:15px}
 body.kompakt .card{padding:10px;margin-bottom:8px}
 body.kompakt .sum{padding:8px;margin-bottom:8px}
