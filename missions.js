@@ -71,7 +71,7 @@ window.MISSIONS_RAW = `
 2|-|Gellhorn's Missing Tourists|sf|-|Alvan|Zählt für die Strangers-Trophäe
 2|-|Missing Person (Return to the Trophy Room)|sf|-|Alvan|Zählt für die Strangers-Trophäe
 2|-|UFO Abduction|sf|-|-|🕵️ Geheim, ohne Markierung: ab Kapitel 2 nachts nach 22 Uhr in Kelly County. Belohnung: dauerhaft mehr Gesundheit, Ausdauer und Fokus
-2|-|Defeat Satan|sf|-|Dave und Beelzebub|🕵️ Geheim, ab „Kaffeepause“ (Kap. 2): zwischen 22 und 4 Uhr in Port Gellhorn, nur Jason oder Lucia. Belohnung: mehr Gesundheit, Schrotflinte, Tattoo
+2|-|Defeat Satan|sf|-|Dave und Beelzebub|🕵️ Geheim, ab „Kaffeepause“ (Kap. 2): zwischen 22 und 4 Uhr in Port Gellhorn, nur Jason oder Lucia, kostet 1 Beziehungsstufe (am besten bei 4/4). Belohnung: mehr Gesundheit, Schrotflinte, Tattoo
 2|-|Manhunt (Hyde Island)|sf|-|-|🕵️ Geheim: Hyde Island oder die Frau mit dem Sofa. Belohnung etwa 15.000 $ und Scharfschützengewehr
 2|-|Steal Vehicles for Moses|sf|-|Moses|Zählt nicht für die Strangers-Trophäe
 2|-|Collect Moses' Gift|sf|-|Moses|Zählt nicht für die Strangers-Trophäe
