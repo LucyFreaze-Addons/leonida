@@ -74,7 +74,7 @@ window.RECHT = {
   },
   hinweise: {
     titel: 'Hinweise und Haftung',
-    stand: 'Stand: 30. November 2026',
+    stand: 'Stand: 15. Dezember 2026',
     teile: [
       ['Inoffizielle Fan-App', [
         'Leonida-Sammler ist ein kostenloses, nicht-kommerzielles Fanprojekt ohne Werbung.',
@@ -95,7 +95,8 @@ window.RECHT = {
         'Karte und Ortsdaten: gtadb.org und Mitwirkende, Lizenz CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.de). Die Kartenteile wurden von gta6-maps.net neu zugeschnitten und hier unverändert übernommen.',
         'Gebiete (County, Ort, Viertel) und Geländehöhe je Fundort: api.gtadb.org, GTADB.ORG und Mitwirkende, Lizenz CC BY 4.0. Einmal abgefragt und in der App gespeichert, die App fragt dort nichts nach.',
         'Fundort-Liste: gta6-maps.net.',
-        'Tipps, Missions-Schritte, Fundort-Texte und Übersetzungen: in eigenen Worten geschrieben.',
+        'Fundort-Texte der Sammelkarten: überwiegend nach dem englischen Fextralife-Wiki (gta6.wiki.fextralife.com) ins Deutsche übersetzt und bearbeitet, einzelne nach Eurogamer, conquestcapped.com oder selbst im Spiel geprüft.',
+        'Missions-Schritte, Tipps, Codes und Trophäen-Hinweise: eigene Zusammenfassungen, unter anderem nach GTAbase, Readdork, 4fansites.de, conquestcapped.com und Eurogamer, dazu eigene Tests im Spiel.',
         'Fotos im Foto-Paket: eigene Screenshots der Spieler, mit deren Zustimmung.'
       ]],
       ['Etwas falsch oder ein Rechte-Problem?', [

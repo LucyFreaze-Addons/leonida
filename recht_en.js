@@ -75,7 +75,7 @@ window.RECHT = {
   },
   hinweise: {
     titel: 'Notes and Liability',
-    stand: 'As of: November 30, 2026',
+    stand: 'As of: December 15, 2026',
     teile: [
       ['Unofficial fan app', [
         'This is a translation for convenience. The German version is legally binding.',
@@ -97,7 +97,8 @@ window.RECHT = {
         'Map and location data: gtadb.org and contributors, license CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.de). The map tiles were re-cut by gta6-maps.net and are used here unchanged.',
         'Areas (county, town, neighborhood) and ground height per spot: api.gtadb.org, GTADB.ORG and contributors, license CC BY 4.0. Fetched once and stored in the app; the app does not query it.',
         'Location list: gta6-maps.net.',
-        'Tips, mission steps, location texts and translations: written in our own words.',
+        'Location texts of the collectible cards: mostly translated and adapted from the English Fextralife wiki (gta6.wiki.fextralife.com), some based on Eurogamer, conquestcapped.com or checked by ourselves in the game.',
+        'Mission steps, tips, codes and trophy hints: our own summaries, based among others on GTAbase, Readdork, 4fansites.de, conquestcapped.com and Eurogamer, plus our own tests in the game.',
         'Photos in the photo pack: players\' own screenshots, with their consent.'
       ]],
       ['Something wrong or a rights problem?', [
