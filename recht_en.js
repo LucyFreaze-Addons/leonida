@@ -9,7 +9,7 @@ window.IMPRESSUM = {
 window.RECHT = {
   datenschutz: {
     titel: 'Privacy Policy',
-    stand: 'As of: December 11, 2026',
+    stand: 'As of: December 15, 2026',
     teile: [
       ['In short', [
         'This is a translation for convenience. The German version is legally binding.',
@@ -56,10 +56,15 @@ window.RECHT = {
         'Photos you add via 📷 stay on your device unless you transfer or send them yourself (section 5a and below).',
         'If you voluntarily send us a photo backup for the shared photo pack, we use the photos only for that purpose. They are then published in the app. Only send screenshots that you took yourself and that do not show any people or personal data. On request, we will remove your photo again.',
         'Community pictures: if you send your own screenshot by private message to LucyFreaze on trophies.de, we show it in the app together with the nickname you chose and the mission (page "Thanks to the community" under "Data"). Do not use your real name. On request, we delete the picture and the name.',
-        'The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time.'
+        'The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time.',
+        'Copy check: before we publish a submitted picture, we check whether it comes from someone else. We compare it with existing pictures on our own computer and look at the image data (e.g. size, editing software, copyright information).',
+        'We may also upload the picture to a reverse image search: Google (Google Ireland Ltd.), Bing (Microsoft Ireland Operations Ltd.) or TinEye (Idée Inc., Canada). We only upload a copy without extra data such as location or device and do not pass on your name. Data may be transferred to the USA or Canada. The privacy policies of these services apply.',
+        'The legal basis for the check is Art. 6(1)(f) GDPR (legitimate interest in not publishing other people\'s pictures). You can object to the check; in that case we will not publish the picture.'
       ]],
       ['7. Links to other sites', [
         'The app contains links, e.g. to gta6-maps.net, Fextralife, MeowDB, gtadb.org and Creative Commons. The external site only opens when you tap a link. From then on, its privacy policy applies.',
+        'Background pictures from Rockstar: under "Data" → "Your own backgrounds" two buttons lead to the official artwork and screenshots on rockstargames.com (Rockstar Games, Inc., USA). These pictures are not included in the app, and the app does not load them by itself. Rockstar\'s site only opens when you tap a button. Rockstar then receives technically necessary data such as your IP address, and data may be transferred to the USA. Rockstar\'s privacy policy applies: https://www.rockstargames.com/privacy',
+        'If you save a picture there, or a loading-screen picture in the game, and choose it as a background, it stays on your device only unless you transfer it yourself (sections 4 and 5a). The rights to these pictures belong to Rockstar Games.',
         'The map loads all map tiles from GitHub, not from external servers.'
       ]],
       ['8. Your rights', [

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Leonida-Sammler – kostenlose GTA 6 Fan-App: 3D-Karte, Sammelobjekte, Verpassbares</title>
+<title>Leonida-Sammler – inoffizielle, kostenlose GTA 6 Fan-App: 3D-Karte, Sammelobjekte, Verpassbares</title>
 <meta name="description" content="Inoffizielle, kostenlose Fan-App für GTA 6: 3D-Karte mit 6.565 Fundorten, 2.748 Dinge zum Abhaken, Missionen und Verpassbares. Im Browser, ohne Anmeldung.">
 <link rel="canonical" href="https://lucyfreaze-addons.github.io/leonida/">
 <link rel="alternate" hreflang="de" href="https://lucyfreaze-addons.github.io/leonida/">
@@ -12,7 +12,7 @@
 <script>/* Google-Suche (Wunsch Cheffe/Wanda 12.12.): Bei ?lang=en englischer Titel, Beschreibung und eigene Canonical-Adresse */
 if (new URLSearchParams(location.search).get('lang') === 'en') {
   document.documentElement.lang = 'en';
-  document.title = 'Leonida-Sammler – free GTA 6 fan app: 3D map, collectibles, missables';
+  document.title = 'Leonida-Sammler – unofficial, free GTA 6 fan app: 3D map, collectibles, missables';
   document.querySelector('meta[name=description]').content = 'Unofficial, free fan app for GTA 6: 3D map with 6,565 locations, 2,748 things to check off, missions and missables. In the browser, no sign-up.';
   document.querySelector('link[rel=canonical]').href = 'https://lucyfreaze-addons.github.io/leonida/?lang=en';
 }
@@ -2414,7 +2414,7 @@ function showThanks(){
   h += `<h3>${T('Danke an','Thanks to')}${C.length ? ` (${C.length})` : ''}</h3>`;
   h += C.length ? `<ul class="thx">${C.slice().reverse().map(([n, m, d]) => `<li><b>${esc(n)}</b>${m ? ` · 📜 ${esc(m)}` : ''}${d ? ` <span class="small">(${esc(d)})</span>` : ''}</li>`).join('')}</ul>` : `<p><b>${T('Sei der oder die Erste! 🌟','Be the first! 🌟')}</b></p>`;
   h += `<h3>${T('So machst du mit','How to join in')}</h3><p>${T('Mach im Spiel einen eigenen Screenshot und schick ihn per PN an <b>LucyFreaze</b> auf <b>trophies.de</b>. Schreib dazu den Missionsnamen (Deutsch oder Englisch) und deinen Wunschnamen für diese Liste.','Take your own screenshot in the game and send it by private message to <b>LucyFreaze</b> on <b>trophies.de</b>. Add the mission name (German or English) and the nickname you want on this list.')}</p>`;
-  h += `<h3>${T('Regeln','Rules')}</h3><ul>${(EN ? ['Only screenshots you took yourself, no pictures from others (YouTube, websites, map sites …).','By sending a picture, you agree that it appears in the app together with your nickname.','Nickname only: no real names, no e-mail addresses.','Want out? Just say so and your picture and name will be removed.'] : ['Nur selbst gemachte Screenshots, keine fremden Bilder (YouTube, GamePro, Mapgenie …).','Mit dem Einsenden erlaubst du, dass dein Bild mit deinem Wunschnamen in der App erscheint.','Wunschname = Spitzname: keine echten Namen, keine E-Mail-Adressen.','Du willst raus? Sag Bescheid, dann werden Bild und Name gelöscht.']).map(r => `<li>${esc(r)}</li>`).join('')}</ul>`;
+  h += `<h3>${T('Regeln','Rules')}</h3><ul>${(EN ? ['Only screenshots you took yourself, no pictures from others (YouTube, websites, map sites …).','By sending a picture, you confirm that you took it yourself and agree that it appears in the app together with your nickname.','Before publishing, we check every picture for copies, possibly also with a reverse image search (Google, Bing, TinEye).','Nickname only: no real names, no e-mail addresses.','Want out? Just say so and your picture and name will be removed.'] : ['Nur selbst gemachte Screenshots, keine fremden Bilder (YouTube, GamePro, Mapgenie …).','Mit dem Einsenden bestätigst du, dass du das Bild selbst gemacht hast, und erlaubst, dass es mit deinem Wunschnamen in der App erscheint.','Vor dem Veröffentlichen prüfen wir jedes Bild auf Kopien, eventuell auch mit einer Bildersuche (Google, Bing, TinEye).','Wunschname = Spitzname: keine echten Namen, keine E-Mail-Adressen.','Du willst raus? Sag Bescheid, dann werden Bild und Name gelöscht.']).map(r => `<li>${esc(r)}</li>`).join('')}</ul>`;
   h += `<p class="small">${T('Mehr dazu in der Datenschutzerklärung, Abschnitt 6.','More in the privacy policy, section 6.')}</p>`;
   L.innerHTML = h; L.scrollTop = 0; L.style.display = 'block';
   $('#lclose').onclick = () => L.style.display = 'none';

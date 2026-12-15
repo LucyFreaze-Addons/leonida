@@ -9,7 +9,7 @@ window.IMPRESSUM = {
 window.RECHT = {
   datenschutz: {
     titel: 'Datenschutzerklärung',
-    stand: 'Stand: 11. Dezember 2026',
+    stand: 'Stand: 15. Dezember 2026',
     teile: [
       ['Kurz gesagt', [
         'Die App sammelt keine Daten über dich. Es gibt kein Konto, keine Cookies, keine Werbung und kein Tracking über andere Seiten.',
@@ -55,10 +55,15 @@ window.RECHT = {
         'Fotos, die du über 📷 hinzufügst, bleiben auf deinem Gerät, außer du überträgst oder verschickst sie selbst (Punkt 5a und unten).',
         'Schickst du uns freiwillig eine Fotosicherung für das gemeinsame Foto-Paket, nutzen wir die Fotos nur dafür. Sie werden dann in der App veröffentlicht. Schick nur Screenshots, die du selbst gemacht hast und auf denen keine Personen oder persönlichen Daten zu sehen sind. Auf Wunsch entfernen wir dein Foto wieder.',
         'Community-Bilder: Schickst du einen eigenen Screenshot per PN an LucyFreaze auf trophies.de, zeigen wir ihn in der App zusammen mit deinem selbst gewählten Spitznamen und der Mission (Seite „Danke an die Community“ unter „Daten“). Nutze keinen echten Namen. Auf Wunsch löschen wir Bild und Namen.',
-        'Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit widerrufen.'
+        'Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit widerrufen.',
+        'Prüfung auf Kopien: Bevor wir ein eingesandtes Bild veröffentlichen, prüfen wir, ob es von jemand anderem stammt. Dazu vergleichen wir es auf unserem eigenen Computer mit vorhandenen Bildern und sehen uns die Bilddaten an (z. B. Größe, Bearbeitungsprogramm, Urheber-Angaben).',
+        'Zusätzlich können wir das Bild bei einer Bildersuche hochladen: Google (Google Ireland Ltd.), Bing (Microsoft Ireland Operations Ltd.) oder TinEye (Idée Inc., Kanada). Wir laden nur eine Kopie ohne Zusatzdaten wie Ort oder Gerät hoch und geben deinen Namen nicht weiter. Dabei können Daten in die USA oder nach Kanada übertragen werden. Es gelten die Datenschutzbestimmungen dieser Dienste.',
+        'Rechtsgrundlage der Prüfung ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, keine fremden Bilder zu veröffentlichen). Du kannst der Prüfung widersprechen, dann veröffentlichen wir das Bild nicht.'
       ]],
       ['7. Links zu anderen Seiten', [
         'Die App enthält Links, z. B. zu gta6-maps.net, Fextralife, MeowDB, gtadb.org und Creative Commons. Erst wenn du einen Link antippst, öffnet sich die fremde Seite. Ab dann gilt deren Datenschutz.',
+        'Hintergrundbilder von Rockstar: Unter „Daten“ → „Eigene Hintergründe“ führen zwei Knöpfe zu den offiziellen Bildern und Screenshots auf rockstargames.com (Rockstar Games, Inc., USA). Diese Bilder sind nicht in der App enthalten, und die App lädt sie nicht von selbst. Erst beim Antippen öffnet sich die Seite von Rockstar. Dabei erhält Rockstar technisch nötige Daten wie deine IP-Adresse, und es können Daten in die USA übertragen werden. Es gilt die Datenschutzrichtlinie von Rockstar: https://www.rockstargames.com/privacy',
+        'Speicherst du dort ein Bild oder im Spiel ein Bild vom Ladebildschirm und wählst es als Hintergrund, bleibt es nur auf deinem Gerät, außer du überträgst es selbst (Punkt 4 und 5a). Die Rechte an diesen Bildern liegen bei Rockstar Games.',
         'Die Karte lädt alle Kartenteile von GitHub, nicht von fremden Servern.'
       ]],
       ['8. Deine Rechte', [
