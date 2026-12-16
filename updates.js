@@ -193,4 +193,8 @@ window.UPDATES = [
 ['16.12.','04:45','n','Fünf neue Sprachen: Italienisch, Französisch, Spanisch, Polnisch und Russisch. Auswahl oben in der Leiste','Five new languages: Italian, French, Spanish, Polish and Russian. Choose at the top of the app'],
 ['16.12.','04:45','n','Jungbrunnen in Capri unter Extras → Stärker werden','Fountain of Youth in Capri under Extras → Get stronger'],
 ["16.12.", "09:08", "t", "Killer-Clown im Aufzug selbst getestet, mit 28 eigenen Bildern und dem Fallschirm auf dem Dach", "Killer clown in the elevator tested myself, with 28 own pictures and the parachute on the roof"],
+["16.12.", "09:13", "t", "4 Sammelkarten und das Heft Ratface: Vermin Vigilante mit eigenen Bildern", "4 collectible cards and the comic Ratface: Vermin Vigilante with own pictures"],
+["16.12.", "09:13", "t", "Jungbrunnen in Capri selbst getestet: Wirkung nicht dauerhaft, mit 12 Bildern", "Fountain of Youth in Capri tested ourselves: effect not permanent, with 12 pictures"],
+["16.12.", "09:13", "t", "Randys Bravado Banshee selbst getestet, mit 22 Bildern", "Randy’s Bravado Banshee tested ourselves, with 22 pictures"],
+["16.12.", "09:13", "n", "Katzenstreu-Labore: Bilder, an denen du jedes Labor sofort erkennst, dazu zwei weitere Labore selbst getestet", "Kitty litter labs: pictures that help you spot any lab right away, plus two more labs tested ourselves"],
 ];

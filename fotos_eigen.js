@@ -66,6 +66,13 @@ window.PACK_PHOTOS = {
 "legends-of-ratface-card-ratster-purple": [
 "legends-of-ratface-card-ratster-purple-1796516949000.jpg"
 ],
+"legends-of-ratface-vermin-vigilante": [
+"legends-of-ratface-vermin-vigilante-1797316150000.jpg",
+"legends-of-ratface-vermin-vigilante-1797316154000.jpg",
+"legends-of-ratface-vermin-vigilante-1797316157000.jpg",
+"legends-of-ratface-vermin-vigilante-1797316159000.jpg",
+"legends-of-ratface-vermin-vigilante-1797316163000.jpg"
+],
 "liberty-city-penetrators-card-remy-herbert": [
 "liberty-city-penetrators-card-remy-herbert-1797138885000.jpg",
 "liberty-city-penetrators-card-remy-herbert-1797138906000.jpg",
@@ -161,6 +168,14 @@ window.PACK_PHOTOS = {
 "right-wing-america-s-hero-card-the-educated-woman-1797135875000.jpg",
 "right-wing-america-s-hero-card-the-educated-woman-1797135879000.jpg"
 ],
+"right-wing-america-s-hero-card-the-educated-woman-blue": [
+"right-wing-america-s-hero-card-the-educated-woman-blue-1797315300000.jpg",
+"right-wing-america-s-hero-card-the-educated-woman-blue-1797315304000.jpg"
+],
+"right-wing-america-s-hero-card-they-blue": [
+"right-wing-america-s-hero-card-they-blue-1797316055000.jpg",
+"right-wing-america-s-hero-card-they-blue-1797316059000.jpg"
+],
 "robbery-opportunity-the-guardia-brothers-022": [
 "robbery-opportunity-the-guardia-brothers-022-1796610159000.jpg"
 ],
@@ -179,6 +194,10 @@ window.PACK_PHOTOS = {
 ],
 "the-legends-of-ratface-card-swallow": [
 "the-legends-of-ratface-card-swallow-1796516899000.jpg"
+],
+"vice-city-club-de-futbol-card-sue-prettyman": [
+"vice-city-club-de-futbol-card-sue-prettyman-1797319152000.jpg",
+"vice-city-club-de-futbol-card-sue-prettyman-1797319156000.jpg"
 ],
 "vice-city-flamingos-card-angel-cienfuegos-blue": [
 "vice-city-flamingos-card-angel-cienfuegos-blue-1796212400000.jpg"
@@ -206,6 +225,10 @@ window.PACK_PHOTOS = {
 "vice-city-manatees-card-georgie-macklerath-1797136146000.jpg",
 "vice-city-manatees-card-georgie-macklerath-1797136150000.jpg",
 "vice-city-manatees-card-georgie-macklerath-1797136153000.jpg"
+],
+"vice-city-manatees-card-reggie-pierce-014": [
+"vice-city-manatees-card-reggie-pierce-014-1797402642000.jpg",
+"vice-city-manatees-card-reggie-pierce-014-1797402645000.jpg"
 ],
 "vice-city-manatees-card-tusi-taufua": [
 "vice-city-manatees-card-tusi-taufua-1796516453000.jpg"
