@@ -197,4 +197,5 @@ window.UPDATES = [
 ["16.12.", "09:13", "t", "Jungbrunnen in Capri selbst getestet: Wirkung nicht dauerhaft, mit 12 Bildern", "Fountain of Youth in Capri tested ourselves: effect not permanent, with 12 pictures"],
 ["16.12.", "09:13", "t", "Randys Bravado Banshee selbst getestet, mit 22 Bildern", "Randy’s Bravado Banshee tested ourselves, with 22 pictures"],
 ["16.12.", "09:13", "n", "Katzenstreu-Labore: Bilder, an denen du jedes Labor sofort erkennst, dazu zwei weitere Labore selbst getestet", "Kitty litter labs: pictures that help you spot any lab right away, plus two more labs tested ourselves"],
+["16.12.", "09:35", "t", "Heft Ratface: Vermin Vigilante: genauer Fundort auf dem blauen Geldautomaten", "Comic Ratface: Vermin Vigilante: exact spot on top of the blue ATM"],
 ];
