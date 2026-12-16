@@ -2146,6 +2146,7 @@ function focusOnMap(id){
   map.hl = id;
   show('vMap');
   map.cx = m.x; map.cy = m.y; map.z = Math.max(map.z, 6);
+  if (M3D.open) { const v = window.Karte3D.getView(); window.Karte3D.setView({x: m.x, y: m.y, zoom: Math.max(v.zoom, 6)}); }   // offene 3D-Karte springt mit
   renderMap(); openPopup(id);
 }
 /* ---------- 3D-Ansicht (nachgebaut aus der Karte, karte3d/) ---------- */
