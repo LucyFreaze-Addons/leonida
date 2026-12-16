@@ -1254,13 +1254,13 @@ function renderKap(){
     if (kap.mode==='mis') {
       const all = MISSIONS.filter(m => mCh(m)===c.n);
       const done = all.filter(m => found[m.key]).length;
-      const hits = kap.q.trim() ? all.filter(kapHit).length : -1;
+      const hits = kap.q.trim() ? all.filter(m => m.key === kap.pin || kapHit(m)).length : -1;
       if (hits === 0) continue;
       const isOpen = hits > 0 || kap.open.has(c.n);
       h += `<div class="chap${cls}"><h2 data-tog="${c.n}"><div>${isOpen?'▾':'▸'} ${c.name}${tag}${CH_SUB[c.n]?`<div class="small">${CH_SUB[c.n]}</div>`:''}</div><span>${done} / ${all.length}</span></h2>`;
       if (isOpen) {
         if (c.lock) h += `<div class="lock">🔒 ${T('Kein Zurück ab:','No way back from:')} ${esc(c.lock)}</div>`;
-        const shown = all.filter(m => (kap.filter==='all' || m.type===kap.filter || (kap.filter==='egg' && isEgg(m))) && !(kap.openOnly && found[m.key]) && kapHit(m));
+        const shown = all.filter(m => m.key === kap.pin || (kap.filter==='all' || m.type===kap.filter || (kap.filter==='egg' && isEgg(m))) && !(kap.openOnly && found[m.key]) && kapHit(m));
         if (!shown.length) h += `<div class="empty">${T('Nichts offen 🎉','Nothing left 🎉')}</div>`;
         for (const m of shown) {
           const d = !!found[m.key], t = MTYPE[m.type] || ['?','#888'];
@@ -1302,13 +1302,13 @@ function renderKap(){
   el.innerHTML = h;
   if (oldQ) { const nq = el.querySelector('#kq'); if (nq) { nq.replaceWith(oldQ); oldQ.focus(); } }
   el.scrollTop = st;
-  { const kq = el.querySelector('#kq'); if (kq) kq.oninput = () => { kap.q = kq.value; clearTimeout(renderKap.t); renderKap.t = setTimeout(() => renderKap(), 250); }; }
+  { const kq = el.querySelector('#kq'); if (kq) kq.oninput = () => { kap.q = kq.value; kap.pin = null; clearTimeout(renderKap.t); renderKap.t = setTimeout(() => renderKap(), 250); }; }
   if (kap.jump && kap.steps && kap.mode === 'mis' && curView === 'vKap') { kap.jump = false; const d = el.querySelector(`details.steps[open]`); if (d) d.closest('.item').scrollIntoView({block:'start'}); }
   el.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { LS.set('chapter', +b.dataset.ch); kap.open = new Set([+b.dataset.ch]); updateKapBadge(); renderKap(); });
   el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { kap.mode = b.dataset.mode; LS.set('kapMode', kap.mode); renderKap(); });
-  el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { kap.filter = b.dataset.f; LS.set('kapFilter', kap.filter); renderKap(); });
+  el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { kap.filter = b.dataset.f; kap.pin = null; LS.set('kapFilter', kap.filter); renderKap(); });
   el.querySelectorAll('[data-tog]').forEach(b => b.onclick = () => { const n = +b.dataset.tog; if (kap.open.has(n)) kap.open.delete(n); else kap.open.add(n); renderKap(); });
-  const ko = $('#kOpen'); if (ko) ko.onchange = () => { kap.openOnly = ko.checked; LS.set('kapOpenOnly', kap.openOnly); renderKap(); };
+  const ko = $('#kOpen'); if (ko) ko.onchange = () => { kap.openOnly = ko.checked; kap.pin = null; LS.set('kapOpenOnly', kap.openOnly); renderKap(); };
   updateKapBadge();
 }
 const PLACE_CHECK = new Set(['kitty-litter-labs','illegal-operations']);
@@ -1333,12 +1333,15 @@ function linksHtml(m){
 }
 function flashEl(el){ if (!el) return; el.scrollIntoView({block:'center'}); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2500); }
 function gotoExtra(tab, id){
-  ex.tab = tab; ex.q = ''; ex.kl = 'Alle'; LS.set('exTab', tab); show('vExtra');
-  flashEl(document.querySelector(`#vExtra .item[data-xid="${CSS.escape(id)}"]`));
+  const such = () => document.querySelector(`#vExtra .item[data-xid="${CSS.escape(id)}"]`);
+  ex.tab = tab; ex.kl = 'Alle'; LS.set('exTab', tab); show('vExtra');
+  if (!such() && ex.q) { ex.off = tab; renderExtra(); }
+  flashEl(such());
 }
 function gotoMission(base){
   const m = MISSIONS.find(x => mBase(x.name) === base); if (!m) { toast(T('Mission nicht gefunden','Mission not found')); return; }
-  kap.mode = 'mis'; kap.filter = 'all'; kap.openOnly = false; kap.q = ''; if (!kap.open) kap.open = new Set(); kap.open.add(m.ch);
+  /* Suchtext und Filter bleiben stehen, die angesprungene Mission wird zusätzlich gezeigt (Wunsch Cheffe 16.12.) */
+  kap.mode = 'mis'; kap.pin = m.key; if (!kap.open) kap.open = new Set(); kap.open.add(mCh(m));
   show('vKap'); flashEl(document.querySelector(`#vKap .item[data-ms="${CSS.escape(m.key)}"]`));
 }
 function missionBtns(x){
@@ -1373,10 +1376,21 @@ function stepsHtml(m){
     ${x.c?`<div class="kap">⚖️ ${T('Entscheidung','Choice')}: ${esc(x.c)}</div>`:''}${x.t?`<div class="tip">${esc(x.t)}</div>`:''}</details>`;
 }
 /* ---------- Extras ---------- */
-const ex = { tab: LS.get('exTab','autos'), q:'', openOnly: false, fk: LS.get('exFk','') };
+/* Suchtext je Reiter: bleibt, bis man ihn im Feld selbst löscht (Wunsch Cheffe 16.12.) */
+const ex = { qs: {}, get q(){ return this.qs[this.tab] || ''; }, set q(v){ this.qs[this.tab] = v; }, off: '', tab: LS.get('exTab','autos'), openOnly: false, fk: LS.get('exFk','') };
 function eur(n){ return n ? (EN ? '$' + n.toLocaleString('en-US') : n.toLocaleString('de-DE') + ' $') : T('gratis','free'); }
 function exTabs(){ return [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['profil',T('😈 Verbrecherprofil','😈 Criminal profile')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['notiz',T('📝 Notizen','📝 Notes')],...(window.TATTOOS ? [['tattoo','🖋️ Tattoos']] : []),['fort',T('📊 Fortschritt','📊 Progress')]]; }
+/* Sprung auf einen Eintrag, den der Suchtext verstecken würde: Text bleibt im Feld, die Suche ruht solange */
 function renderExtra(){
+  const q = ex.q;
+  if (ex.off !== ex.tab || !q) { ex.off = ''; return renderExtraTab(); }
+  ex.q = ''; try { renderExtraTab(); } finally { ex.q = q; }
+  const f = $('#xq'); if (!f) return;
+  f.value = q;
+  f.insertAdjacentHTML('afterend', `<div class="tip" id="xoff" style="margin:8px 0">${T('Du bist hierher gesprungen, darum werden alle Einträge gezeigt.','You jumped here, so all entries are shown.')} <button class="ownb" id="xon">🔍 ${T('Nur Treffer für','Only hits for')} „${esc(q)}“</button></div>`);
+  $('#xon').onclick = () => { ex.off = ''; renderExtra(); };
+}
+function renderExtraTab(){
   bgApply();
   const E = window.EXTRAS; const el = $('#vExtra');
   if (!E) { el.innerHTML = `<div class="empty">${T('Keine Extras geladen.','No extras loaded.')}</div>`; return; }
@@ -1629,9 +1643,9 @@ function renderExtra(){
   /* Beim Tippen das alte Suchfeld behalten (Handy-Tastatur, Leerzeichen, Cursor) */
   if (oldQ) { const nq = el.querySelector('#xq'); if (nq) { nq.replaceWith(oldQ); oldQ.focus(); } }
   el.scrollTop = st;
-  el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { ex.tab = b.dataset.x; ex.q = ''; LS.set('exTab', ex.tab); renderExtra(); el.scrollTop = 0; });
+  el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { ex.tab = b.dataset.x; LS.set('exTab', ex.tab); renderExtra(); el.scrollTop = 0; });
   el.querySelectorAll('[data-kl]').forEach(b => b.onclick = () => { ex.kl = b.dataset.kl; renderExtra(); });
-  const xq = $('#xq'); if (xq) xq.oninput = () => { ex.q = xq.value; clearTimeout(renderExtra.t); renderExtra.t = setTimeout(() => renderExtra(), 250); };
+  const xq = $('#xq'); if (xq) xq.oninput = () => { ex.q = xq.value; ex.off = ''; clearTimeout(renderExtra.t); renderExtra.t = setTimeout(() => renderExtra(), 250); };
 }
 $('#vExtra').addEventListener('change', e => {
   const pc = e.target.closest('[data-tppct]');
@@ -1651,8 +1665,8 @@ $('#vExtra').addEventListener('click', e => {
   const jpx = e.target.closest('[data-jp]'); if (jpx) { focusOnMap(jpx.dataset.jp); return; }
   const fk = e.target.closest('[data-fk]'); if (fk) { ex.fk = ex.fk === fk.dataset.fk ? '' : fk.dataset.fk; LS.set('exFk', ex.fk); renderExtra(); const d = $('#fdet'); if (d) d.scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
   if (e.target.closest('[data-gokap]')) { show('vKap'); return; }
-  const xt = e.target.closest('[data-xt]'); if (xt) { ex.tab = xt.dataset.xt; ex.q = ''; LS.set('exTab', ex.tab); renderExtra(); $('#vExtra').scrollTop = 0; return; }
-  const ct = e.target.closest('[data-cat]'); if (ct) { list.mode = 'items'; list.cat = ct.dataset.cat; list.q = ''; list.region = ''; show('vList'); return; }
+  const xt = e.target.closest('[data-xt]'); if (xt) { ex.tab = xt.dataset.xt; LS.set('exTab', ex.tab); renderExtra(); $('#vExtra').scrollTop = 0; return; }
+  const ct = e.target.closest('[data-cat]'); if (ct) { list.mode = 'items'; list.cat = ct.dataset.cat; list.pin = null; list.region = ''; show('vList'); return; }
   const ob = e.target.closest('[data-own]');
   if (ob) {
     const k = ob.dataset.own, v = !found[k];
@@ -1752,13 +1766,14 @@ window.onBack = function(){
   if ($('#dlg').style.display==='flex') { $('#dlg').style.display='none'; return true; }
   if ($('#panel').style.display==='block') { closePanel(); return true; }
   if ($('#popup').style.display==='block') { closePopup(); return true; }
-  if (curView==='vList' && list.mode!=='cats') { list.mode='cats'; list.q=''; renderList(); return true; }
+  if (curView==='vList' && list.mode!=='cats') { list.mode='cats'; list.pin=null; renderList(); return true; }
   if (curView!=='vList') { show('vList'); return true; }
   return false;
 };
 
 /* ---------- Liste ---------- */
-const list = { mode:'cats', group: LS.get('group','c'), cat:null, q:'', region:'', limit:300, scrollTo:null };
+/* Suchtext getrennt für „Alles durchsuchen“ (*) und jede Liste: bleibt, bis man ihn selbst löscht (Wunsch Cheffe 16.12.) */
+const list = { qs: {}, get q(){ return this.qs[this.mode === 'items' ? this.cat : '*'] || ''; }, set q(v){ this.qs[this.mode === 'items' ? this.cat : '*'] = v; }, pin: null, mode:'cats', group: LS.get('group','c'), cat:null, region:'', limit:300, scrollTo:null };
 function renderList(){
   bgApply();
   const el = $('#vList');
@@ -1780,13 +1795,14 @@ function renderCats(el){
       <div class="c">${a} / ${b}${a===b?' ✓':''}${OWN_CATS.has(c)?` · 🔑 ${(byCat[c]||[]).filter(m => isOwned(m.id)).length}`:''}</div><div class="bar"><i style="width:${b?a/b*100:0}%"></i></div>${nNew?`<span class="badge">+${nNew} ${T('neu','new')}</span>`:''}</button>`;
   }
   el.innerHTML = `
-    <input class="search" id="gq" type="search" placeholder="${T('🔍 Alles durchsuchen (z. B. Vicki, Tresor, Nipper)','🔍 Search everything (e.g. Vicki, safe, Nipper)')}">
+    <input class="search" id="gq" type="search" placeholder="${T('🔍 Alles durchsuchen (z. B. Vicki, Tresor, Nipper)','🔍 Search everything (e.g. Vicki, safe, Nipper)')}" value="${esc(list.q)}">
     <div class="chips">${GROUPS.map(g => `<button class="chip${g[0]===list.group?' on':''}" data-g="${g[0]}">${g[1]}</button>`).join('')}</div>
     <div class="sum"><div class="big">${f} / ${t}</div><div class="c">${T(GROUPS.find(g=>g[0]===list.group)[1] + ' erledigt', 'Done: ' + GROUPS.find(g=>g[0]===list.group)[1])}</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div></div>
     <div class="cats">${html}</div>`;
   el.querySelectorAll('.chip').forEach(b => b.onclick = () => { list.group=b.dataset.g; LS.set('group',list.group); renderList(); });
-  el.querySelectorAll('.cat').forEach(b => b.onclick = () => { if (b.dataset.xjump) { ex.tab = b.dataset.xjump; ex.q = ''; LS.set('exTab', ex.tab); show('vExtra'); $('#vExtra').scrollTop = 0; return; } list.mode='items'; list.cat=b.dataset.cat; list.q=''; list.region=''; list.limit=300; renderList(); el.scrollTop=0; });
-  $('#gq').onkeydown = e => { if (e.key==='Enter' && e.target.value.trim()) { list.mode='search'; list.q=e.target.value.trim(); list.limit=300; renderList(); el.scrollTop=0; } };
+  el.querySelectorAll('.cat').forEach(b => b.onclick = () => { if (b.dataset.xjump) { ex.tab = b.dataset.xjump; LS.set('exTab', ex.tab); show('vExtra'); $('#vExtra').scrollTop = 0; return; } list.mode='items'; list.cat=b.dataset.cat; list.pin=null; list.region=''; list.limit=300; renderList(); el.scrollTop=0; });
+  $('#gq').oninput = e => { list.q = e.target.value; };
+  $('#gq').onkeydown = e => { if (e.key==='Enter' && e.target.value.trim()) { list.mode='search'; list.pin=null; list.q=e.target.value.trim(); list.limit=300; renderList(); el.scrollTop=0; } };
   $('#gq').onsearch = $('#gq').onkeydown.bind(null,{key:'Enter',target:$('#gq')});
 }
 /* Ortsangabe für einen Fundort: Gebiet + nächster benannter Ort (Laden, Tankstelle, Bar …) */
@@ -1837,7 +1853,7 @@ function renderItems(el, partial){
   }
   const qw = list.mode==='items' ? list.q.trim().toLowerCase().split(/\s+/).filter(Boolean) : [];
   const ownOn = list.own && items.some(canOwn);
-  let shown = items.filter(m => (!hideFound || !isFound(m.id)) && (!onlyFound || isFound(m.id)) && (!ownOn || isOwned(m.id)) && (!list.region || m.region===list.region) && qw.every(w => m._t.includes(w)));
+  let shown = items.filter(m => m.id === list.pin || (!hideFound || !isFound(m.id)) && (!onlyFound || isFound(m.id)) && (!ownOn || isOwned(m.id)) && (!list.region || m.region===list.region) && qw.every(w => m._t.includes(w)));
   const isCards = list.mode==='items' && (list.cat==='collectible-cards' || (list.cat==='easter-eggs' && (window.EGG_GROUPS||[]).length));
   if (isCards) shown = shown.slice().sort((a,b) => (a._so||0) - (b._so||0) || String(a._set).localeCompare(String(b._set)) || String(a._de||a.title).localeCompare(String(b._de||b.title)));
   const regs = [...new Set(items.map(m=>m.region))];
@@ -1883,8 +1899,8 @@ function renderItems(el, partial){
       <label class="tog"><input type="checkbox" id="hf"${hideFound?' checked':''}>${T('Gefundene ausblenden','Hide found')}</label><label class="tog"><input type="checkbox" id="of"${onlyFound?' checked':''}>${T('Nur gesammelte anzeigen','Show collected only')}</label>${items.some(canOwn)?`<label class="tog"><input type="checkbox" id="hown"${ownOn?' checked':''}>${T('🔑 Nur in Besitz','🔑 Owned only')}</label>`:''}
     </div><div id="ibody">${body}</div>`;
   const iq = $('#iq');
-  $('#lback').onclick = () => { list.mode='cats'; list.q=''; renderList(); el.scrollTop=0; };
-  if (iq) iq.oninput = () => { if (list.mode==='search' && !iq.value.trim()) { clearTimeout(renderItems.t); list.mode='cats'; list.q=''; renderList(); el.scrollTop=0; const g=$('#gq'); if (g) { g.value=''; g.focus(); } return; } list.q = iq.value; clearTimeout(renderItems.t); renderItems.t = setTimeout(() => renderItems(el, true), 250); };
+  $('#lback').onclick = () => { if (list.mode==='search') list.q=''; list.mode='cats'; list.pin=null; renderList(); el.scrollTop=0; };
+  if (iq) iq.oninput = () => { if (list.mode==='search' && !iq.value.trim()) { clearTimeout(renderItems.t); list.q=''; list.mode='cats'; renderList(); el.scrollTop=0; const g=$('#gq'); if (g) { g.value=''; g.focus(); } return; } list.q = iq.value; list.pin = null; clearTimeout(renderItems.t); renderItems.t = setTimeout(() => renderItems(el, true), 250); };
   $('#reg').onchange = e => { list.region = e.target.value; renderList(); };
   $('#hf').onchange = e => { hideFound = e.target.checked; LS.set('hideFound',hideFound); if (hideFound && onlyFound) { onlyFound = false; LS.set('onlyFound', false); } renderList(); drawMarkers(); };
   $('#of').onchange = e => { onlyFound = e.target.checked; LS.set('onlyFound',onlyFound); if (onlyFound && hideFound) { hideFound = false; LS.set('hideFound', false); drawMarkers(); } renderList(); };
@@ -1895,12 +1911,12 @@ function renderItems(el, partial){
 $('#vList').addEventListener('click', e => {
   if (e.target.closest('[data-foff]')) { onlyFound = false; hideFound = false; list.own = false; list.region = ''; LS.set('onlyFound', false); LS.set('hideFound', false); renderList(); drawMarkers(); return; }
   const jmb = e.target.closest('[data-jm]'); if (jmb) { gotoMission(jmb.dataset.jm); return; }
-  if (!e.target.closest('.item')) { const jp0 = e.target.closest('[data-jp]'); if (jp0) { focusOnMap(jp0.dataset.jp); return; } const xj0 = e.target.closest('[data-xjump]'); if (xj0) { ex.tab = 'autos'; ex.q = (xj0.dataset.xq || '').split(' (')[0]; ex.kl = 'Alle'; LS.set('exTab', 'autos'); show('vExtra'); $('#vExtra').scrollTop = 0; return; } }
+  if (!e.target.closest('.item')) { const jp0 = e.target.closest('[data-jp]'); if (jp0) { focusOnMap(jp0.dataset.jp); return; } const xj0 = e.target.closest('[data-xjump]'); if (xj0) { const a = ((window.EXTRAS || {}).autos || []).find(x => x.t === xj0.dataset.xq); if (a) gotoExtra('autos', a.id); return; } }
   const fzb = e.target.closest('[data-fzq]'); if (fzb) { ex.tab = 'fzg'; ex.q = fzb.dataset.fzq; ex.fc = 'Alle'; LS.set('exTab', 'fzg'); show('vExtra'); $('#vExtra').scrollTop = 0; return; }
   const it = e.target.closest('.item'); if (!it) return;
   const id = it.dataset.id;
   const jp = e.target.closest('[data-jp]'); if (jp) { focusOnMap(jp.dataset.jp); return; }
-  const xj = e.target.closest('[data-xjump]'); if (xj) { ex.tab = 'autos'; ex.q = (xj.dataset.xq || '').split(' (')[0]; ex.kl = 'Alle'; LS.set('exTab', 'autos'); show('vExtra'); $('#vExtra').scrollTop = 0; return; }
+  const xj = e.target.closest('[data-xjump]'); if (xj) { const a = ((window.EXTRAS || {}).autos || []).find(x => x.t === xj.dataset.xq); if (a) gotoExtra('autos', a.id); return; }
   const mkb = e.target.closest('[data-mk]'); if (mkb) { mediToggle(mkb.dataset.mk, mkb.dataset.mm); it.outerHTML = itemHtml(byId[id]); renderItems.count(); drawMarkers(); return; }
   if (e.target.closest('.ownb')) { const v = !isOwned(id); setOwned(id, v); if (v && !isFound(id)) { setFound(id, true); it.classList.add('found'); } const b = e.target.closest('.ownb'); b.outerHTML = ownBtn(id); renderItems.count(); return; }
   if (e.target.closest('.chk')) {
@@ -2090,7 +2106,7 @@ function openPopup(id){
   const po = $('#po'); if (po) po.onclick = () => { const v = !isOwned(id); setOwned(id, v); if (v && !isFound(id)) setFound(id, true); openPopup(id); drawMarkers(); };
   $('#pc').onclick = () => pickPhoto(id);
   $('#pw').onclick = () => openUrl(FAN_MAP + encodeURIComponent(id));
-  $('#pl').onclick = () => { closePopup(); list.mode='items'; list.cat=m.category; list.q=''; list.region=''; list.limit=100000; list.scrollTo=m._dupOf||id; show('vList'); };
+  $('#pl').onclick = () => { closePopup(); list.mode='items'; list.cat=m.category; list.region=''; list.limit=100000; list.scrollTo=list.pin=m._dupOf||id; show('vList'); };
   if (window.WZ) WZ.popup(id, p);
   drawMarkers();
 }
