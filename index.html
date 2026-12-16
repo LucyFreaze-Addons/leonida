@@ -340,7 +340,7 @@ details.steps li{margin-bottom:3px}
 <input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="bgIn" accept="image/*" style="display:none"><input type="file" id="fpIn" accept="image/*" multiple style="display:none"><input type="file" id="fotoIn" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain,application/octet-stream" style="display:none">
 
 <script src="sprachen.js"></script>
-<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="community.js"></script><script src="wlan.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
+<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="community.js"></script><script src="wlan.js"></script><script src="unterwegs.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
 <script src="missions.js"></script>
 <script src="cards.js"></script>
 <script src="fundorte.js"></script>
@@ -2255,7 +2255,7 @@ function renderData(msg){
     <div id="upMsg">${msg||''}</div>
     ${added.length?`<div class="newl"><p>${T('Zuletzt neu dazugekommen','Recently added')} (${added.length}):</p>${added.slice(0,60).map(id=>`<button data-id="${esc(id)}">${catIcon(byId[id].category,'')} ${esc(byId[id]._de||byId[id].title)}</button>`).join('')}</div>`:''}
   </div>
-  <div class="card"><h2>💾 ${T('Mein Fortschritt','My progress')}</h2>
+  ${window.UNTERWEGS ? UNTERWEGS.card() : ''}<div class="card"><h2>💾 ${T('Mein Fortschritt','My progress')}</h2>
     <p>${T(`<b>${nAll}</b> Haken insgesamt, davon ${nf} Punkte auf der Karte. Der Rest sind Missionen, Schritte und Extras. Der Fortschritt ist nur auf diesem Gerät gespeichert.`, `<b>${nAll}</b> checkmarks in total, ${nf} of them spots on the map. The rest are missions, steps and extras. Your progress is only stored on this device.`)}</p>
     <p class="small">📶 ${T('<b>Am schnellsten per WLAN:</b> Am PC hier klicken und den QR-Code mit der Handy-Kamera scannen. Danach haben beide Geräte dieselben Haken: Neue kommen dazu, weggenommene verschwinden auch am anderen Gerät. Beide müssen im selben WLAN und online sein.','<b>The fastest way, via Wi-Fi:</b> click here on your PC and scan the QR code with your phone’s camera. Afterwards both devices have the same checkmarks: new ones are added, removed ones disappear on the other device too. Both must be online and on the same Wi-Fi.')}</p>
     <button class="btn main" id="wlSync">📶 ${T('Haken per WLAN abgleichen','Sync checkmarks via Wi-Fi')}</button><button class="btn" id="wlSyncIn">🔢 ${T('Code eingeben','Enter code')}</button>
@@ -2289,6 +2289,7 @@ function renderData(msg){
   </div>`;
   $('#statOn').onchange = e => { setStat(e.target.checked); toast(e.target.checked ? T('Danke! Zähler an','Thanks! Counter on') : T('Zähler aus','Counter off')); };
   $('#vData').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { if (b.dataset.lang !== LANG) setLang(b.dataset.lang); });
+  if (window.UNTERWEGS) UNTERWEGS.bind();
   $('#upd').onclick = () => startUpdate(false);
   $('#fsave').onclick = savePhotos;
   $('#plink').onclick = shareProgressLink;

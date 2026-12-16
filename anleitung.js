@@ -5,7 +5,7 @@ window.ANLEITUNG = [
     'Android: Seite in Chrome öffnen, oben rechts auf ⋮ tippen und „App installieren“ oder „Zum Startbildschirm“ wählen.',
     'PC: einfach im Browser öffnen. In Chrome oder Edge kann man sie über das Symbol in der Adressleiste auch als App installieren.',
     'Beim Start kommt eine kurze Begrüßung. Mit „Nicht mehr anzeigen“ bleibt sie weg, oben in dieser Anleitung kann man sie mit „Begrüßung beim Start zeigen“ wieder einschalten.',
-    'Nach dem ersten Öffnen läuft die App auch ohne Internet. Neue Versionen kommen beim Öffnen von selbst, oder unter „Daten“ mit „🔄 Nach neuer Version suchen“.'
+    'Nach dem ersten Öffnen läuft die App auch ohne Internet. Bilder sind dann da, wenn du sie schon einmal angesehen hast. Alle auf einmal lädst du unter „Daten“ bei „📥 Für unterwegs“. Neue Versionen kommen beim Öffnen von selbst, oder unter „Daten“ mit „🔄 Nach neuer Version suchen“.'
   ], true],
   ['✅ Abhaken', [
     'Liste: Kategorie antippen, dann das Kästchen links bei einem Fundort antippen. Nochmal tippen nimmt den Haken weg.',

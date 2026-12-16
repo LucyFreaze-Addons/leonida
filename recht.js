@@ -37,7 +37,7 @@ window.RECHT = {
         'Mehr dazu: https://www.goatcounter.com/help/privacy'
       ]],
       ['4. Speicher auf deinem Gerät', [
-        'Damit die App funktioniert, speichert sie im Browser auf deinem Gerät: deine Haken und Einstellungen (localStorage), deine eigenen Fotos und deine Hintergrund- und Missionsbilder (IndexedDB) und die App-Dateien samt Kartenteilen für die Nutzung ohne Internet (Service Worker, Cache).',
+        'Damit die App funktioniert, speichert sie im Browser auf deinem Gerät: deine Haken und Einstellungen (localStorage), deine eigenen Fotos und deine Hintergrund- und Missionsbilder (IndexedDB) und die App-Dateien samt Kartenteilen und angesehenen Bildern für die Nutzung ohne Internet (Service Worker, Cache).',
         'Diese Daten verlassen dein Gerät nicht, außer du überträgst oder teilst sie selbst (Punkt 5 und 5a). Das Speichern ist für die von dir gewünschte Funktion unbedingt nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Ausnahme ist der Merker des Besucherzählers, den es nur mit deiner Einwilligung gibt (Punkt 3).',
         'Löschen: in den Browser-Einstellungen die Website-Daten dieser Seite löschen oder die App vom Home-Bildschirm entfernen. Danach sind Haken und Fotos weg.'
       ]],

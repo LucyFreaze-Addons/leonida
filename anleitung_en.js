@@ -6,7 +6,7 @@ window.ANLEITUNG = [
     'Android: open the page in Chrome, tap ⋮ at the top right and choose "Install app" or "Add to Home Screen".',
     'PC: just open it in the browser. In Chrome or Edge you can also install it as an app via the icon in the address bar.',
     'A short welcome appears at start. With "Don\'t show again" it stays away; at the top of this guide you can turn it back on with "Show welcome at start".',
-    'After the first opening, the app also works without internet. New versions arrive by themselves when you open it, or under "Data" with "🔄 Check for a new version".'
+    'After the first opening, the app also works without internet. Pictures are then available if you have looked at them before. You can load all of them at once under "Data" in "📥 For on the go". New versions arrive by themselves when you open it, or under "Data" with "🔄 Check for a new version".'
   ], true],
   ['✅ Checking off', [
     'List: tap a category, then tap the box on the left of a location. Tapping again removes the checkmark.',
