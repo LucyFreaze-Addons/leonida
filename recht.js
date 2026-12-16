@@ -9,7 +9,7 @@ window.IMPRESSUM = {
 window.RECHT = {
   datenschutz: {
     titel: 'Datenschutzerklärung',
-    stand: 'Stand: 15. Dezember 2026',
+    stand: 'Stand: 16. Dezember 2026',
     teile: [
       ['Kurz gesagt', [
         'Die App sammelt keine Daten über dich. Es gibt kein Konto, keine Cookies, keine Werbung und kein Tracking über andere Seiten.',
@@ -28,7 +28,7 @@ window.RECHT = {
       ['3. Anonymer Besucherzähler (GoatCounter)', [
         'Um zu sehen, auf wie vielen Geräten die App genutzt wird, verwenden wir GoatCounter, einen Dienst von Martin Tournoij, Irland (goatcounter.com). Die Daten liegen auf Servern der Hetzner Online GmbH in Finnland und Deutschland.',
         'Der Zähler läuft nur, wenn du die Frage beim Start mit „Ja“ beantwortest oder ihn unter „Daten“ einschaltest. Ohne Antwort oder bei „Nein“ wird er nicht geladen. Die App funktioniert in jedem Fall gleich.',
-        'Nach deinem „Ja“ wird einmal übermittelt: die aufgerufene Seite und Sprache (z. B. /leonida/geraete-de), die Seite, von der du kommst (z. B. YouTube), Browser und System, Bildschirmbreite und das Land (aus der IP-Adresse ermittelt).',
+        'Nach deinem „Ja“ wird einmal übermittelt: die aufgerufene Seite und Sprache (z. B. /leonida/geraete-de), die Seite, von der du kommst (z. B. YouTube), bei unseren eigenen Links das Kürzel des Kanals aus der Adresse (z. B. ?campaign=youtube, es bezeichnet nur den Kanal und keine Person), Browser und System, Bildschirmbreite und das Land (aus der IP-Adresse ermittelt).',
         'GoatCounter speichert keine IP-Adressen und setzt keine Cookies. Es werden nur Gesamtzahlen pro Stunde oder Tag gespeichert, die sich keiner Person zuordnen lassen. Um doppelte Besuche zu erkennen, hält GoatCounter IP und Browserkennung bis zu 8 Stunden nur im Arbeitsspeicher. Es gibt keine Weitergabe an Dritte.',
         'Deine Haken, Einstellungen und Fotos werden nie gesendet.',
         'Damit dein Gerät nicht mehrfach gezählt wird, speichert die App nach der Zählung einen Merker (gc-bereitsgezaehlt = 1) im Browser auf deinem Gerät. Er enthält keine Kennung, wird nie gesendet und bleibt, bis du den Zähler abschaltest oder die Website-Daten löschst.',

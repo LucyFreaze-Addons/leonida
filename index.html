@@ -380,14 +380,21 @@ function statAnswer(){   // 'ja' | 'nein' | null (noch nicht gefragt); altes „
   try { if (JSON.parse(localStorage.getItem('ls_noStat')) === true) return 'nein'; } catch (e) {}
   return null;
 }
+/* Kanal-Kürzel aus eigenen Links, z. B. ?campaign=youtube (GoatCounter: „Campaigns“). Nur diese Namen werden gesendet, sonst nichts aus der Adresse.
+   Wird nicht gespeichert und nach der Zählung aus der Adresszeile genommen, damit ein weitergegebener Link nicht falsch zählt. */
+const KANAELE = ['youtube','tiktok','facebook','instagram','trophies','onpsx'];
+function kanal(){ const c = (new URLSearchParams(location.search).get('campaign') || '').toLowerCase(); return KANAELE.includes(c) ? c : ''; }
+function kanalWeg(){ try { const u = new URL(location.href); if (!u.searchParams.has('campaign')) return; u.searchParams.delete('campaign'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {} }
 function statCount(){
   if (statAnswer() !== 'ja' || !/github\.io$/.test(location.hostname) || window.__statRun) return;
-  try { if (localStorage.getItem(STAT_FLAG) === '1') return; } catch (e) { return; }
+  try { if (localStorage.getItem(STAT_FLAG) === '1') { kanalWeg(); return; } } catch (e) { return; }
   window.__statRun = true;
   const send = () => {
     const gc = window.goatcounter;
     if (statAnswer() !== 'ja' || !gc.url || gc.filter()) { window.__statRun = false; return; }
-    fetch(gc.url(), {method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true}).then(() => { if (statAnswer() === 'ja') localStorage.setItem(STAT_FLAG, '1'); }).catch(() => {}).finally(() => { window.__statRun = false; });
+    const u = new URL(gc.url()), k = kanal(); if (k) u.searchParams.set('q', '?campaign=' + k); else u.searchParams.delete('q');
+    if ((u.searchParams.get('r') || '').startsWith(location.origin)) u.searchParams.delete('r');   // eigene Adresse nach Sprachwechsel
+    fetch(u.href, {method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true}).then(() => { if (statAnswer() === 'ja') localStorage.setItem(STAT_FLAG, '1'); kanalWeg(); }).catch(() => {}).finally(() => { window.__statRun = false; });
   };
   if (window.goatcounter && window.goatcounter.url) { send(); return; }
   window.goatcounter = { path: '/leonida/geraete-' + LANG, no_onload: true, no_events: true };
@@ -2428,7 +2435,7 @@ async function takeProgressFromLink(){
 window.addEventListener('hashchange', takeProgressFromLink); window.addEventListener('hashchange', wlFromLink);
 /* ---------- Begrüßung beim Start (abwählbar) ---------- */
 const viaLink = /^#[fwhp]=/.test(location.hash) || /[?&]geteilt=/.test(location.search);   // beim Laden merken, der Link wird gleich aufgeräumt
-const statAskHtml = () => `<p><b>📊 ${T('Darf ich dein Gerät einmal anonym mitzählen?','May I count your device once, anonymously?')}</b></p><p class="small">${T('So sehe ich, wie viele Leute die App nutzen. Freiwillig, ohne Cookies. Gesendet werden nur Sprache, Herkunftsseite, Browser, System, Bildschirmbreite und Land. Auf deinem Gerät wird nur gemerkt, dass schon gezählt wurde. Ändern kannst du das jederzeit unter „Daten“.','This shows me how many people use the app. Voluntary, no cookies. Only language, referring page, browser, system, screen width and country are sent. Your device only remembers that it was already counted. You can change this any time under “Data”.')} <a href="#" id="statInfo">${T('Datenschutz','Privacy')}</a></p><div class="row2"><button class="btn" id="statJa">${T('Ja','Yes')}</button><button class="btn" id="statNein">${T('Nein','No')}</button></div><p id="statDank" role="status"></p>`;
+const statAskHtml = () => `<p><b>📊 ${T('Darf ich dein Gerät einmal anonym mitzählen?','May I count your device once, anonymously?')}</b></p><p class="small">${T('So sehe ich, wie viele Leute die App nutzen. Freiwillig, ohne Cookies. Gesendet werden nur Sprache, Herkunft (Seite oder Kürzel im Link, z. B. „youtube“), Browser, System, Bildschirmbreite und Land. Auf deinem Gerät wird nur gemerkt, dass schon gezählt wurde. Ändern kannst du das jederzeit unter „Daten“.','This shows me how many people use the app. Voluntary, no cookies. Only language, origin (page or tag in the link, e.g. “youtube”), browser, system, screen width and country are sent. Your device only remembers that it was already counted. You can change this any time under “Data”.')} <a href="#" id="statInfo">${T('Datenschutz','Privacy')}</a></p><div class="row2"><button class="btn" id="statJa">${T('Ja','Yes')}</button><button class="btn" id="statNein">${T('Nein','No')}</button></div><p id="statDank" role="status"></p>`;
 function askStat(box, done){   // Ja/Nein-Frage, nichts vorausgewählt
   box.innerHTML = statAskHtml();
   $('#statInfo').onclick = e => { e.preventDefault(); showLegal('datenschutz'); };

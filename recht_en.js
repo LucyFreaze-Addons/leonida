@@ -9,7 +9,7 @@ window.IMPRESSUM = {
 window.RECHT = {
   datenschutz: {
     titel: 'Privacy Policy',
-    stand: 'As of: December 15, 2026',
+    stand: 'As of: December 16, 2026',
     teile: [
       ['In short', [
         'This is a translation for convenience. The German version is legally binding.',
@@ -29,7 +29,7 @@ window.RECHT = {
       ['3. Anonymous visitor counter (GoatCounter)', [
         'To see on how many devices the app is used, we use GoatCounter, a service of Martin Tournoij, Ireland (goatcounter.com). The data is stored on servers of Hetzner Online GmbH in Finland and Germany.',
         'The counter only runs if you answer the question at the start with "Yes" or switch it on under "Data". Without an answer or with "No" it is not loaded. The app works the same either way.',
-        'After your "Yes" the following is sent once: the page and language (e.g. /leonida/geraete-en), the page you came from (e.g. YouTube), browser and system, screen width and the country (derived from the IP address).',
+        'After your "Yes" the following is sent once: the page and language (e.g. /leonida/geraete-en), the page you came from (e.g. YouTube), for our own links the channel tag from the address (e.g. ?campaign=youtube, it only names the channel, not a person), browser and system, screen width and the country (derived from the IP address).',
         'GoatCounter does not store IP addresses and does not set cookies. Only totals per hour or day are stored, which cannot be linked to a person. To detect repeat visits, GoatCounter keeps IP and browser identifier in memory only, for up to 8 hours. Nothing is shared with third parties.',
         'Your checkmarks, settings and photos are never sent.',
         'So that your device is not counted more than once, the app stores a marker (gc-bereitsgezaehlt = 1) in the browser on your device after counting. It contains no identifier, is never sent and stays until you switch the counter off or delete the website data.',
