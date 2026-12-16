@@ -411,6 +411,7 @@ window.MISSION_SERIES = {
 "raub-saber-anlage": { title: "Raubgelegenheit Saber Shipping Facility", dir: "serien/raub-saber-anlage/", n: 16, date: "07.12.", ns: 1 },
 "raub-saber-werft": { title: "Raubgelegenheit Saber Shipping Yard (Werft)", dir: "serien/raub-saber-werft/", n: 18, date: "07.12.", ns: 1 },
 "Peach!": { title: "Pfirsich! (Cellerica-Einweihung mit Lucia)", dir: "serien/pfirsich/", n: 34, date: "06.12." },
+"Killer Clown Elevator": { title: "Killer-Clown im Aufzug (Haymarket)", dir: "serien/killer-clown/", n: 28, date: "16.12." },
 "Mushroom Trip": { title: "Pilztrip (mit Lucia)", dir: "serien/pilztrip/", n: 33, date: "06.12." },
 "m7-grasplantage": { title: "M7-Grasplantage am Lake Tallaloko", dir: "serien/m7-grasplantage/", n: 36, date: "06.12.", ns: 1, pics: [1,15,22,33] },
   "laptop-growler": { title: "Laptop-Rätsel: Vanessas Growler", dir: "serien/laptop-growler/", n: 28, date: "04.12." }

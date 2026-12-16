@@ -192,4 +192,5 @@ window.UPDATES = [
 ["16.12.", "03:54", "v", "Suchtext bleibt jetzt überall stehen, auch beim Springen zu einer anderen Mission oder zur Karte, bis du ihn im Suchfeld selbst löschst. Jede Liste merkt sich ihre eigene Suche", "Search text now stays everywhere, even when jumping to another mission or the map, until you clear it in the search box yourself. Every list remembers its own search"],
 ['16.12.','04:45','n','Fünf neue Sprachen: Italienisch, Französisch, Spanisch, Polnisch und Russisch. Auswahl oben in der Leiste','Five new languages: Italian, French, Spanish, Polish and Russian. Choose at the top of the app'],
 ['16.12.','04:45','n','Jungbrunnen in Capri unter Extras → Stärker werden','Fountain of Youth in Capri under Extras → Get stronger'],
+["16.12.", "09:08", "t", "Killer-Clown im Aufzug selbst getestet, mit 28 eigenen Bildern und dem Fallschirm auf dem Dach", "Killer clown in the elevator tested myself, with 28 own pictures and the parachute on the roof"],
 ];
