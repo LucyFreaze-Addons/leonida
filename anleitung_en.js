@@ -1,7 +1,7 @@
 /* Guide in the "Data" tab. Sections: [title, [paragraphs/list items], webOnly]. Text in short sentences. */
 window.ANLEITUNG = [
   ['📲 Get the app on your phone', [
-    'Language: switch it with the 🇩🇪/🇬🇧 button at the top or under "Data" → "Language".',
+    'Language: pick it in the list at the top or under "Data" → "Language".',
     'iPhone: open the page in Safari, tap Share at the bottom and choose "Add to Home Screen".',
     'Android: open the page in Chrome, tap ⋮ at the top right and choose "Install app" or "Add to Home Screen".',
     'PC: just open it in the browser. In Chrome or Edge you can also install it as an app via the icon in the address bar.',

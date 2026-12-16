@@ -8,14 +8,28 @@
 <link rel="canonical" href="https://lucyfreaze-addons.github.io/leonida/">
 <link rel="alternate" hreflang="de" href="https://lucyfreaze-addons.github.io/leonida/">
 <link rel="alternate" hreflang="en" href="https://lucyfreaze-addons.github.io/leonida/?lang=en">
+<link rel="alternate" hreflang="it" href="https://lucyfreaze-addons.github.io/leonida/?lang=it">
+<link rel="alternate" hreflang="fr" href="https://lucyfreaze-addons.github.io/leonida/?lang=fr">
+<link rel="alternate" hreflang="es" href="https://lucyfreaze-addons.github.io/leonida/?lang=es">
+<link rel="alternate" hreflang="pl" href="https://lucyfreaze-addons.github.io/leonida/?lang=pl">
+<link rel="alternate" hreflang="ru" href="https://lucyfreaze-addons.github.io/leonida/?lang=ru">
 <link rel="alternate" hreflang="x-default" href="https://lucyfreaze-addons.github.io/leonida/">
-<script>/* Google-Suche (Wunsch Cheffe/Wanda 12.12.): Bei ?lang=en englischer Titel, Beschreibung und eigene Canonical-Adresse */
-if (new URLSearchParams(location.search).get('lang') === 'en') {
-  document.documentElement.lang = 'en';
-  document.title = 'Leonida-Sammler – unofficial, free GTA 6 fan app: 3D map, collectibles, missables';
-  document.querySelector('meta[name=description]').content = 'Unofficial, free fan app for GTA 6: 3D map with 6,565 locations, 2,748 things to check off, missions and missables. In the browser, no sign-up.';
-  document.querySelector('link[rel=canonical]').href = 'https://lucyfreaze-addons.github.io/leonida/?lang=en';
-}
+<script>/* Google-Suche (Wunsch Cheffe/Wanda 12.12.): Bei ?lang=… Titel, Beschreibung und Canonical-Adresse in dieser Sprache */
+(function(){
+  var l = new URLSearchParams(location.search).get('lang'), t = {
+    en: ['Leonida-Sammler – unofficial, free GTA 6 fan app: 3D map, collectibles, missables', 'Unofficial, free fan app for GTA 6: 3D map with 6,565 locations, 2,748 things to check off, missions and missables. In the browser, no sign-up.'],
+    it: ['Leonida-Sammler – fan app di GTA 6 gratuita e non ufficiale: mappa 3D, collezionabili, missioni', 'Fan app gratuita e non ufficiale per GTA 6: mappa 3D con 6.565 luoghi, 2.748 cose da spuntare, missioni e contenuti che si possono perdere. Nel browser, senza registrazione.'],
+    fr: ['Leonida-Sammler – appli de fan GTA 6 gratuite et non officielle : carte 3D, objets à collecter, missions', 'Appli de fan gratuite et non officielle pour GTA 6 : carte 3D avec 6 565 lieux, 2 748 éléments à cocher, missions et contenus manquables. Dans le navigateur, sans inscription.'],
+    es: ['Leonida-Sammler – app de fans de GTA 6 gratuita y no oficial: mapa 3D, coleccionables, misiones', 'App de fans gratuita y no oficial para GTA 6: mapa 3D con 6565 lugares, 2748 cosas que marcar, misiones y contenido que se puede perder. En el navegador, sin registro.'],
+    pl: ['Leonida-Sammler – darmowa, nieoficjalna aplikacja fanowska do GTA 6: mapa 3D, znajdźki, misje', 'Darmowa, nieoficjalna aplikacja fanowska do GTA 6: mapa 3D z 6565 miejscami, 2748 rzeczy do odhaczenia, misje i rzeczy, które można przegapić. W przeglądarce, bez rejestracji.'],
+    ru: ['Leonida-Sammler – бесплатное неофициальное фанатское приложение по GTA 6: 3D-карта, коллекции, миссии', 'Бесплатное неофициальное фанатское приложение по GTA 6: 3D-карта с 6565 местами, 2748 отметок, миссии и то, что можно пропустить. В браузере, без регистрации.']
+  }[l];
+  if (!t) return;
+  document.documentElement.lang = l;
+  document.title = t[0];
+  document.querySelector('meta[name=description]').content = t[1];
+  document.querySelector('link[rel=canonical]').href = 'https://lucyfreaze-addons.github.io/leonida/?lang=' + l;
+})();
 </script>
 <meta name="theme-color" content="#14101c">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -270,8 +284,8 @@ details.steps li{margin-bottom:3px}
 #dlg .row button{flex:1;padding:11px;border-radius:10px;background:var(--bg3)}
 #dlg .row button.ok{background:var(--pink);color:#fff;font-weight:700}
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#000d;color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;z-index:30;display:none;max-width:90%;text-align:center}
-#langBtn{background:#ffffff14;border:1px solid #ffffff30;color:var(--text);border-radius:14px;padding:3px 9px;font-size:13px;margin:0 8px 0 auto;cursor:pointer;white-space:nowrap}
-.langrow{display:flex;gap:8px;margin-top:6px}.langrow .btn{flex:1;margin:0}
+#langBtn option{background:var(--bg2);color:var(--text)}#langBtn{background:#ffffff14;border:1px solid #ffffff30;color:var(--text);border-radius:14px;padding:3px 9px;font-size:13px;margin:0 8px 0 auto;cursor:pointer;white-space:nowrap}
+.langrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.langrow .btn{flex:1 1 28%;margin:0}
 </style>
 </head>
 <body>
@@ -279,7 +293,7 @@ details.steps li{margin-bottom:3px}
   <header>
     <button id="backBtn" aria-label="Zurück">‹</button>
     <h1 id="title"><b>Leonida</b>-Sammler</h1>
-    <button id="langBtn" aria-label="Sprache / Language"></button>
+    <select id="langBtn" aria-label="Sprache / Language"></select>
     <span id="prog"></span>
   </header>
   <main>
@@ -325,8 +339,7 @@ details.steps li{margin-bottom:3px}
 <div id="viewer"><img alt=""><button id="vdel" class="btn warn" style="display:none;max-width:280px">🗑 Eigenes Foto löschen</button><div>Antippen zum Schließen</div></div>
 <input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="bgIn" accept="image/*" style="display:none"><input type="file" id="fpIn" accept="image/*" multiple style="display:none"><input type="file" id="fotoIn" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain,application/octet-stream" style="display:none">
 
-<script>window.__EN = (function(){ try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'de' || q === 'en') return q === 'en'; var v = JSON.parse(localStorage.getItem('ls_lang')); if (v === 'de' || v === 'en') return v === 'en'; } catch (e) {} return !/^de/i.test(navigator.language || 'de'); })();
-function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '') + '.js"><\/script>'); }</script>
+<script src="sprachen.js"></script>
 <script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="community.js"></script><script src="wlan.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
 <script src="missions.js"></script>
 <script src="cards.js"></script>
@@ -351,16 +364,13 @@ function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '')
 /* ---------- Grunddaten ---------- */
 const FLAVOR = new URLSearchParams(location.search).get('flavor') || window.FLAVOR || 'privat';
 const CLEAN = FLAVOR !== 'privat'; // Discord- und Web-Version: keine fremden Bilder, Symbole und Texte
-/* Sprache: ?lang=en / ?lang=de in der Adresse, sonst gespeicherte Wahl, sonst Sprache des Geräts */
-const LANG = (() => {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q === 'de' || q === 'en') { try { localStorage.setItem('ls_lang', JSON.stringify(q)); } catch (e) {} return q; }
-  try { const v = JSON.parse(localStorage.getItem('ls_lang')); if (v === 'de' || v === 'en') return v; } catch (e) {}
-  return /^de/i.test(navigator.language || 'de') ? 'de' : 'en';
-})();
-const EN = LANG === 'en';
-const T = (de, en) => EN ? en : de;
-const LOC = EN ? 'en-US' : 'de-DE';
+/* Sprache: ?lang=… in der Adresse, sonst gespeicherte Wahl, sonst Sprache des Geräts (Auswahl in sprachen.js).
+   EN = alles außer Deutsch: weitere Sprachen bauen auf Englisch auf, T() sucht dann die Übersetzung zum englischen Text. */
+const LANG = window.__LANG;
+if (new URLSearchParams(location.search).get('lang') === LANG) { try { localStorage.setItem('ls_lang', JSON.stringify(LANG)); } catch (e) {} }
+const EN = LANG !== 'de';
+const T = (de, en) => EN ? (window.LX ? lxText(en) : en) : de;
+const LOC = SPRACHEN.find(s => s[0] === LANG)[3];
 function setLang(l){ try { localStorage.setItem('ls_lang', JSON.stringify(l)); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.toString()); }
 /* Anonymer Besucherzähler (GoatCounter, ohne Cookies). Nur mit Einwilligung (ls_stat = 'ja', Frage beim Start, Schalter unter Daten)
    und nur einmal je Gerät (Merker gc-bereitsgezaehlt, erst nach gelungener Zählung). Ohne Antwort wird nichts geladen. */
@@ -599,6 +609,7 @@ if (EN && window.EN) {
   (X.chapters || []).forEach((c, i) => { if (CHAPTERS[i]) Object.assign(CHAPTERS[i], c); });
   for (const x of MISS) { const e = (X.miss || {})[x.id]; if (e) { if (e.t) x.t = e.t; if (e.w) x.w = e.w; if (e.until) x.until = e.until; } }
 }
+lxStart([GROUPS, Object.fromEntries(Object.entries(CATS).map(([k, c]) => [k, c])), TIPS, CHAPTERS, MISS, window.EXTRAS, window.MISSION_STEPS_EN, window.MISSION_DESC_EN, window.MISSION_HINT_EN, window.MISSION_PLACE_LABEL_EN, window.CARD_TXT_EN, window.WAFFEN_HINT_EN, window.WAFFEN_ART_EN, window.ANLEITUNG]);
 function chName(n){ return CHAPTERS[n].name; }
 function missDone(x){ return !!found['mx:'+x.id] || !!(x.m && x.m.length && x.m.every(id => found[id])); }
 function kapHint(id){
@@ -933,7 +944,7 @@ function saveFile(name, txt, n){
 }
 
 function showEn(){ return LS.get('showEn', false); }
-function enLine(m){ return showEn() && m._other && m._other !== m._de ? `<div class="small">${EN ? '🇩🇪' : '🇬🇧'} ${esc(m._other)}</div>` : ''; }
+function enLine(m){ return showEn() && m._other && m._other !== m._de ? `<div class="small">${EN && !window.LX ? '🇩🇪' : '🇬🇧'} ${esc(m._other)}</div>` : ''; }
 function srcHtml(id){
   const l = (window.SRC_LINKS||{})[id]; if (!l || !l.length) return '';
   return `<div class="srcl">${l.map(([n,u]) => `<button data-src="${esc(u)}">🖼️ ${T('Fotos bei','Photos at')} ${esc(n)}</button>`).join('')}</div>`;
@@ -1113,15 +1124,15 @@ function applyData(txt){
     if (m._dupOf) {
       if (found[m.id] && !found[m._dupOf]) found[m._dupOf] = found[m.id];
       delete found[m.id];
-      const de0 = window.deTitle ? deTitle(m.title) : m.title; m._de = EN ? m.title : de0; m._other = EN ? de0 : m.title; m._t = '';
+      const de0 = window.deTitle ? deTitle(m.title) : m.title; m._de = EN ? lxTitle(m.title) : de0; m._other = window.LX ? m.title : EN ? de0 : m.title; m._t = '';
       if (!m._hide) (altByCat[m.category] = altByCat[m.category] || []).push(m);
       continue;
     }
     const de = window.deTitle ? deTitle(m.title) : m.title;
-    m._de = EN ? m.title : de; m._other = EN ? de : m.title;
+    m._de = EN ? lxTitle(m.title) : de; m._other = window.LX ? m.title : EN ? de : m.title;
     if (m._canon) { m._de = m._canon; m._other = m._canon !== m.title ? m.title : ''; }
     { const nr = (window.MARKER_NR||{})[m.id]; if (nr) { m._de += ' ' + nr; if (m._other) m._other += ' ' + nr; } }
-    m._t = (m.title + ' ' + de + ' ' + ((window.MARKER_NR||{})[m.id]||'') + ' ' + ((window.MARKER_TAGS||{})[m.id]||'') + ' ' + (m.locality||'') + ' ' + (TIPS[m.id]||'') + ' ' + ((window.CARD_TXT||{})[m.id]||'') + ' ' + ((window.CARD_TXT_EN||{})[m.id]||'')).toLowerCase();
+    m._t = (m.title + ' ' + de + ' ' + (window.LX ? m._de + ' ' : '') + ((window.MARKER_NR||{})[m.id]||'') + ' ' + ((window.MARKER_TAGS||{})[m.id]||'') + ' ' + (m.locality||'') + ' ' + (TIPS[m.id]||'') + ' ' + ((window.CARD_TXT||{})[m.id]||'') + ' ' + ((window.CARD_TXT_EN||{})[m.id]||'')).toLowerCase();
     const cm = /^(.*?) card: (.*)$/i.exec(m.title);
     if (m.category === 'collectible-cards') m._set = cm ? cm[1] : T('Sonstige','Other');
     if (m.category === 'easter-eggs') { const g = (window.EGG_GROUPS || []).find(g => new RegExp(g[0], 'i').test(m.id + ' ' + m.title)); if (g) { m._set = T(g[1], g[2]); m._so = g[3]; } }
@@ -1164,7 +1175,7 @@ function ownBtn(id){ const on = isOwned(id); return `<button class="ownb${on?' o
 /* Fahrzeugklassen (gtabase-Kürzel) mit deutschen Suchwörtern */
 const FZK = {S:['Supersportwagen','Super','super supersport hypercar'],s:['Sportwagen','Sports','sport sportwagen'],m:['Muscle-Cars','Muscle','muscle oldtimer'],c:['Coupés','Coupes','coupe auto'],d:['Limousinen','Sedans','limousine auto pkw'],u:['SUVs','SUVs','suv geländewagen jeep'],P:['Pick-ups','Pickups','pickup pick-up pritsche'],o:['Gelände','Off-Road','offroad gelände buggy'],M:['Motorräder','Motorcycles','motorrad bike roller chopper'],C:['Fahrräder','Cycles','fahrrad rad bmx'],v:['Transporter','Vans','van transporter kleinbus'],U:['Nutzfahrzeuge','Utility','nutzfahrzeug arbeit'],k:['Lkw','Commercial','lkw laster lastwagen truck'],i:['Baufahrzeuge','Industrial','baustelle baufahrzeug bagger'],r:['Öffentlicher Verkehr','Service','öffentlich verkehr'],e:['Einsatzfahrzeuge','Emergency','einsatz blaulicht'],x:['Militär','Military','militär armee'],b:['Boote','Boats','boot schiff wasser'],h:['Hubschrauber','Helicopters','hubschrauber heli helikopter'],p:['Flugzeuge','Planes','flugzeug flieger']};
 const FZW = [[/police|pursuit|interceptor|ghost/i,'polizei polizeiauto streife sheriff cop'],[/taxi/i,'taxi'],[/ambulance/i,'krankenwagen rettungswagen notarzt'],[/air ambulance/i,'rettungshubschrauber'],[/lifeguard/i,'rettungsschwimmer strandwache'],[/pumper/i,'feuerwehr löschfahrzeug'],[/rhino|tank/i,'panzer'],[/apc/i,'schützenpanzer'],[/fishing/i,'fischerboot angeln'],[/train|metrorail|metromule|amloco/i,'zug bahn eisenbahn'],[/bus|shuttle/i,'bus'],[/tow truck/i,'abschleppwagen'],[/excavator/i,'bagger'],[/bulldozer/i,'planierraupe'],[/dump/i,'muldenkipper kipper'],[/taco/i,'imbisswagen foodtruck'],[/blimp/i,'luftschiff zeppelin'],[/fieldmaster|furrow/i,'traktor landwirtschaft'],[/news/i,'nachrichten presse'],[/lazer/i,'kampfjet jet'],[/cargobob/i,'transporthubschrauber'],[/stockade/i,'geldtransporter'],[/riot/i,'swat panzerwagen'],[/monster/i,'monstertruck'],[/airboat/i,'sumpfboot propellerboot'],[/lurssen|coral ocean/i,'yacht jacht'],[/pontoon/i,'ponton'],[/golfer|caddy/i,'golfwagen golf'],[/sea cab/i,'wassertaxi']];
-function fzText(r){ const k = r[3].split('').map(c => FZK[c] ? FZK[c].join(' ') : '').join(' '); const w = FZW.filter(x => x[0].test(r[1])).map(x => x[1]).join(' '); return [r[1], r[1].replace(/['’]/g,''), r[2], r[4], k, w, r[2] === 'Seashark' ? 'jetski' : ''].join(' '); }
+function fzText(r){ const k = r[3].split('').map(c => FZK[c] ? FZK[c].join(' ') + (window.LX ? ' ' + lxText(FZK[c][1]) : '') : '').join(' '); const w = FZW.filter(x => x[0].test(r[1])).map(x => x[1]).join(' '); return [r[1], r[1].replace(/['’]/g,''), r[2], r[4], k, w, r[2] === 'Seashark' ? 'jetski' : ''].join(' '); }
 function autoM(id){ const E = window.EXTRAS || {}, a = (E.autos || []).find(x => x.id === id) || (E.raub || []).find(x => x.id === id); return a && a.m && byId[a.m] ? a.m : null; }
 function autoOfMarker(mid){ return ((window.EXTRAS || {}).autos || []).find(x => x.m === mid) || null; }
 function autoOwnKey(x){ return x.m && byId[x.m] ? 'own:' + x.m : 'own:x:' + x.id; }
@@ -1205,12 +1216,12 @@ function mWann(m){
 /* Nebenmissionen auf ein späteres Kapitel verschieben (nur Planung, Haken bleibt gleich) */
 let msMove = LS.get('msMove', {});
 function mCh(m){ const n = msMove[m.key]; return n === undefined || !mLater(m) ? m.ch : n; }
-const MTYPE = {main:[T('Haupt','Main'),'#3fd6e0'], part:[T('Teil der Hauptmission','Part of main mission'),'#3fd6e0'], car:[T('🚗 Randys Wunschliste','🚗 Randy’s wish list'),'#f9a825'], opt:['Optional','#4ade80'], sf:['Strangers & Freaks','#c792ff'], timed:[T('⏳ Sanduhr','⏳ Timed'),'#ff4fa3'], egg:[T('🥚 Easter Egg','🥚 Easter egg'),'#ffb74d']};
+const MTYPE = {main:[T('Haupt','Main'),'#3fd6e0'], part:[T('Teil der Hauptmission','Part of main mission'),'#3fd6e0'], car:[T('🚗 Randys Wunschliste','🚗 Randy’s wish list'),'#f9a825'], opt:[lxText('Optional'),'#4ade80'], sf:[lxText('Strangers & Freaks'),'#c792ff'], timed:[T('⏳ Sanduhr','⏳ Timed'),'#ff4fa3'], egg:[T('🥚 Easter Egg','🥚 Easter egg'),'#ffb74d']};
 const MISSIONS = (window.MISSIONS_RAW||'').trim().split('\n').filter(l => l && !l.startsWith('#')).map((l,i) => {
   const [ch,nr,name,type,who,giver,note] = l.split('|');
   const DE = window.MISSIONS_DE || {}, base = name.replace(/ \(.*\)$/,'').trim();
   const H = EN && window.MISSION_HINT_EN || {};
-  return {key:'ms:'+ch+'|'+name, ch:+ch, nr, name, de: EN ? '' : (DE[name] || DE[base] || ''), type, who, giver, note: H[name] || H[base] || note, i};
+  return {key:'ms:'+ch+'|'+name, ch:+ch, nr, name, de: EN ? lxMission(name, base) : (DE[name] || DE[base] || ''), type, who, giver, note: H[name] || H[base] || (window.LX ? lxText(note) : note), i};
 });
 const kap = { mode: LS.get('kapMode','mis'), filter: LS.get('kapFilter','all'), open: null, openOnly: LS.get('kapOpenOnly', false), steps: LS.get('kapSteps',''), jump: true, q: '' };
 /* Missionssuche (Wunsch Cheffe 13.12.): deutscher und englischer Name, Auftraggeber, Ort, Beschreibung und Schritte */
@@ -1236,12 +1247,12 @@ function renderKap(){
     <div class="chips" style="margin-top:6px">${CHAPTERS.map(c => `<button class="chip${c.n===cur?' on':''}" data-ch="${c.n}">${c.n?T('Kap. ','Ch. ')+c.n:T('Prolog','Prologue')}</button>`).join('')}</div>
     <div class="chips">${[['mis',T('📜 Missionen','📜 Missions')],['miss',T('⚠️ Nicht verpassen','⚠️ Don\'t miss')]].map(m => `<button class="chip${kap.mode===m[0]?' on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>`;
   if (kap.mode==='mis') {
-    h += `<div class="chips">${[['all',T('Alle','All')],['main',T('Haupt','Main')],['opt','Optional'],['sf','Strangers & Freaks'],['egg','🥚 Easter Eggs'],['timed',T('⏳ Sanduhr','⏳ Timed')]].map(f => `<button class="chip${kap.filter===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+    h += `<div class="chips">${[['all',T('Alle','All')],['main',T('Haupt','Main')],['opt',lxText('Optional')],['sf',lxText('Strangers & Freaks')],['egg',lxText('🥚 Easter Eggs')],['timed',T('⏳ Sanduhr','⏳ Timed')]].map(f => `<button class="chip${kap.filter===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
       <input class="search" id="kq" type="search" placeholder="${T('🔍 Mission suchen (z. B. Spülung, Flush, Dr. Merle)','🔍 Search mission (e.g. Flush, Dr. Merle)')}" value="${esc(kap.q)}" style="margin-top:8px">
       <label class="tog"><input type="checkbox" id="kOpen"${kap.openOnly?' checked':''}>${T('Erledigte ausblenden','Hide completed')}</label>
       <div class="c" style="margin-top:6px"><span style="color:#4ade80">🕒 ${T('geht auch später','can wait')}</span> · <span style="color:#ff6b8b">⚠️ ${T('nur in diesem Kapitel','this chapter only')}</span> · ⏳ ${T('sofort machen','do it right away')}</div>`;
     const next = MISSIONS.find(m => m.ch===cur && m.type==='main' && !found[m.key]);
-    if (next) h += `<div class="c" style="margin-top:8px">${T('Als Nächstes:','Up next:')} <b style="color:var(--text)">${esc(next.de||next.name)}</b>${dash(next.giver)?' · '+esc(next.giver):''}</div>`;
+    if (next) h += `<div class="c" style="margin-top:8px">${T('Als Nächstes:','Up next:')} <b style="color:var(--text)">${esc(next.de||next.name)}</b>${dash(next.giver)?' · '+esc(lxText(next.giver)):''}</div>`;
   } else {
     h += `<div class="c">${T('Alles hier geht nach dem Kapitel verloren. „nicht sicher“ heißt: Die Fan-Seiten sind sich nicht einig, ob es wirklich verloren geht. Sicherheitshalber vor Abschluss der genannten Mission holen.','Everything here is lost after the chapter. "not confirmed" means fan sites disagree whether it is really lost. To be safe, get it before finishing the mission named.')}</div>`;
   }
@@ -1267,14 +1278,14 @@ function renderKap(){
           const ponr = PONR_MISSIONS.has(m.name.replace(/ \(.*\)$/,'').trim());
           if (ponr) {
             const offen = all.filter(o => o.i < m.i && !found[o.key]).length;
-            h += `<div class="ponr">🔒 ${T('PUNKT OHNE RÜCKKEHR','POINT OF NO RETURN')} – „${esc(m.de||m.name)}“<br><span style="font-weight:400">${T('Alles darüber vorher erledigen und von Hand speichern!','Finish everything above first and save manually!')}${offen?` ${T('Noch offen darüber:','Still open above:')} ${offen}.`:' '+T('Darüber ist alles erledigt ✓','Everything above is done ✓')}</span></div>`;
+            h += `<div class="ponr">🔒 ${T('PUNKT OHNE RÜCKKEHR','POINT OF NO RETURN')} – ${lxQ(esc(m.de||m.name))}<br><span style="font-weight:400">${T('Alles darüber vorher erledigen und von Hand speichern!','Finish everything above first and save manually!')}${offen?` ${T('Noch offen darüber:','Still open above:')} ${offen}.`:' '+T('Darüber ist alles erledigt ✓','Everything above is done ✓')}</span></div>`;
           }
           const sub = m.type !== 'main';
           const MD = EN && window.MISSION_DESC_EN || window.MISSION_DESC || {};
           const desc = MD[m.name] || MD[m.name.replace(/ \(.*\)$/,'').trim()] || '';
           h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
             <div class="txt">${msThumb(m)}<div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
-            <div class="s"><span style="color:${t[1]}">${t[0]}</span>${m.type!=='egg'&&isEgg(m)?` · <span style="color:#ffb74d">🥚 Easter Egg</span>`:''}${dash(m.who)?' · 👤 '+esc(m.who):''}${dash(m.giver)?' · 📍 '+esc(m.giver):''}</div>
+            <div class="s"><span style="color:${t[1]}">${t[0]}</span>${m.type!=='egg'&&isEgg(m)?` · <span style="color:#ffb74d">🥚 Easter Egg</span>`:''}${dash(m.who)?' · 👤 '+esc(lxText(m.who)):''}${dash(m.giver)?' · 📍 '+esc(lxText(m.giver)):''}</div>
             ${mWann(m)}${window.WZ?WZ.trMs(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${chainHtml(m)}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
         }
       }
@@ -1371,15 +1382,15 @@ function stepsHtml(m){
   const S = EN && window.MISSION_STEPS_EN || window.MISSION_STEPS || {}, base = m.name.replace(/ \(.*\)$/,'').replace(/ \(Yago Quest.*$/,'').trim();
   const x = S[m.name] || S[base]; if (!x) return '';
   const n = (x.s||[]).length;
-  return `<details class="steps" data-st="${esc(m.key)}"${kap.steps === m.key ? ' open' : ''}><summary>▸ ${n ? n + T(n === 1 ? ' Schritt' : ' Schritte', n === 1 ? ' step' : ' steps') : T('Worum geht’s','What it\'s about')}${x.c?' · '+T('Entscheidung','Choice'):''}</summary>
+  return `<details class="steps" data-st="${esc(m.key)}"${kap.steps === m.key ? ' open' : ''}><summary>▸ ${n ? T(n + (n === 1 ? ' Schritt' : ' Schritte'), n + (n === 1 ? ' step' : ' steps')) : T('Worum geht’s','What it\'s about')}${x.c?' · '+T('Entscheidung','Choice'):''}</summary>
     ${x.i?`<div style="margin-top:4px">${esc(x.i)}</div>`:''}${n?`<ol>${x.s.map((t,i)=>`<li>${esc(t)}${stepPlaces(base,i)}${serStepBtn(base,i)}</li>`).join('')}</ol>`:''}
     ${x.c?`<div class="kap">⚖️ ${T('Entscheidung','Choice')}: ${esc(x.c)}</div>`:''}${x.t?`<div class="tip">${esc(x.t)}</div>`:''}</details>`;
 }
 /* ---------- Extras ---------- */
 /* Suchtext je Reiter: bleibt, bis man ihn im Feld selbst löscht (Wunsch Cheffe 16.12.) */
 const ex = { qs: {}, get q(){ return this.qs[this.tab] || ''; }, set q(v){ this.qs[this.tab] = v; }, off: '', tab: LS.get('exTab','autos'), openOnly: false, fk: LS.get('exFk','') };
-function eur(n){ return n ? (EN ? '$' + n.toLocaleString('en-US') : n.toLocaleString('de-DE') + ' $') : T('gratis','free'); }
-function exTabs(){ return [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes','🔢 Codes'],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['profil',T('😈 Verbrecherprofil','😈 Criminal profile')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats','🎮 Cheats'],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['notiz',T('📝 Notizen','📝 Notes')],...(window.TATTOOS ? [['tattoo','🖋️ Tattoos']] : []),['fort',T('📊 Fortschritt','📊 Progress')]]; }
+function eur(n){ return n ? (LANG === 'en' ? '$' + n.toLocaleString('en-US') : n.toLocaleString(LOC) + ' $') : T('gratis','free'); }
+function exTabs(){ return [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes',lxText('🔢 Codes')],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['profil',T('😈 Verbrecherprofil','😈 Criminal profile')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats',lxText('🎮 Cheats')],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['notiz',T('📝 Notizen','📝 Notes')],...(window.TATTOOS ? [['tattoo','🖋️ Tattoos']] : []),['fort',T('📊 Fortschritt','📊 Progress')]]; }
 /* Sprung auf einen Eintrag, den der Suchtext verstecken würde: Text bleibt im Feld, die Suche ruht solange */
 function renderExtra(){
   const q = ex.q;
@@ -1422,18 +1433,18 @@ function renderExtraTab(){
   } else if (ex.tab === 'gfz' && window.GAME_VEH) {
     const C = window.GAME_VEH_CATS, V = window.GAME_VEH, gid = r => 'gv-' + r[0];
     const GVE = {Modern:'Modern',Klassiker:'Classic',Oldtimer:'Vintage',Aktuell:'Current',Kompaktwagen:'Compact',Sportwagen:'Sports car',Cabrio:'Convertible','Muscle-Car':'Muscle car','Pick-up':'Pickup',Kombi:'Estate',Luxuswagen:'Luxury','Geländewagen':'Off-roader',Gewerbe:'Commercial',Wohnmobil:'Camper',Minivan:'Minivan',PKW:'Passenger',Tuner:'Tuner',Offroad:'Off-road',Lowrider:'Lowrider'};
-    const tx = v => EN ? String(v).replace(/[A-Za-zÄÖÜäöü-]+/g, w => GVE[w] || w).replace(/(\d0)er/, "$1s") : v;
+    const tx = v => EN ? String(v).replace(/[A-Za-zÄÖÜäöü-]+/g, w => lxText(GVE[w] || w)).replace(/(\d0)er/, window.LX ? '$1' : '$1s') : v;
     const tot = C.reduce((a, c) => a + c[3], 0);
     h += `<div class="sum"><div class="big">${V.length} / ${tot}</div><div class="c">${T('Fahrzeuge erfasst, wie im Spiel unter Fortschritt → Fahrzeuge','vehicles listed, like in game under Progress → Vehicles')}</div></div>`;
     h += `<div class="tip">${T('So sieht die Fahrzeug-Sammlung im Spiel aus (Pause → Fortschritt → Fahrzeuge). Die Zahl hinter jeder Gruppe ist die Gesamtzahl aus dem Spiel. Plätze mit 🔒 sind noch nicht erfasst, sie kommen nach und nach dazu. Fotos: eigene PS5-Screenshots.','This is the vehicle collection as shown in game (Pause → Progress → Vehicles). The number after each group is the total from the game. Slots with 🔒 are not listed yet, they are added bit by bit. Photos: own PS5 screenshots.')}</div>`;
-    const missTxt = C.map(c => { const have = new Set(V.filter(r => r[2] === c[0]).map(r => r[6])); const m = []; for (let i = 1; i <= c[3]; i++) if (!have.has(i)) m.push(i); if (!m.length) return ''; const rows = {}; for (const i of m) (rows[Math.ceil(i / 3)] = rows[Math.ceil(i / 3)] || []).push(i); return `<li><b>${EN ? c[2] : c[1]}</b> (${T('fehlen','missing')} ${m.length} ${T('von','of')} ${c[3]}): ${Object.entries(rows).map(([z, l]) => `${T('Reihe','Row')} ${z}: ${l.join(', ')}`).join(' · ')}</li>`; }).join('');
+    const missTxt = C.map(c => { const have = new Set(V.filter(r => r[2] === c[0]).map(r => r[6])); const m = []; for (let i = 1; i <= c[3]; i++) if (!have.has(i)) m.push(i); if (!m.length) return ''; const rows = {}; for (const i of m) (rows[Math.ceil(i / 3)] = rows[Math.ceil(i / 3)] || []).push(i); return `<li><b>${T(c[1], c[2])}</b> (${T('fehlen','missing')} ${m.length} ${T('von','of')} ${c[3]}): ${Object.entries(rows).map(([z, l]) => `${T('Reihe','Row')} ${z}: ${l.join(', ')}`).join(' · ')}</li>`; }).join('');
     if (missTxt) h += `<details class="tip"><summary>📋 ${T('Noch nicht erfasst (Plätze wie im Spiel, 3 pro Reihe)','Not listed yet (slots like in game, 3 per row)')}</summary><ul style="margin:6px 0 0 18px;padding:0">${missTxt}</ul></details>`;
     h += sbox(T('Fahrzeug suchen (z. B. Bison, Oldtimer, Tuner)','Search vehicle (e.g. Bison, vintage, tuner)'));
     let hits = 0;
     for (const c of C) {
       const g0 = V.filter(r => r[2] === c[0]).sort((a, b) => a[6] - b[6]);
       const g = g0.filter(r => hit(r[1], r[3], r[4], r[5], c[1], c[2], tx(r[3]), tx(r[4]))); if (!g.length && sq) continue; hits += g.length;
-      h += `<div class="set">${EN ? c[2] : c[1]}<span>${g0.length} / ${c[3]}</span></div>`;
+      h += `<div class="set">${T(c[1], c[2])}<span>${g0.length} / ${c[3]}</span></div>`;
       if (!sq) {
         const bySlot = {}; for (const r of g0) bySlot[r[6]] = r;
         h += `<div class="gvgrid">${Array.from({length: c[3]}, (_, i) => { const r = bySlot[i + 1]; return r ? `<button class="gvc" data-gvj="${esc(gid(r))}" title="${esc(r[1])}"><img loading="lazy" src="fahrzeuge/${esc(r[0])}.jpg" alt=""><b>${i + 1}</b></button>` : `<div class="gvc miss"><b>${i + 1}</b>🔒</div>`; }).join('')}</div>`;
@@ -1449,20 +1460,20 @@ function renderExtraTab(){
     const own = r => !!found['own:x:' + r[0]];
     h += `<div class="sum"><div class="big">${F.filter(r=>done(r[0])).length} / ${F.length}</div><div class="c">${T('Fahrzeuge erkundet','vehicles explored')} · 🔑 ${F.filter(own).length} ${T('in Besitz','owned')}</div></div>`;
     const ks = Object.keys(FZK).filter(k => F.some(r => r[3].includes(k)));
-    h += `<div class="chips">${['Alle','own'].concat(ks).map(k=>`<button class="chip${fc===k?' on':''}" data-fc="${k}">${k==='Alle'?T('Alle','All'):k==='own'?T('🔑 In Besitz','🔑 Owned'):FZK[k][EN?1:0]}</button>`).join('')}</div>`;
+    h += `<div class="chips">${['Alle','own'].concat(ks).map(k=>`<button class="chip${fc===k?' on':''}" data-fc="${k}">${k==='Alle'?T('Alle','All'):k==='own'?T('🔑 In Besitz','🔑 Owned'):T(FZK[k][0], FZK[k][1])}</button>`).join('')}</div>`;
     h += sbox(T('Fahrzeug suchen, auch deutsch (z. B. Polizei, Boot, Taxi, Motorrad, Bison)','Search vehicle (e.g. police, boat, taxi, Bison)'));
     let hits = 0;
     for (const k of ks) {
       if (fc !== 'Alle' && fc !== 'own' && fc !== k) continue;
       const g0 = F.filter(r => (r[3][0] === k || (fc === k && r[3].includes(k))) && (fc !== 'own' || own(r)));
       const g = g0.filter(r => hit(fzText(r))); if (!g.length) continue; hits += g.length;
-      h += `<div class="set">${FZK[k][EN?1:0]}<span>${g0.filter(r=>done(r[0])).length} / ${g0.length}</span></div>`;
+      h += `<div class="set">${T(FZK[k][0], FZK[k][1])}<span>${g0.filter(r=>done(r[0])).length} / ${g0.length}</span></div>`;
       for (const r of g) {
         const [id, n, mf, , set, reg, cost, tr, ac] = r, on = own(r);
-        const info = [reg === 'y' ? `📝 ${T('Anmeldbar','Can be registered')}${cost ? ': ' + Number(cost).toLocaleString(EN ? 'en-US' : 'de-DE') + ' $' : ''}` : reg === 'n' ? `📝 ${T('Nicht anmeldbar','Cannot be registered')}` : '',
+        const info = [reg === 'y' ? `📝 ${T('Anmeldbar','Can be registered')}${cost ? ': ' + Number(cost).toLocaleString(LOC) + ' $' : ''}` : reg === 'n' ? `📝 ${T('Nicht anmeldbar','Cannot be registered')}` : '',
           tr ? `📡 ${T('Peilsender','Tracker')}: ${({n:T('keiner','none'),s:T('normal','standard'),a:T('erweitert','advanced'),m:T('Militär','military')})[tr]}` : '',
           ac ? `🔐 ${ac === 'c' ? T('Ohne Schlüssel (Key Cloner nötig)','Keyless (Key Cloner needed)') : T('Mit Schlüssel','Key')}` : ''].filter(Boolean).join(' · ');
-        h += row(id, `<div class="t">${esc(n)}</div><div class="s">${esc([mf, r[3].split('').map(c => FZK[c] ? FZK[c][EN?1:0] : c).join(' / ')].filter(Boolean).join(' · '))}</div>${set ? `<div class="s">⭐ Standout-Set: ${esc(set)}</div>` : ''}${info ? `<div class="s">${info}</div>` : ''}<button class="ownb${on?' on':''}" data-own="own:x:${esc(id)}" data-ox="${esc(id)}" data-om="">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>${FZ_SERIE[id] ? serPicsHtml(FZ_SERIE[id]) : ''}`);
+        h += row(id, `<div class="t">${esc(n)}</div><div class="s">${esc([mf, r[3].split('').map(c => FZK[c] ? T(FZK[c][0], FZK[c][1]) : c).join(' / ')].filter(Boolean).join(' · '))}</div>${set ? `<div class="s">⭐ Standout-Set: ${esc(set)}</div>` : ''}${info ? `<div class="s">${info}</div>` : ''}<button class="ownb${on?' on':''}" data-own="own:x:${esc(id)}" data-ox="${esc(id)}" data-om="">${on?'🔑 ✓ ':'🔑 '}${T('In Besitz','Owned')}</button>${FZ_SERIE[id] ? serPicsHtml(FZ_SERIE[id]) : ''}`);
       }
     }
     if (!hits && fc === 'own') h += none('Noch kein Fahrzeug als „In Besitz“ markiert.','No vehicle marked as owned yet.'); else if (sq && !hits) h += none('Kein Fahrzeug gefunden.','No vehicle found.');
@@ -1526,7 +1537,7 @@ function renderExtraTab(){
     if (kauf.length) h += `<div class="set">${T('Zum Kaufen (App „Vice City Real Estate“)','To buy ("Vice City Real Estate" app)')}<span>${T('1 Platz je Garage','1 spot per garage')}</span></div>`;
     for (const g of kauf) h += row(g.id, `<div class="t">${esc(g.t)}</div><div class="s">📍 ${esc(g.ort)}</div><div class="price">${eur(g.preis)}</div>${g.hinweis?`<div class="tip">${esc(g.hinweis)}</div>`:''}`);
     if (frei.length) h += `<div class="set">${T('Kostenlos (Story, Code, Bonus)','Free (story, code, bonus)')}<span></span></div>`;
-    for (const g of frei) h += row(g.id, `<div class="t">${esc(g.t)}</div><div class="s">📍 ${esc(g.ort)}${g.platz?' · '+g.platz+(EN?(g.platz>1?' spots':' spot'):' Platz'+(g.platz>1?'e':'')):''}</div><div class="price">${T('gratis','free')}</div><div class="fund">${esc(g.wie||'')}</div>`);
+    for (const g of frei) h += row(g.id, `<div class="t">${esc(g.t)}</div><div class="s">📍 ${esc(g.ort)}${g.platz?' · '+T(g.platz+' Platz'+(g.platz>1?'e':''), g.platz+(g.platz>1?' spots':' spot')):''}</div><div class="price">${T('gratis','free')}</div><div class="fund">${esc(g.wie||'')}</div>`);
     if (unt.length) h += `<div class="set">${T('Unterkünfte (nicht kaufbar)','Places to stay (not for sale)')}<span></span></div>`;
     for (const u of unt) h += `<div class="item"><div class="txt"><div class="t">${esc(u.t)}${un(u)}</div><div class="s">📍 ${esc(u.ort)}</div><div class="s">${esc(u.wie)}</div></div></div>`;
     if (sq && !kauf.length && !frei.length && !unt.length) h += none('Keine Garage gefunden.','No garage found.');
@@ -1552,7 +1563,7 @@ function renderExtraTab(){
         const tip = ms.map(m => TIPS[m]).find(Boolean) || '';
         const wie = how === 'buy' ? `🛒 ${T('Kaufen','Buy')}: ${txt}` : how === 'ue' ? `🎁 ${txt}` : how === 'std' ? '' : txt ? `${/^Im deutschen|^In the German/.test(txt) ? '🇩🇪' : '📍'} ${txt}` : '';
         const more = ms.slice(1).filter(m => byId[m]).map((m, i) => `<button data-jp="${esc(m)}">📍 ${T('Weiterer Ort','Another spot')} ${i + 2}</button>`).join('');
-        h += `<div class="item${wd(w) ? ' found' : ''}" data-xid="${id}"${ms[0] ? ` data-wm="${esc(ms[0])}"` : ''}><button class="chk">✓</button><div class="txt"><div class="t">${esc(n)}${SD[id] ? ` <span class="sdb">🔇 ${T('Schalldämpfer','Suppressor')}${SD[id] === 2 ? T(' (laut Guides)',' (per guides)') : ''}</span>` : ''}</div>${alt.length ? `<div class="troph-orig">${T('auch','also')}: ${esc(alt.join(', '))}</div>` : ''}${wie ? `<div class="fund">${esc(wie)}</div>` : ''}${tip ? `<div class="s">${esc(tip)}</div>` : ''}${ms[0] ? markerSer(ms[0]) : ''}${!ms.length && !txt && how !== 'std' ? `<div class="s">${T('Fundort noch unbekannt','Location still unknown')}</div>` : ''}${more ? `<div class="links">${more}</div>` : ''}</div>${ms[0] && byId[ms[0]] ? `<div class="act"><button class="go" data-m="${esc(ms[0])}">🗺️</button></div>` : ''}</div>`;
+        h += `<div class="item${wd(w) ? ' found' : ''}" data-xid="${id}"${ms[0] ? ` data-wm="${esc(ms[0])}"` : ''}><button class="chk">✓</button><div class="txt"><div class="t">${esc(n)}${SD[id] ? ` <span class="sdb">🔇 ${T('Schalldämpfer','Suppressor')}${SD[id] === 2 ? T(' (laut Guides)',' (per guides)') : ''}</span>` : ''}</div>${alt.length && !window.LX ? `<div class="troph-orig">${T('auch','also')}: ${esc(alt.join(', '))}</div>` : ''}${wie ? `<div class="fund">${esc(wie)}</div>` : ''}${tip ? `<div class="s">${esc(tip)}</div>` : ''}${ms[0] ? markerSer(ms[0]) : ''}${!ms.length && !txt && how !== 'std' ? `<div class="s">${T('Fundort noch unbekannt','Location still unknown')}</div>` : ''}${more ? `<div class="links">${more}</div>` : ''}</div>${ms[0] && byId[ms[0]] ? `<div class="act"><button class="go" data-m="${esc(ms[0])}">🗺️</button></div>` : ''}</div>`;
       }
     }
     if (q && !hits) h += `<div class="empty">${T('Keine Waffe gefunden.','No weapon found.')}</div>`;
@@ -1721,25 +1732,25 @@ $('#vKap').addEventListener('click', e => {
 
 /* ---------- Feste Texte und Sprachknopf ---------- */
 (function(){
-  const lb = $('#langBtn'); lb.textContent = EN ? '🇩🇪 Deutsch' : '🇬🇧 English'; lb.onclick = () => setLang(EN ? 'de' : 'en');
+  const lb = $('#langBtn'); lb.innerHTML = SPRACHEN.map(s => `<option value="${s[0]}"${s[0] === LANG ? ' selected' : ''}>${s[1]} ${s[2]}</option>`).join(''); lb.onchange = () => setLang(lb.value);
   if (!EN) return;
-  document.documentElement.lang = 'en';
+  document.documentElement.lang = LANG; const X = lxText;
   const NAV = {Liste:'List', Kapitel:'Chapters', Karte:'Map', Extras:'Extras', Daten:'Data'};
-  document.querySelectorAll('nav button').forEach(b => { for (const c of b.childNodes) if (c.nodeType === 3 && NAV[c.textContent.trim()]) c.textContent = NAV[c.textContent.trim()]; });
-  $('#backBtn').setAttribute('aria-label', 'Back');
-  $('#mfilter').textContent = '☰ What to show?';
-  $('#credit').textContent = 'Map: gtadb.org & contributors (CC BY 4.0) · Spots: gta6-maps.net';
-  $('#dlgNo').textContent = 'Cancel'; $('#dlgYes').textContent = 'Yes';
-  $('#vdel').textContent = '🗑 Delete own photo';
-  $('#viewer').lastElementChild.textContent = 'Tap to close';
-  $('#welcome').firstElementChild.innerHTML = `<h2>👋 Welcome to Leonida-Sammler</h2>
-<p>Check off everything you found in GTA 6: collectibles, missions, extras and trophies.</p>
-<p>New here? The guide explains everything in short steps.</p>
+  document.querySelectorAll('nav button').forEach(b => { for (const c of b.childNodes) if (c.nodeType === 3 && NAV[c.textContent.trim()]) c.textContent = X(NAV[c.textContent.trim()]); });
+  $('#backBtn').setAttribute('aria-label', X('Back'));
+  $('#mfilter').textContent = X('☰ What to show?');
+  $('#credit').textContent = X('Map: gtadb.org & contributors (CC BY 4.0) · Spots: gta6-maps.net');
+  $('#dlgNo').textContent = X('Cancel'); $('#dlgYes').textContent = X('Yes');
+  $('#vdel').textContent = X('🗑 Delete own photo');
+  $('#viewer').lastElementChild.textContent = X('Tap to close');
+  $('#welcome').firstElementChild.innerHTML = `<h2>${X('👋 Welcome to Leonida-Sammler')}</h2>
+<p>${X('Check off everything you found in GTA 6: collectibles, missions, extras and trophies.')}</p>
+<p>${X('New here? The guide explains everything in short steps.')}</p>
 <div id="statAsk"></div>
-<button class="btn main" id="wHelp">❓ Open the guide</button>
-<button class="btn" id="wGo">Let’s go</button>
-<label class="tog"><input type="checkbox" id="wOff">Don’t show again</label>
-<div class="small" style="margin-top:6px">You can always find the guide under “Data”.</div>`;
+<button class="btn main" id="wHelp">${X('❓ Open the guide')}</button>
+<button class="btn" id="wGo">${X('Let’s go')}</button>
+<label class="tog"><input type="checkbox" id="wOff">${X('Don’t show again')}</label>
+<div class="small" style="margin-top:6px">${X('You can always find the guide under “Data”.')}</div>`;
 })();
 
 /* ---------- Ansichten ---------- */
@@ -1813,7 +1824,7 @@ function placeName(m){
   let best = null, bd = 160;
   for (const x of placeIdx) { const d = Math.hypot(x.x - m.x, x.y - m.y); if (d < bd) { bd = d; best = x; } }
   const reg = REGIONS[m.region] || m.region || '';
-  return best ? `${reg} · ${T('bei','near')} ${(window.deTitle && !EN) ? deTitle(best.title) : best.title}` : reg;
+  return best ? `${reg} · ${T('bei','near')} ${(window.deTitle && !EN) ? deTitle(best.title) : lxTitle(best.title)}` : reg;
 }
 function altHtml(m){
   if (m._alt && m._alt.length && m.category !== 'collectible-cards') {
@@ -1881,7 +1892,7 @@ function renderItems(el, partial){
   if (list.mode === 'search') { const mw = list.q.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
     const DE = window.MISSIONS_DE || {}, seen = new Set();
     const hits = mw.length ? MISSIONS.filter(m => { const b = mBase(m.name); if (seen.has(b)) return false; const t = [(window.MISSION_TAGS||{})[b], m.name, DE[m.name] || DE[b] || '', m.who, m.giver, m.note].join(' ').toLowerCase().replace(/[’']/g, ''); if (!mw.every(w => t.includes(w))) return false; seen.add(b); return true; }) : [];
-    if (hits.length) body = `<div class="set">📜 ${T('Missionen','Missions')}<span>${hits.length}</span></div><div class="links" style="margin:4px 0 10px">${hits.slice(0, 30).map(m => `<button data-jm="${esc(mBase(m.name))}">📜 ${esc(m.de || m.name)}${m.de && m.de !== m.name ? ' (' + esc(m.name) + ')' : ''} · ${m.ch === 9 ? T('jederzeit','anytime') : m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')}${dash(m.giver) ? ' · ' + esc(m.giver) : ''}</button>`).join('')}</div>` + (shown.length || body.includes('data-fzq') ? body : ''); }
+    if (hits.length) body = `<div class="set">📜 ${T('Missionen','Missions')}<span>${hits.length}</span></div><div class="links" style="margin:4px 0 10px">${hits.slice(0, 30).map(m => `<button data-jm="${esc(mBase(m.name))}">📜 ${esc(m.de || m.name)}${m.de && m.de !== m.name ? ' (' + esc(m.name) + ')' : ''} · ${m.ch === 9 ? T('jederzeit','anytime') : m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')}${dash(m.giver) ? ' · ' + esc(lxText(m.giver)) : ''}</button>`).join('')}</div>` + (shown.length || body.includes('data-fzq') ? body : ''); }
   if (list.mode === 'search' && (window.EXTRAS || {}).autos) { const aw = list.q.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
     const SCHW = T('schusssicher kugelsicher gepanzert panzer','bulletproof armored armoured');
     const ah = aw.length ? EXTRAS.autos.filter(x => { const t = [x.t, x.ort, x.wie, x.hinweis || '', x.sch ? SCHW + ' ' + x.sch : ''].join(' ').toLowerCase().replace(/[’']/g, ''); return aw.every(w => t.includes(w)); }) : [];
@@ -2213,11 +2224,11 @@ function renderData(msg){
   const nf = Object.keys(found).filter(id => byId[id]).length, nAll = Object.keys(found).length;
   const added = lastAdded.filter(id => byId[id]);
   const H = (window.ANLEITUNG || []).filter(a => !a[2] || CLEAN);
-  const langCard = `<div class="card"><h2>🌐 Sprache / Language</h2><div class="langrow"><button class="btn${EN?'':' main'}" data-lang="de">🇩🇪 Deutsch</button><button class="btn${EN?' main':''}" data-lang="en">🇬🇧 English</button></div></div>
+  const langCard = `<div class="card"><h2>🌐 Sprache / Language</h2><div class="langrow">${SPRACHEN.map(s => `<button class="btn${s[0] === LANG ? ' main' : ''}" data-lang="${s[0]}">${s[1]} ${s[2]}</button>`).join('')}</div>${window.LX ? `<p class="small" style="margin-top:8px">${T('','Translated with AI, not yet proofread by native speakers. Names marked as in the game come from named sources, everything else is our own translation. Texts that are not translated yet appear in English.')}</p>` : ''}</div>
   <div class="card"><h2>📊 ${T('Besucherzähler','Visitor counter')}</h2><label class="tog"><input type="checkbox" id="statOn"${statAnswer() === 'ja' ? ' checked' : ''}>${T('Mein Gerät einmal anonym mitzählen','Count my device once, anonymously')}</label><p class="small">${T('Freiwillig und nur mit deinem Ja: Dein Gerät wird ein einziges Mal gezählt (ohne Cookies, ohne IP-Speicherung). Deine Haken und Fotos werden nie gesendet. Du kannst es hier jederzeit ändern. Mehr unter Datenschutz.','Voluntary and only with your yes: your device is counted a single time (no cookies, no IP storage). Your checkmarks and photos are never sent. You can change this here at any time. More under Privacy.')}</p></div>${(() => { const U = window.UPDATES || []; if (!U.length) return ''; const A = {n:['✨',T('Neu','New')], v:['🔧',T('Verbessert','Improved')], f:['🐞',T('Fehler behoben','Bug fixed')], t:['✅',T('Selbst getestet','Tested myself')]};
     const days = []; for (const u of U.slice().reverse()) { let d = days.find(x => x[0] === u[0]); if (!d) days.push(d = [u[0], []]); d[1].push(u); }
     const cnt = k => U.filter(u => u[2] === k).length;
-    return `<div class="card"><h2>📝 ${T('Liste der Updates','List of updates')}</h2><p class="small">${U.length} ${T('Updates seit dem','updates since')} ${esc(U[0][0])} · ${Object.keys(A).map(k => `${A[k][0]} ${cnt(k)} ${A[k][1]}`).join(' · ')}</p>${days.map((d, i) => `<details class="help"${i ? '' : ' open'}><summary>${esc(d[0])} · ${d[1].length} ${d[1].length === 1 ? 'Update' : 'Updates'}</summary><ul>${d[1].map(u => `<li title="${esc(A[u[2]][1])}">${A[u[2]][0]} ${u[1] ? `<span class="small">${esc(u[1])}</span> ` : ''}${esc(EN ? u[4] : u[3])}</li>`).join('')}</ul></details>`).join('')}</div>`; })()}`;
+    return `<div class="card"><h2>📝 ${T('Liste der Updates','List of updates')}</h2><p class="small">${U.length} ${T('Updates seit dem','updates since')} ${esc(U[0][0])} · ${Object.keys(A).map(k => `${A[k][0]} ${cnt(k)} ${A[k][1]}`).join(' · ')}</p>${window.LX ? `<p class="small">${T('','The entries of this list are only available in German and English.')}</p>` : ''}${days.map((d, i) => `<details class="help"${i ? '' : ' open'}><summary>${esc(d[0])} · ${d[1].length} ${d[1].length === 1 ? 'Update' : 'Updates'}</summary><ul>${d[1].map(u => `<li title="${esc(A[u[2]][1])}">${A[u[2]][0]} ${u[1] ? `<span class="small">${esc(u[1])}</span> ` : ''}${esc(EN ? u[4] : u[3])}</li>`).join('')}</ul></details>`).join('')}</div>`; })()}`;
   const help = H.length ? `<div class="card" id="help"><h2>❓ ${T('Anleitung','Guide')}</h2><label class="tog" style="margin-bottom:8px"><input type="checkbox" id="wOn"${LS.get('welcomeOff', false)?'':' checked'}>${T('Begrüßung beim Start zeigen','Show welcome at start')}</label>${H.map(a => `<details class="help"><summary>${esc(a[0])}</summary><ul>${a[1].map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}</div>` : '';
   $('#vData').innerHTML = langCard + (window.WZ ? WZ.settingsCard() : '') + help + `
   ${WEB ? `<div class="card"><h2>🔄 ${T('App aktualisieren','Update the app')}</h2>
@@ -2228,7 +2239,7 @@ function renderData(msg){
     <p>Stand der Daten: <b>${markers.length}</b> Punkte<br>Zuletzt aktualisiert: <b>${fmtDate(LS.get('lastUpdate',0))}</b><br>Zuletzt geprüft: <b>${fmtDate(LS.get('lastCheck',0))}</b></p>
     <button class="btn main" id="upd">${updating?'⏳ Lade …':'Jetzt aktualisieren'}</button>
     <label class="tog" style="margin-top:8px"><input type="checkbox" id="auto"${auto?' checked':''}>Beim Start einmal am Tag selbst nachsehen</label>`}
-    <label class="tog" style="margin-top:8px"><input type="checkbox" id="showen"${showEn()?' checked':''}>${T('Englische Originalnamen klein darunter zeigen','Show German names in small print below')}</label>
+    <label class="tog" style="margin-top:8px"><input type="checkbox" id="showen"${showEn()?' checked':''}>${window.LX ? T('','Show original English names in small print below') : T('Englische Originalnamen klein darunter zeigen','Show German names in small print below')}</label>
     <div id="upMsg">${msg||''}</div>
     ${added.length?`<div class="newl"><p>${T('Zuletzt neu dazugekommen','Recently added')} (${added.length}):</p>${added.slice(0,60).map(id=>`<button data-id="${esc(id)}">${catIcon(byId[id].category,'')} ${esc(byId[id]._de||byId[id].title)}</button>`).join('')}</div>`:''}
   </div>
@@ -2334,13 +2345,13 @@ async function shareProgressLink(){
   /* Nur die neuen seit dem letzten Link? Gibt einen kurzen Link, der nicht gekürzt wird */
   const last = +LS.get('lastLinkAt', 0), neu = last ? all.filter(k => (+found[k] || 0) > last) : [];
   if (neu.length && neu.length < n) {
-    const d = new Date(last).toLocaleString(EN ? 'en-US' : 'de-DE', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+    const d = new Date(last).toLocaleString(LOC, {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
     ask(T(`Seit deinem letzten Link (${d}) sind <b>${neu.length}</b> Haken dazugekommen.<br>Nur diese senden? Das gibt einen kurzen Link.<br>„Alles“ schickt alle ${n} Haken (nimm das, wenn der letzte Link nicht angekommen ist).`, `Since your last link (${d}) <b>${neu.length}</b> checkmarks were added.<br>Send only these? That makes a short link.<br>“All” sends all ${n} checkmarks (use it if the last link did not arrive).`), () => sendProgressLink(neu), () => sendProgressLink(all), T('Nur neue','Only new'), T('Alles','All'));
     return;
   }
   /* Nichts Neues seit dem letzten Link: nicht still alles schicken, sondern fragen (Wunsch Cheffe 07.12.) */
   if (last && !neu.length) {
-    const d = new Date(last).toLocaleString(EN ? 'en-US' : 'de-DE', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+    const d = new Date(last).toLocaleString(LOC, {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
     ask(T(`Seit deinem letzten Link (${d}) ist <b>nichts Neues</b> dazugekommen.<br>Den hast du schon geschickt.<br>„Alles senden“ schickt trotzdem alle ${n} Haken (nur nötig, wenn der letzte Link nicht angekommen ist).`, `Nothing new since your last link (${d}).<br>You already sent that one.<br>“Send all” sends all ${n} checkmarks anyway (only needed if the last link did not arrive).`), () => sendProgressLink(all), () => {}, T('Alles senden','Send all'), T('Abbrechen','Cancel'));
     return;
   }
@@ -2448,7 +2459,7 @@ function showThanks(){
   h += `<h3>${T('Danke an','Thanks to')}${C.length ? ` (${C.length})` : ''}</h3>`;
   h += C.length ? `<ul class="thx">${C.slice().reverse().map(([n, m, d]) => `<li><b>${esc(n)}</b>${m ? ` · 📜 ${esc(m)}` : ''}${d ? ` <span class="small">(${esc(d)})</span>` : ''}</li>`).join('')}</ul>` : `<p><b>${T('Sei der oder die Erste! 🌟','Be the first! 🌟')}</b></p>`;
   h += `<h3>${T('So machst du mit','How to join in')}</h3><p>${T('Mach im Spiel einen eigenen Screenshot und schick ihn per PN an <b>LucyFreaze</b> auf <b>trophies.de</b>. Schreib dazu den Missionsnamen (Deutsch oder Englisch) und deinen Wunschnamen für diese Liste.','Take your own screenshot in the game and send it by private message to <b>LucyFreaze</b> on <b>trophies.de</b>. Add the mission name (German or English) and the nickname you want on this list.')}</p>`;
-  h += `<h3>${T('Regeln','Rules')}</h3><ul>${(EN ? ['Only screenshots you took yourself, no pictures from others (YouTube, websites, map sites …).','By sending a picture, you confirm that you took it yourself and agree that it appears in the app together with your nickname.','Before publishing, we check every picture for copies, possibly also with a reverse image search (Google, Bing, TinEye).','Nickname only: no real names, no e-mail addresses.','Want out? Just say so and your picture and name will be removed.'] : ['Nur selbst gemachte Screenshots, keine fremden Bilder (YouTube, GamePro, Mapgenie …).','Mit dem Einsenden bestätigst du, dass du das Bild selbst gemacht hast, und erlaubst, dass es mit deinem Wunschnamen in der App erscheint.','Vor dem Veröffentlichen prüfen wir jedes Bild auf Kopien, eventuell auch mit einer Bildersuche (Google, Bing, TinEye).','Wunschname = Spitzname: keine echten Namen, keine E-Mail-Adressen.','Du willst raus? Sag Bescheid, dann werden Bild und Name gelöscht.']).map(r => `<li>${esc(r)}</li>`).join('')}</ul>`;
+  h += `<h3>${T('Regeln','Rules')}</h3><ul>${[T('Nur selbst gemachte Screenshots, keine fremden Bilder (YouTube, GamePro, Mapgenie …).','Only screenshots you took yourself, no pictures from others (YouTube, websites, map sites …).'), T('Mit dem Einsenden bestätigst du, dass du das Bild selbst gemacht hast, und erlaubst, dass es mit deinem Wunschnamen in der App erscheint.','By sending a picture, you confirm that you took it yourself and agree that it appears in the app together with your nickname.'), T('Vor dem Veröffentlichen prüfen wir jedes Bild auf Kopien, eventuell auch mit einer Bildersuche (Google, Bing, TinEye).','Before publishing, we check every picture for copies, possibly also with a reverse image search (Google, Bing, TinEye).'), T('Wunschname = Spitzname: keine echten Namen, keine E-Mail-Adressen.','Nickname only: no real names, no e-mail addresses.'), T('Du willst raus? Sag Bescheid, dann werden Bild und Name gelöscht.','Want out? Just say so and your picture and name will be removed.')].map(r => `<li>${esc(r)}</li>`).join('')}</ul>`;
   h += `<p class="small">${T('Mehr dazu in der Datenschutzerklärung, Abschnitt 6.','More in the privacy policy, section 6.')}</p>`;
   L.innerHTML = h; L.scrollTop = 0; L.style.display = 'block';
   $('#lclose').onclick = () => L.style.display = 'none';
@@ -2462,7 +2473,7 @@ function showLegal(kind){
     h += `<h1>Impressum</h1><p class="stand">Angaben gemäß § 18 Abs. 1 MStV</p><h3>Betreiber</h3><p>${esc(I.name)}<br>${(I.anschrift||[]).map(esc).join('<br>')}</p><h3>Kontakt</h3><p>E-Mail: ${esc(I.email)}</p><h3>Hinweis</h3><p>Leonida-Sammler ist ein privates, nicht-kommerzielles Fanprojekt ohne Werbung.</p>`;
   } else {
     const R = (window.RECHT||{})[kind]; if (!R) return;
-    h += `<h1>${esc(R.titel)}</h1><p class="stand">${esc(R.stand)}</p>` + R.teile.map(([t, ps]) => `<h3>${esc(t)}</h3>` + ps.map(p => `<p>${linkify(p)}</p>`).join('')).join('');
+    h += `${window.LX ? `<p class="tip">${T('','This text is only available in German and English. The German version applies.')}</p>` : ''}<h1>${esc(R.titel)}</h1><p class="stand">${esc(R.stand)}</p>` + R.teile.map(([t, ps]) => `<h3>${esc(t)}</h3>` + ps.map(p => `<p>${linkify(p)}</p>`).join('')).join('');
   }
   L.innerHTML = h; L.scrollTop = 0; L.style.display = 'block';
   $('#lclose').onclick = () => L.style.display = 'none';

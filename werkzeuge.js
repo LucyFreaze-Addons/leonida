@@ -383,14 +383,14 @@ window.WZ_TATTOO = function(){
   h += `<div class="chips"><button class="chip${tc === 'alle' ? ' on' : ''}" data-tc="alle">${T('Alle', 'All')}</button>${Object.keys(TCAT).filter(c => mine.some(r => r[2] === c)).map(c => `<button class="chip${tc === c ? ' on' : ''}" data-tc="${c}">${TCAT[c][1]} ${esc(TCAT[c][0])} (${mine.filter(r => r[2] === c).length})</button>`).join('')}</div>`;
   h += `<details class="help"><summary>🏪 ${T('Die 11 Tattoo-Studios', 'The 11 tattoo parlours')}${tst ? ' · ' + esc(tst) : ''}</summary><div class="links" style="margin:6px 0"><button data-tst=""${tst ? '' : ' class="on"'}>${T('Alle Studios', 'All parlours')}</button>${D.studios.map(p => `<button data-tst="${esc(p[0])}">${tst === p[0] ? '✓ ' : ''}${esc(p[0])}</button>`).join('')}</div>${D.studios.map(p => `<div class="s" style="margin:4px 0">🖋️ <b>${esc(p[0])}</b> · ${esc(p[2])} · ${esc(p[3])}${p[1] && byId[p[1]] ? ` <button class="ownb" data-jp="${p[1]}">🗺️ ${T('Karte', 'Map')}</button>` : ''}</div>`).join('')}<div class="c">${T('Electric Fang gibt es nur mit der Ultimate Edition. Jedes normale Studio hat eigene Motive (Stil steht dahinter) plus die Standard-Motive.', 'Electric Fang is Ultimate Edition only. Each regular parlour has its own designs (style listed) plus the standard designs.')}</div></details>`;
   h += `<input class="search" id="xq" type="search" placeholder="${T('🔍 Tattoo suchen (z. B. Rose, Rücken, Tarot)', '🔍 Search tattoo (e.g. rose, back, tarot)')}" value="${esc(ex.q || '')}">`;
-  const l = mine.filter(r => (tc === 'alle' || r[2] === tc) && (!tst || r[5].includes(tst) || (r[2] === 'n' && r[5].includes('*') && tst !== 'Electric Fang Tattoo') || r[5].includes('+')) && (!q || [r[3], TZONE[r[4]], stName(r), r[8], TCAT[r[2]][0]].join(' ').toLowerCase().includes(q)));
+  const l = mine.filter(r => (tc === 'alle' || r[2] === tc) && (!tst || r[5].includes(tst) || (r[2] === 'n' && r[5].includes('*') && tst !== 'Electric Fang Tattoo') || r[5].includes('+')) && (!q || [r[3], TZONE[r[4]], stName(r), lxText(r[8]), TCAT[r[2]][0]].join(' ').toLowerCase().includes(q)));
   if (!l.length) h += `<div class="empty">${T('Kein Tattoo gefunden.', 'No tattoo found.')}</div>`;
   const shown = l.slice(0, 400);
   let last = '';
   for (const r of shown) {
     const g = TCAT[r[2]][1] + ' ' + TCAT[r[2]][0];
     if (g !== last) { last = g; h += `<div class="set">${esc(g)}<span>${l.filter(x => x[2] === r[2]).filter(isD).length} / ${l.filter(x => x[2] === r[2]).length}</span></div>`; }
-    const info = r[2] === 'z' ? `<div class="fund">📰 ${T('Tattoo-Magazin mit der WAiNK-App scannen. Fundort', 'Scan the tattoo magazine with the WAiNK app. Location')}: ${esc(r[8])}</div>`
+    const info = r[2] === 'z' ? `<div class="fund">📰 ${T('Tattoo-Magazin mit der WAiNK-App scannen. Fundort', 'Scan the tattoo magazine with the WAiNK app. Location')}: ${esc(lxText(r[8]))}</div>`
       : r[2] === 'c' ? `<div class="fund">🤝 ${T('Beziehung auf Stufe 4 „Hot Together“ bringen, dann die Einladung des Partners in ein Studio annehmen und mit dem Tätowierer reden. Kostenlos, als Zwischensequenz, nicht verpassbar.', 'Reach relationship level 4 "Hot Together", accept your partner’s invitation to a parlour and talk to the tattoo artist. Free, as a cutscene, not missable.')}</div>`
       : ['m', 'p', 'a'].includes(r[2]) ? `<div class="s">🔒 ${T('Wie man es freischaltet, steht in keiner Quelle.', 'No source says how to unlock it.')}</div>` : '';
     h += `<div class="item${isD(r) ? ' found' : ''}" data-xid="tat-${r[0]}"><button class="chk">✓</button><div class="txt"><div class="t">${esc(r[3])}${r[7] ? ` <span class="sdb">${T('nur hier', 'exclusive')}</span>` : ''}</div><div class="s">${esc(TZONE[r[4]] || '')} · ${esc(stName(r))}${r[6] ? ' · ' + esc(r[6]) : ''}${r[1] === '?' || r[1] === 'B' ? ' · ' + TWHO[r[1]] : ''}</div>${info}</div></div>`;
@@ -643,7 +643,7 @@ function lageOf(id){
   if (m && LAGE_CAT[m.category]) { const c = LAGE_CAT[m.category]; r = {k: c[0], ic: c[1], w: c[2], lab: c[2]}; }
   else {
     const txt = [(window.CARD_TXT || {})[id], TIPS[id]].filter(Boolean).join(' ');
-    for (const [kk, ic, rx] of RX) { const h = txt.match(rx); if (h) { const w = EN ? LAB[kk] : h[1]; r = {k: kk, ic, w, lab: EN ? LAB[kk] + ' (per spot text)' : `${LAB[kk]}: ${h[1]} (laut Fundort-Text)`}; break; } }
+    for (const [kk, ic, rx] of RX) { const h = txt.match(rx); if (h) { const w = EN ? LAB[kk] : h[1]; r = {k: kk, ic, w, lab: EN ? LAB[kk] + T('', ' (per spot text)') : `${LAB[kk]}: ${h[1]} (laut Fundort-Text)`}; break; } }
   }
   return lageCache[id] = r;
 }
@@ -679,7 +679,7 @@ function nearL(){
 W.geb = geb;
 /* '~' = kein County bei gtadb: offenes Meer, Riffe und kleine Inseln außerhalb der Countys */
 const dn = nm => nm === '~' ? T('🌊 Meer und außerhalb', '🌊 Sea and outside') : nm;
-const fmtH = h => (EN ? h.toFixed(1) : h.toFixed(1).replace('.', ',')) + ' m';
+const fmtH = h => (LANG === 'en' ? h.toFixed(1) : h.toFixed(1).replace('.', ',')) + ' m';
 /* Liegt der Fund selbst unter Wasser? Nur wenn ein Text das sagt (eigene Fundort-Texte oder die Beschreibung),
    denn negative Geländehöhe heißt nur „hier ist Wasser“ – der Fund kann auf Brücke, Steg oder Boot liegen. */
 const UWRX = /underwater|under water|\bdiv(e|ing)\b|sea ?floor|seabed|ocean floor|submerged|wreck|bottom of/i;
