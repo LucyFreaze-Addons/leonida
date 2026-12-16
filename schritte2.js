@@ -441,7 +441,7 @@ Object.assign(window.MISSION_STEPS, {
   t:'Der Panzer passt in keine Garage, steht aber immer wieder im Bunker. Danach geht es mit „Project Rumba“ weiter.'},
 'Project Rumba':{s:[
   'Im Bunker von Big Pine die neue Aufnahme im Büro abspielen und den zweiten Knopf im Kontrollraum drücken. Am Flur beim Eingang links die offene Tür mit dem Hypnose-Bildschirm und auf den Stuhl setzen.',
-  '✅ Tipp aus eigenem Spiel: Geht die Tür nach dem Knopf nicht auf, einmal schlafen und wieder hingehen.',
+  'Tipp: Geht die Tür nach dem Knopf nicht auf, einmal schlafen und wieder hingehen.',
   'Die Uhr an der Rezeption wechselt zwischen Vergangenheit (sauber) und Gegenwart (zerstört).',
   'Schleife 1: Den Ausgangsschildern zurück in den Startraum folgen, das rote Telefon abnehmen, dann durch die andere Tür an der Rezeption.',
   'Schleife 2: In der Gegenwart merken, welche Betten stehen. Durchs kaputte Bürofenster, rotes Telefon. In der Vergangenheit sind es die Betten 06, 07 und 09: 090607 am Tastenfeld rechts der Rezeption.',
