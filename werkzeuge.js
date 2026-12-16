@@ -477,9 +477,14 @@ const ZEIT = {
 "conquestcapped.com"
 ],
 "skunk-ape-flyer": [
-"🕐 Nachts (Hubschrauber-Jagd) · 📖 ab der letzten Mission von Kapitel 1 · Start über den Flyer in Skeeter's Bar oder im Rusty Anchor",
-"🕐 At night (helicopter hunt) · 📖 from the last mission of chapter 1 · start via the flyer in Skeeter's Bar or the Rusty Anchor",
-"conquestcapped.com"
+"🕐 Kirks Mission nur nachts · 📖 ab Kapitel 1 (laut conquestcapped erst ab der letzten Mission) · Flyer auch in Skeeter's Bar und im Rusty Anchor",
+"🕐 Kirk's mission at night only · 📖 from chapter 1 (conquestcapped says from its last mission) · flyers also in Skeeter's Bar and the Rusty Anchor",
+"powerpyx.com, videogameschronicle.com, conquestcapped.com"
+],
+"bigfoot": [
+"🦶 Laut PowerPyx frisst Bigfoot auf der Straße südlich von Hamlet an einem Reh und flieht dann in den Sumpf zu einer Figur mit grünem Nebel. Ob dieser Kartenpunkt genau diese Stelle ist, ist nicht belegt",
+"🦶 According to PowerPyx Bigfoot feeds on a deer on the road south of Hamlet, then flees into the swamp to a figure with green mist. Not confirmed that this map spot is exactly that place",
+"powerpyx.com"
 ],
 "easter-egg-satan": [
 "🕐 Garagenlicht ab ca. 22 Uhr, sicher zwischen 0 und 4 Uhr · 📖 ab Kapitel 2 nach „Kaffeepause“ · 👤 nur Jason oder Lucia, allein, freundlich mit den zwei Rockern in der roten Garage reden",

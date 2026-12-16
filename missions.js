@@ -235,7 +235,9 @@ window.MISSIONS_RAW = `
 9|-|Twin Flames (Shut Down the Fracking Site)|sf|-|Dodos Rising|Demonstranten
 9|-|Dodo Rise (Meet with the Dodos Contact)|sf|-|Dodos Rising|Demonstranten
 9|-|Scarlet Sun (Return to Scarlet)|sf|-|Scarlet|-
-9|-|Help Kirk Find Mr. Mangrove|sf|-|Kirk|Kirk 3, nach „Suche nach Baumfiguren“, nur nachts. Mr. Mangrove erschießen gibt 10.000 $
+9|-|Skunk Apeology 101 (Search for the Skunk Ape)|sf|-|Kirk|Kirk 1 von 3, ab Kapitel 1, nur nachts. Start über Kirks Flyer, Belohnung 1.000 $
+9|-|Search for Tree Effigies|sf|-|Kirk|Kirk 2 von 3, nach Teil 1 auf Kirks SMS warten. Nur 3 Figuren nötig
+9|-|Help Kirk Find Mr. Mangrove|sf|-|Kirk|Kirk 3 von 3, ab Kapitel 2, nach „Suche nach Baumfiguren“, nur nachts. Mr. Mangrove erschießen gibt 10.000 $
 9|-|Vice City Portal (Malibu Club)|opt|-|Easter Egg|Funkturm, 12 Umspannwerke in fester Reihenfolge, Portal am Reaktor 2. Belohnung: Tommy Vercettis Hawaiihemd und Motorrad Western Malibu Zombie Bobber. Nicht verpassbar
 `;
 
@@ -244,7 +246,7 @@ window.MISSIONS_RAW = `
 window.MISSIONS_DE = {
  'UFO Abduction':'UFO-Entführung',"Peewees' Billboards":'Peewees-Werbetafeln (Mr. Enigma)','Defeat Satan':'Besiege Satan','Manhunt':'Menschenjagd (Hyde Island)','Mushroom Trip':'Pilztrip',
  'Capri Cops':'Capri Cops (Nur auf Einladung)',"President Russo's Bunkers":'Präsident Russos Bunker','Project Rumba':'Projekt Rumba (Gehirnwäsche)',
- 'Help Kirk Find Mr. Mangrove':'Hilf Kirk, Mr. Mangrove zu finden','Vice City Portal':'Vice-City-Portal (Malibu Club)',
+ 'Skunk Apeology 101':'Skunk-Ape-Kunde für Anfänger','Search for Tree Effigies':'Suche nach Baumfiguren','Help Kirk Find Mr. Mangrove':'Hilf Kirk, Mr. Mangrove zu finden','Vice City Portal':'Vice-City-Portal (Malibu Club)',
  'Find Transgressors':'Finde Transgressors',"Wyman's '70 Riata":'Wymans ’70 Riata',"Wyman's '64 Mamba GT":'Wymans ’64 Mamba GT','Find Kit Cars':'Finde Kit Cars',"Wyman's Born Free Deviant":'Wymans Born Free Deviant',
  'Prologue':'Prolog','Gone Fishing':'Angeltour','Gear Up':'Zu den Waffen','Lab Fees':'Laborgebühren','Just a Scratch':'Nur ein Kratzer',
  'Unwanted Attention':'Unerwünschte Aufmerksamkeit','Pipework':'Rohre verlegen',"Get Shirley's Rum":'Hol Shirleys Rum','Steal the Scooter':'Den Roller stehlen',

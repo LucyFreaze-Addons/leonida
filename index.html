@@ -344,7 +344,7 @@ function LJS(n){ document.write('<script src="' + n + (window.__EN ? '_en' : '')
 <script src="schritte.js"></script>
 <script src="missions_text.js"></script>
 <script src="missions_orte.js"></script><script src="schritte2.js"></script><script>LJS("extras_medi")</script><script>LJS("extras_cheats")</script><script>LJS("extras_raub")</script><script>LJS("extras_trophaeen")</script><script>LJS("extras_fortschritt")</script><script src="extras_waffen.js"></script><script src="updates.js"></script><script src="extras_fahrzeuge.js"></script><script src="fahrzeuge_spiel.js"></script>
-<script src="en_daten.js"></script><script src="fundorte_en.js"></script><script src="missions_en.js"></script><script src="schritte_en.js"></script><script src="schritte2_en.js"></script><script src="eier.js"></script><script src="waffen_en.js"></script>
+<script src="en_daten.js"></script><script src="fundorte_en.js"></script><script src="missions_en.js"></script><script src="schritte_en.js"></script><script src="schritte2_en.js"></script><script src="eier.js"></script><script src="kirk.js"></script><script src="waffen_en.js"></script>
 <script src="titel.js"></script>
 <script>
 'use strict';
@@ -1120,7 +1120,8 @@ function applyData(txt){
     const de = window.deTitle ? deTitle(m.title) : m.title;
     m._de = EN ? m.title : de; m._other = EN ? de : m.title;
     if (m._canon) { m._de = m._canon; m._other = m._canon !== m.title ? m.title : ''; }
-    m._t = (m.title + ' ' + de + ' ' + (m.locality||'') + ' ' + (TIPS[m.id]||'') + ' ' + ((window.CARD_TXT||{})[m.id]||'') + ' ' + ((window.CARD_TXT_EN||{})[m.id]||'')).toLowerCase();
+    { const nr = (window.MARKER_NR||{})[m.id]; if (nr) { m._de += ' ' + nr; if (m._other) m._other += ' ' + nr; } }
+    m._t = (m.title + ' ' + de + ' ' + ((window.MARKER_NR||{})[m.id]||'') + ' ' + ((window.MARKER_TAGS||{})[m.id]||'') + ' ' + (m.locality||'') + ' ' + (TIPS[m.id]||'') + ' ' + ((window.CARD_TXT||{})[m.id]||'') + ' ' + ((window.CARD_TXT_EN||{})[m.id]||'')).toLowerCase();
     const cm = /^(.*?) card: (.*)$/i.exec(m.title);
     if (m.category === 'collectible-cards') m._set = cm ? cm[1] : T('Sonstige','Other');
     if (m.category === 'easter-eggs') { const g = (window.EGG_GROUPS || []).find(g => new RegExp(g[0], 'i').test(m.id + ' ' + m.title)); if (g) { m._set = T(g[1], g[2]); m._so = g[3]; } }
@@ -1218,7 +1219,7 @@ function kapHit(m){
   const ws = kNorm(kap.q).split(/\s+/).filter(Boolean); if (!ws.length) return true;
   if (!m._q) { const base = m.name.replace(/ \(.*\)$/,'').trim(), D = window.MISSION_DESC || {}, DE2 = window.MISSION_DESC_EN || {}, S = window.MISSION_STEPS || {}, SE = window.MISSION_STEPS_EN || {};
     const st = x => x ? [...(x.s || []), x.t || ''].join(' ') : '';
-    m._q = kNorm([m.name, m.de, m.who, m.giver, m.note, D[m.name] || D[base], DE2[m.name] || DE2[base], st(S[m.name] || S[base]), st(SE[m.name] || SE[base])].join(' ')); }
+    m._q = kNorm([(window.MISSION_TAGS || {})[base], m.name, m.de, m.who, m.giver, m.note, D[m.name] || D[base], DE2[m.name] || DE2[base], st(S[m.name] || S[base]), st(SE[m.name] || SE[base])].join(' ')); }
   return ws.every(w => m._q.includes(w));
 }
 function kapOpen(n){ return MISS.filter(x => x.ch===n && !missDone(x)).length + MISSIONS.filter(m => m.ch===n && m.type==='timed' && !found[m.key]).length; }
@@ -1274,7 +1275,7 @@ function renderKap(){
           h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
             <div class="txt">${msThumb(m)}<div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
             <div class="s"><span style="color:${t[1]}">${t[0]}</span>${m.type!=='egg'&&isEgg(m)?` · <span style="color:#ffb74d">🥚 Easter Egg</span>`:''}${dash(m.who)?' · 👤 '+esc(m.who):''}${dash(m.giver)?' · 📍 '+esc(m.giver):''}</div>
-            ${mWann(m)}${window.WZ?WZ.trMs(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
+            ${mWann(m)}${window.WZ?WZ.trMs(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${chainHtml(m)}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
         }
       }
       h += '</div>';
@@ -1316,7 +1317,7 @@ function linksHtml(m){
   const E = window.EXTRAS || {codes:[], autos:[]};
   const b = mBase(m.name), out = [];
   const PL = EN && window.MISSION_PLACE_LABEL_EN || {};
-  for (const [id, lab] of ((window.MISSION_PLACES||{})[b]||[])) if (byId[id]) {
+  for (const [id, lab] of ((window.MISSION_PLACES||{})[b]||[])) if (byId[id] && !(window.MARKER_NR||{})[id]) {
     const pin = `<button data-jp="${id}">📍 ${esc(PL[lab] || lab)}</button>`;
     /* Labore u. ä.: Haken vor dem Ort, gleicher Haken wie auf der Karte (Wunsch Cheffe 06.12.) */
     if (PLACE_CHECK.has(byId[id].category) || (PART_IDS.has(id) && (PARTS[m.key]||[]).includes(id))) { const on = isFound(id); out.push(`<span class="pchkw"><button class="pchk${on?' on':''}" data-pf="${id}" title="${T('Erledigt','Done')}">${on?'✓':'○'}</button>${pin}</span>`); }
@@ -1337,12 +1338,12 @@ function gotoExtra(tab, id){
 }
 function gotoMission(base){
   const m = MISSIONS.find(x => mBase(x.name) === base); if (!m) { toast(T('Mission nicht gefunden','Mission not found')); return; }
-  kap.mode = 'mis'; kap.filter = 'all'; kap.openOnly = false; if (!kap.open) kap.open = new Set(); kap.open.add(m.ch);
+  kap.mode = 'mis'; kap.filter = 'all'; kap.openOnly = false; kap.q = ''; if (!kap.open) kap.open = new Set(); kap.open.add(m.ch);
   show('vKap'); flashEl(document.querySelector(`#vKap .item[data-ms="${CSS.escape(m.key)}"]`));
 }
 function missionBtns(x){
   if (!x.ms) return '';
-  return `<div class="links">${x.ms.map(b => { const m = MISSIONS.find(y => mBase(y.name) === b); return `<button data-jm="${esc(b)}">📜 ${esc(m ? (m.de || m.name) : b)}${m ? ' · ' + (m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')) : ''}</button>`; }).join('')}</div>`;
+  return `<div class="links">${x.ms.map(b => { const m = MISSIONS.find(y => mBase(y.name) === b); return `<button data-jm="${esc(b)}">📜 ${esc(m ? (m.de || m.name) : b)}${m ? ' · ' + (m.ch === 9 ? T('jederzeit','anytime') : m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')) : ''}</button>`; }).join('')}</div>`;
 }
 function serBtn(k, s){ return `<button class="serbtn" data-series="${esc(k)}">📸 ${s.label ? esc(T(s.label[0], s.label[1])) : T('Eigene Bilderserie','Own photo series')} (${s.n} ${T('Bilder','pictures')}${s.ns ? '' : ', ' + T('Spoiler!','spoilers!')})${fotoBy(s.dir) ? ' · 📷 ' + esc(fotoBy(s.dir)) : ''}</button>`; }
 const FZ_SERIE = {'fz-hustler32':'hustler-32','fz-infernus96':"Randy: Pegassi '96 Infernus"};
@@ -1352,12 +1353,23 @@ function markerSerKey(id){ return /^dumpster-(lawyer|man)(-\d+)?$/.test(id) ? 'a
 function markerSer(id){ const k = markerSerKey(id), s = k && (window.MISSION_SERIES||{})[k]; return s ? `<div class="links">${serBtn(k, s)}</div>` : ''; }
 function serPicsHtml(k){ const s = (window.MISSION_SERIES||{})[k]; if (!s) return ''; const ix = s.pics || [1,2,3,4]; return `<div class="pics">${ix.map(i => { const u = s.dir + String(i).padStart(2,'0') + '.jpg'; return `<img loading="lazy" src="${esc(u)}" alt="${esc(s.title||k)}" data-big="${esc(u)}">`; }).join('')}</div>${fotoCredit(ix.map(i => s.dir + String(i).padStart(2,'0') + '.jpg'))}<div class="links">${serBtn(k, s)}</div>`; }
 function serStepBtn(base, i){ const M = window.MISSION_SERIES || {}; let h = ''; for (const k in M) if (M[k].mission === base && M[k].step === i) h += `<div class="links" style="margin-top:4px">${serBtn(k, M[k])}</div>`; return h; }
+/* Kartenpunkte direkt am Schritt, bei Figuren mit Haken (Wunsch Cheffe 16.12.) */
+function stepPlaces(base, i){
+  const l = (((window.STEP_PLACES||{})[base]||{})[i]||[]).filter(([id]) => byId[id]), PL = EN && window.MISSION_PLACE_LABEL_EN || {};
+  return l.length ? `<div class="links" style="margin:4px 0 8px">${l.map(([id, lab]) => { const pin = `<button data-jp="${id}">📍 ${esc(PL[lab] || lab)}</button>`, on = isFound(id);
+    return (window.MARKER_NR||{})[id] ? `<span class="pchkw"><button class="pchk${on?' on':''}" data-pf="${id}" title="${T('Erledigt','Done')}">${on?'✓':'○'}</button>${pin}</span>` : pin; }).join('')}</div>` : '';
+}
+/* Zusammengehörende Missionen: alle Teile mit Haken-Stand, der aktuelle hervorgehoben */
+function chainHtml(m){
+  const b = mBase(m.name), c = (window.MISSION_CHAIN||{})[b]; if (!c) return '';
+  return `<div class="s" style="margin-top:6px">🔗 ${T(`Teil ${c.indexOf(b)+1} von ${c.length}, der Reihe nach:`, `Part ${c.indexOf(b)+1} of ${c.length}, in this order:`)}</div><div class="links">${c.map((n, i) => { const x = MISSIONS.find(y => mBase(y.name) === n); if (!x) return ''; return `<button data-jm="${esc(n)}"${n===b?' style="font-weight:700;outline:2px solid #c792ff"':''}>${found[x.key]?'✓ ':''}${i+1}. ${esc(x.de || x.name)}</button>`; }).join('')}</div>`;
+}
 function stepsHtml(m){
   const S = EN && window.MISSION_STEPS_EN || window.MISSION_STEPS || {}, base = m.name.replace(/ \(.*\)$/,'').replace(/ \(Yago Quest.*$/,'').trim();
   const x = S[m.name] || S[base]; if (!x) return '';
   const n = (x.s||[]).length;
   return `<details class="steps" data-st="${esc(m.key)}"${kap.steps === m.key ? ' open' : ''}><summary>▸ ${n ? n + T(n === 1 ? ' Schritt' : ' Schritte', n === 1 ? ' step' : ' steps') : T('Worum geht’s','What it\'s about')}${x.c?' · '+T('Entscheidung','Choice'):''}</summary>
-    ${x.i?`<div style="margin-top:4px">${esc(x.i)}</div>`:''}${n?`<ol>${x.s.map((t,i)=>`<li>${esc(t)}${serStepBtn(base,i)}</li>`).join('')}</ol>`:''}
+    ${x.i?`<div style="margin-top:4px">${esc(x.i)}</div>`:''}${n?`<ol>${x.s.map((t,i)=>`<li>${esc(t)}${stepPlaces(base,i)}${serStepBtn(base,i)}</li>`).join('')}</ol>`:''}
     ${x.c?`<div class="kap">⚖️ ${T('Entscheidung','Choice')}: ${esc(x.c)}</div>`:''}${x.t?`<div class="tip">${esc(x.t)}</div>`:''}</details>`;
 }
 /* ---------- Extras ---------- */
@@ -1672,6 +1684,7 @@ $('#vKap').addEventListener('toggle', e => {
 $('#vKap').addEventListener('click', e => {
   if (e.target.closest('[data-mv]')) return;
   const mt = e.target.closest('[data-mt]'); if (mt) { msThumbTap(mt.dataset.mt); return; }
+  const jmk = e.target.closest('[data-jm]'); if (jmk) { gotoMission(jmk.dataset.jm); return; }
   const pf = e.target.closest('[data-pf]'); if (pf) { const id = pf.dataset.pf, v = !isFound(id); setFound(id, v); renderKap(); toast(v ? T('✓ Erledigt','✓ Done') : T('Haken entfernt','Tick removed')); return; }
   const jp = e.target.closest('[data-jp]'); if (jp) { focusOnMap(jp.dataset.jp); return; }
   const jx = e.target.closest('[data-jx]'); if (jx) { const [t, id] = jx.dataset.jx.split('|'); gotoExtra(t, id); return; }
@@ -1816,6 +1829,7 @@ function renderItems(el, partial){
   if (list.mode==='search') {
     const ws = list.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     items = markers.filter(m => !m._dupOf && ws.every(w => m._t.includes(w)));
+    { const N = window.MARKER_NR || {}; items = items.filter(m => !N[m.id]).concat(items.filter(m => N[m.id]).sort((a, b) => N[a.id] - N[b.id])); }
     title = T(`Suche: „${esc(list.q.trim())}“`, `Search: "${esc(list.q.trim())}"`);
   } else {
     items = byCat[list.cat] || [];
@@ -1837,6 +1851,9 @@ function renderItems(el, partial){
   }
   if (shown.length > list.limit) body += `<button class="more" id="more">${T(`Weitere ${shown.length - list.limit} anzeigen`, `Show ${shown.length - list.limit} more`)}</button>`;
   if (!shown.length) body = `<div class="empty">${ownOn ? T('Hier ist noch nichts als „In Besitz“ markiert.','Nothing marked as owned here yet.') : onlyFound ? T('Hier ist noch nichts gesammelt.','Nothing collected here yet.') : hideFound && items.length ? T('Alles gefunden oder ausgeblendet 🎉','All found or hidden 🎉') : T('Nichts gefunden.','Nothing found.')}</div>`;
+  /* Suche bleibt leer oder unvollständig, weil ein Filter an ist: Hinweis mit Knopf (Wunsch Cheffe 16.12.) */
+  if (list.q.trim() && (onlyFound || hideFound || ownOn || (list.mode==='items' && list.region))) { const weg = items.filter(m => qw.every(w => m._t.includes(w))).length - shown.length;
+    if (weg > 0) body = `<div class="tip" style="margin:8px 0">⚠️ ${T(`${weg} Treffer ausgeblendet, weil ein Filter an ist.`, `${weg} hit${weg>1?'s':''} hidden because a filter is on.`)} <button class="ownb" data-foff="1">${T('Alle Treffer zeigen','Show all hits')}</button></div>` + (shown.length ? body : ''); }
   { const fq = list.mode === 'search' ? list.q : (OWN_CATS.has(list.cat) || list.cat === 'vehicle-requests') ? list.q : '';
     const fw = fq.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
     const fn = fw.length && window.FAHRZEUGE ? window.FAHRZEUGE.filter(r => { const t = fzText(r).toLowerCase().replace(/[’']/g, ''); return fw.every(w => t.includes(w)); }).length : 0;
@@ -1847,8 +1864,8 @@ function renderItems(el, partial){
   renderItems.count = () => { const b = $('#isum'); if (b) b.innerHTML = sumNow(); if (isCards) el.querySelectorAll('[data-set]').forEach(x => { const l = items.filter(m => m._set === x.dataset.set); x.lastElementChild.textContent = `${l.filter(m => isFound(m.id)).length} / ${l.length}`; }); };
   if (list.mode === 'search') { const mw = list.q.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
     const DE = window.MISSIONS_DE || {}, seen = new Set();
-    const hits = mw.length ? MISSIONS.filter(m => { const b = mBase(m.name); if (seen.has(b)) return false; const t = [m.name, DE[m.name] || DE[b] || '', m.who, m.giver, m.note].join(' ').toLowerCase().replace(/[’']/g, ''); if (!mw.every(w => t.includes(w))) return false; seen.add(b); return true; }) : [];
-    if (hits.length) body = `<div class="set">📜 ${T('Missionen','Missions')}<span>${hits.length}</span></div><div class="links" style="margin:4px 0 10px">${hits.slice(0, 30).map(m => `<button data-jm="${esc(mBase(m.name))}">📜 ${esc(m.de || m.name)}${m.de && m.de !== m.name ? ' (' + esc(m.name) + ')' : ''} · ${m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')}${dash(m.giver) ? ' · ' + esc(m.giver) : ''}</button>`).join('')}</div>` + (shown.length || body.includes('data-fzq') ? body : ''); }
+    const hits = mw.length ? MISSIONS.filter(m => { const b = mBase(m.name); if (seen.has(b)) return false; const t = [(window.MISSION_TAGS||{})[b], m.name, DE[m.name] || DE[b] || '', m.who, m.giver, m.note].join(' ').toLowerCase().replace(/[’']/g, ''); if (!mw.every(w => t.includes(w))) return false; seen.add(b); return true; }) : [];
+    if (hits.length) body = `<div class="set">📜 ${T('Missionen','Missions')}<span>${hits.length}</span></div><div class="links" style="margin:4px 0 10px">${hits.slice(0, 30).map(m => `<button data-jm="${esc(mBase(m.name))}">📜 ${esc(m.de || m.name)}${m.de && m.de !== m.name ? ' (' + esc(m.name) + ')' : ''} · ${m.ch === 9 ? T('jederzeit','anytime') : m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')}${dash(m.giver) ? ' · ' + esc(m.giver) : ''}</button>`).join('')}</div>` + (shown.length || body.includes('data-fzq') ? body : ''); }
   if (list.mode === 'search' && (window.EXTRAS || {}).autos) { const aw = list.q.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
     const SCHW = T('schusssicher kugelsicher gepanzert panzer','bulletproof armored armoured');
     const ah = aw.length ? EXTRAS.autos.filter(x => { const t = [x.t, x.ort, x.wie, x.hinweis || '', x.sch ? SCHW + ' ' + x.sch : ''].join(' ').toLowerCase().replace(/[’']/g, ''); return aw.every(w => t.includes(w)); }) : [];
@@ -1876,6 +1893,7 @@ function renderItems(el, partial){
   if (list.scrollTo) { const it = el.querySelector(`.item[data-id="${CSS.escape(list.scrollTo)}"]`); if (it) { it.scrollIntoView({block:'center'}); it.classList.add('flash'); } list.scrollTo=null; }
 }
 $('#vList').addEventListener('click', e => {
+  if (e.target.closest('[data-foff]')) { onlyFound = false; hideFound = false; list.own = false; list.region = ''; LS.set('onlyFound', false); LS.set('hideFound', false); renderList(); drawMarkers(); return; }
   const jmb = e.target.closest('[data-jm]'); if (jmb) { gotoMission(jmb.dataset.jm); return; }
   if (!e.target.closest('.item')) { const jp0 = e.target.closest('[data-jp]'); if (jp0) { focusOnMap(jp0.dataset.jp); return; } const xj0 = e.target.closest('[data-xjump]'); if (xj0) { ex.tab = 'autos'; ex.q = (xj0.dataset.xq || '').split(' (')[0]; ex.kl = 'Alle'; LS.set('exTab', 'autos'); show('vExtra'); $('#vExtra').scrollTop = 0; return; } }
   const fzb = e.target.closest('[data-fzq]'); if (fzb) { ex.tab = 'fzg'; ex.q = fzb.dataset.fzq; ex.fc = 'Alle'; LS.set('exTab', 'fzg'); show('vExtra'); $('#vExtra').scrollTop = 0; return; }

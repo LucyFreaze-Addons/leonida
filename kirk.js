@@ -1,0 +1,63 @@
+/* Kirks Skunk-Ape-Reihe (Wunsch Cheffe 16.12.): drei Missionen mit Vorschritten und Karten-Knöpfen je Schritt.
+   Quellen: powerpyx.com (alle drei Missionen, Bigfoot), videogameschronicle.com (Flyer, Figuren). Stand 16.12.2026.
+   MISSION_CHAIN: zusammengehörende Missionen. STEP_PLACES: Kartenpunkte je Schritt (Index ab 0). MISSION_TAGS: zusätzliche Suchwörter. */
+(() => {
+const K1 = 'Skunk Apeology 101', K2 = 'Search for Tree Effigies', K3 = 'Help Kirk Find Mr. Mangrove';
+/* Baumfiguren von Nord nach Süd nummeriert */
+const FIG = ['skunk-ape-effigy-130','skunk-ape-effigy-055','skunk-ape-effigy-057','skunk-ape-effigy-056','skunk-ape-effigy-131','skunk-ape-effigy-097','skunk-ape-effigy-132','skunk-ape-effigy-077','skunk-ape-effigy-134','skunk-ape-effigy-133','skunk-ape-effigy-441'];
+window.MARKER_NR = Object.assign(window.MARKER_NR || {}, Object.fromEntries(FIG.map((id, i) => [id, i + 1])));
+const tag = 'kirk skunk ape bigfoot sasquatch mr. mangrove sumpfaffe baumfigur baumfiguren tree effigy effigies';
+window.MISSION_TAGS = Object.assign(window.MISSION_TAGS || {}, {[K1]: tag, [K2]: tag, [K3]: tag});
+window.MARKER_TAGS = Object.assign(window.MARKER_TAGS || {}, Object.fromEntries([...FIG, 'skunk-apeology-101', 'skunk-ape-flyer', 'skunk-ape-poster', 'skunk-ape-sighting', 'easter-egg-skunk-ape-attack-video', 'bigfoot'].map(id => [id, tag])));
+window.MISSION_CHAIN = Object.assign(window.MISSION_CHAIN || {}, {[K1]: [K1, K2, K3], [K2]: [K1, K2, K3], [K3]: [K1, K2, K3]});
+
+const ST = window.MISSION_STEPS, SE = window.MISSION_STEPS_EN = window.MISSION_STEPS_EN || {};
+ST[K1] = {s: [
+  'Einen Skunk-Ape-Flyer von Kirk ansehen: in Skeeter’s Bar in Hamlet oder im Rusty Anchor in Key Lento.',
+  'Kirk über die Kontakte im Handy anrufen. Danach ist der Treffpunkt markiert.',
+  'Nachts zu Kirk und seinem Truck im Sumpf von Mariana County. Ist es noch hell, im Bett schlafen, bis es Nacht ist.',
+  'Kirks Drohne durch den Sumpf folgen und dem Geräusch nachgehen.',
+  'Nach Mr. Mangrove suchen und ihn bis zum Waldrand verfolgen.',
+  'Die Figur am Baum untersuchen und zum Truck zurückgehen. Unterwegs rammt dich ein Wildschwein, Kirk hilft dir.'],
+  t: 'Belohnung: 1.000 $. Mit Jason oder Lucia spielbar, nur nachts. Überleg dir die Figur vorher: Laut PowerPyx geht Teil 3 nur mit der Figur, die Teil 1 und 2 gemacht hat. Im Dunkeln hilft die Taschenlampe im Waffenrad. Die Reihe kann auch ohne Flyer beginnen, wenn du dem Skunk Ape zufällig begegnest.'};
+SE[K1] = {s: [
+  'Look at one of Kirk’s Skunk Ape flyers: in Skeeter’s bar in Hamlet or in the Rusty Anchor in Key Lento.',
+  'Call Kirk from your phone contacts. The meeting point is then marked.',
+  'Go to Kirk and his truck in the Mariana County swamp at night. If it is still light, sleep in your bed until night.',
+  'Follow Kirk’s drone through the swamp and investigate the sound.',
+  'Search for Mr. Mangrove and chase him to the edge of the woods.',
+  'Inspect the figure on the tree and walk back to the truck. On the way a wild boar rams you and Kirk helps you.'],
+  t: 'Reward: $1,000. Playable with Jason or Lucia, nights only. Choose your character with care: according to PowerPyx part 3 only works with the character who did parts 1 and 2. The flashlight in the weapon wheel helps in the dark. The series can also start without a flyer if you run into the Skunk Ape by chance.'};
+ST[K2] = {s: [
+  'Nach Teil 1 weiterspielen, bis Kirk eine SMS schreibt. Das kann eine Weile dauern.',
+  'Zum großen Suchgebiet im Pelican Valley in Mariana County. Manche Figuren liegen hinter Wasser, ein Sumpfboot hilft.',
+  '3 Baumfiguren finden und untersuchen, die Reihenfolge ist egal. Auf der Karte sind 11 mögliche Orte eingetragen, von Nord nach Süd nummeriert. Du brauchst nur drei im markierten Suchgebiet. Nach der dritten ist die Mission automatisch fertig.'],
+  t: 'Keine Belohnung, aber nötig für Teil 3. Am besten nachts suchen, dann sieht man das orange Leuchten der Figuren besser. Mit Jason oder Lucia spielbar. Nicht belegt ist, ob alle 11 Orte im Suchgebiet liegen.'};
+SE[K2] = {s: [
+  'After part 1 keep playing until Kirk texts you. This can take a while.',
+  'Go to the large search area in Pelican Valley, Mariana County. Some figures are across water, an airboat helps.',
+  'Find and inspect 3 tree figures in any order. The map shows 11 possible spots, numbered from north to south. You only need three inside the marked search area. After the third the mission completes automatically.'],
+  t: 'No reward, but required for part 3. Best searched at night, when the orange glow of the figures is easier to see. Playable with Jason or Lucia. Not confirmed: whether all 11 spots are inside the search area.'};
+ST[K3].t = 'Ab Kapitel 2, nur nachts. Laut PowerPyx nur mit der Figur, die Teil 1 und 2 gemacht hat. Das Betäubungsgewehr darfst du behalten.';
+if (SE[K3]) SE[K3].t = 'From chapter 2, nights only. According to PowerPyx only with the character who did parts 1 and 2. You keep the tranquilizer rifle.';
+
+Object.assign(window.MISSION_DESC, {
+  [K1]: 'Kirk sucht im Sumpf den Skunk Ape, den er Mr. Mangrove nennt. Ein Flyer in der Kneipe führt dich zu ihm.',
+  [K2]: 'Kirk will mehr Spuren vom Skunk Ape und schickt dich zu den seltsamen Figuren an den Bäumen.'});
+Object.assign(window.MISSION_DESC_EN = window.MISSION_DESC_EN || {}, {
+  [K1]: 'Kirk is looking for the Skunk Ape in the swamp and calls it Mr. Mangrove. A flyer in the bar leads you to him.',
+  [K2]: 'Kirk wants more traces of the Skunk Ape and sends you to the strange figures on the trees.'});
+
+const fig = FIG.map((id, i) => [id, 'Figur ' + (i + 1)]);
+window.STEP_PLACES = Object.assign(window.STEP_PLACES || {}, {
+  [K1]: {0: [['skeeter-s', 'Flyer: Skeeter’s Bar (Hamlet)'], ['the-rusty-anchor', 'Flyer: Rusty Anchor (Key Lento)'], ['skunk-ape-flyer', 'Weiterer Flyer laut Karte'], ['skunk-ape-poster', 'Plakat laut Karte']],
+         2: [['skunk-apeology-101', 'Treffpunkt mit Kirk']]},
+  [K2]: {2: fig},
+  [K3]: {0: [['safe-code-44017', 'Cottonmouth Lake (ungefähr)']]}});
+Object.assign(window.MISSION_PLACES, {
+  [K1]: [['skeeter-s', 'Start: Flyer in Skeeter’s Bar'], ['skunk-apeology-101', 'Treffpunkt mit Kirk'], ['skunk-ape-flyer', 'Weiterer Flyer laut Karte'], ['skunk-ape-poster', 'Plakat laut Karte']],
+  [K2]: fig});
+Object.assign(window.MISSION_PLACE_LABEL_EN = window.MISSION_PLACE_LABEL_EN || {}, {
+  'Flyer: Skeeter’s Bar (Hamlet)': 'Flyer: Skeeter’s bar (Hamlet)', 'Flyer: Rusty Anchor (Key Lento)': 'Flyer: Rusty Anchor (Key Lento)', 'Weiterer Flyer laut Karte': 'Another flyer per map', 'Plakat laut Karte': 'Poster per map',
+  'Treffpunkt mit Kirk': 'Meeting point with Kirk', 'Start: Flyer in Skeeter’s Bar': 'Start: flyer in Skeeter’s bar', 'Cottonmouth Lake (ungefähr)': 'Cottonmouth Lake (approx.)'}, Object.fromEntries(FIG.map((_, i) => ['Figur ' + (i + 1), 'Figure ' + (i + 1)])));
+})();

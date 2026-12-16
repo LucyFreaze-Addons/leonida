@@ -175,7 +175,9 @@ window.MISSION_HINT_EN = {
 "Sisters of the Sea (Help Free the Orca)": "Protesters",
 "Twin Flames (Shut Down the Fracking Site)": "Protesters",
 "Dodo Rise (Meet with the Dodos Contact)": "Protesters",
-"Help Kirk Find Mr. Mangrove": "Kirk 3, after his tree-figure search, nights only. Shooting Mr. Mangrove gives $10,000",
+"Skunk Apeology 101": "Kirk 1 of 3, from chapter 1, nights only. Starts with Kirk's flyer, reward $1,000",
+"Search for Tree Effigies": "Kirk 2 of 3, wait for Kirk's text after part 1. Only 3 figures needed",
+"Help Kirk Find Mr. Mangrove": "Kirk 3 of 3, from chapter 2, after his tree-figure search, nights only. Shooting Mr. Mangrove gives $10,000",
 "Vice City Portal": "Radio tower, 12 substations in a fixed order, portal at Reactor 2. Reward: Tommy Vercetti's Hawaiian shirt and the Western Malibu Zombie Bobber motorcycle. Not missable"
 };
 window.MISSION_DESC_EN = {
