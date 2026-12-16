@@ -1227,6 +1227,11 @@ const kap = { mode: LS.get('kapMode','mis'), filter: LS.get('kapFilter','all'), 
 /* Missionssuche (Wunsch Cheffe 13.12.): deutscher und englischer Name, Auftraggeber, Ort, Beschreibung und Schritte */
 const kNorm = t => String(t || '').toLowerCase().replace(/[’'„“"]/g, '');
 function kapHit(m){
+  if (kapHit1(m)) return true;
+  const U = window.MISSION_SUB || {}, b = mBase(m.name), o = U[b] || b;
+  return MISSIONS.some(x => { const y = mBase(x.name); return x !== m && (y === o || U[y] === o) && kapHit1(x); });
+}
+function kapHit1(m){
   const ws = kNorm(kap.q).split(/\s+/).filter(Boolean); if (!ws.length) return true;
   if (!m._q) { const base = m.name.replace(/ \(.*\)$/,'').trim(), D = window.MISSION_DESC || {}, DE2 = window.MISSION_DESC_EN || {}, S = window.MISSION_STEPS || {}, SE = window.MISSION_STEPS_EN || {};
     const st = x => x ? [...(x.s || []), x.t || ''].join(' ') : '';
@@ -1283,7 +1288,7 @@ function renderKap(){
           const sub = m.type !== 'main';
           const MD = EN && window.MISSION_DESC_EN || window.MISSION_DESC || {};
           const desc = MD[m.name] || MD[m.name.replace(/ \(.*\)$/,'').trim()] || '';
-          h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
+          h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'||(window.MISSION_SUB||{})[mBase(m.name)]?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
             <div class="txt">${msThumb(m)}<div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
             <div class="s"><span style="color:${t[1]}">${t[0]}</span>${m.type!=='egg'&&isEgg(m)?` · <span style="color:#ffb74d">🥚 Easter Egg</span>`:''}${dash(m.who)?' · 👤 '+esc(lxText(m.who)):''}${dash(m.giver)?' · 📍 '+esc(lxText(m.giver)):''}</div>
             ${mWann(m)}${window.WZ?WZ.trMs(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${chainHtml(m)}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;

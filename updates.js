@@ -198,4 +198,6 @@ window.UPDATES = [
 ["16.12.", "09:13", "t", "Randys Bravado Banshee selbst getestet, mit 22 Bildern", "Randy’s Bravado Banshee tested ourselves, with 22 pictures"],
 ["16.12.", "09:13", "n", "Katzenstreu-Labore: Bilder, an denen du jedes Labor sofort erkennst, dazu zwei weitere Labore selbst getestet", "Kitty litter labs: pictures that help you spot any lab right away, plus two more labs tested ourselves"],
 ["16.12.", "09:35", "t", "Heft Ratface: Vermin Vigilante: genauer Fundort auf dem blauen Geldautomaten", "Comic Ratface: Vermin Vigilante: exact spot on top of the blue ATM"],
+["16.12.", "17:57", "v", "Easter Egg Präsident Russos Bunker: So geht es nach dem Panzer weiter, mit Tipp, falls die Tür zubleibt, und dem richtigen Schluss bei José", "President Russo’s Bunkers easter egg: how it goes on after the tank, with a tip if the door stays shut and the proper ending at José’s"],
+["16.12.", "17:58", "v", "Präsident Russos Bunker und Projekt Rumba gehören jetzt sichtbar zusammen: Rumba steht eingerückt darunter, und die Suche zeigt immer beide", "President Russo’s Bunkers and Project Rumba are now visibly linked: Rumba is indented below, and the search always shows both"],
 ];

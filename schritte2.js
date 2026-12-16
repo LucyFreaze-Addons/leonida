@@ -436,16 +436,20 @@ Object.assign(window.MISSION_STEPS, {
   'Tresor mit 2975 öffnen: Russos Pistole von 1922 und ein Foto mit „OBSESS“.',
   'Im Wald von Big Pine (zwischen Big Pine und Tola Bay, südlich vom Ammu-Nation am Autobahnkreuz) die Bodenluke mit Tastenfeld am Baum suchen, besser tagsüber: Code 085355.',
   'Leiter runter, links den Strom einschalten, im Büro hinten rechts die Akte lesen und den Kassettenrekorder abspielen, dann im Kontrollraum den Knopf für die Fahrzeughalle drücken.',
-  'Den Ridgway-Panzer und das Sturmgewehr Cold War 556 (an der Holzkiste hinten) mitnehmen.'],
+  'Den Ridgway-Panzer und das Sturmgewehr Cold War 556 (an der Holzkiste hinten) mitnehmen.',
+  'Es geht weiter, der Panzer ist noch nicht das Ende: zurück in den Kontrollraum und den zweiten Knopf drücken. Dann öffnet sich vorne am Bunkereingang eine Tür. Dahinter beginnt „Projekt Rumba (Gehirnwäsche)“, und am Ende musst du Präsident Russo töten. Alle Schritte stehen bei dieser Mission.'],
   t:'Der Panzer passt in keine Garage, steht aber immer wieder im Bunker. Danach geht es mit „Project Rumba“ weiter.'},
 'Project Rumba':{s:[
   'Im Bunker von Big Pine die neue Aufnahme im Büro abspielen und den zweiten Knopf im Kontrollraum drücken. Am Flur beim Eingang links die offene Tür mit dem Hypnose-Bildschirm und auf den Stuhl setzen.',
+  '✅ Tipp aus eigenem Spiel: Geht die Tür nach dem Knopf nicht auf, einmal schlafen und wieder hingehen.',
   'Die Uhr an der Rezeption wechselt zwischen Vergangenheit (sauber) und Gegenwart (zerstört).',
   'Schleife 1: Den Ausgangsschildern zurück in den Startraum folgen, das rote Telefon abnehmen, dann durch die andere Tür an der Rezeption.',
   'Schleife 2: In der Gegenwart merken, welche Betten stehen. Durchs kaputte Bürofenster, rotes Telefon. In der Vergangenheit sind es die Betten 06, 07 und 09: 090607 am Tastenfeld rechts der Rezeption.',
   'Schleife 3: Rotes Telefon am Computer, Anmeldung mit Passwort „President Russo 0612“. Zuerst „Open Your Eyes“, dann „Find the Source“. Noch nicht „Break the Cycle“!',
   'Schleife 4: Im Labor ans rote Telefon, mit der Uhr in die Gegenwart, das Foto an der Wand mit Zielen heranzoomen, bis es rot wird, dann die Pistole nehmen.',
-  'Schleife 5: In die Vergangenheit, im Kontrollraum „Break the Cycle“, durch die roten Türen und Russo mit einem einzigen tödlichen Schuss (Kopf oder Herz) erwischen.'],
+  'Schleife 5: In die Vergangenheit, im Kontrollraum „Break the Cycle“, durch die roten Türen und Russo mit einem einzigen tödlichen Schuss (Kopf oder Herz) erwischen.',
+  'Nach dem Schuss wachst du wieder auf dem Stuhl auf. Neben dem Fernseher liegt die Pistole Brainwasher 1922: mitnehmen! (Quelle: PC Games, 26.11.)',
+  'Schluss nicht vergessen: Im Raum mit dem Tonbandgerät liegt jetzt eine Akte. Mitnehmen, zu Josés Wohnung in Little Cuba fahren und neben den schlafenden José legen. Erst dann ist die Reihe fertig. (Quelle: PC Games, 26.11.)'],
   t:'Belohnung: dauerhaft mehr Fokus, das Tattoo „Brainwash“ für beide Figuren und die Pistole Brainwasher 1922.'}
 });
 Object.assign(window.MISSION_DESC, {

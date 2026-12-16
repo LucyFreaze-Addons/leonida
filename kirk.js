@@ -61,3 +61,6 @@ Object.assign(window.MISSION_PLACE_LABEL_EN = window.MISSION_PLACE_LABEL_EN || {
   'Flyer: Skeeter’s Bar (Hamlet)': 'Flyer: Skeeter’s bar (Hamlet)', 'Flyer: Rusty Anchor (Key Lento)': 'Flyer: Rusty Anchor (Key Lento)', 'Weiterer Flyer laut Karte': 'Another flyer per map', 'Plakat laut Karte': 'Poster per map',
   'Treffpunkt mit Kirk': 'Meeting point with Kirk', 'Start: Flyer in Skeeter’s Bar': 'Start: flyer in Skeeter’s bar', 'Cottonmouth Lake (ungefähr)': 'Cottonmouth Lake (approx.)'}, Object.fromEntries(FIG.map((_, i) => ['Figur ' + (i + 1), 'Figure ' + (i + 1)])));
 })();
+/* Untermissionen (Wunsch Cheffe 16.12.): {Untermission: Hauptmission}. Stehen eingerückt, die Suche zeigt immer beide. */
+window.MISSION_SUB = Object.assign(window.MISSION_SUB || {}, {'Project Rumba': "President Russo's Bunkers"});
+window.MISSION_CHAIN = Object.assign(window.MISSION_CHAIN || {}, {"President Russo's Bunkers": ["President Russo's Bunkers", 'Project Rumba'], 'Project Rumba': ["President Russo's Bunkers", 'Project Rumba']});
