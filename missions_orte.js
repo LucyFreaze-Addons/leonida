@@ -414,6 +414,8 @@ window.MISSION_SERIES = {
 "Randy: Bravado Banshee": { title: "Bravado Banshee für Randy (Sunrise Premium Autos)", dir: "serien/randy-banshee/", n: 22, date: "15.12.", ns: 1 },
 "fountain-of-youth": { label: ["Trinkbrunnen in Capri", "Fountain in Capri"], title: "Jungbrunnen in Capri", dir: "serien/trinkbrunnen/", n: 12, date: "16.12.", ns: 1 },
 "Take Out Kitty Litter#erkennen": { mission: "Take Out Kitty Litter", step: 1, label: ["So erkennst du die Labore", "How to spot the labs"], title: "Labore erkennen: Schläuche und pinker Rauch", dir: "serien/labor-erkennen/", n: 11, date: "16.12.", ns: 1, pics: [2,7,9,3] },
+"Silent Hill Hotel": { title: "Silent Hill im Marbelle Hotel (mit Lucia)", dir: "serien/silent-hill/", n: 34, date: "16.12." },
+"Real Easter Egg on the Tower": { title: "Echtes Osterei auf dem Sendemast (mit Lucia)", dir: "serien/osterei-mast/", n: 33, date: "16.12." },
 "Killer Clown Elevator": { title: "Killer-Clown im Aufzug (Haymarket)", dir: "serien/killer-clown/", n: 28, date: "16.12." },
 "Mushroom Trip": { title: "Pilztrip (mit Lucia)", dir: "serien/pilztrip/", n: 33, date: "06.12." },
 "m7-grasplantage": { title: "M7-Grasplantage am Lake Tallaloko", dir: "serien/m7-grasplantage/", n: 36, date: "06.12.", ns: 1, pics: [1,15,22,33] },

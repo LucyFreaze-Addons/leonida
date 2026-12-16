@@ -1081,6 +1081,9 @@ function loadRaw(){
   if (window.Android && Android.loadData) return Promise.resolve(Android.loadData());
   return fetch('data/markers.json').then(r => r.text());
 }
+const EIGENE_PUNKTE = [
+  {id:'marquise-bernard-sendemast', category:'collectible-cards', region:'vice-city', x:-2556, y:-2330, title:'Los Santos Panic card: Marquise Bernard (Standard)', named:true, hasPage:false, wie:'easter-egg-bird-nest-on-the-mast'}   // wie = Nachbarpunkt für Gegend und Fan-Karte
+];
 // Gibt die Liste der neu hinzugekommenen IDs zurück
 function applyData(txt){
   const d = JSON.parse(txt);
@@ -1089,6 +1092,8 @@ function applyData(txt){
   // umbenannte Einträge: Fortschritt mitnehmen
   for (const o in aliases) { const n = aliases[o]; if (found[o] && !found[n] && !gone[n]) found[n] = found[o]; }
   markers = d.markers; byId = {}; byCat = {}; altByCat = {};
+  /* Selbst gefundene Punkte, die auf der Fan-Karte fehlen (Wunsch Cheffe 16.12.) */
+  for (const m of EIGENE_PUNKTE) { if (!markers.some(x => x.id === m.id)) markers.push({...m}); const G = window.GEBIETE; if (G && G.d && !G.d[m.id] && G.d[m.wie]) G.d[m.id] = G.d[m.wie]; }
   // Gleiche Sammelkarte an zwei möglichen Orten: ein Eintrag, zweiter Ort als Knopf
   // Auch Zeitschriften, Bücher und Comics: gleiches Heft an mehreren Orten zählt im Spiel nur einmal
   /* Nur 27 Zeitschriften, Bücher und Comics zählen für 100 % (bo3.gg, 30.11.2026), dazu 7 Bücher-Tausch = 34.
@@ -1112,7 +1117,7 @@ function applyData(txt){
     delete m._dupOf; delete m._alt; delete m._hide;
     if (MERGE.has(m.category) && cardKeep[mkey(m)] !== m.id) m._dupOf = cardKeep[mkey(m)];
     /* Jede Sammelkarte gibt es nur einmal: der zweite Punkt führt zu nichts und kommt nicht auf die Karte */
-    if (m._dupOf && m.category === 'collectible-cards') m._hide = true;
+    if (m._dupOf && m.category === 'collectible-cards' && !EIGENE_PUNKTE.some(x => x.id === m.id)) m._hide = true;   // selbst gefundene bleiben sichtbar
   }
   const DL_TIP = T("Anwalt im Müllcontainer (auch „Mann im Müllcontainer“), als Jason oder Lucia. Er springt aus einem von über 20 Müllcontainern in Vice City, oft wenn du vor der Polizei fliehst, und will Pillen. Gib ihm Zombix oder andere Drogen, dann bekommst du einen Rechtstipp. Beim 3. Treffen mit Drogen schenkt er dir die Pistole „Dumpster K17 MCD“ (Müllcontainer K17 MCD). Danach kann er dich bei niedriger Fahndungsstufe in seinem Container verstecken. Hast du Schmuck dabei, will er manchmal den statt Drogen. Alle Container: unter Easter Eggs. Quelle: gtabase.com", "Dumpster Lawyer (also “Dumpster Man”), as Jason or Lucia. He pops out of one of more than 20 dumpsters in Vice City, often while you flee from the police, and asks for pills. Give him Zombix or other drugs and you get a bit of legal advice. At the 3rd meeting with drugs he gives you the pistol “Dumpster K17 MCD”. After that he can hide you in his dumpster at a low wanted level. If you carry jewelry he sometimes wants that instead. All dumpsters: under Easter Eggs. Source: gtabase.com");
   /* Tankstellen mit Minimarkt (Wunsch Cheffe 13.12.): nur dort gibt es eine Kasse zum Überfallen.
@@ -1374,7 +1379,7 @@ function missionBtns(x){
 function serBtn(k, s){ return `<button class="serbtn" data-series="${esc(k)}">📸 ${s.label ? esc(T(s.label[0], s.label[1])) : T('Eigene Bilderserie','Own photo series')} (${s.n} ${T('Bilder','pictures')}${s.ns ? '' : ', ' + T('Spoiler!','spoilers!')})${fotoBy(s.dir) ? ' · 📷 ' + esc(fotoBy(s.dir)) : ''}</button>`; }
 const FZ_SERIE = {'fz-hustler32':'hustler-32','fz-infernus96':"Randy: Pegassi '96 Infernus"};
 /* Kartenpunkte mit eigener Bilderserie (Schlüssel in MISSION_SERIES) */
-const MARKER_SER = {'fountain-of-youth':'fountain-of-youth','bravado-banshee-randy-s-request':'Randy: Bravado Banshee','killer-clown-elevator':'Killer Clown Elevator','kitty-litter-lab-central-crosstown-lockup':'Take Out Kitty Litter#crosstown','pegassi-96-infernus-randy-s-request':"Randy: Pegassi '96 Infernus",'peewees-billboard-mariana-county':"Peewees' Billboards",'peewees-billboard-vice-dale':"Peewees' Billboards",'peewees-billboard-leonard-county':"Peewees' Billboards",'peewees-billboard-lummox-county':"Peewees' Billboards",'peewees-belville':"Peewees' Billboards#filiale",'casa-guardia':'raub-casa-guardia','safe-casa-guardia':'raub-casa-guardia','robbery-opportunity-the-guardia-brothers-024':'raub-saber-anlage','safe-saber-shipping-facility':'raub-saber-anlage','robbery-opportunity-the-guardia-brothers-022':'raub-saber-werft','office-safe-saber-shipping-facility':'raub-saber-werft'};
+const MARKER_SER = {'easter-egg-haunted-marbelle-hotel':'Silent Hill Hotel','legends-of-ratface-card-death-of-swallow':'Silent Hill Hotel','easter-egg-bird-nest-on-the-mast':'Real Easter Egg on the Tower','marquise-bernard-sendemast':'Real Easter Egg on the Tower','bluegrass-antenna-mast-base-jump':'Real Easter Egg on the Tower','fountain-of-youth':'fountain-of-youth','bravado-banshee-randy-s-request':'Randy: Bravado Banshee','killer-clown-elevator':'Killer Clown Elevator','kitty-litter-lab-central-crosstown-lockup':'Take Out Kitty Litter#crosstown','pegassi-96-infernus-randy-s-request':"Randy: Pegassi '96 Infernus",'peewees-billboard-mariana-county':"Peewees' Billboards",'peewees-billboard-vice-dale':"Peewees' Billboards",'peewees-billboard-leonard-county':"Peewees' Billboards",'peewees-billboard-lummox-county':"Peewees' Billboards",'peewees-belville':"Peewees' Billboards#filiale",'casa-guardia':'raub-casa-guardia','safe-casa-guardia':'raub-casa-guardia','robbery-opportunity-the-guardia-brothers-024':'raub-saber-anlage','safe-saber-shipping-facility':'raub-saber-anlage','robbery-opportunity-the-guardia-brothers-022':'raub-saber-werft','office-safe-saber-shipping-facility':'raub-saber-werft'};
 function markerSerKey(id){ return /^dumpster-(lawyer|man)(-\d+)?$/.test(id) ? 'anwalt-muellcontainer' : (MARKER_SER[id] || ''); }
 function markerSer(id){ const M = window.MISSION_SERIES||{}, K = [markerSerKey(id)]; if (id.startsWith('kitty-litter-lab-')) K.push('Take Out Kitty Litter#erkennen'); const l = K.filter(k => k && M[k]); return l.length ? `<div class="links">${l.map(k => serBtn(k, M[k])).join('')}</div>` : ''; }
 function serPicsHtml(k){ const s = (window.MISSION_SERIES||{})[k]; if (!s) return ''; const ix = s.pics || [1,2,3,4]; return `<div class="pics">${ix.map(i => { const u = s.dir + String(i).padStart(2,'0') + '.jpg'; return `<img loading="lazy" src="${esc(u)}" alt="${esc(s.title||k)}" data-big="${esc(u)}">`; }).join('')}</div>${fotoCredit(ix.map(i => s.dir + String(i).padStart(2,'0') + '.jpg'))}<div class="links">${serBtn(k, s)}</div>`; }
@@ -2119,7 +2124,7 @@ function openPopup(id){
   const p = $('#popup');
   p.innerHTML = `<button class="x">✕</button><div class="t">${esc(m._de||m.title)}${newIds[id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
     <div class="small">${catIcon(m.category,'')} ${esc(catInfo(m.category)[1])} · ${esc(reg)}</div>
-    ${mediOf(id)?`<div class="links">${mediBtns(mediOf(id))}</div>`:''}${kapHint(id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${markerSer(m.id)}${descHtml(m)}${fundHtml(id)}${picsHtml(id)}${srcHtml(id)}
+    ${mediOf(id)?`<div class="links">${mediBtns(mediOf(id))}</div>`:''}${kapHint(id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${markerSer(m.id)}${descHtml(m)}${fundHtml(id)}${m.category === 'collectible-cards' ? (m._dupOf && !m._hide ? `<div class="links"><button data-jp="${esc(m._dupOf)}">📍 ${T('Anderer möglicher Fundort','Other possible spot')}</button></div>` : altHtml(m)) : ''}${picsHtml(id)}${srcHtml(id)}
     <div class="row"><button class="${f?'':'ok'}" id="pf">${f?T('↺ Doch nicht gefunden','↺ Not found after all'):T('✓ Gefunden','✓ Found')}</button><button id="pc">📷 ${T('Foto','Photo')}</button><button id="pw">🌐 ${T('Fan-Karte','Fan map')}</button><button id="pl">📋 ${T('Liste','List')}</button></div>${canOwn(m)?`<div class="row"><button id="po"${isOwned(id)?' class="ok"':''}>${isOwned(id)?'🔑 ✓ '+T('In Besitz','Owned'):'🔑 '+T('Als „In Besitz“ markieren','Mark as owned')}</button></div>`:''}`;
   p.querySelector('.small img') && (p.querySelector('.small img').style.cssText='width:16px;height:16px;vertical-align:-3px');
   p.style.display='block';
@@ -2128,7 +2133,8 @@ function openPopup(id){
   p.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => { mediToggle(b.dataset.mk, b.dataset.mm); openPopup(id); drawMarkers(); });
   const po = $('#po'); if (po) po.onclick = () => { const v = !isOwned(id); setOwned(id, v); if (v && !isFound(id)) setFound(id, true); openPopup(id); drawMarkers(); };
   $('#pc').onclick = () => pickPhoto(id);
-  $('#pw').onclick = () => openUrl(FAN_MAP + encodeURIComponent(id));
+  $('#pw').onclick = () => openUrl(FAN_MAP + encodeURIComponent(m.wie || id));
+  p.querySelectorAll('[data-jp]').forEach(b => b.onclick = e => { e.stopPropagation(); focusOnMap(b.dataset.jp); });
   $('#pl').onclick = () => { closePopup(); list.mode='items'; list.cat=m.category; list.region=''; list.limit=100000; list.scrollTo=list.pin=m._dupOf||id; show('vList'); };
   if (window.WZ) WZ.popup(id, p);
   drawMarkers();

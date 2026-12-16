@@ -63,6 +63,11 @@ window.PACK_PHOTOS = {
 "jack-of-hearts-card-lexi-campbell-silver": [
 "jack-of-hearts-card-lexi-campbell-silver-1796516764000.jpg"
 ],
+"legends-of-ratface-card-death-of-swallow": [
+"legends-of-ratface-card-death-of-swallow-1797448818000.jpg",
+"legends-of-ratface-card-death-of-swallow-1797448828000.jpg",
+"legends-of-ratface-card-death-of-swallow-1797448831000.jpg"
+],
 "legends-of-ratface-card-ratster-purple": [
 "legends-of-ratface-card-ratster-purple-1796516949000.jpg"
 ],
@@ -113,6 +118,12 @@ window.PACK_PHOTOS = {
 ],
 "los-santos-pounders-card-lionel-taber": [
 "los-santos-pounders-card-lionel-taber-1796518239001.jpg"
+],
+"marquise-bernard-sendemast": [
+"marquise-bernard-sendemast-1797447402000.jpg",
+"marquise-bernard-sendemast-1797447408000.jpg",
+"marquise-bernard-sendemast-1797447420000.jpg",
+"marquise-bernard-sendemast-1797447430000.jpg"
 ],
 "narcos-vice-city-card-carl-kasey": [
 "narcos-vice-city-card-carl-kasey-1797136428000.jpg",
