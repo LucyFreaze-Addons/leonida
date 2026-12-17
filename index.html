@@ -340,7 +340,7 @@ details.steps li{margin-bottom:3px}
 <input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="bgIn" accept="image/*" style="display:none"><input type="file" id="fpIn" accept="image/*" multiple style="display:none"><input type="file" id="fotoIn" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain,application/octet-stream" style="display:none">
 
 <script src="sprachen.js"></script>
-<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="community.js"></script><script src="wlan.js"></script><script src="unterwegs.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
+<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="community.js"></script><script src="wlan.js"></script><script src="unterwegs.js"></script><script src="kleidung.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
 <script src="missions.js"></script>
 <script src="cards.js"></script>
 <script src="fundorte.js"></script>
@@ -1407,7 +1407,7 @@ function stepsHtml(m){
 /* Suchtext je Reiter: bleibt, bis man ihn im Feld selbst löscht (Wunsch Cheffe 16.12.) */
 const ex = { qs: {}, get q(){ return this.qs[this.tab] || ''; }, set q(v){ this.qs[this.tab] = v; }, off: '', tab: LS.get('exTab','autos'), openOnly: false, fk: LS.get('exFk','') };
 function eur(n){ return n ? (LANG === 'en' ? '$' + n.toLocaleString('en-US') : n.toLocaleString(LOC) + ' $') : T('gratis','free'); }
-function exTabs(){ return [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes',lxText('🔢 Codes')],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['profil',T('😈 Verbrecherprofil','😈 Criminal profile')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats',lxText('🎮 Cheats')],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['notiz',T('📝 Notizen','📝 Notes')],...(window.TATTOOS ? [['tattoo','🖋️ Tattoos']] : []),['fort',T('📊 Fortschritt','📊 Progress')]]; }
+function exTabs(){ return [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes',lxText('🔢 Codes')],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['profil',T('😈 Verbrecherprofil','😈 Criminal profile')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats',lxText('🎮 Cheats')],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['notiz',T('📝 Notizen','📝 Notes')],...(window.KLEID ? [['kleid',KLEID.tab()]] : []),...(window.TATTOOS ? [['tattoo','🖋️ Tattoos']] : []),['fort',T('📊 Fortschritt','📊 Progress')]]; }
 /* Sprung auf einen Eintrag, den der Suchtext verstecken würde: Text bleibt im Feld, die Suche ruht solange */
 function renderExtra(){
   const q = ex.q;
@@ -1656,6 +1656,8 @@ function renderExtraTab(){
     }
     const X = D.extra;
     if (X && byId[X.m] && hit(X.t, X.ort)) h += `<div class="set">${T('Sonstiges','Other')}<span></span></div><div class="item" data-xid="medi-extra"><div class="txt"><div class="t">${esc(X.t)}</div><div class="s">${esc(X.ort)}</div></div><div class="act"><button class="go" data-m="${X.m}">🗺️</button></div></div>`;
+  } else if (ex.tab === 'kleid' && window.KLEID) {
+    h += KLEID.html(sbox, none, hit);
   } else if ((ex.tab === 'notiz' || ex.tab === 'tattoo') && window.WZ) {
     h += WZ.extra(ex.tab);
   } else {
@@ -1914,6 +1916,8 @@ function renderItems(el, partial){
     const SCHW = T('schusssicher kugelsicher gepanzert panzer','bulletproof armored armoured');
     const ah = aw.length ? EXTRAS.autos.filter(x => { const t = [x.t, x.ort, x.wie, x.hinweis || '', x.sch ? SCHW + ' ' + x.sch : ''].join(' ').toLowerCase().replace(/[’']/g, ''); return aw.every(w => t.includes(w)); }) : [];
     if (ah.length) body = `<div class="set">🚗 ${T('Gratis-Autos','Free cars')}<span>${ah.length}</span></div><div class="links" style="margin:4px 0 10px">${ah.slice(0, 30).map(x => `<button data-xjump="1" data-xq="${esc(x.t)}">${x.sch ? '🛡️' : '🚗'} ${esc(x.t)}</button>${x.m && byId[x.m] ? `<button data-jp="${esc(x.m)}">📍 ${T('Karte','Map')}</button>` : ''}`).join('')}</div>` + body; }
+  if (list.mode === 'search' && window.KLEID) { const kw = list.q.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean), kh = kw.length ? KLEID.suche(kw) : [];
+    if (kh.length) body = `<div class="set">${KLEID.tab()}<span>${kh.length}</span></div><div class="links" style="margin:4px 0 10px">${kh.map(x => `<button data-jx="kleid|${x.id}">👕 ${esc(x.t)}</button>`).join('')}</div>` + (shown.length || /data-(fzq|jm|xq)/.test(body) ? body : ''); }
   const regHtml = `<option value="">${T('Alle Gebiete','All areas')}</option>${regs.map(r=>`<option value="${r}"${r===list.region?' selected':''}>${esc(REGIONS[r]||r)}</option>`).join('')}`;
   const bindMore = () => { const more = $('#more'); if (more) more.onclick = () => { list.limit += 300; const s=el.scrollTop; renderList(); el.scrollTop=s; }; };
   /* Beim Tippen nur Ergebnisse neu zeichnen, das Suchfeld bleibt stehen (Handy-Tastatur, Leerzeichen, Cursor) */
@@ -1938,6 +1942,7 @@ function renderItems(el, partial){
 }
 $('#vList').addEventListener('click', e => {
   if (e.target.closest('[data-foff]')) { onlyFound = false; hideFound = false; list.own = false; list.region = ''; LS.set('onlyFound', false); LS.set('hideFound', false); renderList(); drawMarkers(); return; }
+  const jxl = e.target.closest('[data-jx]'); if (jxl) { const [t, id] = jxl.dataset.jx.split('|'); gotoExtra(t, id); return; }
   const jmb = e.target.closest('[data-jm]'); if (jmb) { gotoMission(jmb.dataset.jm); return; }
   if (!e.target.closest('.item')) { const jp0 = e.target.closest('[data-jp]'); if (jp0) { focusOnMap(jp0.dataset.jp); return; } const xj0 = e.target.closest('[data-xjump]'); if (xj0) { const a = ((window.EXTRAS || {}).autos || []).find(x => x.t === xj0.dataset.xq); if (a) gotoExtra('autos', a.id); return; } }
   const fzb = e.target.closest('[data-fzq]'); if (fzb) { ex.tab = 'fzg'; ex.q = fzb.dataset.fzq; ex.fc = 'Alle'; LS.set('exTab', 'fzg'); show('vExtra'); $('#vExtra').scrollTop = 0; return; }
