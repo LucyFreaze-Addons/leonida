@@ -9,6 +9,14 @@ window.MARKER_NR = Object.assign(window.MARKER_NR || {}, Object.fromEntries(FIG.
 const tag = 'kirk skunk ape bigfoot sasquatch mr. mangrove sumpfaffe baumfigur baumfiguren tree effigy effigies';
 window.MISSION_TAGS = Object.assign(window.MISSION_TAGS || {}, {[K1]: tag, [K2]: tag, [K3]: tag,
   'Chase and the Furry': 'furry fuchs fox furverts apex spirit kostüm costume anzug no paws clause schlamm dw-9',
+  'Manhunt': 'saw jigsaw menschenjagd sprengstoff halsband hyde island',
+  'Los Santos Boat': 'michael de santa gta 5 gta v jacht marquis',
+  'GTA Theme Keyboard': 'piano klavier musik melodie gta 4 vice city',
+  'Ghostbusters Car': 'ghostbusters ecto-1 geisterjäger halloween',
+  'Ninja Turtles': 'tmnt teenage mutant ninja turtles splinter schildkröten',
+  'Tommy Vercetti Gnome': 'tommy vercetti zwerg gnome gartenzwerg',
+  'Exploding Whale': 'wal whale explodiert strand',
+  'Haunted Car': 'geist ghost la llorona nebel fog spuk',
   'Ratman Suit': 'ratman ratface batman kostüm costume anzug outfit furry superheld'});
 window.MARKER_TAGS = Object.assign(window.MARKER_TAGS || {}, Object.fromEntries([...FIG, 'skunk-apeology-101', 'skunk-ape-flyer', 'skunk-ape-poster', 'skunk-ape-sighting', 'easter-egg-skunk-ape-attack-video', 'bigfoot'].map(id => [id, tag])));
 window.MISSION_CHAIN = Object.assign(window.MISSION_CHAIN || {}, {[K1]: [K1, K2, K3], [K2]: [K1, K2, K3], [K3]: [K1, K2, K3]});

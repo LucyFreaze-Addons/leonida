@@ -542,8 +542,8 @@ const ZEIT = {
 "conquestcapped.com"
 ],
 "michael-de-santa-s-boat": [
-"⚠️ Verpassbar: nur in Kapitel 1, danach nicht mehr erreichbar",
-"⚠️ Missable: only in chapter 1, unreachable afterwards",
+"⚠️ Vielleicht verpassbar: am besten in Kapitel 1 ansehen, die Quellen sind uneinig",
+"⚠️ Maybe missable: best seen in chapter 1, the sources disagree",
 "conquestcapped.com"
 ],
 "four-horses-monument-globe": [

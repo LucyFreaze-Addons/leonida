@@ -156,7 +156,7 @@ Object.assign(window.MISSION_STEPS, {
   'Den Jäger (grüne Nachtsichtbrille) im Dunkeln hinter voller Deckung nah herankommen lassen: Pistole auf den Kopf, dann Schrotflinte aus nächster Nähe. Liegt er, weiterschießen. Nahkampf bringt nichts.',
   'Seine Leiche plündern: das Scharfschützengewehr Insel-Wildhüter FF-50 und das Messer mitnehmen.',
   'Zum Bootshaus an der Westseite, an Bord und die Reisetasche auf dem Sitz nehmen.'],
-  t:'Belohnung: deine Sachen zurück und etwa 15.000 $. Beim Plündern immer in Bewegung bleiben. Wer stirbt, verliert Geld und muss die Rede noch einmal anhören.'},
+  t:'Anspielung auf die Saw-Filme. Vorher speichern und das Bargeld einzahlen. Belohnung: deine Sachen zurück und etwa 15.000 $ (andere Quellen: 20.000 bis 25.000 $). Beim Plündern immer in Bewegung bleiben. Wer stirbt, verliert Geld und muss die Rede noch einmal anhören.'},
 'Mushroom Trip':{s:[
   'Zum kleinen Lager auf der Baustelle am Südostufer des Lake Tallaloko, nördlich von Millport: drei Container mit rotem Grill, Kühlbox und Picknicktisch, der mittlere ist orange und offen.',
   'Drinnen das Paket „???“ auf der Werkbank essen. Vorher die richtige Figur wählen! Der Trip geht nur mit einer Figur.',
@@ -185,7 +185,7 @@ Object.assign(window.MISSION_PLACES, {
 "Peewees' Billboards":[['peewees-billboard-mariana-county','Mariana County'],['peewees-billboard-vice-dale','Vice-Dale'],['peewees-billboard-leonard-county','Leonard County'],['peewees-billboard-lummox-county','Lummox County'],['peewees-belville','Belohnung: Peewees Belville']],
 'UFO Abduction':[['ufo-event-suspicious-car','Verdächtiges Auto (ein möglicher Ort)']],
 'Defeat Satan':[['easter-egg-satan','Start: Haus „Höllenloch“']],
-'Manhunt':[['hyde-island-kidnap-challenge','Hyde Island'],['lady-loading-a-couch-hyde-island','Frau mit dem Sofa (Vice City)']],
+'Manhunt':[['hyde-island-kidnap-challenge','Hyde Island'],['saw-easter-egg','Saw'],['lady-loading-a-couch-hyde-island','Frau mit dem Sofa (Vice City)']],
 'Mushroom Trip':[['mushroom-trip','Start: oranger Container'],['trip-of-a-lifetime','Lager am Lake Tallaloko']]
 });
 /* Runde 3: Yago, Billy, Andy */

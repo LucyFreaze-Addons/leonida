@@ -151,7 +151,7 @@ Object.assign(window.EN, {
     'c1-shirley': {t:'Shirley\'s errands', w:'"Get Shirley’s Rum" and "Steal the Scooter". Drive the reward car, the Penumbra, straight into the garage.', until:'before "Recalibration" / "Tourist Trap"'},
     'c1-bell': {t:'"Ring the Bell!"', w:'Cal at the Rusty Anchor, Key Lento. Reward: Rusty Anchor T-shirt.'},
     'c1-parrot': {t:'Parrot stash (approx. $2,000)', w:'Behind Three Sheets Liquor in Key Lento: ask the parrot twice, then check the vent by the yellow generator. According to conquestcapped, take out the armed men first; the money is gone if you leave the area.'},
-    'c1-michael': {t:'Michael\'s boat (easter egg)', w:'Follow the GPS at Jason\'s house. Unreachable after chapter 1 (according to conquestcapped).'},
+    'c1-michael': {t:'Michael\'s boat (easter egg)', w:'White boat at Jason\'s house: the GPS at the helm shows Los Santos. According to conquestcapped unreachable after chapter 1, two other sources disagree.'},
     'c1-niko': {t:'Niko Bellic\'s memoir (easter egg)', w:'Jason\'s house, side table by the back door. Unreachable after chapter 1 (according to conquestcapped).'},
     'c2-strawberry': {t:'Kyle\'s mutated strawberry (easter egg)', w:'From chapter 2. Only the first strawberry counts. The source does not say exactly when it is lost (according to conquestcapped).'},
     'c3-pinkcode': {t:'Code puzzle in the apartment with the pink wall (free car)', w:'Solve the code puzzle in the story apartment with the pink wall (according to conquestcapped).', until:'before the end of chapter 3'},
