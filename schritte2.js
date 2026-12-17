@@ -7,8 +7,9 @@ Object.assign(window.MISSION_STEPS, {
   'Drinnen ist es stockdunkel: mit dem Fokusmodus suchen. Hinter dem Raum mit dem roten Licht liegt der Trophäenraum mit dem Stuhl vor den Spinden. Die drei Fotos ansehen.',
   'Schrottplatz-Foto: Schrottplatz direkt hinter dem Pay ’n’ Spray in Port Gellhorn, beim „Parken verboten“-Schild über den Zaun. Das pinke Auto, links das vierte in der Reihe: Kofferraum öffnen, Leiche melden.',
   'Wohnwagen-Foto: zum großen Wasserturm im Norden von Port Gellhorn. Rechts davon durch das offene Tor in den verlassenen Wohnwagenpark, in den blauen Wohnwagen, die kaputten Dielen neben der Tür ansehen, Leiche melden.',
-  'Baum-Foto: kleiner C-förmiger Teich am Südwestrand der Stadt, zwischen Flugplatz und Port Gellhorn, wo die Sümpfe von Wild Hog Point beginnen. Hinter dem schiefen Baum ragt beim umgestürzten Stamm ein Autodach aus dem Wasser: Auto untersuchen, letzte Leiche melden.'],
-  t:'Die drei Leichen gehen in beliebiger Reihenfolge, tagsüber sieht man die Orte besser. Im Lager passiert dir nichts, aber es gibt einen Schreckmoment. Am besten machen, wenn Jason wieder fit ist. Mit Jason oder Lucia spielbar, zählt für die Strangers-Trophäe.'},
+  'Baum-Foto: kleiner C-förmiger Teich am Südwestrand der Stadt, zwischen Flugplatz und Port Gellhorn, wo die Sümpfe von Wild Hog Point beginnen. Hinter dem schiefen Baum ragt beim umgestürzten Stamm ein Autodach aus dem Wasser: Auto untersuchen, letzte Leiche melden.',
+  'Mögliches viertes Opfer: nicht sofort zur Lagerhalle zurück, sondern erst etwas warten. Dann liegt Zach aus dem Starlet Motel in der untersten Gondel vom Riesenrad im Gellhorn Fun Fair.'],
+  t:'⚠️ Das vierte Opfer verpasst man, wenn man nach der dritten Leiche gleich zur Lagerhalle geht (Quelle: holdtoreset.com, noch nicht selbst geprüft). Das Foto von Jason und Lucia kurz vor dem Ende zeigt kein weiteres Opfer. Die drei Leichen gehen in beliebiger Reihenfolge, tagsüber sieht man die Orte besser. Im Lager passiert dir nichts, aber es gibt einen Schreckmoment. Am besten machen, wenn Jason wieder fit ist. Mit Jason oder Lucia spielbar, zählt für die Strangers-Trophäe.'},
 'Missing Person':{s:[
   'Allein zurück in den Trophäenraum der Lagerhalle gegenüber von Moses (auf der Karte „Zurück zum Trophäenraum“).',
   'Hinten wieder durch das Loch kriechen, dem Mann antworten und den Raum betreten.',
@@ -23,8 +24,8 @@ Object.assign(window.MISSION_DESC, {
 'Missing Person':'Die Tipp-Hotline will dich allein im Trophäenraum treffen. Danach geht es in eine alte Mine am Kalaga-Stausee.'
 });
 Object.assign(window.MISSION_PLACES, {
-"Gellhorn's Missing Tourists":[['missing-person-poster','Start: Vermisstenplakat'],['starlet-motel','Plakat im Motelbüro'],['moses','Lagerhalle gegenüber von Moses (ungefähr)'],['missing-person-pink-car-prtygrl','Pinkes Auto am Schrottplatz'],['missing-person-sunken-car','Versunkenes Auto im Teich']],
-'Missing Person':[['moses','Start: Lagerhalle gegenüber von Moses (ungefähr)']]
+"Gellhorn's Missing Tourists":[['starlet-motel','Start: Plakat im Motelbüro'],['247-port-gellhorn','Oder: Plakat am 24/7-Laden'],['serial-killer-warehouse','Lagerhalle des Mörders'],['missing-person-pink-car-prtygrl','Opfer 1: pinkes Auto'],['missing-person-poster','Opfer 2: Wohnwagen am Wasserturm'],['missing-person-sunken-car','Opfer 3: versunkenes Auto'],['gellhorn-fun-fair','Mögliches Opfer 4: Riesenrad']],
+'Missing Person':[['serial-killer-warehouse','Start: Lagerhalle des Mörders'],['serial-killer-mine','Verlassene Mine (ungefähr)']]
 });
 /* Runde 1: Kirk, No Flushers, Freddie, Kyle, Bret, Moses */
 Object.assign(window.MISSION_STEPS, {

@@ -1082,7 +1082,10 @@ function loadRaw(){
   return fetch('data/markers.json').then(r => r.text());
 }
 const EIGENE_PUNKTE = [
-  {id:'marquise-bernard-sendemast', category:'collectible-cards', region:'vice-city', x:-2556, y:-2330, title:'Los Santos Panic card: Marquise Bernard (Standard)', named:true, hasPage:false, wie:'easter-egg-bird-nest-on-the-mast'}   // wie = Nachbarpunkt für Gegend und Fan-Karte
+  {id:'marquise-bernard-sendemast', category:'collectible-cards', region:'vice-city', x:-2556, y:-2330, title:'Los Santos Panic card: Marquise Bernard (Standard)', named:true, hasPage:false, wie:'easter-egg-bird-nest-on-the-mast'},   // wie = Nachbarpunkt für Gegend und Fan-Karte
+  /* Serienmörder (17.12.): Lagerhalle am Kartenbild abgelesen (rundes Blechdach gegenüber von Moses), Mine aus zweiter Karte umgerechnet (5 Vergleichspunkte), Lage passt zu „NNW vom Dawson Dam“ */
+  {id:'serial-killer-warehouse', category:'landmarks', region:'port-gellhorn', x:-6425, y:3340, title:'Serial Killer Warehouse', named:true, hasPage:false, wie:'moses'},
+  {id:'serial-killer-mine', category:'landmarks', region:'ambrosia', x:-2986, y:7009, title:'Abandoned Mine (Dawson Dam)', named:true, hasPage:false, wie:'meteorite-fragment-082'}
 ];
 // Gibt die Liste der neu hinzugekommenen IDs zurück
 function applyData(txt){
