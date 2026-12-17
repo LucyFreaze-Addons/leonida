@@ -79,3 +79,13 @@ Object.assign(window.MISSION_PLACE_LABEL_EN = window.MISSION_PLACE_LABEL_EN || {
 /* Untermissionen (Wunsch Cheffe 16.12.): {Untermission: Hauptmission}. Stehen eingerückt, die Suche zeigt immer beide. */
 window.MISSION_SUB = Object.assign(window.MISSION_SUB || {}, {'Project Rumba': "President Russo's Bunkers"});
 window.MISSION_CHAIN = Object.assign(window.MISSION_CHAIN || {}, {"President Russo's Bunkers": ["President Russo's Bunkers", 'Project Rumba'], 'Project Rumba': ["President Russo's Bunkers", 'Project Rumba']});
+/* Serienmörder (Wunsch Cheffe 17.12.): Easter Egg als Überschrift, die zwei Fremden-Missionen eingerückt darunter, der Reihe nach */
+(() => {
+  const E = 'Serial Killer of Port Gellhorn', A = "Gellhorn's Missing Tourists", B = 'Missing Person', K = [A, B];
+  Object.assign(window.MISSION_SUB, {[A]: E, [B]: E});
+  Object.assign(window.MISSION_CHAIN, {[E]: K, [A]: K, [B]: K});
+  const L = (window.MISSIONS_RAW || '').split('\n'), e = L.findIndex(l => l.split('|')[2] === E);
+  if (e < 0) return;
+  const z = L.splice(e, 1)[0], a = L.findIndex(l => l.split('|')[2] === A);
+  L.splice(a < 0 ? e : a, 0, z); window.MISSIONS_RAW = L.join('\n');
+})();

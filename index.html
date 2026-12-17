@@ -1211,6 +1211,8 @@ const M_SPAETER = new Set(["Peewees' Billboards"]);
 /* Easter Eggs (eier.js, Wunsch Cheffe 14.12.): verschiebbar, außer sie sind verpassbar */
 const EGG_TAG = new Set(window.EGG_TAG || []), EGG_MISS = window.EGG_MISS || {};
 function isEgg(m){ return m.type === 'egg' || EGG_TAG.has(m.name.replace(/ \(.*\)$/,'').trim()); }
+/* Missionen, die unter einem Easter Egg eingerückt stehen, gehören auch in dessen Filter */
+function eggSub(m){ const o = (window.MISSION_SUB || {})[mBase(m.name)]; return !!o && MISSIONS.some(x => mBase(x.name) === o && isEgg(x)); }
 function mLater(m){
   if (m.type === 'main' || m.type === 'timed' || m.ch === 9) return false;
   const b = m.name.replace(/ \(.*\)$/,'').trim();
@@ -1295,7 +1297,7 @@ function renderKap(){
       h += `<div class="chap${cls}"><h2 data-tog="${c.n}"><div>${isOpen?'▾':'▸'} ${c.name}${tag}${CH_SUB[c.n]?`<div class="small">${CH_SUB[c.n]}</div>`:''}</div><span>${done} / ${all.length}</span></h2>`;
       if (isOpen) {
         if (c.lock) h += `<div class="lock">🔒 ${T('Kein Zurück ab:','No way back from:')} ${esc(c.lock)}</div>`;
-        const shown = all.filter(m => m.key === kap.pin || (kap.q.trim() || (kap.filter==='all' || m.type===kap.filter || (kap.filter==='egg' && isEgg(m))) && !(kap.openOnly && found[m.key])) && kapHit(m));
+        const shown = all.filter(m => m.key === kap.pin || (kap.q.trim() || (kap.filter==='all' || m.type===kap.filter || (kap.filter==='egg' && (isEgg(m) || eggSub(m)))) && !(kap.openOnly && found[m.key])) && kapHit(m));
         if (!shown.length) h += `<div class="empty">${T('Nichts offen 🎉','Nothing left 🎉')}</div>`;
         for (const m of shown) {
           const d = !!found[m.key], t = MTYPE[m.type] || ['?','#888'];
@@ -1400,7 +1402,7 @@ function stepPlaces(base, i){
 /* Zusammengehörende Missionen: alle Teile mit Haken-Stand, der aktuelle hervorgehoben */
 function chainHtml(m){
   const b = mBase(m.name), c = (window.MISSION_CHAIN||{})[b]; if (!c) return '';
-  return `<div class="s" style="margin-top:6px">🔗 ${T(`Teil ${c.indexOf(b)+1} von ${c.length}, der Reihe nach:`, `Part ${c.indexOf(b)+1} of ${c.length}, in this order:`)}</div><div class="links">${c.map((n, i) => { const x = MISSIONS.find(y => mBase(y.name) === n); if (!x) return ''; return `<button data-jm="${esc(n)}"${n===b?' style="font-weight:700;outline:2px solid #c792ff"':''}>${found[x.key]?'✓ ':''}${i+1}. ${esc(x.de || x.name)}</button>`; }).join('')}</div>`;
+  return `<div class="s" style="margin-top:6px">🔗 ${c.includes(b) ? T(`Teil ${c.indexOf(b)+1} von ${c.length}, der Reihe nach:`, `Part ${c.indexOf(b)+1} of ${c.length}, in this order:`) : T('Besteht aus diesen Missionen, der Reihe nach:','Made up of these missions, in this order:')}</div><div class="links">${c.map((n, i) => { const x = MISSIONS.find(y => mBase(y.name) === n); if (!x) return ''; return `<button data-jm="${esc(n)}"${n===b?' style="font-weight:700;outline:2px solid #c792ff"':''}>${found[x.key]?'✓ ':''}${i+1}. ${esc(x.de || x.name)}</button>`; }).join('')}</div>`;
 }
 function stepsHtml(m){
   const S = EN && window.MISSION_STEPS_EN || window.MISSION_STEPS || {}, base = m.name.replace(/ \(.*\)$/,'').replace(/ \(Yago Quest.*$/,'').trim();
