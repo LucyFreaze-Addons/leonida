@@ -125,6 +125,23 @@ window.PACK_PHOTOS = {
 "marquise-bernard-sendemast-1797447420000.jpg",
 "marquise-bernard-sendemast-1797447430000.jpg"
 ],
+"missing-person-pink-car-prtygrl": [
+"missing-person-pink-car-prtygrl-1797494661000.jpg",
+"missing-person-pink-car-prtygrl-1797494662000.jpg",
+"missing-person-pink-car-prtygrl-1797494663000.jpg"
+],
+"missing-person-poster": [
+"missing-person-poster-1797494664000.jpg",
+"missing-person-poster-1797494665000.jpg",
+"missing-person-poster-1797494666000.jpg",
+"missing-person-poster-1797494667000.jpg"
+],
+"missing-person-sunken-car": [
+"missing-person-sunken-car-1797494668000.jpg",
+"missing-person-sunken-car-1797494669000.jpg",
+"missing-person-sunken-car-1797494670000.jpg",
+"missing-person-sunken-car-1797494671000.jpg"
+],
 "narcos-vice-city-card-carl-kasey": [
 "narcos-vice-city-card-carl-kasey-1797136428000.jpg",
 "narcos-vice-city-card-carl-kasey-1797136438000.jpg",
@@ -192,6 +209,20 @@ window.PACK_PHOTOS = {
 ],
 "robbery-opportunity-the-guardia-brothers-024": [
 "robbery-opportunity-the-guardia-brothers-024-1796610153000.jpg"
+],
+"serial-killer-mine": [
+"serial-killer-mine-1797494675000.jpg",
+"serial-killer-mine-1797494676000.jpg",
+"serial-killer-mine-1797494677000.jpg"
+],
+"serial-killer-warehouse": [
+"serial-killer-warehouse-1797494672000.jpg",
+"serial-killer-warehouse-1797494673000.jpg",
+"serial-killer-warehouse-1797494674000.jpg"
+],
+"starlet-motel": [
+"starlet-motel-1797494659000.jpg",
+"starlet-motel-1797494660000.jpg"
 ],
 "swamp-meditation": [
 "swamp-meditation-1797080010000.jpg",
