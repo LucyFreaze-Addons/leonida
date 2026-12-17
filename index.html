@@ -1348,14 +1348,47 @@ function renderKap(){
   const ko = $('#kOpen'); if (ko) ko.onchange = () => { kap.openOnly = ko.checked; kap.pin = null; LS.set('kapOpenOnly', kap.openOnly); renderKap(); };
   updateKapBadge();
 }
-const PLACE_CHECK = new Set(['kitty-litter-labs','illegal-operations']);
+/* Mission abgehakt = ihre Kartenpunkte auch (Wunsch Cheffe 17.12.). EIGEN: zählt im Spiel für sich, bekommt an der Mission einen eigenen Haken.
+   Mitgehakte Punkte tragen denselben Zeitstempel wie die Mission: Beim Wegnehmen gehen nur diese wieder auf, von Hand gesetzte bleiben. */
+const EIGEN = new Set(['illegal-operations','safes','collectible-cards','waink-landmarks','under-the-bridge','base-jumps','races','shooting-ranges','meteorites','meditations','standout-vehicles','vehicle-spawns']);
+const PLACE_CHECK = new Set(['kitty-litter-labs', ...EIGEN]);
+function msIds(m){
+  const b = mBase(m.name), S = (window.STEP_PLACES||{})[b] || {}, l = [...((window.MISSION_PLACES||{})[b]||[]), ...Object.values(S).flat()].map(x => x[0]);
+  return [...new Set(l.filter(id => byId[id] && !EIGEN.has(byId[id].category)).map(id => byId[id]._dupOf || id))];
+}
+/* Überschrift mit Untermissionen (nicht selbst Teil der Reihe): hakt die Teile mit ab */
+function msTeile(m){ const b = mBase(m.name), c = (window.MISSION_CHAIN||{})[b]; return c && !c.includes(b) ? c.map(n => MISSIONS.find(x => mBase(x.name) === n)).filter(Boolean) : []; }
+function msPunkte(m, t){ let n = 0; for (const id of msIds(m)) if (!found[id]) { found[id] = t; delete newIds[id]; n++; } return n; }
+function msTick(key, v){
+  const m = MISSIONS.find(x => x.key === key); if (!m) return;
+  let n = 0;
+  if (v) {
+    const t = Date.now(); for (const x of [m, ...msTeile(m)]) { if (!found[x.key]) found[x.key] = t; n += msPunkte(x, t); }
+    const o = MISSIONS.find(x => mBase(x.name) === (window.MISSION_SUB||{})[mBase(m.name)]);
+    if (o && !found[o.key] && msTeile(o).includes(m) && msTeile(o).every(x => found[x.key])) { found[o.key] = t; n += msPunkte(o, t); }
+  } else {
+    const t = found[key], weg = [m, ...msTeile(m).filter(x => found[x.key] === t)];
+    const o = MISSIONS.find(x => mBase(x.name) === (window.MISSION_SUB||{})[mBase(m.name)]); if (o && found[o.key] && msTeile(o).includes(m)) weg.push(o);
+    const T0 = new Set(weg.map(x => found[x.key])); for (const x of weg) delete found[x.key];
+    for (const id of new Set(weg.flatMap(msIds))) if (T0.has(found[id])) { const a = MISSIONS.find(x => found[x.key] && msIds(x).includes(id)); if (a) found[id] = found[a.key]; else { delete found[id]; n++; } }
+  }
+  LS.set('found', found); LS.set('newIds', newIds); updateHeader();
+  if (n) toast((v ? T('✓ Erledigt. Auf der Karte mit abgehakt: ','✓ Done. Also ticked on the map: ') : T('Haken entfernt. Auf der Karte wieder offen: ','Tick removed. Open again on the map: ')) + n);
+}
+/* Schon früher abgehakte Missionen: fehlende Kartenpunkte auf Knopfdruck nachtragen (Daten) */
+function msFehlt(){ return [...new Set(MISSIONS.filter(m => found[m.key]).flatMap(m => msIds(m).filter(id => !found[id])))]; }
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-msnach]')) return;
+  const n = msFehlt().length; for (const m of MISSIONS) if (found[m.key]) msPunkte(m, found[m.key]);
+  LS.set('found', found); LS.set('newIds', newIds); updateHeader(); renderData(); toast(T('✓ Erledigt. Auf der Karte mit abgehakt: ','✓ Done. Also ticked on the map: ') + n);
+});
 function mBase(n){ return n.replace(/ \(.*\)$/,'').trim(); }
 function linksHtml(m){
   const E = window.EXTRAS || {codes:[], autos:[]};
   const b = mBase(m.name), out = [];
   const PL = EN && window.MISSION_PLACE_LABEL_EN || {};
   for (const [id, lab] of ((window.MISSION_PLACES||{})[b]||[])) if (byId[id] && !(window.MARKER_NR||{})[id]) {
-    const pin = `<button data-jp="${id}">📍 ${esc(PL[lab] || lab)}</button>`;
+    const pin = `<button data-jp="${id}">${isFound(id) && !PLACE_CHECK.has(byId[id].category) ? '✓ ' : ''}📍 ${esc(PL[lab] || lab)}</button>`;
     /* Labore u. ä.: Haken vor dem Ort, gleicher Haken wie auf der Karte (Wunsch Cheffe 06.12.) */
     if (PLACE_CHECK.has(byId[id].category) || (PART_IDS.has(id) && (PARTS[m.key]||[]).includes(id))) { const on = isFound(id); out.push(`<span class="pchkw"><button class="pchk${on?' on':''}" data-pf="${id}" title="${T('Erledigt','Done')}">${on?'✓':'○'}</button>${pin}</span>`); }
     else out.push(pin);
@@ -1396,8 +1429,8 @@ function serStepBtn(base, i){ const M = window.MISSION_SERIES || {}; let h = '';
 /* Kartenpunkte direkt am Schritt, bei Figuren mit Haken (Wunsch Cheffe 16.12.) */
 function stepPlaces(base, i){
   const l = (((window.STEP_PLACES||{})[base]||{})[i]||[]).filter(([id]) => byId[id]), PL = EN && window.MISSION_PLACE_LABEL_EN || {};
-  return l.length ? `<div class="links" style="margin:4px 0 8px">${l.map(([id, lab]) => { const pin = `<button data-jp="${id}">📍 ${esc(PL[lab] || lab)}</button>`, on = isFound(id);
-    return (window.MARKER_NR||{})[id] ? `<span class="pchkw"><button class="pchk${on?' on':''}" data-pf="${id}" title="${T('Erledigt','Done')}">${on?'✓':'○'}</button>${pin}</span>` : pin; }).join('')}</div>` : '';
+  return l.length ? `<div class="links" style="margin:4px 0 8px">${l.map(([id, lab]) => { const eig = (window.MARKER_NR||{})[id] || PLACE_CHECK.has(byId[id].category), on = isFound(id), pin = `<button data-jp="${id}">${on && !eig ? '✓ ' : ''}📍 ${esc(PL[lab] || lab)}</button>`;
+    return eig ? `<span class="pchkw"><button class="pchk${on?' on':''}" data-pf="${id}" title="${T('Erledigt','Done')}">${on?'✓':'○'}</button>${pin}</span>` : pin; }).join('')}</div>` : '';
 }
 /* Zusammengehörende Missionen: alle Teile mit Haken-Stand, der aktuelle hervorgehoben */
 function chainHtml(m){
@@ -1745,8 +1778,8 @@ $('#vKap').addEventListener('click', e => {
   if (it.dataset.ms) {
     if (!e.target.closest('.chk')) return;
     const k2 = it.dataset.ms;
-    if (found[k2]) delete found[k2]; else { found[k2] = Date.now(); if (kap.steps === k2) { kap.steps = ''; LS.set('kapSteps', ''); } }
-    LS.set('found', found); updateHeader(); renderKap(); return;
+    if (!found[k2] && kap.steps === k2) { kap.steps = ''; LS.set('kapSteps', ''); }
+    msTick(k2, !found[k2]); renderKap(); return;
   }
   const x = MISS.find(y => y.id===it.dataset.mx); if (!x) return;
   if (e.target.closest('.chk')) {
@@ -2280,6 +2313,7 @@ function renderData(msg){
     <p>${T(`<b>${nAll}</b> Haken insgesamt, davon ${nf} Punkte auf der Karte. Der Rest sind Missionen, Schritte und Extras. Der Fortschritt ist nur auf diesem Gerät gespeichert.`, `<b>${nAll}</b> checkmarks in total, ${nf} of them spots on the map. The rest are missions, steps and extras. Your progress is only stored on this device.`)}</p>
     <p class="small">📶 ${T('<b>Am schnellsten per WLAN:</b> Am PC hier klicken und den QR-Code mit der Handy-Kamera scannen. Danach haben beide Geräte dieselben Haken: Neue kommen dazu, weggenommene verschwinden auch am anderen Gerät. Beide müssen im selben WLAN und online sein.','<b>The fastest way, via Wi-Fi:</b> click here on your PC and scan the QR code with your phone’s camera. Afterwards both devices have the same checkmarks: new ones are added, removed ones disappear on the other device too. Both must be online and on the same Wi-Fi.')}</p>
     <button class="btn main" id="wlSync">📶 ${T('Haken per WLAN abgleichen','Sync checkmarks via Wi-Fi')}</button><button class="btn" id="wlSyncIn">🔢 ${T('Code eingeben','Enter code')}</button><button class="btn" data-relay>🏠 ${T('Eigener Vermittler','Own relay')}</button>
+    ${msFehlt().length ? `<p class="small">📍 ${T('Wenn du eine Mission abhakst, werden ihre Kartenpunkte gleich mit abgehakt. Für Missionen, die du schon früher erledigt hast, geht das hier auf einmal.','When you tick a mission, its map points are ticked as well. For missions you completed earlier, you can do it here all at once.')}</p><button class="btn" data-msnach>📍 ${T('Kartenpunkte erledigter Missionen nachtragen','Tick map points of completed missions')} (${msFehlt().length})</button>` : ''}
     <button class="btn" data-qrweg>🔳 ${T('Per QR-Code aufs Handy','To your phone by QR code')}</button>
     <button class="btn" id="plink">🔗 ${T('Fortschritt-Link','Progress link')}</button>
     <p class="small">${T('Schick dir den Link (z. B. per WhatsApp oder Mail) und öffne ihn am anderen Gerät, PC oder Handy. Die Haken werden dort nach einer Rückfrage dazugenommen. Der Link enthält nur deine Haken und geht nicht über einen Server. Nicht öffentlich posten, sonst übernimmt jemand anderes deine Haken.','Send yourself the link (e.g. by WhatsApp or mail) and open it on the other device, PC or phone. After a confirmation, the checkmarks are added there. The link only contains your checkmarks and does not go through a server. Do not post it publicly, or someone else takes over your checkmarks.')}</p>

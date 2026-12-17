@@ -24,6 +24,7 @@ window.ANLEITUNG = [
     'The "Chapters" tab lists all missions in the order of the game. Indented missions are optional.',
     'The red band warns about the point of no return. Anything above it that is still open should be done before.',
     '"▸ Steps" expands the intermediate steps, decisions and tips. 📍 shows start and destination on the map.',
+    'When you tick a mission, its points on the map are ticked as well. What the game counts separately, such as collectible cards, safes or races, has its own tick ○ there.',
     '🕒 green = can wait, ⚠️ red = this chapter only.',
     'Green side missions can be moved to a later chapter with "📅 I\'ll do it in:". That way you can see whether a chapter is really finished. "(Start)" moves them back.',
     '⏳ at a location means: missable, do it right away.',

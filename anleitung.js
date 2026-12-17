@@ -23,6 +23,7 @@ window.ANLEITUNG = [
     'Im Reiter „Kapitel“ stehen alle Missionen in der Reihenfolge des Spiels. Eingerückte Missionen sind optional.',
     'Das rote Band warnt vor dem Punkt ohne Rückkehr. Was darüber noch offen ist, solltest du vorher erledigen.',
     '„▸ Schritte“ klappt die Zwischenschritte, Entscheidungen und Tipps auf. 📍 zeigt Start und Ziel auf der Karte.',
+    'Hakst du eine Mission ab, werden ihre Punkte auf der Karte gleich mit abgehakt. Was im Spiel extra zählt, zum Beispiel Sammelkarten, Tresore oder Rennen, hat dort einen eigenen Haken ○.',
     '🕒 grün = geht auch später noch, ⚠️ rot = nur in diesem Kapitel.',
     'Grüne Nebenmissionen kann man mit „📅 Erledige ich in“ in ein späteres Kapitel schieben. So sieht man, ob ein Kapitel wirklich fertig ist. Zurück geht es mit „(Start)“.',
     '⏳ bei einem Fundort heißt: verpassbar, rechtzeitig holen.',

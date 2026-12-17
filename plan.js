@@ -28,7 +28,7 @@ function info(k){
     const miss = mWann(m).includes('class="mw nur"');
     return {i: egg ? '🥚' : '📜', t: m.de || m.name, wo: dash(m.giver) ? lxText(m.giver) : '', wer: dash(m.who) ? lxText(m.who) : '', d: D[m.name] || D[b] || '',
       kap: m.ch === 9 ? T('jederzeit','anytime') : m.ch ? T('Kapitel ','Chapter ') + m.ch : T('Prolog','Prologue'), miss, auf: auf(m.name), done: !!found[k], mehr: linksHtml(m) + (dash(m.note) ? `<div class="s" style="margin-top:3px">${esc(m.note)}</div>` : '') + stepsHtml(m),
-      go: `<button data-jm="${esc(b)}">📜 ${T('Zur Mission','To the mission')}</button>`, tick(v){ if (v) found[k] = Date.now(); else delete found[k]; LS.set('found', found); }};
+      go: `<button data-jm="${esc(b)}">📜 ${T('Zur Mission','To the mission')}</button>`, tick(v){ msTick(k, v); }};
   }
   if (k.startsWith('mx:')) {
     const x = MISS.find(y => y.id === k.slice(3)); if (!x) return null;
@@ -107,7 +107,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset, it = b.closest('[data-pk]'), k = it && it.dataset.pk;
   if (d.plk) toggle(d.plk);
-  else if (k && 'pltick' in d) { const x = info(k); if (!x) return; x.tick(!x.done); if (!x.done && kap.steps === k) { kap.steps = ''; LS.set('kapSteps', ''); } if (!x.done) toast(T('✓ Erledigt','✓ Done')); updateHeader(); renderKap(); }
+  else if (k && 'pltick' in d) { const x = info(k); if (!x) return; x.tick(!x.done); if (!x.done && kap.steps === k) { kap.steps = ''; LS.set('kapSteps', ''); } if (!x.done && !k.startsWith('ms:')) toast(T('✓ Erledigt','✓ Done')); updateHeader(); renderKap(); }
   else if (k && d.plmv) { move(k, +d.plmv); renderKap(); const n = document.querySelector(`#vKap [data-pk="${CSS.escape(k)}"]`); if (n) n.scrollIntoView({block: 'nearest'}); }
   else if (k && 'plrm' in d) { put(get().filter(x => x !== k), k, false); renderKap(); toast(T('Von deiner Liste genommen','Removed from your list')); }
   else if ('plmiss' in d) { const w = rows().filter(x => x[1].miss && !x[1].done).map(x => x[0]); put(w.concat(get().filter(x => !w.includes(x)))); renderKap(); }

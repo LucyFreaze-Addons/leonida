@@ -218,4 +218,5 @@ window.UPDATES = [
 ["17.12.", "08:47", "n", "Serienmörder: selbst getestet, dazu der Geist in der Mine (vorher das Taschengeld wegbringen!)", "Serial killer: tested ourselves, plus the ghost in the mine (put your pocket cash away first!)"],
 ["17.12.", "08:50", "v", "Serienmörder: Lage der Mine vor Ort bestätigt, viertes Opfer richtiggestellt (es ist dein Partner)", "Serial killer: mine location confirmed on site, fourth victim corrected (it is your partner)"],
 ["17.12.", "09:04", "n", "Serienmörder von Port Gellhorn: 68 eigene Bilder in drei Serien (Opfer, Mine, Geist) und Fotos an allen Kartenpunkten", "Serial killer of Port Gellhorn: 68 own pictures in three series (victims, mine, ghost) and photos at every map point"],
+["17.12.", "09:08", "n", "Mission abhaken erledigt jetzt auch ihre Punkte auf der Karte, in der ganzen App. Für schon erledigte Missionen gibt es unter „Daten“ einen Knopf zum Nachtragen", "Ticking a mission now also completes its points on the map, across the whole app. For missions already done there is a button under \"Data\""],
 ];
