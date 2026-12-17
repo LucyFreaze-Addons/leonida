@@ -7,7 +7,9 @@ const K1 = 'Skunk Apeology 101', K2 = 'Search for Tree Effigies', K3 = 'Help Kir
 const FIG = ['skunk-ape-effigy-130','skunk-ape-effigy-055','skunk-ape-effigy-057','skunk-ape-effigy-056','skunk-ape-effigy-131','skunk-ape-effigy-097','skunk-ape-effigy-132','skunk-ape-effigy-077','skunk-ape-effigy-134','skunk-ape-effigy-133','skunk-ape-effigy-441'];
 window.MARKER_NR = Object.assign(window.MARKER_NR || {}, Object.fromEntries(FIG.map((id, i) => [id, i + 1])));
 const tag = 'kirk skunk ape bigfoot sasquatch mr. mangrove sumpfaffe baumfigur baumfiguren tree effigy effigies';
-window.MISSION_TAGS = Object.assign(window.MISSION_TAGS || {}, {[K1]: tag, [K2]: tag, [K3]: tag});
+window.MISSION_TAGS = Object.assign(window.MISSION_TAGS || {}, {[K1]: tag, [K2]: tag, [K3]: tag,
+  'Chase and the Furry': 'furry fuchs fox furverts apex spirit kostüm costume anzug no paws clause schlamm dw-9',
+  'Ratman Suit': 'ratman ratface batman kostüm costume anzug outfit furry superheld'});
 window.MARKER_TAGS = Object.assign(window.MARKER_TAGS || {}, Object.fromEntries([...FIG, 'skunk-apeology-101', 'skunk-ape-flyer', 'skunk-ape-poster', 'skunk-ape-sighting', 'easter-egg-skunk-ape-attack-video', 'bigfoot'].map(id => [id, tag])));
 window.MISSION_CHAIN = Object.assign(window.MISSION_CHAIN || {}, {[K1]: [K1, K2, K3], [K2]: [K1, K2, K3], [K3]: [K1, K2, K3]});
 

@@ -51,7 +51,7 @@ window.EXTRAS.waffen = [
 ["w-crabshack-vf5", "Crabshack VF5", ["Vom Feuer Crabshack VF5"], "Maschinenpistolen", "found", "", ["crabshack-vf5-smg-unique-variant"]],
 ["w-dazzler-dq-9", "Dazzler DQ-9", ["Dazzler DW-9", "Schlamm Dazzler DW-9"], "Maschinenpistolen", "buy", "Iron & Oak, Stockyard, 3.680 $", ["dazzler-dw-9"]],
 ["w-double-cross-vatra", "Double Cross Vatra", ["Double Cross Vatra (Heavy SMG)", "BZI Doppelkreuz Vatra"], "Maschinenpistolen", "found", "", ["double-cross-vatra-heavy-smg"]],
-["w-furry-dw-9", "Furry DW-9", ["Schlamm Furry DW-9"], "Maschinenpistolen", "?", "", []],
+["w-furry-dw-9", "Furry DW-9", ["Schlamm Furry DW-9"], "Maschinenpistolen", "found", "Ab Kapitel 3, nachts in Crosstown: Furry-Mission (Easter Egg), Chase retten und am Ende die Waffe wählen (verpassbar)", []],
 ["w-guardia-brothers-vf5", "Guardia Brothers VF5", ["Vom Feuer Guardia Brothers VF5"], "Maschinenpistolen", "found", "", ["guardia-brother-vf5"]],
 ["w-kolt-associates-vatra", "Kolt & Associates Vatra", ["BZI Kolt & Associates Vatra"], "Maschinenpistolen", "found", "", ["kolt-and-associates-vatra-smg"]],
 ["w-little-friend-w-10", "Little Friend W-10", ["Wortham Kleiner Freund W-10"], "Maschinenpistolen", "found", "", ["little-friend-w-10"]],
