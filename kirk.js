@@ -8,6 +8,11 @@ const FIG = ['skunk-ape-effigy-130','skunk-ape-effigy-055','skunk-ape-effigy-057
 window.MARKER_NR = Object.assign(window.MARKER_NR || {}, Object.fromEntries(FIG.map((id, i) => [id, i + 1])));
 const tag = 'kirk skunk ape bigfoot sasquatch mr. mangrove sumpfaffe baumfigur baumfiguren tree effigy effigies';
 window.MISSION_TAGS = Object.assign(window.MISSION_TAGS || {}, {[K1]: tag, [K2]: tag, [K3]: tag,
+  'Skunk Apeology 101': 'bigfoot kirks drei missionen',
+  'Search for Tree Effigies': 'bigfoot kirks drei missionen',
+  'Help Kirk Find Mr. Mangrove': 'bigfoot kirks drei missionen',
+  'Talking Parrot': 'papagei parrot three sheets liquor exotic animals vogel versteck geld stash shirley',
+  'Dolores the Snake': 'dolores schlange snake python eier nest jasons haus treppe',
   'Chase and the Furry': 'furry fuchs fox furverts apex spirit kostüm costume anzug no paws clause schlamm dw-9',
   'Manhunt': 'saw jigsaw menschenjagd sprengstoff halsband hyde island',
   'Los Santos Boat': 'michael de santa gta 5 gta v jacht marquis',
@@ -16,7 +21,7 @@ window.MISSION_TAGS = Object.assign(window.MISSION_TAGS || {}, {[K1]: tag, [K2]:
   'Ninja Turtles': 'tmnt teenage mutant ninja turtles splinter schildkröten',
   'Tommy Vercetti Gnome': 'tommy vercetti zwerg gnome gartenzwerg',
   'Exploding Whale': 'wal whale explodiert strand',
-  'Haunted Car': 'geist ghost la llorona nebel fog spuk',
+  'Haunted Car': 'geist geisterfrau nebelstraße nebel spukauto geist ghost la llorona nebel fog spuk',
   'Ratman Suit': 'ratman ratface batman kostüm costume anzug outfit furry superheld'});
 window.MARKER_TAGS = Object.assign(window.MARKER_TAGS || {}, Object.fromEntries([...FIG, 'skunk-apeology-101', 'skunk-ape-flyer', 'skunk-ape-poster', 'skunk-ape-sighting', 'easter-egg-skunk-ape-attack-video', 'bigfoot'].map(id => [id, tag])));
 window.MISSION_CHAIN = Object.assign(window.MISSION_CHAIN || {}, {[K1]: [K1, K2, K3], [K2]: [K1, K2, K3], [K3]: [K1, K2, K3]});

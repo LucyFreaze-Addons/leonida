@@ -1237,6 +1237,9 @@ const MISSIONS = (window.MISSIONS_RAW||'').trim().split('\n').filter(l => l && !
 });
 const kap = { mode: LS.get('kapMode','mis'), filter: LS.get('kapFilter','all'), open: null, openOnly: LS.get('kapOpenOnly', false), steps: LS.get('kapSteps',''), jump: true, q: '' };
 /* Missionssuche (Wunsch Cheffe 13.12.): deutscher und englischer Name, Auftraggeber, Ort, Beschreibung und Schritte */
+/* Füllwörter stören beim Suchen nicht: „Boot von Michael“ findet „Michaels Boot“ (gemeldet vom Cheffe 17.12.) */
+const FUELL = new Set(['der','die','das','den','dem','des','ein','eine','von','vom','und','mit','bei','beim','im','in','am','an','auf','aus','zu','zum','zur','gegen','the','of','and','with','at','on','to','a']);
+function suchW(t){ const w = t.split(/\s+/).map(x => x.replace(/^[„“”",.:;!?()]+|[„“”",.:;!?()]+$/g, '')).filter(Boolean), o = w.filter(x => !FUELL.has(x)); return o.length ? o : w; }
 const kNorm = t => String(t || '').toLowerCase().replace(/[’'„“"]/g, '');
 function kapHit(m){
   if (kapHit1(m)) return true;
@@ -1244,7 +1247,7 @@ function kapHit(m){
   return MISSIONS.some(x => { const y = mBase(x.name); return x !== m && (y === o || U[y] === o) && kapHit1(x); });
 }
 function kapHit1(m){
-  const ws = kNorm(kap.q).split(/\s+/).filter(Boolean); if (!ws.length) return true;
+  const ws = suchW(kNorm(kap.q)); if (!ws.length) return true;
   if (!m._q) { const base = m.name.replace(/ \(.*\)$/,'').trim(), D = window.MISSION_DESC || {}, DE2 = window.MISSION_DESC_EN || {}, S = window.MISSION_STEPS || {}, SE = window.MISSION_STEPS_EN || {};
     const st = x => x ? [...(x.s || []), x.t || ''].join(' ') : '';
     m._q = kNorm([(window.MISSION_TAGS || {})[base], m.name, m.de, m.who, m.giver, m.note, D[m.name] || D[base], DE2[m.name] || DE2[base], st(S[m.name] || S[base]), st(SE[m.name] || SE[base])].join(' ')); }
@@ -1289,7 +1292,7 @@ function renderKap(){
       h += `<div class="chap${cls}"><h2 data-tog="${c.n}"><div>${isOpen?'▾':'▸'} ${c.name}${tag}${CH_SUB[c.n]?`<div class="small">${CH_SUB[c.n]}</div>`:''}</div><span>${done} / ${all.length}</span></h2>`;
       if (isOpen) {
         if (c.lock) h += `<div class="lock">🔒 ${T('Kein Zurück ab:','No way back from:')} ${esc(c.lock)}</div>`;
-        const shown = all.filter(m => m.key === kap.pin || (kap.filter==='all' || m.type===kap.filter || (kap.filter==='egg' && isEgg(m))) && !(kap.openOnly && found[m.key]) && kapHit(m));
+        const shown = all.filter(m => m.key === kap.pin || (kap.q.trim() || (kap.filter==='all' || m.type===kap.filter || (kap.filter==='egg' && isEgg(m))) && !(kap.openOnly && found[m.key])) && kapHit(m));
         if (!shown.length) h += `<div class="empty">${T('Nichts offen 🎉','Nothing left 🎉')}</div>`;
         for (const m of shown) {
           const d = !!found[m.key], t = MTYPE[m.type] || ['?','#888'];
@@ -1430,7 +1433,7 @@ function renderExtraTab(){
   const row = (id, inner, mid) => `<div class="item${done(id)?' found':''}" data-xid="${id}"><button class="chk">✓</button><div class="txt">${inner}</div>${mid&&byId[mid]?`<div class="act"><button class="go" data-m="${mid}">🗺️</button></div>`:''}</div>`;
   const un = x => x.u ? `<span class="unsure">${T('nicht sicher','not confirmed')}</span>` : '';
   const sqn = t => String(t || '').toLowerCase().replace(/[’']/g, '');
-  const sq = sqn(ex.q).trim(), sqw = sq.split(/\s+/).filter(Boolean), hit = (...a) => { if (!sqw.length) return true; const t = sqn(a.join(' ')); return sqw.every(w => t.includes(w)); };
+  const sq = sqn(ex.q).trim(), sqw = suchW(sq), hit = (...a) => { if (!sqw.length) return true; const t = sqn(a.join(' ')); return sqw.every(w => t.includes(w)); };
   const sbox = ph => `<input class="search" id="xq" type="search" placeholder="🔍 ${ph}" value="${esc(ex.q)}">`;
   const none = (de, en) => `<div class="empty">${T(de, en)}</div>`;
   if (ex.tab === 'autos') {
@@ -1874,7 +1877,7 @@ function itemHtml(m){
 function renderItems(el, partial){
   let items, title;
   if (list.mode==='search') {
-    const ws = list.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const ws = suchW(list.q.trim().toLowerCase());
     items = markers.filter(m => !m._dupOf && ws.every(w => m._t.includes(w)));
     { const N = window.MARKER_NR || {}; items = items.filter(m => !N[m.id]).concat(items.filter(m => N[m.id]).sort((a, b) => N[a.id] - N[b.id])); }
     title = T(`Suche: „${esc(list.q.trim())}“`, `Search: "${esc(list.q.trim())}"`);
@@ -1882,7 +1885,7 @@ function renderItems(el, partial){
     items = byCat[list.cat] || [];
     title = esc(catInfo(list.cat)[1]);
   }
-  const qw = list.mode==='items' ? list.q.trim().toLowerCase().split(/\s+/).filter(Boolean) : [];
+  const qw = list.mode==='items' ? suchW(list.q.trim().toLowerCase()) : [];
   const ownOn = list.own && items.some(canOwn);
   let shown = items.filter(m => m.id === list.pin || (!hideFound || !isFound(m.id)) && (!onlyFound || isFound(m.id)) && (!ownOn || isOwned(m.id)) && (!list.region || m.region===list.region) && qw.every(w => m._t.includes(w)));
   const isCards = list.mode==='items' && (list.cat==='collectible-cards' || (list.cat==='easter-eggs' && (window.EGG_GROUPS||[]).length));
@@ -1902,22 +1905,22 @@ function renderItems(el, partial){
   if (list.q.trim() && (onlyFound || hideFound || ownOn || (list.mode==='items' && list.region))) { const weg = items.filter(m => qw.every(w => m._t.includes(w))).length - shown.length;
     if (weg > 0) body = `<div class="tip" style="margin:8px 0">⚠️ ${T(`${weg} Treffer ausgeblendet, weil ein Filter an ist.`, `${weg} hit${weg>1?'s':''} hidden because a filter is on.`)} <button class="ownb" data-foff="1">${T('Alle Treffer zeigen','Show all hits')}</button></div>` + (shown.length ? body : ''); }
   { const fq = list.mode === 'search' ? list.q : (OWN_CATS.has(list.cat) || list.cat === 'vehicle-requests') ? list.q : '';
-    const fw = fq.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
+    const fw = suchW(fq.toLowerCase().replace(/[’']/g, ''));
     const fn = fw.length && window.FAHRZEUGE ? window.FAHRZEUGE.filter(r => { const t = fzText(r).toLowerCase().replace(/[’']/g, ''); return fw.every(w => t.includes(w)); }).length : 0;
     if (fn) body = `<button class="ownb" data-fzq="${esc(fq.trim())}">🚙 ${T(`${fn} Fahrzeug${fn>1?'e':''} ohne Kartenpunkt: unter Extras → Alle Fahrzeuge`, `${fn} vehicle${fn>1?'s':''} without map spot: Extras → All vehicles`)}</button>` + (shown.length ? body : ''); }
   const readInfo = () => list.mode !== 'items' ? '' : (list.cat === 'magazines' || list.cat === 'book-swaps') ? (() => { const a = countCat('magazines')[0], b = countCat('book-swaps')[0]; return `<div class="c" style="margin-top:4px">📚 ${T(`Für 100 % brauchst du 30 von 34: 27 Zeitschriften, Bücher und Comics plus 7 Bücher-Tausch. Ein zweites Exemplar zählt nicht. Du hast ${a + b} von 34${a + b >= 30 ? ' ✓' : ''}.`, `For 100% you need 30 of 34: 27 magazines, books and comics plus 7 book swaps. A second copy does not count. You have ${a + b} of 34${a + b >= 30 ? ' ✓' : ''}.`)}</div>`; })() : list.cat === 'reading-extra' ? `<div class="c" style="margin-top:4px">${T('Zählt nicht für 100 %. Styling- und Tattoo-Magazine schalten Frisuren, Make-up und Tattoos frei (im Spiel unter den entdeckten Styles).','Does not count for 100%. Styling and tattoo magazines unlock hairstyles, make-up and tattoos (in the game under discovered styles).')}</div>` : '';
   const sumNow = () => { const [f,t] = list.mode==='items' ? countCat(list.cat) : [items.filter(m=>isFound(m.id)).length, items.length]; return `<div class="big">${title}</div>${list.mode==='items' && window.WZ ? WZ.trCat(list.cat) : ''}<div class="c">${f} / ${t} ${T('gefunden','found')}${(()=>{ const own = items.filter(m => canOwn(m) && isOwned(m.id)).length; return items.some(canOwn) ? ` · 🔑 ${own} ${T('in Besitz','owned')}` : ''; })()}</div>${readInfo()}<div class="bar"><i style="width:${t?f/t*100:0}%"></i></div>`; }, sumHtml = sumNow();
   /* Nach jedem Haken die Zahlen oben und je Kartensatz mitzählen, ohne die Liste neu zu zeichnen */
   renderItems.count = () => { const b = $('#isum'); if (b) b.innerHTML = sumNow(); if (isCards) el.querySelectorAll('[data-set]').forEach(x => { const l = items.filter(m => m._set === x.dataset.set); x.lastElementChild.textContent = `${l.filter(m => isFound(m.id)).length} / ${l.length}`; }); };
-  if (list.mode === 'search') { const mw = list.q.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
+  if (list.mode === 'search') { const mw = suchW(list.q.toLowerCase().replace(/[’']/g, ''));
     const DE = window.MISSIONS_DE || {}, seen = new Set();
     const hits = mw.length ? MISSIONS.filter(m => { const b = mBase(m.name); if (seen.has(b)) return false; const t = [(window.MISSION_TAGS||{})[b], m.name, DE[m.name] || DE[b] || '', m.who, m.giver, m.note].join(' ').toLowerCase().replace(/[’']/g, ''); if (!mw.every(w => t.includes(w))) return false; seen.add(b); return true; }) : [];
     if (hits.length) body = `<div class="set">📜 ${T('Missionen','Missions')}<span>${hits.length}</span></div><div class="links" style="margin:4px 0 10px">${hits.slice(0, 30).map(m => `<button data-jm="${esc(mBase(m.name))}">📜 ${esc(m.de || m.name)}${m.de && m.de !== m.name ? ' (' + esc(m.name) + ')' : ''} · ${m.ch === 9 ? T('jederzeit','anytime') : m.ch ? T('Kap. ','Ch. ') + m.ch : T('Prolog','Prologue')}${dash(m.giver) ? ' · ' + esc(lxText(m.giver)) : ''}</button>`).join('')}</div>` + (shown.length || body.includes('data-fzq') ? body : ''); }
-  if (list.mode === 'search' && (window.EXTRAS || {}).autos) { const aw = list.q.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean);
+  if (list.mode === 'search' && (window.EXTRAS || {}).autos) { const aw = suchW(list.q.toLowerCase().replace(/[’']/g, ''));
     const SCHW = T('schusssicher kugelsicher gepanzert panzer','bulletproof armored armoured');
     const ah = aw.length ? EXTRAS.autos.filter(x => { const t = [x.t, x.ort, x.wie, x.hinweis || '', x.sch ? SCHW + ' ' + x.sch : ''].join(' ').toLowerCase().replace(/[’']/g, ''); return aw.every(w => t.includes(w)); }) : [];
     if (ah.length) body = `<div class="set">🚗 ${T('Gratis-Autos','Free cars')}<span>${ah.length}</span></div><div class="links" style="margin:4px 0 10px">${ah.slice(0, 30).map(x => `<button data-xjump="1" data-xq="${esc(x.t)}">${x.sch ? '🛡️' : '🚗'} ${esc(x.t)}</button>${x.m && byId[x.m] ? `<button data-jp="${esc(x.m)}">📍 ${T('Karte','Map')}</button>` : ''}`).join('')}</div>` + body; }
-  if (list.mode === 'search' && window.KLEID) { const kw = list.q.toLowerCase().replace(/[’']/g, '').split(/\s+/).filter(Boolean), kh = kw.length ? KLEID.suche(kw) : [];
+  if (list.mode === 'search' && window.KLEID) { const kw = suchW(list.q.toLowerCase().replace(/[’']/g, '')), kh = kw.length ? KLEID.suche(kw) : [];
     if (kh.length) body = `<div class="set">${KLEID.tab()}<span>${kh.length}</span></div><div class="links" style="margin:4px 0 10px">${kh.map(x => `<button data-jx="kleid|${x.id}">👕 ${esc(x.t)}</button>`).join('')}</div>` + (shown.length || /data-(fzq|jm|xq)/.test(body) ? body : ''); }
   const regHtml = `<option value="">${T('Alle Gebiete','All areas')}</option>${regs.map(r=>`<option value="${r}"${r===list.region?' selected':''}>${esc(REGIONS[r]||r)}</option>`).join('')}`;
   const bindMore = () => { const more = $('#more'); if (more) more.onclick = () => { list.limit += 300; const s=el.scrollTop; renderList(); el.scrollTop=s; }; };
