@@ -42,7 +42,7 @@ async function wlChannel(code, role, onMsg, onOpen, onErr){
   es.onopen = () => onOpen(); es.onerror = () => { if (es.readyState === 2) onErr(); };
   es.onmessage = async e => { let m; try { const u = unb64(JSON.parse(e.data).message); m = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: u.slice(0, 12)}, key, u.slice(12)))); } catch (x) { return; } if (m.r !== role) onMsg(m); };
   return {close: () => es.close(), send: async m => { const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, enc.encode(JSON.stringify({...m, r: role})))), u = new Uint8Array(12 + c.length); u.set(iv); u.set(c, 12);
-    const r = await fetch(WL.relay + topic + '?cache=no&firebase=no', {method: 'POST', body: b64(u), referrerPolicy: 'no-referrer'}); if (!r.ok) throw new Error('HTTP ' + r.status); }};
+    const r = await fetch(WL.relay + topic + '?cache=no&firebase=no', {method: 'POST', body: b64(u), referrerPolicy: 'no-referrer'}).catch(() => null); if (!r || !r.ok) throw Object.assign(new Error('Vermittler ' + (r ? r.status : 'weg')), {relay: 1}); }};
 }
 /* Kontaktdaten erst schicken, wenn alle Wege bekannt sind; TCP-Wege braucht es nicht */
 const wlReady = pc => new Promise(res => { const end = () => res({type: pc.localDescription.type, sdp: pc.localDescription.sdp.split('\r\n').filter(l => !/^a=candidate:\S+ \d+ tcp/i.test(l)).join('\r\n')}); if (pc.iceGatheringState === 'complete') return end(); const t = setTimeout(end, 3000); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); end(); } }); });
@@ -56,6 +56,8 @@ function wlBox(title, html){
   document.addEventListener('keydown', esc1); box.querySelector('.fpx').onclick = B.close; document.body.append(box); return B;
 }
 const wlNoWay = kind => T('Das hat nicht geklappt. Sind beide Geräte im <b>selben WLAN</b> (nicht im Gast-WLAN) und beide online? Ein VPN bitte kurz ausschalten. Sonst nimm ' + (kind === 'p' ? '„Fotos sichern (Datei)“.' : kind === 'h' ? 'den Fortschritt-Link.' : '„Alle Bilder als ZIP“ oder LocalSend.'),'That did not work. Are both devices on the <b>same Wi-Fi</b> (not the guest network) and online? Please switch off any VPN for a moment. Otherwise use ' + (kind === 'p' ? '"Back up photos (file)".' : kind === 'h' ? 'the progress link.' : '"All pictures as ZIP" or LocalSend.'));
+/* Der Vermittler lehnt ab (z. B. 403 „blocked“, 17.12.) oder ist weg: nicht dem WLAN die Schuld geben */
+const wlRelay = kind => T('Der Vermittlungsdienst (ntfy.sh) antwortet gerade nicht oder lehnt ab. Wenn du online bist, liegt das nicht an deinem WLAN. Versuch es später noch einmal.','The relay service (ntfy.sh) is not answering or is refusing right now. If you are online, your Wi-Fi is not the problem. Please try again later.') + (kind === 'h' ? '<br>' + T('Jetzt sofort geht der Fortschritt-Link unter „Daten“.','The progress link under "Data" works right away.') : '');
 const wlOld = () => T('Auf dem anderen Gerät läuft noch eine ältere Version von Leonida. Bitte dort ganz schließen, neu öffnen und noch einmal abgleichen.','The other device still runs an older version of Leonida. Please close it completely there, open it again and sync once more.');
 /* Fortschrittsbalken, p von 0 bis 1 */
 const wlBar = p => `<span class="wlb"><i style="width:${Math.round(Math.max(0, Math.min(1, p || 0)) * 100)}%"></i></span>`;
@@ -65,7 +67,7 @@ const wlMb = n => (n / 1048576).toFixed(1).replace('.', T(',','.')) + ' MB';
 async function wlHost(kind, title, steps, hand, use){
   const code = wlCode(), url = new URL('./', location.href.split(/[?#]/)[0]).href + ({h: '#h=', p: '#p='}[kind] || '#w=') + code;
   const B = wlBox(title, `<p>${steps}</p><div class="wlq">${qrSvg(url)}</div><p class="small">${hand}</p><p class="wlc">${code.slice(0, 5)}-${code.slice(5)}</p>`);
-  const pcs = {}; let done = false; const bad = () => B.open && !done && B.say('⚠️ ' + wlNoWay(kind));
+  const pcs = {}; let done = false; const bad = x => B.open && !done && B.say('⚠️ ' + (x && x.relay ? wlRelay(kind) : wlNoWay(kind)));
   B.say(T('⏳ Verbindung wird vorbereitet …','⏳ Preparing connection …'));
   const ch = await wlChannel(code, 's', async m => {
     try {
@@ -79,8 +81,8 @@ async function wlHost(kind, title, steps, hand, use){
         pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') bad(); };
         await pc.setLocalDescription(await pc.createOffer()); const sdp = await wlReady(pc); p.offer = {t: 'an', id: m.id, v: 2, sdp}; await ch.send(p.offer);
       } else if (m.t === 'ja' && pcs[m.id] && pcs[m.id].pc.signalingState === 'have-local-offer') await pcs[m.id].pc.setRemoteDescription(m.sdp);
-    } catch (x) { bad(); }
-  }, () => { if (B.open && !Object.keys(pcs).length) B.say(T('👀 Warte auf das andere Gerät …','👀 Waiting for the other device …')); }, bad);
+    } catch (x) { bad(x); }
+  }, () => { if (B.open && !Object.keys(pcs).length) B.say(T('👀 Warte auf das andere Gerät …','👀 Waiting for the other device …')); }, () => bad({relay: 1}));
   B.onClose(() => { ch.close(); Object.values(pcs).forEach(p => p.pc.close()); }); if (!B.open) ch.close();
 }
 /* Gerät, das gescannt oder den Code eingetippt hat */
@@ -98,8 +100,8 @@ async function wlJoin(kind, code, title, use){
       pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') bad(); };
       pc.ondatachannel = ev => { ev.channel.binaryType = 'arraybuffer'; use(ev.channel, B, () => { done = true; clearTimeout(stop); ch.close(); }, bad, () => clearTimeout(stop)); };
       await pc.setRemoteDescription(m.sdp); await pc.setLocalDescription(await pc.createAnswer()); await ch.send({t: 'ja', id, sdp: await wlReady(pc)});
-    } catch (x) { bad(); }
-  }, () => { if (pc || tell) return; const hi = () => ch.send({t: 'hallo', id, k: kind, v: 2}).catch(() => bad()); setTimeout(hi, 50); tell = setInterval(hi, 4000); }, () => bad());
+    } catch (x) { bad(x.relay ? wlRelay(kind) : ''); }
+  }, () => { if (pc || tell) return; const hi = () => ch.send({t: 'hallo', id, k: kind, v: 2}).catch(() => bad(wlRelay(kind))); setTimeout(hi, 50); tell = setInterval(hi, 4000); }, () => bad(wlRelay(kind)));
   B.onClose(() => { clearInterval(tell); clearTimeout(stop); ch.close(); if (pc) pc.close(); }); if (!B.open) ch.close();
 }
 
