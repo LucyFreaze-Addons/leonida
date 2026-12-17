@@ -216,4 +216,5 @@ window.UPDATES = [
 ["17.12.", "07:18", "n", "Serienmörder von Port Gellhorn: Karten-Knöpfe für alle Opfer, die Lagerhalle und die Mine, dazu ein mögliches viertes Opfer im Riesenrad", "Serial killer of Port Gellhorn: map buttons for all victims, the warehouse and the mine, plus a possible fourth victim on the Ferris wheel"],
 ["17.12.", "07:23", "v", "Serienmörder von Port Gellhorn: „Gellhorns vermisste Touristen“ und „Vermisste Person“ stehen jetzt als Untermissionen eingerückt darunter, vom Start an der Reihe nach", "Serial killer of Port Gellhorn: \"Gellhorn's Missing Tourists\" and \"Missing Person\" are now indented below it as sub-missions, in order from the start"],
 ["17.12.", "08:47", "n", "Serienmörder: selbst getestet, dazu der Geist in der Mine (vorher das Taschengeld wegbringen!)", "Serial killer: tested ourselves, plus the ghost in the mine (put your pocket cash away first!)"],
+["17.12.", "08:50", "v", "Serienmörder: Lage der Mine vor Ort bestätigt, viertes Opfer richtiggestellt (es ist dein Partner)", "Serial killer: mine location confirmed on site, fourth victim corrected (it is your partner)"],
 ];
