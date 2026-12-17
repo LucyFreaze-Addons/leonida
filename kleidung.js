@@ -66,6 +66,7 @@ function toggle(id){
   updateHeader(); drawMarkers(); renderExtra();
 }
 window.KLEID = {
+  done, toggle,
   tab: () => T('👕 Kleidung','👕 Clothes'),
   count: () => { const l = L(); return [l.filter(done).length, l.length]; },
   suche: w => L().filter(x => { const t = [x.t, x.w, 'kleidung outfit kostüm clothes'].join(' ').toLowerCase().replace(/[’']/g, ''); return w.every(z => t.includes(z)); }),

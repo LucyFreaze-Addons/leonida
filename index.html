@@ -340,7 +340,7 @@ details.steps li{margin-bottom:3px}
 <input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="bgIn" accept="image/*" style="display:none"><input type="file" id="fpIn" accept="image/*" multiple style="display:none"><input type="file" id="fotoIn" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain,application/octet-stream" style="display:none">
 
 <script src="sprachen.js"></script>
-<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="community.js"></script><script src="wlan.js"></script><script src="unterwegs.js"></script><script src="kleidung.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
+<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="community.js"></script><script src="wlan.js"></script><script src="unterwegs.js"></script><script src="kleidung.js"></script><script src="plan.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
 <script src="missions.js"></script>
 <script src="cards.js"></script>
 <script src="fundorte.js"></script>
@@ -1262,7 +1262,7 @@ function renderKap(){
   if (!kap.open) { kap.open = new Set([cur]); const sm = kap.steps && MISSIONS.find(m => m.key === kap.steps); if (sm && !found[sm.key]) kap.open.add(mCh(sm)); }
   let h = `<div class="sum"><div class="c">${T('Wir sind gerade in:','We are currently in:')}</div>
     <div class="chips" style="margin-top:6px">${CHAPTERS.map(c => `<button class="chip${c.n===cur?' on':''}" data-ch="${c.n}">${c.n?T('Kap. ','Ch. ')+c.n:T('Prolog','Prologue')}</button>`).join('')}</div>
-    <div class="chips">${[['mis',T('📜 Missionen','📜 Missions')],['miss',T('⚠️ Nicht verpassen','⚠️ Don\'t miss')]].map(m => `<button class="chip${kap.mode===m[0]?' on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>`;
+    <div class="chips" style="flex-wrap:wrap">${[['mis',T('📜 Missionen','📜 Missions')],['miss',T('⚠️ Nicht verpassen','⚠️ Don\'t miss')],...(window.PLAN ? [['plan',PLAN.tab()]] : [])].map(m => `<button class="chip${kap.mode===m[0]?' on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>`;
   if (kap.mode==='mis') {
     h += `<div class="chips">${[['all',T('Alle','All')],['main',T('Haupt','Main')],['opt',lxText('Optional')],['sf',lxText('Strangers & Freaks')],['egg',lxText('🥚 Easter Eggs')],['timed',T('⏳ Sanduhr','⏳ Timed')]].map(f => `<button class="chip${kap.filter===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
       <input class="search" id="kq" type="search" placeholder="${T('🔍 Mission suchen (z. B. Spülung, Flush, Dr. Merle)','🔍 Search mission (e.g. Flush, Dr. Merle)')}" value="${esc(kap.q)}" style="margin-top:8px">
@@ -1270,11 +1270,12 @@ function renderKap(){
       <div class="c" style="margin-top:6px"><span style="color:#4ade80">🕒 ${T('geht auch später','can wait')}</span> · <span style="color:#ff6b8b">⚠️ ${T('nur in diesem Kapitel','this chapter only')}</span> · ⏳ ${T('sofort machen','do it right away')}</div>`;
     const next = MISSIONS.find(m => m.ch===cur && m.type==='main' && !found[m.key]);
     if (next) h += `<div class="c" style="margin-top:8px">${T('Als Nächstes:','Up next:')} <b style="color:var(--text)">${esc(next.de||next.name)}</b>${dash(next.giver)?' · '+esc(lxText(next.giver)):''}</div>`;
-  } else {
+  } else if (kap.mode!=='plan' || !window.PLAN) {
     h += `<div class="c">${T('Alles hier geht nach dem Kapitel verloren. „nicht sicher“ heißt: Die Fan-Seiten sind sich nicht einig, ob es wirklich verloren geht. Sicherheitshalber vor Abschluss der genannten Mission holen.','Everything here is lost after the chapter. "not confirmed" means fan sites disagree whether it is really lost. To be safe, get it before finishing the mission named.')}</div>`;
   }
   h += '</div>';
-  const chs = kap.mode==='mis' ? [...CHAPTERS, {n:9, name:T('Jederzeit','Anytime'), lock:''}] : CHAPTERS;
+  if (kap.mode==='plan' && window.PLAN) h += PLAN.html();
+  const chs = kap.mode==='plan' && window.PLAN ? [] : kap.mode==='mis' ? [...CHAPTERS, {n:9, name:T('Jederzeit','Anytime'), lock:''}] : CHAPTERS;
   for (const c of chs) {
     const isOpen = kap.open.has(c.n);
     const cls = c.n===cur ? ' now' : (c.n<cur ? ' past' : '');
@@ -1324,7 +1325,7 @@ function renderKap(){
       h += '</div>';
     }
   }
-  h += `<div class="small">${T('Quellen','Sources')}: powerpyx.com, games.gg, promptowy.com, game-checklists.com, vifieldguide.com (${T('Stand','as of')} 27.11.2026). ${T('Reihenfolge und Namen weichen je nach Quelle leicht ab.','Order and names differ slightly between sources.')}</div>`;
+  if (chs.length) h += `<div class="small">${T('Quellen','Sources')}: powerpyx.com, games.gg, promptowy.com, game-checklists.com, vifieldguide.com (${T('Stand','as of')} 27.11.2026). ${T('Reihenfolge und Namen weichen je nach Quelle leicht ab.','Order and names differ slightly between sources.')}</div>`;
   if (kap.mode==='mis' && kap.q.trim() && !MISSIONS.some(kapHit)) h += `<div class="empty">${T('Keine Mission gefunden','No mission found')}</div>`;
   const el = $('#vKap'), st = el.scrollTop, oldQ = document.activeElement && document.activeElement.id === 'kq' ? document.activeElement : null;
   el.innerHTML = h;
@@ -2317,14 +2318,15 @@ function renderData(msg){
   bgWire(); if (window.WZ) WZ.bindSettings();
   $('#vData').querySelectorAll('a[data-u]').forEach(a => a.onclick = e => { e.preventDefault(); openUrl(a.dataset.u); });
   $('#exp').onclick = () => {
-    const txt = 'LEONIDA1:' + Object.keys(found).join(',');
+    const txt = 'LEONIDA1:' + Object.keys(found).map(k => k.replace(/,/g, '%2C')).concat(window.PLAN ? PLAN.get().map(k => 'pl:' + encodeURIComponent(k)) : []).join(',');
     if (window.Android && Android.share) Android.share(txt);
     else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast(T('In die Zwischenablage kopiert','Copied to clipboard')));
   };
   $('#impB').onclick = () => {
     const t = $('#imp').value.trim();
     if (!t.startsWith('LEONIDA1:')) { toast(T('Das ist kein gesicherter Fortschritt','This is not a progress backup')); return; }
-    let n = 0; for (const id of t.slice(9).split(',')) if (id && !found[id]) { found[id] = Date.now(); n++; }
+    const tl = t.slice(9).split(','); if (window.PLAN) PLAN.add(tl.filter(x => x.startsWith('pl:')).map(x => { try { return decodeURIComponent(x.slice(3)); } catch (e) { return ''; } }).filter(Boolean));
+    let n = 0; for (const id of tl.map(x => x.replace(/%2C/g, ','))) if (id && !id.startsWith('pl:') && !found[id]) { found[id] = Date.now(); n++; }
     LS.set('found', found); updateHeader(); renderData(T(`✓ ${n} Punkte dazu übernommen.`, `✓ ${n} spots added.`));
   };
   $('#reset').onclick = () => ask(T('Wirklich <b>alle</b> Haken löschen?<br>Der alte Stand wird vorher gesichert und kann mit „Letzten Stand wiederherstellen“ zurückgeholt werden.','Really delete <b>all</b> checkmarks?<br>The old state is backed up first and can be brought back with "Restore last state".'), () => { LS.set('backupFound', {t: Date.now(), found}); found = {}; goneSnap = null; LS.set('found', found); updateHeader(); renderData(T('Alle Haken gelöscht. Der alte Stand ist gesichert.','All checkmarks deleted. The old state is backed up.')); });
@@ -2338,7 +2340,7 @@ const b64u = {
 async function packProgress(only){
   /* Neueste Haken zuerst: wird der Link unterwegs gekürzt, fehlen nur die ältesten (die das andere Gerät meist schon hat) */
   const fk = (only || Object.keys(found)).sort((a, b) => (+found[b] || 0) - (+found[a] || 0));
-  const raw = new TextEncoder().encode(Object.entries(trProg).map(([k, v]) => 'tp:' + k + ':' + v).concat(Object.entries(msMove).map(([k, v]) => 'mv:' + v + ':' + k), fk).join('\n'));
+  const raw = new TextEncoder().encode(Object.entries(trProg).map(([k, v]) => 'tp:' + k + ':' + v).concat(Object.entries(msMove).map(([k, v]) => 'mv:' + v + ':' + k), window.PLAN ? PLAN.get().map(k => 'pl:' + k) : [], fk).join('\n'));
   if (window.CompressionStream) {
     const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
     return 'z' + b64u.enc(new Uint8Array(out));
@@ -2395,10 +2397,12 @@ async function sendProgressLink(keys){
 function splitProgress(ids){
   const tps = ids.filter(x => x.startsWith('tp:')).map(x => { const p = x.split(':'); return [p[1], +p[2] || 0]; }).filter(([k, v]) => v > (+trProg[k] || 0));
   const mvs = ids.filter(x => x.startsWith('mv:')).map(x => { const p = x.slice(3), n = p.split(':')[0]; return [p.slice(n.length + 1), +n]; }).filter(([k]) => msMove[k] === undefined);
-  const haken = ids.filter(x => !x.startsWith('tp:') && !x.startsWith('mv:'));
-  return {tps, mvs, haken, neu: haken.filter(id => !found[id])};
+  const haken = ids.filter(x => !x.startsWith('tp:') && !x.startsWith('mv:') && !x.startsWith('pl:'));
+  const pls = window.PLAN ? PLAN.neu(ids.filter(x => x.startsWith('pl:')).map(x => x.slice(3))) : [];
+  return {tps, mvs, pls, haken, neu: haken.filter(id => !found[id])};
 }
-function applyProgress({neu, tps, mvs}){
+function applyProgress({neu, tps, mvs, pls}){
+  if (pls && pls.length) PLAN.add(pls);
   for (const [k, v] of tps) trProg[k] = v; if (tps.length) LS.set('trProg', trProg);
   for (const [k, n] of mvs) msMove[k] = n; if (mvs.length) LS.set('msMove', msMove);
   const t = Date.now(); for (const id of neu) found[id] = t;
@@ -2417,7 +2421,7 @@ window.addEventListener('storage', e => { if (!e.key || /^ls_(found|gone|trProg|
 document.addEventListener('visibilitychange', () => { if (!document.hidden) freshen(true); });
 window.addEventListener('pageshow', e => { if (e.persisted) freshen(true); });
 /* WLAN-Abgleich: je Haken gilt, was zuletzt gemacht wurde (abgehakt oder weggenommen) */
-const syncData = () => freshen() || JSON.stringify({now: Date.now(), f: found, g: gone, tp: trProg, mv: msMove, w: window.WZ ? WZ.syncOut() : null});   /* w = Notizen und Route (werkzeuge.js) */
+const syncData = () => freshen() || JSON.stringify({now: Date.now(), f: found, g: gone, tp: trProg, mv: msMove, w: window.WZ ? WZ.syncOut() : null, pl: window.PLAN ? PLAN.syncOut() : null});   /* w = Notizen und Route (werkzeuge.js) */
 function applySync(d){
   freshen();
   const now = Date.now(), diff = now - (+d.now || now), off = Math.abs(diff) > 3000 ? diff : 0, at = v => Math.min(now, Math.max(1, (+v || 1) + off));
@@ -2428,6 +2432,7 @@ function applySync(d){
   for (const k in d.mv || {}) if (msMove[k] === undefined) msMove[k] = +d.mv[k];
   if (del) LS.set('backupFound', {t: now, found: old});
   if (d.w && window.WZ) try { add += WZ.syncIn(d.w, off); } catch (e) {}
+  if (d.pl && window.PLAN) try { PLAN.syncIn(d.pl, off); } catch (e) {}
   goneSnap = null; LS.set('gone', gone); LS.set('trProg', trProg); LS.set('msMove', msMove); LS.set('found', found);
   updateHeader(); refreshViews(); if (curView === 'vMap') drawMarkers();
   return {add, del};
@@ -2438,9 +2443,9 @@ async function takeProgressFromLink(){
   let ids;
   try { ids = await unpackProgress(h.slice(3)); } catch (e) { toast(T('Der Fortschritt-Link ist kaputt oder unvollständig. Bitte den Link neu erstellen und als Ganzes schicken.','The progress link is broken or incomplete. Please create a new link and send it in one piece.')); return; }
   const linkCut = !!ids.cut;
-  const z = splitProgress(ids), {neu, tps, mvs} = z; ids = z.haken;
-  if (!neu.length && !tps.length && !mvs.length) { if (linkCut) ask(T('⚠️ Der Link ist abgeschnitten. Alles, was noch drin ist, hast du schon, aber ein paar Haken fehlen.<br>Bitte am anderen Gerät unter „Daten“ mit „Sichern / Teilen (Text)“ den ganzen Text kopieren und hier einfügen, oder den Link per Mail schicken.','⚠️ The link is cut off. You already have everything that is still in it, but some checkmarks are missing.<br>On the other device use “Back up / share (text)” under “Data”, copy the whole text and paste it here, or send the link by mail.'), () => {}); else toast(T('✓ Alles aus dem Link ist schon da','✓ Everything from the link is already here')); return; }
-  ask(T(`Fortschritt aus dem Link übernehmen?<br><b>${neu.length}</b> neue Haken kommen dazu (${ids.length} im Link)${tps.length ? `<br><b>${tps.length}</b> Trophäen-Zähler werden erhöht` : ''}.<br>Deine bisherigen Haken bleiben.${linkCut ? '<br>⚠️ Der Link war abgeschnitten, ein paar ältere Haken fehlen vielleicht (meist hast du die schon).' : ''}`, `Take over the progress from the link?<br><b>${neu.length}</b> new checkmarks will be added (${ids.length} in the link)${tps.length ? `<br><b>${tps.length}</b> trophy counters will be raised` : ''}.<br>Your existing checkmarks stay.${linkCut ? '<br>⚠️ The link was cut off, a few older checkmarks may be missing (you usually have them already).' : ''}`), () => {
+  const z = splitProgress(ids), {neu, tps, mvs, pls} = z; ids = z.haken;
+  if (!neu.length && !tps.length && !mvs.length && !pls.length) { if (linkCut) ask(T('⚠️ Der Link ist abgeschnitten. Alles, was noch drin ist, hast du schon, aber ein paar Haken fehlen.<br>Bitte am anderen Gerät unter „Daten“ mit „Sichern / Teilen (Text)“ den ganzen Text kopieren und hier einfügen, oder den Link per Mail schicken.','⚠️ The link is cut off. You already have everything that is still in it, but some checkmarks are missing.<br>On the other device use “Back up / share (text)” under “Data”, copy the whole text and paste it here, or send the link by mail.'), () => {}); else toast(T('✓ Alles aus dem Link ist schon da','✓ Everything from the link is already here')); return; }
+  ask(T(`Fortschritt aus dem Link übernehmen?<br><b>${neu.length}</b> neue Haken kommen dazu (${ids.length} im Link)${tps.length ? `<br><b>${tps.length}</b> Trophäen-Zähler werden erhöht` : ''}.<br>Deine bisherigen Haken bleiben.${linkCut ? '<br>⚠️ Der Link war abgeschnitten, ein paar ältere Haken fehlen vielleicht (meist hast du die schon).' : ''}`, `Take over the progress from the link?<br><b>${neu.length}</b> new checkmarks will be added (${ids.length} in the link)${tps.length ? `<br><b>${tps.length}</b> trophy counters will be raised` : ''}.<br>Your existing checkmarks stay.${linkCut ? '<br>⚠️ The link was cut off, a few older checkmarks may be missing (you usually have them already).' : ''}`) + (pls.length ? `<br>📌 <b>${pls.length}</b> ${T('Einträge kommen auf „Meine Liste“.','entries will be added to "My list".')}` : ''), () => {
     applyProgress(z);
     toast(T(`✓ ${neu.length} Haken übernommen${tps.length ? `, ${tps.length} Zähler` : ''}`, `✓ ${neu.length} checkmarks added${tps.length ? `, ${tps.length} counters` : ''}`));
   });

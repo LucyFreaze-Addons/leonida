@@ -25,7 +25,8 @@ window.ANLEITUNG = [
     '„▸ Schritte“ klappt die Zwischenschritte, Entscheidungen und Tipps auf. 📍 zeigt Start und Ziel auf der Karte.',
     '🕒 grün = geht auch später noch, ⚠️ rot = nur in diesem Kapitel.',
     'Grüne Nebenmissionen kann man mit „📅 Erledige ich in“ in ein späteres Kapitel schieben. So sieht man, ob ein Kapitel wirklich fertig ist. Zurück geht es mit „(Start)“.',
-    '⏳ bei einem Fundort heißt: verpassbar, rechtzeitig holen.'
+    '⏳ bei einem Fundort heißt: verpassbar, rechtzeitig holen.',
+    '📌 Meine Liste: Tippe bei einer Mission, einem Easter Egg, einem Fundort oder in den Extras auf 📌. Unter „Kapitel“ → „📌 Meine Liste“ steht dann alles beisammen. Mit ▲ und ▼ legst du die Reihenfolge fest, der Haken gilt überall in der App. Im Kompaktmodus erst auf den Namen tippen, dann erscheint 📌.'
   ]],
   ['🔑 Extras und Meditation', [
     'Unter „Extras“: Gratis-Autos, Safe-Codes, Garagen mit Preisen, das Laptop-Rätsel, alle Meditationsplätze, Cheats, Trophäen und der Fortschritt wie im Spiel.',

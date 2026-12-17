@@ -1,0 +1,132 @@
+/* 📌 Meine Liste (Wunsch Cheffe 17.12.): Missionen, Easter Eggs, Verpassbares, Fundorte und Extras sammeln und der Reihe nach abarbeiten.
+   Schlüssel: ms:Kapitel|Name · mx:Nicht-verpassen · m:Kartenpunkt · x:Reiter|Eintrag.
+   Gespeichert: plan = Reihenfolge, planLog = {Schlüssel: +Zeit dazu / -Zeit weg}, planT = letzte Änderung (für den WLAN-Abgleich). */
+(() => {
+const XT = ['autos', 'codes', 'garagen', 'raub', 'stats', 'waffen', 'kleid'], MAX = 300;
+const get = () => LS.get('plan', []).filter(k => typeof k === 'string');
+function put(l, k, on){
+  const t = Date.now(), g = LS.get('planLog', {});
+  if (k) for (const x of [].concat(k)) g[x] = on ? t : -t;
+  LS.set('plan', l); LS.set('planLog', g); LS.set('planT', t);
+}
+const mid = id => byId[id] && byId[id]._dupOf || id;
+const exItem = (tab, id) => { const E = window.EXTRAS || {}; return tab === 'kleid' ? (window.KLEID ? KLEID.suche(['']).find(x => x.id === id) : null) : tab === 'waffen' ? (E.waffen || []).find(w => w[0] === id) : (E[tab] || []).find(x => x.id === id); };
+/* Alles, was die Liste über einen Eintrag wissen muss. null = gibt es in dieser App-Version nicht (bleibt gespeichert). */
+function info(k){
+  if (k.startsWith('ms:')) {
+    const m = MISSIONS.find(x => x.key === k); if (!m) return null;
+    const b = mBase(m.name), D = EN && window.MISSION_DESC_EN || window.MISSION_DESC || {}, egg = isEgg(m);
+    const miss = mWann(m).includes('class="mw nur"');
+    return {i: egg ? '🥚' : '📜', t: m.de || m.name, wo: dash(m.giver) ? lxText(m.giver) : '', wer: dash(m.who) ? lxText(m.who) : '', d: D[m.name] || D[b] || '',
+      kap: m.ch === 9 ? T('jederzeit','anytime') : m.ch ? T('Kapitel ','Chapter ') + m.ch : T('Prolog','Prologue'), miss, done: !!found[k], mehr: linksHtml(m) + (dash(m.note) ? `<div class="s" style="margin-top:3px">${esc(m.note)}</div>` : '') + stepsHtml(m),
+      go: `<button data-jm="${esc(b)}">📜 ${T('Zur Mission','To the mission')}</button>`, tick(v){ if (v) found[k] = Date.now(); else delete found[k]; LS.set('found', found); }};
+  }
+  if (k.startsWith('mx:')) {
+    const x = MISS.find(y => y.id === k.slice(3)); if (!x) return null;
+    return {i: '⚠️', t: x.t, d: x.w, kap: x.ch ? T('Kapitel ','Chapter ') + x.ch : T('Prolog','Prologue'), miss: true, done: missDone(x), mehr: x.until ? `<div class="until">⏰ ${esc(x.until)}</div>` : '', go: x.m && byId[x.m[0]] ? `<button data-jp="${esc(x.m[0])}">🗺️ ${T('Karte','Map')}</button>` : '',
+      tick(v){ if (v) found[k] = Date.now(); else delete found[k]; for (const id of x.m || []) { if (v) found[id] = found[id] || Date.now(); else delete found[id]; } LS.set('found', found); }};
+  }
+  if (k.startsWith('m:')) {
+    const m = byId[k.slice(2)]; if (!m) return null;
+    return {i: '📍', t: m._de || m.title, wo: [REGIONS[m.region] || m.region, m.locality].filter(Boolean).join(' · '), kap: catInfo(m.category)[1], done: isFound(m.id), mehr: fundHtml(m.id) + picsHtml(m.id), go: `<button data-jp="${esc(m.id)}">🗺️ ${T('Karte','Map')}</button>`, tick(v){ setFound(m.id, v); }};
+  }
+  if (k.startsWith('x:')) {
+    const [tab, id] = k.slice(2).split('|'), x = exItem(tab, id); if (!x) return null;
+    const w = tab === 'waffen', tb = (exTabs().find(t => t[0] === tab) || [0, tab])[1], am = autoM(id);
+    const r = {i: '🔑', t: w ? x[1] : tab === 'codes' ? x.code + ' · ' + x.t : x.t, wo: w ? '' : x.ort || '', wer: !w && x.wer || '', d: (w ? x[5] : x.w || x.wie || x.hinweis) || '', kap: tb, miss: tab === 'kleid' && !!x.v || tab === 'stats' && x.v === 'x', mehr: '', go: `<button data-jx="${esc(tab)}|${esc(id)}">🔑 ${T('Zum Eintrag','To the entry')}</button>`};
+    if (tab === 'kleid') { r.done = KLEID.done(x); r.tick = v => { if (KLEID.done(x) !== v) KLEID.toggle(id); }; }
+    else if (w) { r.done = wDone(x); r.tick = v => { if (x[6].length) setFound(x[6][0], v); else { if (v) found['x:' + id] = Date.now(); else delete found['x:' + id]; LS.set('found', found); } }; }
+    else { r.done = !!found['x:' + id] || !!(am && isFound(am)); r.tick = v => { if (v) found['x:' + id] = Date.now(); else delete found['x:' + id]; LS.set('found', found); if (am) setFound(am, v); }; }
+    return r;
+  }
+  return null;
+}
+const rows = () => get().map(k => [k, info(k)]).filter(x => x[1]);
+function toggle(k){
+  const l = get(), i = l.indexOf(k);
+  if (i >= 0) { l.splice(i, 1); put(l, k, false); toast(T('Von deiner Liste genommen','Removed from your list')); }
+  else if (l.length >= MAX) { toast(T('Deine Liste ist voll. Nimm erst Erledigtes heraus.','Your list is full. Remove completed entries first.')); return; }
+  else { l.push(k); put(l, k, true); toast(T('📌 Auf deiner Liste. Du findest sie unter „Kapitel“.','📌 On your list. You can find it under "Chapters".')); }
+  deko();
+}
+/* Knopf 📌 an jeden Eintrag, der auf die Liste kann */
+function keyOf(it){
+  const d = it.dataset;
+  if (d.ms) return d.ms; if (d.mx) return 'mx:' + d.mx; if (d.id) return 'm:' + mid(d.id);
+  if (d.xid && XT.includes(ex.tab) && exItem(ex.tab, d.xid)) return 'x:' + ex.tab + '|' + d.xid;
+  return '';
+}
+const label = on => on ? T('Von meiner Liste nehmen','Remove from my list') : T('Auf meine Liste','Add to my list');
+function deko(){
+  const l = new Set(get()), c = document.querySelector('#vKap [data-mode="plan"]');
+  if (c && c.textContent !== PLAN.tab()) c.textContent = PLAN.tab();
+  const el = document.getElementById(curView);
+  if (el && /^v(Kap|List|Extra)$/.test(curView)) for (const it of el.querySelectorAll('.item')) {
+    let b = it.querySelector(':scope > .plb');
+    if (!b) { const k = keyOf(it); if (!k) continue; b = document.createElement('button'); b.className = 'plb'; b.dataset.plk = k; b.textContent = '📌'; it.classList.add('hpl'); it.prepend(b); }
+    const on = l.has(b.dataset.plk); if (b.classList.contains('on') !== on || !b.title) { b.classList.toggle('on', on); b.title = label(on); b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', on); }
+  }
+  const p = document.getElementById('popup');
+  if (map.sel && p.style.display === 'block' && byId[map.sel]) {
+    let b = p.querySelector('[data-plk]'); const k = 'm:' + mid(map.sel);
+    if (!b && p.querySelector('#pf')) { const r = document.createElement('div'); r.className = 'row'; r.innerHTML = `<button data-plk="${esc(k)}"></button>`; p.append(r); b = r.firstChild; }
+    if (b) { const on = l.has(k), t = on ? '📌 ✓ ' + T('Auf meiner Liste','On my list') : '📌 ' + T('Auf meine Liste','Add to my list'); if (b.textContent !== t) { b.textContent = t; b.classList.toggle('ok', on); } }
+  }
+}
+function html(){
+  const all = rows(), off = LS.get('planOff', false), l = all.filter(x => !(off && x[1].done)), n = all.filter(x => x[1].done).length;
+  if (!all.length) return `<div class="empty" style="text-align:left">📌 ${T('Deine Liste ist noch leer. Tippe bei einer Mission, einem Easter Egg, einem Fundort oder in den Extras auf 📌. Hier arbeitest du alles der Reihe nach ab.','Your list is still empty. Tap 📌 on a mission, an Easter egg, a spot or in the extras. Here you work through everything in order.')}</div>`;
+  let h = `<div class="sum"><div class="big">${n} / ${all.length} ${T('erledigt','done')}</div><div class="bar"><i style="width:${n / all.length * 100}%"></i></div>
+    <label class="tog"><input type="checkbox" data-ploff${off ? ' checked' : ''}>${T('Erledigte ausblenden','Hide completed')}</label>
+    <div class="links">${n ? `<button data-plclean>🧹 ${T('Erledigte herausnehmen','Remove completed')}</button>` : ''}<button data-plclear>🗑️ ${T('Liste leeren','Clear list')}</button></div></div>`;
+  if (!l.length) h += `<div class="empty">${T('Alles erledigt 🎉','All done 🎉')}</div>`;
+  const first = l.findIndex(x => !x[1].done);
+  l.forEach(([k, x], i) => {
+    h += `<div class="item plan${x.done ? ' found' : ''}" data-pk="${esc(k)}"><button class="chk" data-pltick aria-label="${T('Erledigt','Done')}">✓</button><div class="txt">${i === first ? `<div class="plnext">▶ ${T('Als Nächstes','Up next')}</div>` : ''}<div class="t">${x.i} ${esc(x.t)}</div>
+      <div class="s">${[x.wo && '📍 ' + esc(x.wo), x.wer && '👤 ' + esc(x.wer)].filter(Boolean).join(' · ')}</div>${x.d ? `<div class="mdesc">${esc(x.d)}</div>` : ''}
+      <div class="pltags"><span>${esc(x.kap)}</span>${x.miss ? `<span class="w">⚠️ ${T('verpassbar','missable')}</span>` : ''}</div>${x.mehr}<div class="links">${x.go}</div></div>
+      <div class="act"><button data-plmv="-1" title="${T('Nach oben','Move up')}" aria-label="${T('Nach oben','Move up')}"${i ? '' : ' disabled'}>▲</button><button data-plmv="1" title="${T('Nach unten','Move down')}" aria-label="${T('Nach unten','Move down')}"${i < l.length - 1 ? '' : ' disabled'}>▼</button><button data-plrm title="${label(true)}" aria-label="${label(true)}">✕</button></div></div>`;
+  });
+  return h;
+}
+/* Verschieben zählt in der sichtbaren Reihenfolge: ausgeblendete und unbekannte Einträge werden übersprungen */
+function move(k, d){
+  const off = LS.get('planOff', false), vis = rows().filter(x => !(off && x[1].done)).map(x => x[0]), j = vis[vis.indexOf(k) + d]; if (!j) return;
+  const l = get(); l.splice(l.indexOf(k), 1); l.splice(l.indexOf(j) + (d > 0 ? 1 : 0), 0, k); put(l);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset, it = b.closest('[data-pk]'), k = it && it.dataset.pk;
+  if (d.plk) toggle(d.plk);
+  else if (k && 'pltick' in d) { const x = info(k); if (!x) return; x.tick(!x.done); if (!x.done && kap.steps === k) { kap.steps = ''; LS.set('kapSteps', ''); } updateHeader(); renderKap(); }
+  else if (k && d.plmv) { move(k, +d.plmv); renderKap(); const n = document.querySelector(`#vKap [data-pk="${CSS.escape(k)}"]`); if (n) n.scrollIntoView({block: 'nearest'}); }
+  else if (k && 'plrm' in d) { put(get().filter(x => x !== k), k, false); renderKap(); toast(T('Von deiner Liste genommen','Removed from your list')); }
+  else if ('plclean' in d) { const weg = rows().filter(x => x[1].done).map(x => x[0]); put(get().filter(x => !weg.includes(x)), weg, false); renderKap(); }
+  else if ('plclear' in d) ask(T('Wirklich alles von deiner Liste nehmen? Deine Haken bleiben.','Really remove everything from your list? Your checkmarks stay.'), () => { const g = get(); put([], g, false); renderKap(); });
+  else return;
+  e.preventDefault(); e.stopPropagation();
+}, true);
+document.addEventListener('change', e => { if ('ploff' in e.target.dataset) { LS.set('planOff', e.target.checked); renderKap(); } });
+let w = 0; const los = () => { if (!w) w = requestAnimationFrame(() => { w = 0; deko(); }); };
+for (const id of ['vKap', 'vList', 'vExtra', 'popup']) { const el = document.getElementById(id); if (el) new MutationObserver(los).observe(el, {childList: true, subtree: true}); }
+window.addEventListener('storage', e => { if (e.key === 'ls_plan') { if (curView === 'vKap' && kap.mode === 'plan') renderKap(); else deko(); } });
+document.head.insertAdjacentHTML('beforeend', `<style>
+.item.hpl{position:relative;min-height:84px}.plb{position:absolute;left:9px;top:47px;width:32px;height:28px;border-radius:9px;background:var(--bg3);font-size:14px;filter:grayscale(1) brightness(1.7);opacity:.9;border:1px solid var(--line);padding:0}
+.plb.on{filter:none;opacity:1;background:#4a1a3a;outline:1px solid var(--pink)}.item.sub>.plb{left:9px;top:38px;width:26px;height:26px;font-size:12px}.item.sub.hpl{min-height:72px}
+body.kompakt .item.hpl:not(.auf){min-height:0}body.kompakt .item:not(.auf)>.plb{display:none}body.kompakt .item.auf>.plb{left:7px;top:36px;width:26px;height:26px;font-size:12px}
+.plnext{color:var(--pink);font-size:12px;font-weight:700}.pltags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.pltags span{font-size:12px;border:1px solid var(--line);border-radius:7px;padding:1px 7px}.pltags .w{color:#ff6b8b;border-color:#ff6b8b}
+.item.plan .act button:disabled{opacity:.25}</style>`);
+window.PLAN = {
+  html, get, tab: () => T('📌 Meine Liste','📌 My list') + (n => n ? ' · ' + n : '')(rows().filter(x => !x[1].done).length),
+  neu: ks => ks.filter(k => !get().includes(k)),
+  add(ks){ const l = get(), n = ks.filter(k => !l.includes(k)).slice(0, MAX - l.length); if (n.length) put(l.concat(n), n, true); },
+  syncOut: () => ({l: get(), g: LS.get('planLog', {}), t: LS.get('planT', 0)}),
+  /* Je Eintrag gilt, was zuletzt gemacht wurde (dazu oder weg). Die Reihenfolge kommt vom Gerät mit der neueren Änderung. */
+  syncIn(d, off){
+    const now = Date.now(), at = v => Math.min(now, Math.max(1, Math.abs(+v || 1) + (off || 0))), g = LS.get('planLog', {}), a = get(), b = (Array.isArray(d.l) ? d.l : []).filter(k => typeof k === 'string'), tb = at(d.t), ta = LS.get('planT', 0);
+    for (const k in d.g || {}) { const t = at(d.g[k]); if (t > Math.abs(g[k] || 0)) g[k] = +d.g[k] < 0 ? -t : t; }
+    const neuer = d.t && tb > ta, l = [...new Set(neuer ? b.concat(a) : a.concat(b))].filter(k => !(g[k] < 0)).slice(0, MAX);
+    LS.set('plan', l); LS.set('planLog', g); LS.set('planT', neuer ? tb : ta);
+  }
+};
+})();

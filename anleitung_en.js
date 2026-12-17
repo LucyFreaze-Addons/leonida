@@ -26,7 +26,8 @@ window.ANLEITUNG = [
     '"▸ Steps" expands the intermediate steps, decisions and tips. 📍 shows start and destination on the map.',
     '🕒 green = can wait, ⚠️ red = this chapter only.',
     'Green side missions can be moved to a later chapter with "📅 I\'ll do it in:". That way you can see whether a chapter is really finished. "(Start)" moves them back.',
-    '⏳ at a location means: missable, do it right away.'
+    '⏳ at a location means: missable, do it right away.',
+    '📌 My list: Tap 📌 on a mission, an Easter egg, a spot or in the extras. Under "Chapters" → "📌 My list" you then find everything in one place. Use ▲ and ▼ to set the order, the checkmark counts everywhere in the app. In compact mode tap the name first, then 📌 appears.'
   ]],
   ['🔑 Extras and meditation', [
     'Under "Extras": free cars, safe codes, garages with prices, the laptop puzzle, all meditation spots, cheats, trophies and the progress as in the game.',
