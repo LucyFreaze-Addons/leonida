@@ -117,5 +117,5 @@ function nehmen(){
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-qrweg]')) { if (!Object.keys(found).length && !(window.PLAN && PLAN.get().length)) toast(T('Noch nichts abgehakt','Nothing checked yet')); else zeigen(false); } });
 window.addEventListener('hashchange', nehmen);
-window.QRWEG = {nehmen, teile, lies, matrix, zeigen};
+window.QRWEG = {nehmen, teile, lies, matrix, svg, zeigen};
 })();
