@@ -211,4 +211,5 @@ window.UPDATES = [
 ["17.12.", "04:47", "n", "2 neue Easter Eggs mit Anleitung unter „Kapitel“: der Papagei mit dem Geldversteck und Jasons Schlange Dolores", "2 new Easter eggs with a guide under \"Chapters\": the parrot with the cash stash and Jason's snake Dolores"],
 ["17.12.", "04:50", "v", "Die Missionssuche findet mehr: Füllwörter wie „von“ stören nicht mehr, und beim Suchen werden auch Erledigtes und alle Arten von Missionen gezeigt", "The mission search finds more: small words like \"of\" no longer get in the way, and searching also shows completed entries and all types of missions"],
 ["17.12.", "05:03", "f", "WLAN-Abgleich: Wenn der Vermittlungsdienst ausfällt, sagt die App das jetzt richtig und zeigt den Ausweg, statt dem WLAN die Schuld zu geben", "Wi-Fi sync: if the relay service fails, the app now says so and shows the way out instead of blaming your Wi-Fi"],
+["17.12.", "05:11", "n", "Neu unter „Daten“: 🔳 Per QR-Code aufs Handy. Haken und die Liste „Als Nächstes“ stecken direkt im Bild, ganz ohne Server", "New under \"Data\": 🔳 To your phone by QR code. Checkmarks and the list \"Up next\" are inside the picture itself, no server needed"],
 ];

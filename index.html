@@ -340,7 +340,7 @@ details.steps li{margin-bottom:3px}
 <input type="file" id="camIn" accept="image/*" style="display:none"><input type="file" id="bgIn" accept="image/*" style="display:none"><input type="file" id="fpIn" accept="image/*" multiple style="display:none"><input type="file" id="fotoIn" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain,application/octet-stream" style="display:none">
 
 <script src="sprachen.js"></script>
-<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="community.js"></script><script src="wlan.js"></script><script src="unterwegs.js"></script><script src="kleidung.js"></script><script src="plan.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
+<script src="flavor.js"></script><script src="fotos_eigen.js"></script><script src="community.js"></script><script src="wlan.js"></script><script src="unterwegs.js"></script><script src="kleidung.js"></script><script src="plan.js"></script><script src="qrweg.js"></script><script src="quellen_links.js"></script><script>LJS("anleitung")</script><script>LJS("recht")</script>
 <script src="missions.js"></script>
 <script src="cards.js"></script>
 <script src="fundorte.js"></script>
@@ -2275,6 +2275,7 @@ function renderData(msg){
     <p>${T(`<b>${nAll}</b> Haken insgesamt, davon ${nf} Punkte auf der Karte. Der Rest sind Missionen, Schritte und Extras. Der Fortschritt ist nur auf diesem Gerät gespeichert.`, `<b>${nAll}</b> checkmarks in total, ${nf} of them spots on the map. The rest are missions, steps and extras. Your progress is only stored on this device.`)}</p>
     <p class="small">📶 ${T('<b>Am schnellsten per WLAN:</b> Am PC hier klicken und den QR-Code mit der Handy-Kamera scannen. Danach haben beide Geräte dieselben Haken: Neue kommen dazu, weggenommene verschwinden auch am anderen Gerät. Beide müssen im selben WLAN und online sein.','<b>The fastest way, via Wi-Fi:</b> click here on your PC and scan the QR code with your phone’s camera. Afterwards both devices have the same checkmarks: new ones are added, removed ones disappear on the other device too. Both must be online and on the same Wi-Fi.')}</p>
     <button class="btn main" id="wlSync">📶 ${T('Haken per WLAN abgleichen','Sync checkmarks via Wi-Fi')}</button><button class="btn" id="wlSyncIn">🔢 ${T('Code eingeben','Enter code')}</button>
+    <button class="btn" data-qrweg>🔳 ${T('Per QR-Code aufs Handy','To your phone by QR code')}</button>
     <button class="btn" id="plink">🔗 ${T('Fortschritt-Link','Progress link')}</button>
     <p class="small">${T('Schick dir den Link (z. B. per WhatsApp oder Mail) und öffne ihn am anderen Gerät, PC oder Handy. Die Haken werden dort nach einer Rückfrage dazugenommen. Der Link enthält nur deine Haken und geht nicht über einen Server. Nicht öffentlich posten, sonst übernimmt jemand anderes deine Haken.','Send yourself the link (e.g. by WhatsApp or mail) and open it on the other device, PC or phone. After a confirmation, the checkmarks are added there. The link only contains your checkmarks and does not go through a server. Do not post it publicly, or someone else takes over your checkmarks.')}</p>
     <button class="btn" id="exp">${T('Sichern / Teilen (Text)','Back up / share (text)')}</button>
@@ -2455,7 +2456,7 @@ async function takeProgressFromLink(){
 }
 window.addEventListener('hashchange', takeProgressFromLink); window.addEventListener('hashchange', wlFromLink);
 /* ---------- Begrüßung beim Start (abwählbar) ---------- */
-const viaLink = /^#[fwhp]=/.test(location.hash) || /[?&]geteilt=/.test(location.search);   // beim Laden merken, der Link wird gleich aufgeräumt
+const viaLink = /^#[fwhpq]=/.test(location.hash) || /[?&]geteilt=/.test(location.search);   // beim Laden merken, der Link wird gleich aufgeräumt
 const statAskHtml = () => `<p><b>📊 ${T('Darf ich dein Gerät einmal anonym mitzählen?','May I count your device once, anonymously?')}</b></p><p class="small">${T('So sehe ich, wie viele Leute die App nutzen. Freiwillig, ohne Cookies. Gesendet werden nur Sprache, Herkunft (Seite oder Kürzel im Link, z. B. „youtube“), Browser, System, Bildschirmbreite und Land. Auf deinem Gerät wird nur gemerkt, dass schon gezählt wurde. Ändern kannst du das jederzeit unter „Daten“.','This shows me how many people use the app. Voluntary, no cookies. Only language, origin (page or tag in the link, e.g. “youtube”), browser, system, screen width and country are sent. Your device only remembers that it was already counted. You can change this any time under “Data”.')} <a href="#" id="statInfo">${T('Datenschutz','Privacy')}</a></p><div class="row2"><button class="btn" id="statJa">${T('Ja','Yes')}</button><button class="btn" id="statNein">${T('Nein','No')}</button></div><p id="statDank" role="status"></p>`;
 function askStat(box, done){   // Ja/Nein-Frage, nichts vorausgewählt
   box.innerHTML = statAskHtml();
@@ -2599,7 +2600,7 @@ loadRaw().then(txt => {
   try { applyData(txt); }
   catch (e) { $('#vList').innerHTML = `<div class="empty">${T('Daten konnten nicht geladen werden.','Data could not be loaded.')}</div>`; return; }
   updateHeader(); renderList();
-  initPhotos(); takeProgressFromLink(); wlFromLink();
+  initPhotos(); takeProgressFromLink(); wlFromLink(); if (window.QRWEG) QRWEG.nehmen();
   showWelcome(); loadDeko(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); takeShared(); });
   if (LS.get('autoUpdate', true) && Date.now() - LS.get('lastCheck', 0) > 20*3600e3) setTimeout(() => startUpdate(true), 1500);
 });

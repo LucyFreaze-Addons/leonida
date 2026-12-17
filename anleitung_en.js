@@ -54,6 +54,7 @@ window.ANLEITUNG = [
   ['🔗 Progress to another device', [
     'Fastest via Wi-Fi: on your PC, click "Sync checkmarks via Wi-Fi" under "Data", scan the QR code with your phone’s camera and tap "Sync". New and removed checkmarks, trophy counters and moved missions go both ways. Both devices must be online and on the same Wi-Fi.',
     'Good to know: for each checkmark, your latest change counts. If you remove one on your PC, it also disappears on your phone after the sync. If something was removed, "Restore last state" brings it back. For trophy counters, the higher value counts. "Reset everything" only affects that one device: the next sync brings the checkmarks back from the other one. Own photos have their own button under "My photos".',
+    '🔳 From PC to phone also works without any relay: click "To your phone by QR code" under "Data", scan it with your phone’s camera and tap "Apply". Checkmarks and the list "Up next" are inside the picture itself. With many checkmarks there are several codes in a row.',
     'Without a shared Wi-Fi: under "Data", tap "🔗 Progress link" and send the link to yourself (mail, WhatsApp).',
     'On the other device, open the link and confirm the prompt. Your checkmarks are added, existing ones stay.',
     'The link is a snapshot. For new checkmarks, just create a new link.',

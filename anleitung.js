@@ -53,6 +53,7 @@ window.ANLEITUNG = [
   ['🔗 Fortschritt aufs andere Gerät', [
     'Am schnellsten per WLAN: am PC unter „Daten“ auf „Haken per WLAN abgleichen“ klicken, den QR-Code mit der Handy-Kamera scannen und „Abgleichen“ tippen. Neue und weggenommene Haken, Trophäen-Zähler und verschobene Missionen gehen in beide Richtungen. Beide Geräte müssen im selben WLAN und online sein.',
     'Gut zu wissen: Für jeden Haken gilt, was du zuletzt gemacht hast. Nimmst du am PC einen Haken weg, verschwindet er nach dem Abgleich auch am Handy. Wurde etwas weggenommen, holt „Letzten Stand wiederherstellen“ es zurück. Bei Trophäen-Zählern gilt der höhere Wert. „Alles zurücksetzen“ gilt nur für das eine Gerät: Beim nächsten Abgleich kommen die Haken vom anderen zurück. Eigene Fotos haben einen eigenen Knopf unter „Meine Fotos“.',
+    '🔳 Vom PC aufs Handy geht es auch ganz ohne Vermittler: unter „Daten“ auf „Per QR-Code aufs Handy“ klicken, mit der Handy-Kamera scannen und „Übernehmen“ tippen. Haken und die Liste „Als Nächstes“ stecken direkt im Bild. Bei vielen Haken sind es mehrere Codes nacheinander.',
     'Ohne gemeinsames WLAN: unter „Daten“ auf „🔗 Fortschritt-Link“ tippen und den Link an dich selbst schicken (Mail, WhatsApp).',
     'Am anderen Gerät den Link öffnen und die Rückfrage bestätigen. Deine Haken kommen dazu, vorhandene bleiben.',
     'Der Link ist eine Momentaufnahme. Für neue Haken einfach einen neuen Link machen.',
