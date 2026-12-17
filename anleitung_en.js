@@ -27,7 +27,8 @@ window.ANLEITUNG = [
     '🕒 green = can wait, ⚠️ red = this chapter only.',
     'Green side missions can be moved to a later chapter with "📅 I\'ll do it in:". That way you can see whether a chapter is really finished. "(Start)" moves them back.',
     '⏳ at a location means: missable, do it right away.',
-    '📌 My list: Tap 📌 on a mission, an Easter egg, a spot or in the extras. Under "Chapters" → "📌 My list" you then find everything in one place. Use ▲ and ▼ to set the order, the checkmark counts everywhere in the app. In compact mode tap the name first, then 📌 appears.'
+    '⭐ Up next: Tap the star ☆ on a mission, an Easter egg, a spot or in the extras. Under "Chapters" → "⭐ Up next" you then find everything in one place. Use ▲ and ▼ to set the order. What you check off disappears from the list, the checkmark counts everywhere in the app. Turn off "Hide completed" to see it again. In compact mode tap the name first, then the star appears.',
+    '⏱️ The effort shown on Easter eggs (Quick, Medium, Long, Very long) is an estimate.'
   ]],
   ['🔑 Extras and meditation', [
     'Under "Extras": free cars, safe codes, garages with prices, the laptop puzzle, all meditation spots, cheats, trophies and the progress as in the game.',

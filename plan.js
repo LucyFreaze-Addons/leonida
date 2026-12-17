@@ -1,7 +1,16 @@
-/* 📌 Meine Liste (Wunsch Cheffe 17.12.): Missionen, Easter Eggs, Verpassbares, Fundorte und Extras sammeln und der Reihe nach abarbeiten.
+/* ⭐ Als Nächstes (Wunsch Cheffe 17.12.): Missionen, Easter Eggs, Verpassbares, Fundorte und Extras sammeln und der Reihe nach abarbeiten.
    Schlüssel: ms:Kapitel|Name · mx:Nicht-verpassen · m:Kartenpunkt · x:Reiter|Eintrag.
    Gespeichert: plan = Reihenfolge, planLog = {Schlüssel: +Zeit dazu / -Zeit weg}, planT = letzte Änderung (für den WLAN-Abgleich). */
 (() => {
+/* Aufwand 1 schnell · 2 mittel · 3 aufwendig · 4 sehr aufwendig, dahinter was man braucht (Einteilung Wanda 17.12., fehlende von Leona geschätzt):
+   n nachts · b Boot · t Tauchausrüstung · m Metalldetektor · a allein · k Kampf · s vorher speichern · u nur 12–13 Uhr */
+const AUF = {'Mushroom Trip':'1','Los Santos Boat':'1','Ghostbusters Car':'1','GTA Theme Keyboard':'1','Exploding Whale':'1s','Vercetti Estate':'1','Secret Armory under the RV':'1','Super Mario Block':'1','Scarface Motel':'1u','Helicopter Prank':'1a','Blood Trail behind Hamlet Pawn':'1k','Killer Clown Elevator':'1n','Tommy Vercetti Gnome':'1','Ratman Suit':'1',
+  'Cool Dog':'2b','Terminator':'2','Teddy Bear Warehouse':'2','Ninja Turtles':'2n','Gentrifier Wrestling':'2k','Selkie Hole':'2t','Kraken Sculpture':'2bt','Haunted Car':'2na','Sahara Delivery':'2','Fast & Furious Penumbra':'2','Martha and Lyle':'2',"Vanessa's Growler":'2','Chase and the Furry':'2n','Silent Hill Hotel':'2','Hit Kingpin Bowling':'2','Collect Chemicals for Kyle':'2',"Peewees' Billboards":'2',"Retest Freddie's Defenses":'2','Video Games':'2',
+  'Crab Lab':'3b','Ghost Ship':'3nbtm','Manhunt':'3bks','Demon of Capri':'3k','Mill Station Radar Base Lab':'3s','Prison Tunnel':'3a','Ghost Cat of Grayson':'3n','1010 Murals':'3','Defeat Satan':'3n','Dexter':'3','Real Easter Egg on the Tower':'3','Capri Cops':'3','The Final Flush':'3','Poster Secret':'3','Small Secrets':'3',
+  'Skunk Apeology 101':'4n','Search for Tree Effigies':'4n','Help Kirk Find Mr. Mangrove':'4n',"President Russo's Bunkers":'4','Project Rumba':'4','Serial Killer of Port Gellhorn':'4','Burg Underwater Stations':'4bt','Tallaloko Ritual Room':'4t','Throwback Vehicles':'4','Vice City Portal':'4n','UFO Abduction':'4na'};
+const AT = () => [0, T('Schnell','Quick'), T('Mittel','Medium'), T('Aufwendig','Long'), T('Sehr aufwendig','Very long')];
+const BR = () => ({n: '🌙 ' + T('nachts','at night'), b: '🚤 ' + T('Boot','Boat'), t: '🤿 ' + T('Tauchausrüstung','Scuba gear'), m: '🔎 ' + T('Metalldetektor','Metal detector'), a: '👤 ' + T('nur allein','alone only'), k: '🥊 ' + T('Kampf','Fight'), s: '💾 ' + T('vorher speichern','save first'), u: '🕛 ' + T('nur 12–13 Uhr','12:00–13:00 only')});
+const auf = n => { const a = AUF[mBase(n)]; if (!a) return ''; const B = BR(); return `<span class="a${a[0]}">⏱️ ${AT()[a[0]]}</span>` + [...a.slice(1)].map(c => `<span>${B[c]}</span>`).join(''); };
 const XT = ['autos', 'codes', 'garagen', 'raub', 'stats', 'waffen', 'kleid'], MAX = 300;
 const get = () => LS.get('plan', []).filter(k => typeof k === 'string');
 function put(l, k, on){
@@ -18,7 +27,7 @@ function info(k){
     const b = mBase(m.name), D = EN && window.MISSION_DESC_EN || window.MISSION_DESC || {}, egg = isEgg(m);
     const miss = mWann(m).includes('class="mw nur"');
     return {i: egg ? '🥚' : '📜', t: m.de || m.name, wo: dash(m.giver) ? lxText(m.giver) : '', wer: dash(m.who) ? lxText(m.who) : '', d: D[m.name] || D[b] || '',
-      kap: m.ch === 9 ? T('jederzeit','anytime') : m.ch ? T('Kapitel ','Chapter ') + m.ch : T('Prolog','Prologue'), miss, done: !!found[k], mehr: linksHtml(m) + (dash(m.note) ? `<div class="s" style="margin-top:3px">${esc(m.note)}</div>` : '') + stepsHtml(m),
+      kap: m.ch === 9 ? T('jederzeit','anytime') : m.ch ? T('Kapitel ','Chapter ') + m.ch : T('Prolog','Prologue'), miss, auf: auf(m.name), done: !!found[k], mehr: linksHtml(m) + (dash(m.note) ? `<div class="s" style="margin-top:3px">${esc(m.note)}</div>` : '') + stepsHtml(m),
       go: `<button data-jm="${esc(b)}">📜 ${T('Zur Mission','To the mission')}</button>`, tick(v){ if (v) found[k] = Date.now(); else delete found[k]; LS.set('found', found); }};
   }
   if (k.startsWith('mx:')) {
@@ -46,7 +55,7 @@ function toggle(k){
   const l = get(), i = l.indexOf(k);
   if (i >= 0) { l.splice(i, 1); put(l, k, false); toast(T('Von deiner Liste genommen','Removed from your list')); }
   else if (l.length >= MAX) { toast(T('Deine Liste ist voll. Nimm erst Erledigtes heraus.','Your list is full. Remove completed entries first.')); return; }
-  else { l.push(k); put(l, k, true); toast(T('📌 Auf deiner Liste. Du findest sie unter „Kapitel“.','📌 On your list. You can find it under "Chapters".')); }
+  else { l.push(k); put(l, k, true); toast(T('⭐ Gemerkt. Du findest es unter „Kapitel“ bei „Als Nächstes“.','⭐ Saved. You can find it under "Chapters" in "Up next".')); }
   deko();
 }
 /* Knopf 📌 an jeden Eintrag, der auf die Liste kann */
@@ -63,44 +72,45 @@ function deko(){
   const el = document.getElementById(curView);
   if (el && /^v(Kap|List|Extra)$/.test(curView)) for (const it of el.querySelectorAll('.item')) {
     let b = it.querySelector(':scope > .plb');
-    if (!b) { const k = keyOf(it); if (!k) continue; b = document.createElement('button'); b.className = 'plb'; b.dataset.plk = k; b.textContent = '📌'; it.classList.add('hpl'); it.prepend(b); }
-    const on = l.has(b.dataset.plk); if (b.classList.contains('on') !== on || !b.title) { b.classList.toggle('on', on); b.title = label(on); b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', on); }
+    if (!b) { const k = keyOf(it); if (!k) continue; b = document.createElement('button'); b.className = 'plb'; b.dataset.plk = k; b.textContent = '☆'; it.classList.add('hpl'); it.prepend(b); }
+    const on = l.has(b.dataset.plk); if (b.classList.contains('on') !== on || !b.title) { b.classList.toggle('on', on); b.textContent = on ? '★' : '☆'; b.title = label(on); b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', on); }
   }
   const p = document.getElementById('popup');
   if (map.sel && p.style.display === 'block' && byId[map.sel]) {
     let b = p.querySelector('[data-plk]'); const k = 'm:' + mid(map.sel);
     if (!b && p.querySelector('#pf')) { const r = document.createElement('div'); r.className = 'row'; r.innerHTML = `<button data-plk="${esc(k)}"></button>`; p.append(r); b = r.firstChild; }
-    if (b) { const on = l.has(k), t = on ? '📌 ✓ ' + T('Auf meiner Liste','On my list') : '📌 ' + T('Auf meine Liste','Add to my list'); if (b.textContent !== t) { b.textContent = t; b.classList.toggle('ok', on); } }
+    if (b) { const on = l.has(k), t = on ? '★ ' + T('Auf meiner Liste','On my list') : '☆ ' + T('Auf meine Liste','Add to my list'); if (b.textContent !== t) { b.textContent = t; b.classList.toggle('ok', on); } }
   }
 }
 function html(){
-  const all = rows(), off = LS.get('planOff', false), l = all.filter(x => !(off && x[1].done)), n = all.filter(x => x[1].done).length;
-  if (!all.length) return `<div class="empty" style="text-align:left">📌 ${T('Deine Liste ist noch leer. Tippe bei einer Mission, einem Easter Egg, einem Fundort oder in den Extras auf 📌. Hier arbeitest du alles der Reihe nach ab.','Your list is still empty. Tap 📌 on a mission, an Easter egg, a spot or in the extras. Here you work through everything in order.')}</div>`;
+  const all = rows(), off = LS.get('planOff', true), l = all.filter(x => !(off && x[1].done)), n = all.filter(x => x[1].done).length;
+  if (!all.length) return `<div class="empty" style="text-align:left">⭐ ${T('Deine Liste ist noch leer. Tippe bei einer Mission, einem Easter Egg, einem Fundort oder in den Extras auf den Stern ☆. Hier arbeitest du alles der Reihe nach ab.','Your list is still empty. Tap the star ☆ on a mission, an Easter egg, a spot or in the extras. Here you work through everything in order.')}</div>`;
   let h = `<div class="sum"><div class="big">${n} / ${all.length} ${T('erledigt','done')}</div><div class="bar"><i style="width:${n / all.length * 100}%"></i></div>
     <label class="tog"><input type="checkbox" data-ploff${off ? ' checked' : ''}>${T('Erledigte ausblenden','Hide completed')}</label>
-    <div class="links">${n ? `<button data-plclean>🧹 ${T('Erledigte herausnehmen','Remove completed')}</button>` : ''}<button data-plclear>🗑️ ${T('Liste leeren','Clear list')}</button></div></div>`;
+    <div class="links">${all.some(x => x[1].miss && !x[1].done) ? `<button data-plmiss>⚠️ ${T('Verpassbares nach oben','Missable to the top')}</button>` : ''}${n ? `<button data-plclean>🧹 ${T('Erledigte herausnehmen','Remove completed')}</button>` : ''}<button data-plclear>🗑️ ${T('Liste leeren','Clear list')}</button></div></div>`;
   if (!l.length) h += `<div class="empty">${T('Alles erledigt 🎉','All done 🎉')}</div>`;
   const first = l.findIndex(x => !x[1].done);
   l.forEach(([k, x], i) => {
-    h += `<div class="item plan${x.done ? ' found' : ''}" data-pk="${esc(k)}"><button class="chk" data-pltick aria-label="${T('Erledigt','Done')}">✓</button><div class="txt">${i === first ? `<div class="plnext">▶ ${T('Als Nächstes','Up next')}</div>` : ''}<div class="t">${x.i} ${esc(x.t)}</div>
+    h += `<div class="item plan${x.done ? ' found' : ''}${x.miss && !x.done ? ' pmiss' : ''}" data-pk="${esc(k)}"><button class="chk" data-pltick aria-label="${T('Erledigt','Done')}">✓</button><div class="txt">${i === first ? `<div class="plnext">▶ ${T('Jetzt dran','Do this now')}</div>` : ''}<div class="t">${x.i} ${esc(x.t)}</div>
       <div class="s">${[x.wo && '📍 ' + esc(x.wo), x.wer && '👤 ' + esc(x.wer)].filter(Boolean).join(' · ')}</div>${x.d ? `<div class="mdesc">${esc(x.d)}</div>` : ''}
-      <div class="pltags"><span>${esc(x.kap)}</span>${x.miss ? `<span class="w">⚠️ ${T('verpassbar','missable')}</span>` : ''}</div>${x.mehr}<div class="links">${x.go}</div></div>
+      <div class="pltags">${x.miss ? `<span class="w">⚠️ ${T('verpassbar','missable')}</span>` : ''}${x.auf || ''}<span>${esc(x.kap)}</span></div>${x.mehr}<div class="links">${x.go}</div></div>
       <div class="act"><button data-plmv="-1" title="${T('Nach oben','Move up')}" aria-label="${T('Nach oben','Move up')}"${i ? '' : ' disabled'}>▲</button><button data-plmv="1" title="${T('Nach unten','Move down')}" aria-label="${T('Nach unten','Move down')}"${i < l.length - 1 ? '' : ' disabled'}>▼</button><button data-plrm title="${label(true)}" aria-label="${label(true)}">✕</button></div></div>`;
   });
   return h;
 }
 /* Verschieben zählt in der sichtbaren Reihenfolge: ausgeblendete und unbekannte Einträge werden übersprungen */
 function move(k, d){
-  const off = LS.get('planOff', false), vis = rows().filter(x => !(off && x[1].done)).map(x => x[0]), j = vis[vis.indexOf(k) + d]; if (!j) return;
+  const off = LS.get('planOff', true), vis = rows().filter(x => !(off && x[1].done)).map(x => x[0]), j = vis[vis.indexOf(k) + d]; if (!j) return;
   const l = get(); l.splice(l.indexOf(k), 1); l.splice(l.indexOf(j) + (d > 0 ? 1 : 0), 0, k); put(l);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset, it = b.closest('[data-pk]'), k = it && it.dataset.pk;
   if (d.plk) toggle(d.plk);
-  else if (k && 'pltick' in d) { const x = info(k); if (!x) return; x.tick(!x.done); if (!x.done && kap.steps === k) { kap.steps = ''; LS.set('kapSteps', ''); } updateHeader(); renderKap(); }
+  else if (k && 'pltick' in d) { const x = info(k); if (!x) return; x.tick(!x.done); if (!x.done && kap.steps === k) { kap.steps = ''; LS.set('kapSteps', ''); } if (!x.done) toast(T('✓ Erledigt','✓ Done')); updateHeader(); renderKap(); }
   else if (k && d.plmv) { move(k, +d.plmv); renderKap(); const n = document.querySelector(`#vKap [data-pk="${CSS.escape(k)}"]`); if (n) n.scrollIntoView({block: 'nearest'}); }
   else if (k && 'plrm' in d) { put(get().filter(x => x !== k), k, false); renderKap(); toast(T('Von deiner Liste genommen','Removed from your list')); }
+  else if ('plmiss' in d) { const w = rows().filter(x => x[1].miss && !x[1].done).map(x => x[0]); put(w.concat(get().filter(x => !w.includes(x)))); renderKap(); }
   else if ('plclean' in d) { const weg = rows().filter(x => x[1].done).map(x => x[0]); put(get().filter(x => !weg.includes(x)), weg, false); renderKap(); }
   else if ('plclear' in d) ask(T('Wirklich alles von deiner Liste nehmen? Deine Haken bleiben.','Really remove everything from your list? Your checkmarks stay.'), () => { const g = get(); put([], g, false); renderKap(); });
   else return;
@@ -111,13 +121,13 @@ let w = 0; const los = () => { if (!w) w = requestAnimationFrame(() => { w = 0; 
 for (const id of ['vKap', 'vList', 'vExtra', 'popup']) { const el = document.getElementById(id); if (el) new MutationObserver(los).observe(el, {childList: true, subtree: true}); }
 window.addEventListener('storage', e => { if (e.key === 'ls_plan') { if (curView === 'vKap' && kap.mode === 'plan') renderKap(); else deko(); } });
 document.head.insertAdjacentHTML('beforeend', `<style>
-.item.hpl{position:relative;min-height:84px}.plb{position:absolute;left:9px;top:47px;width:32px;height:28px;border-radius:9px;background:var(--bg3);font-size:14px;filter:grayscale(1) brightness(1.7);opacity:.9;border:1px solid var(--line);padding:0}
-.plb.on{filter:none;opacity:1;background:#4a1a3a;outline:1px solid var(--pink)}.item.sub>.plb{left:9px;top:38px;width:26px;height:26px;font-size:12px}.item.sub.hpl{min-height:72px}
-body.kompakt .item.hpl:not(.auf){min-height:0}body.kompakt .item:not(.auf)>.plb{display:none}body.kompakt .item.auf>.plb{left:7px;top:36px;width:26px;height:26px;font-size:12px}
-.plnext{color:var(--pink);font-size:12px;font-weight:700}.pltags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.pltags span{font-size:12px;border:1px solid var(--line);border-radius:7px;padding:1px 7px}.pltags .w{color:#ff6b8b;border-color:#ff6b8b}
+.item.hpl{position:relative;min-height:84px}.plb{position:absolute;left:9px;top:47px;width:32px;height:28px;border-radius:9px;background:var(--bg3);font-size:19px;line-height:1;color:var(--dim);border:1px solid var(--line);padding:0}
+.plb.on{color:#ffd24a;border-color:#ffd24a;background:#3a2c10}.item.sub>.plb{left:9px;top:38px;width:26px;height:26px;font-size:17px}.item.sub.hpl{min-height:72px}
+body.kompakt .item.hpl:not(.auf){min-height:0}body.kompakt .item:not(.auf)>.plb{display:none}body.kompakt .item.auf>.plb{left:7px;top:36px;width:26px;height:26px;font-size:17px}
+.plnext{color:var(--pink);font-size:12px;font-weight:700}.pltags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.pltags span{font-size:12px;border:1px solid var(--line);border-radius:7px;padding:1px 7px}.pltags .w{color:#fff;background:#b3203f;border-color:#ff6b8b;font-weight:700}.item.pmiss{border:2px solid #ff3b5c}.pltags .a1{color:#4ade80;border-color:#4ade80}.pltags .a2{color:#3fd6e0;border-color:#3fd6e0}.pltags .a3{color:#ffb74d;border-color:#ffb74d}.pltags .a4{color:#ff7ac0;border-color:#ff7ac0}
 .item.plan .act button:disabled{opacity:.25}</style>`);
 window.PLAN = {
-  html, get, tab: () => T('📌 Meine Liste','📌 My list') + (n => n ? ' · ' + n : '')(rows().filter(x => !x[1].done).length),
+  AUF, html, get, auf: n => { const a = auf(n); return a ? `<div class="pltags">${a}</div>` : ''; }, tab: () => T('⭐ Als Nächstes','⭐ Up next') + (n => n ? ' · ' + n : '')(rows().filter(x => !x[1].done).length),
   neu: ks => ks.filter(k => !get().includes(k)),
   add(ks){ const l = get(), n = ks.filter(k => !l.includes(k)).slice(0, MAX - l.length); if (n.length) put(l.concat(n), n, true); },
   syncOut: () => ({l: get(), g: LS.get('planLog', {}), t: LS.get('planT', 0)}),
