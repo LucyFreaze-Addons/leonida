@@ -17,7 +17,7 @@ Object.assign(window.MISSION_STEPS, {
   'Taschenlampe an, dem Tunnel bis in den großen Raum folgen und an der Stelle am Boden die Steine wegräumen: der Partner liegt in einem Sarg.',
   'Tiefer in die Mine: der Entführer greift mindestens zweimal an. Abwehren, ihm an jeder Abzweigung folgen, auf seine Stimme achten und schießen, sobald man freie Sicht hat.',
   'Zurück zum Partner und ihm aus dem Loch helfen.'],
-  t:'✅ Selbst getestet (17.12.): die drei Opfer und das Ende in der Mine. 👻 Danach lohnt sich ein zweiter Besuch: Fährst du später wieder zur Mine, ruft dich der Mörder. Geh hinein bis zum Loch und dreh dich um: Sein Geist packt dich am Bein und zieht dich hinein. Dabei stirbst du, also vorher das Taschengeld wegbringen. ⚠️ Unbedingt allein hingehen! Kommen Jason und Lucia zusammen, ist die Mission sofort vorbei, und es gibt keinen Bonus für die Beziehung. Eine Belohnung für die Touristen gibt es nicht. Zählt für die Strangers-Trophäe.'}
+  t:'✅ Selbst getestet (17.12.): die drei Opfer und das Ende in der Mine. 👻 Danach lohnt sich ein zweiter Besuch: Fährst du später wieder zur Mine, ruft dich der Mörder. Geh hinein bis zum Loch und dreh dich um: Sein Geist packt dich am Bein und zieht dich hinein. Geh mit der Figur hin, die ihn auch getötet hat. Dabei stirbst du, also vorher das Taschengeld wegbringen. ⚠️ Unbedingt allein hingehen! Kommen Jason und Lucia zusammen, ist die Mission sofort vorbei, und es gibt keinen Bonus für die Beziehung. Eine Belohnung für die Touristen gibt es nicht. Zählt für die Strangers-Trophäe.'}
 });
 Object.assign(window.MISSION_DESC, {
 "Gellhorn's Missing Tourists":'In Port Gellhorn verschwinden Touristen. Ein Vermisstenplakat führt zu einer verlassenen Lagerhalle und zu drei Fotos mit den Fundorten der Leichen.',
