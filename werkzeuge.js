@@ -60,7 +60,10 @@ css.textContent = `
 #wzCross::before,#wzCross::after{content:'';position:absolute;background:#fff;box-shadow:0 0 2px #000}
 #wzCross::before{left:15px;top:-10px;width:2px;height:52px}#wzCross::after{top:15px;left:-10px;height:2px;width:52px}
 .wzl{display:inline-block;margin-top:4px;font-size:12px;padding:2px 7px;border-radius:10px;background:#20324a;color:#cfe6ff}
-.wzl.down{background:#3b2a1a;color:#ffd9b0}.wzl.water{background:#123a44;color:#b9f3ff}
+.wzl.down{background:#3b2a1a;color:#ffd9b0}.wzl.roof{background:#2a2346;color:#d9ccff}.wzl.in{background:#2b3140;color:#cfe0ff}
+#zfilt{top:260px;font-size:19px}#zfilt.on{color:#ffd23f;border-color:#ffd23f;background:#3a2c10}
+#wzSheet .gl button.amp{background-repeat:no-repeat}
+#wzSheet details summary{cursor:pointer;padding:8px 0;font-weight:600}.wzl.water{background:#123a44;color:#b9f3ff}
 .wznote{background:var(--bg2);border:1px solid var(--line);border-left:4px solid #ffd23f;border-radius:12px;padding:10px;margin-bottom:8px}
 .wznote.done{opacity:.55}.wznote .tx{white-space:pre-wrap;word-wrap:break-word}
 .wznote .links button{margin-top:6px}
@@ -83,9 +86,10 @@ body.kompakt .sum{padding:8px;margin-bottom:8px}
 body.kompakt .item .txt .t{cursor:pointer}`;
 document.head.appendChild(css);
 const vMap = $('#vMap');
-vMap.insertAdjacentHTML('beforeend', `<button class="mbtn" id="ztools" aria-label="${T('Werkzeuge','Tools')}">🧭</button><div id="wzSheet"></div><div id="wzHint"></div><div id="wzCross"></div>`);
+vMap.insertAdjacentHTML('beforeend', `<button class="mbtn" id="ztools" aria-label="${T('Werkzeuge','Tools')}">🧭</button><button class="mbtn" id="zfilt" aria-label="${T('Filter','Filter')}">🎛️</button><div id="wzSheet"></div><div id="wzHint"></div><div id="wzCross"></div>`);
 const sheet = $('#wzSheet'), hint = $('#wzHint');
 $('#ztools').onclick = () => W.sheet ? closeSheet() : openMenu();
+$('#zfilt').onclick = () => W.sheet === 'filter' ? closeSheet() : openFilter();
 
 function closeSheet(){ W.sheet = null; sheet.style.display = 'none'; $('#ztools').classList.remove('on'); drawMarkers(); }
 function openSheet(kind, html){
@@ -252,12 +256,22 @@ function openRoute(keep){
     <div class="g2" style="margin-bottom:8px"><button id="wrStart">🏁 ${W.pt ? T('Start ändern', 'Change start') : T('Start setzen', 'Set start')}</button><button id="wrFit">🗺️ ${T('Ganze Route zeigen', 'Show whole route')}</button><button id="wrClean">🧹 ${T('Erledigte raus', 'Remove done')} (${ord.length - open.length})</button><button id="wrClear">🗑 ${T('Route leeren', 'Clear route')}</button></div>`;
   if (!ord.length) h += `<div class="empty">${T('Noch keine Stopps. Bei jedem Punkt auf der Karte gibt es „➕ Zur Route“, und in „Was ist in der Nähe?“ die ➕-Knöpfe.', 'No stops yet. Every map spot has "➕ Add to route", and "What is nearby?" has ➕ buttons.')}</div>`;
   open.forEach((id, i) => { if (String(id).startsWith('wz-note:')) { const n = noteOf(id); h += `<div class="wzr" data-wid="${esc(id)}"><span class="nr">${i + 1}</span><button class="n" data-wgo="${esc(id)}"><b>${esc(nameOf(id))}</b><small>${T('Eigene Notiz', 'Own note')}${legs[id] ? ' · ' + fmtM(legs[id]) : ''}</small></button><button class="k" data-wf="${esc(id)}">✓</button><button class="k" data-wrm="${esc(id)}">✕</button></div>`; } else h += rowHtml(byId[id], legs[id], i + 1); });
+  if (open.length) {
+    const pm = W.planMap || {};
+    h += `<div class="g2" style="margin-top:8px"><button id="wrOnly" class="${W.f.only ? 'wzb on' : ''}">👁️ ${T('Nur Route zeigen', 'Show route only')}: ${W.f.only ? T('an', 'on') : T('aus', 'off')}</button>${open.some(id => pm[id]) ? `<button id="wrPlan">⭐ ${T('Reihenfolge in meine Liste', 'Use this order in my list')}</button>` : ''}</div>`;
+    const weg = wegList(open);
+    h += `<details id="wrWeg"${W.wegAuf ? ' open' : ''}><summary>🧺 ${T('Auf dem Weg noch sammelbar', 'Still collectible along the way')} (${weg.length})</summary>${weg.length ? weg.map(m => rowHtml(m, null)).join('') : `<div class="empty">${T('Nichts Offenes direkt am Weg.', 'Nothing open right along the way.')}</div>`}<div class="small" style="color:var(--dim)">${T('Offene Sammelsachen höchstens 150 m neben der Linie, der Reihe nach. ➕ nimmt sie in die Route.', 'Open collectibles at most 150 m from the line, in order. ➕ adds them to the route.')}</div></details>`;
+    W.weg = W.wegAuf ? weg.map(m => m.id) : [];
+  }
   if (open.length) h += `<div class="small" style="margin-top:8px;color:var(--dim)">${T('Die Reihenfolge rechnet die App selbst: immer zum nächsten Stopp, danach Umwege glätten. Abgehakte Stopps fallen aus der Linie.', 'The app works out the order itself: always the nearest stop next, then smooths detours. Checked stops drop out of the line.')}</div>`;
   openSheet('route', h);
   $('#wrStart').onclick = () => waitTap('start');
   $('#wrFit').onclick = fitRoute;
   $('#wrClean').onclick = () => { W.route = W.route.filter(id => !doneOf(id)); saveRoute(); openRoute(); };
-  $('#wrClear').onclick = () => ask(T('Alle Stopps aus der Route nehmen?', 'Remove all stops from the route?'), () => { W.route = []; saveRoute(); openRoute(); });
+  $('#wrClear').onclick = () => ask(T('Alle Stopps aus der Route nehmen?', 'Remove all stops from the route?'), () => { W.route = []; W.planMap = {}; LS.set('wzPlanMap', {}); saveRoute(); openRoute(); });
+  const wo = $('#wrOnly'); if (wo) wo.onclick = () => { W.f.only = !W.f.only; saveF(); openRoute(true); };
+  const wp = $('#wrPlan'); if (wp) wp.onclick = () => { const pm = W.planMap || {}, ks = [...new Set(W.ord.map(id => pm[id]).filter(Boolean))]; if (window.PLAN && ks.length) { PLAN.order(ks); toast(T('⭐ Deine Liste hat jetzt die Reihenfolge der Route', '⭐ Your list now follows the route order')); } };
+  const ww = $('#wrWeg'); if (ww) ww.ontoggle = () => { if (W.wegAuf !== ww.open) { W.wegAuf = ww.open; openRoute(true); } };
   if (!keep) fitRoute();
 }
 function fitRoute(){
@@ -429,10 +443,14 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-trj]
 const LAGE_CAT = {'underwater-discoveries': ['water', '🌊', T('Unter Wasser', 'Underwater')], 'shipwrecks': ['water', '🌊', T('Unter Wasser (Wrack)', 'Underwater (wreck)')], 'base-jumps': ['up', '⬆️', T('Hoch oben (Absprung)', 'High up (jump point)')]};
 const RX = [
   ['water', '🌊', /\b(unter Wasser|Unterwasser|Meeresgrund|Seegrund|auf dem Grund|Wrack)/i],
-  ['up', '⬆️', /\b(Dachterrasse|Flachdach|Steinvordach|Vordach|Dächern|Dach|Obergeschoss|oberste[nmr]? (?:Stock|Etage|Deck)|\d+\. (?:Stock|Etage|OG)|Balkon|Wasserturm|Leuchtturm|Turm|Kran|Empore|Hochsitz|Mast)/],
-  ['down', '⬇️', /\b(Keller|Untergeschoss|unterirdisch\w*|Bunker|Höhlentunnel|Höhle|Kanalisation(?!s-Tür)|Abwasserkanal|Tunnel)/]
+  ['roof', '🏠', /\b(Dachterrasse|Flachdach|Dächern|Dach)\b/],
+  ['up', '⬆️', /\b(Steinvordach|Vordach|Obergeschoss|oberste[nmr]? (?:Stock|Etage|Deck)|\d+\. (?:Stock|Etage|OG)|Balkon|Wasserturm|Leuchtturm|Turm|Kran|Empore|Hochsitz|Mast)/],
+  ['down', '⬇️', /\b(Keller|Untergeschoss|unterirdisch\w*|Bunker|Höhlentunnel|Höhle|Kanalisation(?!s-Tür)|Abwasserkanal|Tunnel)/],
+  ['in', '🏢', /\b(im Gebäude|im Inneren|drinnen|Innenraum|Treppenhaus|im Haus|in der Wohnung|im Laden|in der Halle|in der Lagerhalle|im Flur|im Zimmer)/]
 ];
-const LAB = {up: T('Oben', 'High up'), down: T('Unten', 'Below ground'), water: T('Im Wasser', 'In water')};
+/* Englische Beschreibungen der Fan-Daten, nur eindeutige Wörter */
+const RX_EN = [['roof', '🏠', /\b(rooftop|on (?:the|a) roof)\b/i], ['down', '⬇️', /\b(basement|sewers?|underground|cave)\b/i]];
+const LAB = {roof: T('Auf dem Dach', 'On the roof'), up: T('Oben', 'High up'), down: T('Unten', 'Below ground'), water: T('Im Wasser', 'In water'), in: T('Im Gebäude', 'Inside a building')};
 const lageCache = {};
 /* 🕐 Bedingungen (Uhrzeit, Wetter, Kapitel, Figur, verpassbar) – nur mit Quelle. id: [DE, EN, Quelle] */
 const ZEIT = {
@@ -644,9 +662,11 @@ function lageOf(id){
   else {
     const txt = [(window.CARD_TXT || {})[id], TIPS[id]].filter(Boolean).join(' ');
     for (const [kk, ic, rx] of RX) { const h = txt.match(rx); if (h) { const w = EN ? LAB[kk] : h[1]; r = {k: kk, ic, w, lab: EN ? LAB[kk] + T('', ' (per spot text)') : `${LAB[kk]}: ${h[1]} (laut Fundort-Text)`}; break; } }
+    if (!r && m) { const t2 = [m.title, m.description].filter(Boolean).join(' '); for (const [kk, ic, rx] of RX_EN) if (rx.test(t2)) { r = {k: kk, ic, w: LAB[kk], lab: LAB[kk] + T(' (laut Beschreibung)', ' (per description)')}; break; } }
   }
   return lageCache[id] = r;
 }
+W.lageOf = lageOf;
 W.lage = id => { const L = lageOf(id), G = geb(id); if (G) G.uw = uw(id); return zeitHtml(id) + (L ? `<div class="wzl ${L.k}">${L.ic} ${esc(L.lab)}</div>` : '') + (G ? gebLine(G) : ''); };
 
 /* ---------- 🗺️ Gebiete: County › Ort › Viertel und Geländehöhe (Daten © GTADB.ORG und Mitwirkende, CC BY 4.0) ---------- */
@@ -728,13 +748,15 @@ function openArea(keep){
   const ch = W.ar ? kids(W.ar) : Object.keys(A.c).map(nm => ['c', nm]);
   if (ch.length) {
     const rows = ch.map(([lv, nm]) => [lv, nm, openIn({lv, name: nm})]).sort((a, b) => (a[1] === '~') - (b[1] === '~') || b[2] - a[2]);
-    h += `<div class="set">${W.ar ? (W.ar.lv === 'c' ? T('Orte darin', 'Towns in it') : T('Viertel darin', 'Neighborhoods in it')) : 'Countys'}<span>${T('offen', 'open')}</span></div><div class="gl">${rows.map(([lv, nm, n]) => `<button data-ga="${lv}|${esc(nm)}"><span>${esc(dn(nm))}</span><small>${n}</small></button>`).join('')}</div>`;
+    h += `<div class="set">${W.ar ? (W.ar.lv === 'c' ? T('Orte darin', 'Towns in it') : T('Viertel darin', 'Neighborhoods in it')) : 'Countys'}<span>${T('offen', 'open')}</span></div><div class="gl">${rows.map(([lv, nm, n]) => { const s = areaStat(lv, nm); return `<button class="amp" data-ga="${lv}|${esc(nm)}"${s && s.t ? ` style="background-image:linear-gradient(90deg,${AMPC[ampK(s)]}33 ${Math.floor(s.p * 100)}%,transparent ${Math.floor(s.p * 100)}%)"` : ''}><span>${s && s.t ? ampI(s) + ' ' : ''}${esc(dn(nm))}</span><small>${s && s.t ? Math.floor(s.p * 100) + ' % · ' : ''}${n} ${T('offen', 'open')}</small></button>`; }).join('')}</div>
+      <div class="small" style="color:var(--dim)">${ampHilfe()}</div>`;
   }
   if (W.ar) {
     const l = areaList(), byC = {};
     if (W.pt) l.sort((a, b) => dist(a, W.pt) - dist(b, W.pt));
     for (const m of l) (byC[m.category] = byC[m.category] || []).push(m);
     h += `<div class="g2" style="margin:8px 0"><button id="gaRand">🎲 ${T('Zufällig hier', 'Random here')}</button><button id="gaAll">➕ ${T('Alle in die Route', 'All into the route')}</button><button id="gaFit">🔍 ${T('Auf der Karte zeigen', 'Show on map')}</button><button id="gaRoute">🧭 ${T('Route zeigen', 'Show route')}</button></div>`;
+    { const s = areaStat(W.ar.lv, W.ar.name); if (s && s.t) h += `<div class="wzl geb" style="font-size:14px">${ampI(s)} ${T('Sammelsachen hier', 'Collectibles here')}: <b>${s.d} / ${s.t}</b> · ${Math.floor(s.p * 100)} %${s.d < s.t && s.p >= 0.9 ? ' · ' + T('fast geschafft, nur noch', 'almost done, only') + ' ' + (s.t - s.d) + T('!', ' left!') : ''}</div>`; }
     h += `<div class="set">${W.ar.name === '~' ? '' : esc(LVN[W.ar.lv]) + ' '}${esc(dn(W.ar.name))}: ${T('noch offen', 'still open')}<span>${l.length}</span></div>`;
     if (!l.length) h += `<div class="empty">${T('Hier ist nichts mehr offen 🎉 Oder „Alle Kategorien“ anhaken.', 'Nothing open here 🎉 Or tick "All categories".')}</div>`;
     for (const c of Object.keys(byC).sort((a, b) => byC[b].length - byC[a].length)) {
@@ -798,10 +820,111 @@ function drawAreas(){
     const sel = W.ar && W.ar.lv === L && W.ar.name === nm;
     ctx.globalAlpha = sel ? 1 : 0.82;
     ctx.strokeStyle = '#000c'; ctx.strokeText(t, x, y); ctx.fillStyle = sel ? '#3fd6e0' : L === 'n' ? '#f3e7c4' : '#ffffff'; ctx.fillText(t, x, y);
+    if (W.f.amp) { const s = areaStat(L, nm); if (s && s.t) { ctx.beginPath(); ctx.arc(x - w / 2 - 8, y - fs / 2 + 1, 4.5, 0, 7); ctx.fillStyle = AMPC[ampK(s)]; ctx.fill(); ctx.lineWidth = 1.5; ctx.stroke(); ctx.lineWidth = 3.5; box[0] -= 12; } }
     ctx.globalAlpha = 1; W._lab.push(box.concat([L, nm]));
   }
   ctx.textAlign = 'start';
 }
+
+/* ---------- 🚦 Gebiets-Ampel (Wunsch Cheffe 18.12.): zählt nur Sammelsachen wie die Kopfzeile ---------- */
+const AMP_GELB = 0.5, AMPC = {r: '#ff4d6d', g: '#ffd23f', o: '#4ade80'};
+const ampK = s => s.d >= s.t ? 'o' : s.p >= AMP_GELB ? 'g' : 'r';
+const ampI = s => ({r: '🔴', g: '🟡', o: '🟢'})[ampK(s)];
+const ampHilfe = () => T('🚦 Ampel: 🔴 unter 50 % · 🟡 ab 50 % · 🟢 alles gesammelt. Gezählt werden nur Sammelsachen, wie oben in der Kopfzeile.', '🚦 Traffic light: 🔴 below 50 % · 🟡 from 50 % · 🟢 all collected. Only collectibles count, like the header.');
+function areaStat(lv, nm){
+  const a = (areas()[lv] || {})[nm]; if (!a) return null; let d = 0, t = 0;
+  for (const id of a.ids) { const m = byId[id]; if (!m || catInfo(m.category)[0] !== 'c') continue; t++; if (isFound(id)) d++; }
+  return {d, t, p: t ? d / t : 1};
+}
+W.areaStat = areaStat; W.areas = () => areas(); W.inArea = inArea; W.amp = s => s && s.t ? ampI(s) : '';
+
+/* ---------- 🎛️ Filter für die Karte (Wunsch Cheffe 18.12.): Ebene, Tageszeit, Figur, nur Route ---------- */
+W.f = Object.assign({eb: '', zt: '', fig: '', only: false, allc: true, amp: true}, LS.get('wzF', {}));
+function saveF(){ LS.set('wzF', W.f); const b = $('#zfilt'); if (b) b.classList.toggle('on', !!(W.f.eb || W.f.zt || W.f.fig || (W.f.only && W.route.length))); }
+const RX_NACHT = /nur nachts|nachts|bei Nacht|in der Nacht|nach 22 Uhr|ab 22 Uhr|zwischen 2[0-3] und [0-6] Uhr/i;
+const RX_TAG = /tagsüber|nur am Tag|bei Tageslicht|zwischen 12 und 13 Uhr|12–13 Uhr|nur mittags/i;
+let FIG = null, ZT = null;
+/* Figur und Tageszeit kommen aus den Missionen (Feld „Figur“, Aufwand-Zeichen, deutsche Texte) und gehen auf deren Kartenpunkte über */
+function figZeit(){
+  if (FIG) return; FIG = {}; ZT = {};
+  const RAW = {}; for (const z of String(window.MISSIONS_RAW || '').split('\n')) { const p = z.split('|'); if (p.length >= 7) RAW[p[2]] = p.slice(6).join('|'); }
+  const AU = (window.PLAN && PLAN.AUF) || {}, ST = window.MISSION_STEPS || {}, DS = window.MISSION_DESC || {};
+  for (const m of MISSIONS) {
+    const w = m.who || '', j = /Jason/.test(w), l = /Lucia/.test(w), fig = j && l ? 'b' : j ? 'j' : l ? 'l' : '';
+    const b = mBase(m.name), a = AU[b] || '', st = ST[m.name] || ST[b] || {};
+    const txt = [RAW[m.name], DS[m.name] || DS[b], st.i, st.t, ...(st.s || [])].filter(Boolean).join(' ');
+    const zt = a.includes('n') || RX_NACHT.test(txt) ? 'n' : a.includes('u') || RX_TAG.test(txt) ? 't' : '';
+    if (!fig && !zt) continue;
+    for (const id of msIds(m)) { if (fig) (FIG[id] = FIG[id] || new Set()).add(fig); if (zt && !ZT[id]) ZT[id] = zt; }
+  }
+  for (const id in ZEIT) if (RX_NACHT.test(ZEIT[id][0])) ZT[id] = 'n';
+  for (const id in byId) { if (ZT[id]) continue; const t = [(window.CARD_TXT || {})[id], TIPS[id]].filter(Boolean).join(' '); if (RX_NACHT.test(t)) ZT[id] = 'n'; else if (RX_TAG.test(t)) ZT[id] = 't'; }
+}
+function passF(m){
+  const f = W.f, id = m._dupOf || m.id;
+  if (f.eb) { const L = lageOf(m.id) || (id !== m.id && lageOf(id)); if (!L || L.k !== f.eb) return false; }
+  if (f.zt || f.fig) figZeit();
+  if (f.zt && ZT[m.id] !== f.zt && ZT[id] !== f.zt) return false;
+  if (f.fig) { const s = FIG[id] || FIG[m.id]; if (!s || !s.has(f.fig)) return false; }
+  return true;
+}
+const vm0 = window.visibleMarkers;
+window.visibleMarkers = function(){
+  const f = W.f;
+  if (f.only && W.route.length) { const out = []; for (const id of new Set(W.route.concat(W.weg || []))) { const m = byId[id]; if (m && !m._hide) out.push(m); } return out; }
+  if (!(f.eb || f.zt || f.fig)) return vm0();
+  if (!f.allc) return vm0().filter(passF);
+  const out = []; for (const c in byCat) for (const m of (byCat[c] || []).concat(altByCat[c] || [])) if ((!hideFound || !isFound(m.id) || m.id === map.hl) && passF(m)) out.push(m);
+  return out;
+};
+function openFilter(){
+  const f = W.f, chip = (k, v, lab) => `<button data-wfk="${k}" data-wfv="${v}"${f[k] === v ? ' class="on"' : ''}>${lab}</button>`;
+  const n = visibleMarkers().length;
+  openSheet('filter', `<h3>🎛️ ${T('Filter für die Karte', 'Map filters')}</h3>
+    <div class="set">${T('Wo liegt es?', 'Where is it?')}</div><div class="chipr">${chip('eb', '', T('Egal', 'Any'))}${chip('eb', 'roof', '🏠 ' + T('Dach', 'Roof'))}${chip('eb', 'up', '⬆️ ' + T('Oben', 'High up'))}${chip('eb', 'in', '🏢 ' + T('Im Gebäude', 'Inside'))}${chip('eb', 'down', '⬇️ ' + T('Unter der Erde', 'Underground'))}${chip('eb', 'water', '🌊 ' + T('Unter Wasser', 'Underwater'))}</div>
+    <div class="set">${T('Tageszeit', 'Time of day')}</div><div class="chipr">${chip('zt', '', T('Egal', 'Any'))}${chip('zt', 'n', '🌙 ' + T('Nur nachts', 'Night only'))}${chip('zt', 't', '☀️ ' + T('Nur am Tag', 'Day only'))}</div>
+    <div class="set">${T('Wer muss hin?', 'Who has to go?')}</div><div class="chipr">${chip('fig', '', T('Alle', 'All'))}${chip('fig', 'j', '🧔 ' + T('Nur Jason', 'Jason only'))}${chip('fig', 'l', '👩 ' + T('Nur Lucia', 'Lucia only'))}${chip('fig', 'b', '👫 ' + T('Beide zusammen', 'Both together'))}</div>
+    <label class="tog" style="font-size:13px"><input type="checkbox" id="wfAll"${f.allc ? ' checked' : ''}>${T('Alle Kategorien durchsuchen (nicht nur „Was zeigen?“)', 'Search all categories (not only "What to show?")')}</label>
+    <label class="tog" style="font-size:13px"><input type="checkbox" id="wfOnly"${f.only ? ' checked' : ''}>👁️ ${T('Nur meine Route zeigen', 'Show my route only')}${W.route.length ? '' : ' (' + T('Route ist leer', 'route is empty') + ')'}</label>
+    <label class="tog" style="font-size:13px"><input type="checkbox" id="wfAmp"${f.amp ? ' checked' : ''}>🚦 ${T('Ampel an den Gebietsnamen', 'Traffic light on area names')}</label>
+    <div class="wzl geb" style="font-size:14px;margin-top:6px">${T('Auf der Karte', 'On the map')}: <b>${n}</b> ${T('Punkte', 'spots')}</div>
+    ${f.eb || f.zt || f.fig ? `<div class="g2" style="margin-top:6px"><button id="wfReset">✕ ${T('Alle Filter aus', 'All filters off')}</button></div>` : ''}
+    <div class="small" style="margin-top:8px;color:var(--dim)">${T('Ebene: aus den Fundort-Texten, nicht jeder Punkt hat eine. Tageszeit und Figur: aus den Missionen und Hinweisen, nur wo eine Quelle es sagt. „Beide zusammen“ = Jason und Lucia gemeinsam, z. B. für die Beziehung.', 'Level: from the spot texts, not every spot has one. Time and character: from missions and notes, only where a source says so. "Both together" = Jason and Lucia together, e.g. for the relationship.')}</div>`);
+  sheet.querySelectorAll('[data-wfk]').forEach(b => b.onclick = () => { f[b.dataset.wfk] = b.dataset.wfv; saveF(); openFilter(); });
+  $('#wfAll').onchange = e => { f.allc = e.target.checked; saveF(); openFilter(); };
+  $('#wfOnly').onchange = e => { f.only = e.target.checked; saveF(); openFilter(); };
+  $('#wfAmp').onchange = e => { f.amp = e.target.checked; saveF(); openFilter(); };
+  const r = $('#wfReset'); if (r) r.onclick = () => { f.eb = f.zt = f.fig = ''; saveF(); openFilter(); };
+}
+W.openFilter = openFilter;
+saveF();
+
+/* ---------- 🧺 Was liegt auf dem Weg? Offene Sammelsachen nah an der Routen-Linie ---------- */
+function segD(p, a, b){ const dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy; let t = l2 ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2 : 0; t = Math.max(0, Math.min(1, t)); return [Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy), t]; }
+function wegList(open){
+  const P = (W.pt ? [W.pt] : []).concat(open.map(posOf).filter(Boolean)); if (P.length < 2) return [];
+  const inR = new Set(W.route), seen = new Set(), out = [];
+  for (const c in byCat) { if (catInfo(c)[0] !== 'c') continue; for (const m of byCat[c]) {
+    const key = m._dupOf || m.id; if (seen.has(key) || inR.has(m.id) || m._hide || isFound(m.id)) continue;
+    let best = null; for (let i = 0; i < P.length - 1; i++) { const [d, t] = segD(m, P[i], P[i + 1]); if (d <= 150 && (!best || d < best[0])) best = [d, i + t]; }
+    if (best) { seen.add(key); out.push([m, best[1]]); } } }
+  return out.sort((a, b) => a[1] - b[1]).slice(0, 80).map(a => a[0]);
+}
+/* ---------- ⭐ Als Nächstes → Route (Wunsch Cheffe 18.12.). pairs = [[Listen-Schlüssel, Kartenpunkt]] ---------- */
+W.planMap = LS.get('wzPlanMap', {});
+W.planRoute = function(pairs){
+  const ids = [], pm = {};
+  for (const [k, id] of pairs) if (posOf(id) && !ids.includes(id)) { ids.push(id); pm[id] = k; }
+  if (!ids.length) { toast(T('Auf deiner Liste ist nichts Offenes mit Kartenpunkt.', 'Nothing open on your list has a map spot.')); return; }
+  const los = add => {
+    W.route = add ? [...new Set(W.route.concat(ids))] : ids; W.planMap = Object.assign(add ? W.planMap : {}, pm); LS.set('wzPlanMap', W.planMap); saveRoute();
+    W.f.only = true; W.wegAuf = false; saveF(); show('vMap');
+    setTimeout(() => { if (W.pt) { openRoute(); toast(T('🏁 Start ist dein letzter Standort. „Start ändern“ setzt einen neuen.', '🏁 Start is your last position. "Change start" sets a new one.')); } else waitTap('start'); }, 120);
+  };
+  const alt = W.route.filter(id => !doneOf(id) && !pm[id]);
+  if (alt.length) ask(T('Andere Stopps schon in deiner Route:', 'Other stops already in your route:') + ' ' + alt.length + '. ' + T('Ersetzen oder dazunehmen?', 'Replace or add?'), () => los(false), () => los(true), T('Ersetzen', 'Replace'), T('Dazunehmen', 'Add'));
+  else los(false);
+};
 
 /* ---------- 📶 WLAN-Abgleich und zweites Fenster: Notizen und Route ---------- */
 W.reload = () => { W.notes = LS.get('notes', []); W.route = LS.get('route', []); };

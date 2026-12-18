@@ -17,7 +17,9 @@ window.ANLEITUNG = [
     'Mit einem Finger ziehen, mit zwei Fingern zoomen, doppelt tippen zum Hineinzoomen.',
     '„Was zeigen?“ wählt, welche Kategorien auf der Karte erscheinen.',
     'Bei jedem Fundort bringt dich 🗺️ direkt zur Stelle auf der Karte.',
-    '🌐 öffnet den Punkt auf der Fan-Karte gta6-maps.net.'
+    '🌐 öffnet den Punkt auf der Fan-Karte gta6-maps.net.',
+    '🎛️ Filter auf der Karte: nur Dächer, oben, im Gebäude, unter der Erde oder unter Wasser, nur nachts oder am Tag, nur Jason, nur Lucia oder beide zusammen. Dazu „Nur meine Route zeigen“.',
+    '🚦 Unter 🧭 → „Gebiet wählen“ zeigt jedes Gebiet eine Ampel: rot unter 50 %, gelb ab 50 %, grün bei 100 %. Der Punkt an den Gebietsnamen auf der Karte zeigt das auch.'
   ]],
   ['📜 Kapitel und Missionen', [
     'Im Reiter „Kapitel“ stehen alle Missionen in der Reihenfolge des Spiels. Eingerückte Missionen sind optional.',
@@ -28,7 +30,10 @@ window.ANLEITUNG = [
     'Grüne Nebenmissionen kann man mit „📅 Erledige ich in“ in ein späteres Kapitel schieben. So sieht man, ob ein Kapitel wirklich fertig ist. Zurück geht es mit „(Start)“.',
     '⏳ bei einem Fundort heißt: verpassbar, rechtzeitig holen.',
     '⭐ Als Nächstes: Tippe bei einer Mission, einem Easter Egg, einem Fundort oder in den Extras auf den Stern ☆. Unter „Kapitel“ → „⭐ Als Nächstes“ steht dann alles beisammen. Mit ▲ und ▼ legst du die Reihenfolge fest. Was du abhakst, verschwindet aus der Liste, der Haken gilt überall in der App. Zum Nachsehen „Erledigte ausblenden“ ausschalten. Im Kompaktmodus erst auf den Namen tippen, dann erscheint der Stern.',
-    '⏱️ Der Aufwand bei den Easter Eggs (Schnell, Mittel, Aufwendig, Sehr aufwendig) ist geschätzt.'
+    '⏱️ Der Aufwand bei den Easter Eggs (Schnell, Mittel, Aufwendig, Sehr aufwendig) ist geschätzt. Bei Missionen steht „≈“ davor: Das hat Leona nach der Zahl der Schritte geschätzt.',
+    '⏱️ „Ich habe Zeit“ in „Als Nächstes“: Zeit wählen, und die App schlägt eine Mission und Sammelsachen in der Nähe vor. 🧭 „Route planen“ bringt alles auf die Karte, du tippst nur noch den Startpunkt an.',
+    '📜 Verlauf: was du zuletzt erledigt hast, mit Belohnungen, deiner Woche und einer Schätzung bis 100 %. 🐞 Bekannte Fehler: gemeldete Bugs mit Quelle und Ausweg.',
+    '🏆 Unter Extras → Trophäen zeigt die Roadmap nur noch, was du für offene Trophäen selbst tun musst.'
   ]],
   ['🔑 Extras und Meditation', [
     'Unter „Extras“: Gratis-Autos, Safe-Codes, Garagen mit Preisen, das Laptop-Rätsel, alle Meditationsplätze, Cheats, Trophäen und der Fortschritt wie im Spiel.',

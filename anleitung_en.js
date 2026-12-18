@@ -18,7 +18,9 @@ window.ANLEITUNG = [
     'Drag with one finger, zoom with two fingers, double-tap to zoom in.',
     '"What to show?" chooses which categories appear on the map.',
     'For every location, 🗺️ takes you straight to the spot on the map.',
-    '🌐 opens the point on the fan map gta6-maps.net.'
+    '🌐 opens the point on the fan map gta6-maps.net.',
+    '🎛️ Map filters: only roofs, high up, inside, underground or underwater, only at night or by day, only Jason, only Lucia or both together. Plus "Show my route only".',
+    '🚦 Under 🧭 → "Choose an area" every area shows a traffic light: red below 50 %, yellow from 50 %, green at 100 %. The dot at the area names on the map shows it too.'
   ]],
   ['📜 Chapters and missions', [
     'The "Chapters" tab lists all missions in the order of the game. Indented missions are optional.',
@@ -29,7 +31,10 @@ window.ANLEITUNG = [
     'Green side missions can be moved to a later chapter with "📅 I\'ll do it in:". That way you can see whether a chapter is really finished. "(Start)" moves them back.',
     '⏳ at a location means: missable, do it right away.',
     '⭐ Up next: Tap the star ☆ on a mission, an Easter egg, a spot or in the extras. Under "Chapters" → "⭐ Up next" you then find everything in one place. Use ▲ and ▼ to set the order. What you check off disappears from the list, the checkmark counts everywhere in the app. Turn off "Hide completed" to see it again. In compact mode tap the name first, then the star appears.',
-    '⏱️ The effort shown on Easter eggs (Quick, Medium, Long, Very long) is an estimate.'
+    '⏱️ The effort shown on Easter eggs (Quick, Medium, Long, Very long) is an estimate. Missions show "≈" in front: Leona estimated it from the number of steps.',
+    '⏱️ "I have time" in "Up next": pick a time and the app suggests a mission plus collectibles nearby. 🧭 "Plan a route" puts it all on the map, you only tap the starting point.',
+    '📜 History: what you did last, with rewards, your week and an estimate until 100 %. 🐞 Known bugs: reported bugs with source and workaround.',
+    '🏆 Under Extras → Trophies the roadmap shows only what you still have to do yourself for open trophies.'
   ]],
   ['🔑 Extras and meditation', [
     'Under "Extras": free cars, safe codes, garages with prices, the laptop puzzle, all meditation spots, cheats, trophies and the progress as in the game.',

@@ -1270,7 +1270,7 @@ function renderKap(){
   if (!kap.open) { kap.open = new Set([cur]); const sm = kap.steps && MISSIONS.find(m => m.key === kap.steps); if (sm && !found[sm.key]) kap.open.add(mCh(sm)); }
   let h = `<div class="sum"><div class="c">${T('Wir sind gerade in:','We are currently in:')}</div>
     <div class="chips" style="margin-top:6px">${CHAPTERS.map(c => `<button class="chip${c.n===cur?' on':''}" data-ch="${c.n}">${c.n?T('Kap. ','Ch. ')+c.n:T('Prolog','Prologue')}</button>`).join('')}</div>
-    <div class="chips" style="flex-wrap:wrap">${[['mis',T('📜 Missionen','📜 Missions')],['miss',T('⚠️ Nicht verpassen','⚠️ Don\'t miss')],...(window.PLAN ? [['plan',PLAN.tab()]] : [])].map(m => `<button class="chip${kap.mode===m[0]?' on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>`;
+    <div class="chips" style="flex-wrap:wrap">${[['mis',T('📜 Missionen','📜 Missions')],['miss',T('⚠️ Nicht verpassen','⚠️ Don\'t miss')],...(window.PLAN ? [['plan',PLAN.tab()]] : []),...(window.IDEEN ? [['verl',T('📜 Verlauf','📜 History')],['bug',T('🐞 Bekannte Fehler','🐞 Known bugs')]] : [])].map(m => `<button class="chip${kap.mode===m[0]?' on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>`;
   if (kap.mode==='mis') {
     h += `<div class="chips">${[['all',T('Alle','All')],['main',T('Haupt','Main')],['opt',lxText('Optional')],['sf',lxText('Strangers & Freaks')],['egg',lxText('🥚 Easter Eggs')],['timed',T('⏳ Sanduhr','⏳ Timed')]].map(f => `<button class="chip${kap.filter===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
       <input class="search" id="kq" type="search" placeholder="${T('🔍 Mission suchen (z. B. Spülung, Flush, Dr. Merle)','🔍 Search mission (e.g. Flush, Dr. Merle)')}" value="${esc(kap.q)}" style="margin-top:8px">
@@ -1278,12 +1278,15 @@ function renderKap(){
       <div class="c" style="margin-top:6px"><span style="color:#4ade80">🕒 ${T('geht auch später','can wait')}</span> · <span style="color:#ff6b8b">⚠️ ${T('nur in diesem Kapitel','this chapter only')}</span> · ⏳ ${T('sofort machen','do it right away')}</div>`;
     const next = MISSIONS.find(m => m.ch===cur && m.type==='main' && !found[m.key]);
     if (next) h += `<div class="c" style="margin-top:8px">${T('Als Nächstes:','Up next:')} <b style="color:var(--text)">${esc(next.de||next.name)}</b>${dash(next.giver)?' · '+esc(lxText(next.giver)):''}</div>`;
+  } else if (window.IDEEN && (kap.mode==='verl' || kap.mode==='bug')) {
   } else if (kap.mode!=='plan' || !window.PLAN) {
     h += `<div class="c">${T('Alles hier geht nach dem Kapitel verloren. „nicht sicher“ heißt: Die Fan-Seiten sind sich nicht einig, ob es wirklich verloren geht. Sicherheitshalber vor Abschluss der genannten Mission holen.','Everything here is lost after the chapter. "not confirmed" means fan sites disagree whether it is really lost. To be safe, get it before finishing the mission named.')}</div>`;
   }
   h += '</div>';
   if (kap.mode==='plan' && window.PLAN) h += PLAN.html();
-  const chs = kap.mode==='plan' && window.PLAN ? [] : kap.mode==='mis' ? [...CHAPTERS, {n:9, name:T('Jederzeit','Anytime'), lock:''}] : CHAPTERS;
+  const ideen = window.IDEEN && (kap.mode==='verl' || kap.mode==='bug');
+  if (ideen) h += kap.mode==='verl' ? IDEEN.verlauf() : IDEEN.bugs();
+  const chs = ideen || (kap.mode==='plan' && window.PLAN) ? [] : kap.mode==='mis' ? [...CHAPTERS, {n:9, name:T('Jederzeit','Anytime'), lock:''}] : CHAPTERS;
   for (const c of chs) {
     const isOpen = kap.open.has(c.n);
     const cls = c.n===cur ? ' now' : (c.n<cur ? ' past' : '');
@@ -1312,7 +1315,7 @@ function renderKap(){
           h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'||(window.MISSION_SUB||{})[mBase(m.name)]?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
             <div class="txt">${msThumb(m)}<div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
             <div class="s"><span style="color:${t[1]}">${t[0]}</span>${m.type!=='egg'&&isEgg(m)?` · <span style="color:#ffb74d">🥚 Easter Egg</span>`:''}${dash(m.who)?' · 👤 '+esc(lxText(m.who)):''}${dash(m.giver)?' · 📍 '+esc(lxText(m.giver)):''}</div>
-            ${mWann(m)}${window.PLAN?PLAN.auf(m.name):''}${window.WZ?WZ.trMs(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${chainHtml(m)}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
+            ${mWann(m)}${window.PLAN?PLAN.auf(m.name,m):''}${window.WZ?WZ.trMs(m.name):''}${window.IDEEN?IDEEN.msBug(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${chainHtml(m)}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
         }
       }
       h += '</div>';
@@ -1655,6 +1658,9 @@ function renderExtraTab(){
     const cnt = k => `${all.filter(t => t[3] === k && done('tr-'+t[0])).length}/${all.filter(t => t[3] === k).length}`;
     h += `<div class="sum"><div class="big">${all.filter(t => done('tr-'+t[0])).length} / ${all.length}</div><div class="c">${T('Trophäen erhalten','trophies earned')} · ${['P','G','S','B'].map(k => ST[k][0] + ' ' + cnt(k)).join(' · ')}</div></div>`;
     h += `<div class="card lap"><div class="s">${esc(TR.info)}</div></div>`;
+    if (window.IDEEN) h += `<div class="chips">${[['', T('🏆 Alle Trophäen','🏆 All trophies')], ['road', T('🗺️ Roadmap: was noch zu tun ist','🗺️ Roadmap: what is left to do')]].map(c => `<button class="chip${(LS.get('troRoad','')||'')===c[0]?' on':''}" data-troroad="${c[0]}">${c[1]}</button>`).join('')}</div>`;
+    if (window.IDEEN && LS.get('troRoad','') === 'road') { h += IDEEN.roadmap(); }
+    else {
     const q = (ex.q || '').toLowerCase().trim();
     h += `<input class="search" id="xq" type="search" placeholder="${T('🔍 Trophäe suchen (z. B. Aalflüsterer, Angeln, Bronze)','🔍 Search trophy (e.g. fishing, bronze)')}" value="${esc(ex.q)}">`;
     let hits = 0;
@@ -1670,6 +1676,7 @@ function renderExtraTab(){
       }
     }
     if (q && !hits) h += `<div class="empty">${T('Keine Trophäe gefunden.','No trophy found.')}</div>`;
+    }
     h += `<div class="c" style="margin-top:8px">${T('Deutsche Namen nach redbull.com, Tipps in eigenen Worten nach gtabase.com. Haken = Trophäe erhalten.','Tips in our own words based on gtabase.com. Checkmark = trophy earned.')}</div>`;
   } else if (ex.tab === 'cheats' && E.cheats) {
     const C = E.cheats, all = C.gruppen.flatMap(g => g[1]);
@@ -2649,5 +2656,7 @@ if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && (location.protoco
 <script src="tattoos.js"></script>
 <script src="gebiete.js"></script>
 <script src="werkzeuge.js"></script>
+<script src="bugs.js"></script>
+<script src="ideen.js"></script>
 </body>
 </html>

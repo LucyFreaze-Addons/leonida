@@ -10,7 +10,18 @@ const AUF = {'Mushroom Trip':'1','Los Santos Boat':'1','Ghostbusters Car':'1','G
   'Skunk Apeology 101':'4n','Search for Tree Effigies':'4n','Help Kirk Find Mr. Mangrove':'4n',"President Russo's Bunkers":'4','Project Rumba':'4','Serial Killer of Port Gellhorn':'4','Burg Underwater Stations':'4bt','Tallaloko Ritual Room':'4t','Throwback Vehicles':'4','Vice City Portal':'4n','UFO Abduction':'4na'};
 const AT = () => [0, T('Schnell','Quick'), T('Mittel','Medium'), T('Aufwendig','Long'), T('Sehr aufwendig','Very long')];
 const BR = () => ({n: '🌙 ' + T('nachts','at night'), b: '🚤 ' + T('Boot','Boat'), t: '🤿 ' + T('Tauchausrüstung','Scuba gear'), m: '🔎 ' + T('Metalldetektor','Metal detector'), a: '👤 ' + T('nur allein','alone only'), k: '🥊 ' + T('Kampf','Fight'), s: '💾 ' + T('vorher speichern','save first'), u: '🕛 ' + T('nur 12–13 Uhr','12:00–13:00 only')});
-const auf = n => { const a = AUF[mBase(n)]; if (!a) return ''; const B = BR(); return `<span class="a${a[0]}">⏱️ ${AT()[a[0]]}</span>` + [...a.slice(1)].map(c => `<span>${B[c]}</span>`).join(''); };
+/* Missionen ohne Einteilung (Wunsch Cheffe 18.12.): von Leona geschätzt nach Art und Zahl der Schritte, darum mit „≈“ */
+function aufM(m){
+  if (!m || isEgg(m)) return '';
+  const S = window.MISSION_STEPS || {}, b = mBase(m.name), x = S[m.name] || S[b], n = x && x.s ? x.s.length : 0;
+  if (m.type === 'timed' || m.type === 'car') return '1';
+  if (m.type === 'main' || m.type === 'part') return n >= 9 ? '3' : '2';
+  return n >= 12 ? '4' : n >= 7 ? '3' : n >= 3 ? '2' : '1';
+}
+const aufCode = (n, m) => AUF[mBase(n)] || (m ? aufM(m) : '');
+const MIN = [0, 15, 30, 60, 120];
+const auf = (n, m) => { const a0 = AUF[mBase(n)], a = a0 || (m ? aufM(m) : ''); if (!a) return '';
+  if (!a0) return `<span class="a${a[0]}" title="${T('Von Leona geschätzt', 'Estimated by Leona')}">⏱️ ≈ ${AT()[a[0]]}</span>`; const B = BR(); return `<span class="a${a[0]}">⏱️ ${AT()[a[0]]}</span>` + [...a.slice(1)].map(c => `<span>${B[c]}</span>`).join(''); };
 const XT = ['autos', 'codes', 'garagen', 'raub', 'stats', 'waffen', 'kleid'], MAX = 300;
 const get = () => LS.get('plan', []).filter(k => typeof k === 'string');
 function put(l, k, on){
@@ -27,7 +38,7 @@ function info(k){
     const b = mBase(m.name), D = EN && window.MISSION_DESC_EN || window.MISSION_DESC || {}, egg = isEgg(m);
     const miss = mWann(m).includes('class="mw nur"');
     return {i: egg ? '🥚' : '📜', t: m.de || m.name, wo: dash(m.giver) ? lxText(m.giver) : '', wer: dash(m.who) ? lxText(m.who) : '', d: D[m.name] || D[b] || '',
-      kap: m.ch === 9 ? T('jederzeit','anytime') : m.ch ? T('Kapitel ','Chapter ') + m.ch : T('Prolog','Prologue'), miss, auf: auf(m.name), done: !!found[k], mehr: linksHtml(m) + (dash(m.note) ? `<div class="s" style="margin-top:3px">${esc(m.note)}</div>` : '') + stepsHtml(m),
+      kap: m.ch === 9 ? T('jederzeit','anytime') : m.ch ? T('Kapitel ','Chapter ') + m.ch : T('Prolog','Prologue'), miss, auf: auf(m.name, m), done: !!found[k], mehr: linksHtml(m) + (window.IDEEN ? IDEEN.msBug(m.name) : '') + (dash(m.note) ? `<div class="s" style="margin-top:3px">${esc(m.note)}</div>` : '') + stepsHtml(m),
       go: `<button data-jm="${esc(b)}">📜 ${T('Zur Mission','To the mission')}</button>`, tick(v){ msTick(k, v); }};
   }
   if (k.startsWith('mx:')) {
@@ -51,6 +62,14 @@ function info(k){
   return null;
 }
 const rows = () => get().map(k => [k, info(k)]).filter(x => x[1]);
+/* Kartenpunkt eines Eintrags: Mission = ihr Startpunkt (erster Ort), sonst der erste Ort aus den Schritten */
+function pos(k){
+  if (k.startsWith('m:')) return byId[k.slice(2)] ? mid(k.slice(2)) : null;
+  if (k.startsWith('ms:')) { const m = MISSIONS.find(x => x.key === k); if (!m) return null; const b = mBase(m.name), P = ((window.MISSION_PLACES || {})[b] || []).map(x => x[0]).filter(id => byId[id]); return P[0] ? mid(P[0]) : msIds(m)[0] || null; }
+  if (k.startsWith('mx:')) { const x = MISS.find(y => y.id === k.slice(3)); return x && x.m && byId[x.m[0]] ? mid(x.m[0]) : null; }
+  if (k.startsWith('x:')) { const [tab, id] = k.slice(2).split('|'), x = exItem(tab, id); if (!x) return null; if (tab === 'waffen') return x[6] && x[6][0] && byId[x[6][0]] ? x[6][0] : null; return autoM(id); }
+  return null;
+}
 function toggle(k){
   const l = get(), i = l.indexOf(k);
   if (i >= 0) { l.splice(i, 1); put(l, k, false); toast(T('Von deiner Liste genommen','Removed from your list')); }
@@ -84,10 +103,10 @@ function deko(){
 }
 function html(){
   const all = rows(), off = LS.get('planOff', true), l = all.filter(x => !(off && x[1].done)), n = all.filter(x => x[1].done).length;
-  if (!all.length) return `<div class="empty" style="text-align:left">⭐ ${T('Deine Liste ist noch leer. Tippe bei einer Mission, einem Easter Egg, einem Fundort oder in den Extras auf den Stern ☆. Hier arbeitest du alles der Reihe nach ab.','Your list is still empty. Tap the star ☆ on a mission, an Easter egg, a spot or in the extras. Here you work through everything in order.')}</div>`;
+  if (!all.length) return `<div class="links" style="margin:8px 0"><button data-plzeit>⏱️ ${T('Ich habe Zeit','I have time')}</button></div><div class="empty" style="text-align:left">⭐ ${T('Deine Liste ist noch leer. Tippe bei einer Mission, einem Easter Egg, einem Fundort oder in den Extras auf den Stern ☆. Hier arbeitest du alles der Reihe nach ab.','Your list is still empty. Tap the star ☆ on a mission, an Easter egg, a spot or in the extras. Here you work through everything in order.')}</div>`;
   let h = `<div class="sum"><div class="big">${n} / ${all.length} ${T('erledigt','done')}</div><div class="bar"><i style="width:${n / all.length * 100}%"></i></div>
     <label class="tog"><input type="checkbox" data-ploff${off ? ' checked' : ''}>${T('Erledigte ausblenden','Hide completed')}</label>
-    <div class="links">${all.some(x => x[1].miss && !x[1].done) ? `<button data-plmiss>⚠️ ${T('Verpassbares nach oben','Missable to the top')}</button>` : ''}${n ? `<button data-plclean>🧹 ${T('Erledigte herausnehmen','Remove completed')}</button>` : ''}<button data-plclear>🗑️ ${T('Liste leeren','Clear list')}</button></div></div>`;
+    <div class="links"><button data-plzeit>⏱️ ${T('Ich habe Zeit','I have time')}</button>${all.some(x => !x[1].done && pos(x[0])) ? `<button data-plroute>🧭 ${T('Route planen','Plan a route')}</button>` : ''}${all.some(x => x[1].miss && !x[1].done) ? `<button data-plmiss>⚠️ ${T('Verpassbares nach oben','Missable to the top')}</button>` : ''}${n ? `<button data-plclean>🧹 ${T('Erledigte herausnehmen','Remove completed')}</button>` : ''}<button data-plclear>🗑️ ${T('Liste leeren','Clear list')}</button></div></div>`;
   if (!l.length) h += `<div class="empty">${T('Alles erledigt 🎉','All done 🎉')}</div>`;
   const first = l.findIndex(x => !x[1].done);
   l.forEach(([k, x], i) => {
@@ -110,6 +129,8 @@ document.addEventListener('click', e => {
   else if (k && 'pltick' in d) { const x = info(k); if (!x) return; x.tick(!x.done); if (!x.done && kap.steps === k) { kap.steps = ''; LS.set('kapSteps', ''); } if (!x.done && !k.startsWith('ms:')) toast(T('✓ Erledigt','✓ Done')); updateHeader(); renderKap(); }
   else if (k && d.plmv) { move(k, +d.plmv); renderKap(); const n = document.querySelector(`#vKap [data-pk="${CSS.escape(k)}"]`); if (n) n.scrollIntoView({block: 'nearest'}); }
   else if (k && 'plrm' in d) { put(get().filter(x => x !== k), k, false); renderKap(); toast(T('Von deiner Liste genommen','Removed from your list')); }
+  else if ('plzeit' in d) { if (window.IDEEN) IDEEN.zeit(); }
+  else if ('plroute' in d) { if (window.WZ && WZ.planRoute) WZ.planRoute(rows().filter(x => !x[1].done).map(x => [x[0], pos(x[0])]).filter(x => x[1])); }
   else if ('plmiss' in d) { const w = rows().filter(x => x[1].miss && !x[1].done).map(x => x[0]); put(w.concat(get().filter(x => !w.includes(x)))); renderKap(); }
   else if ('plclean' in d) { const weg = rows().filter(x => x[1].done).map(x => x[0]); put(get().filter(x => !weg.includes(x)), weg, false); renderKap(); }
   else if ('plclear' in d) ask(T('Wirklich alles von deiner Liste nehmen? Deine Haken bleiben.','Really remove everything from your list? Your checkmarks stay.'), () => { const g = get(); put([], g, false); renderKap(); });
@@ -127,7 +148,9 @@ body.kompakt .item.hpl:not(.auf){min-height:0}body.kompakt .item:not(.auf)>.plb{
 .plnext{color:var(--pink);font-size:12px;font-weight:700}.pltags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.pltags span{font-size:12px;border:1px solid var(--line);border-radius:7px;padding:1px 7px}.pltags .w{color:#fff;background:#b3203f;border-color:#ff6b8b;font-weight:700}.item.pmiss{border:2px solid #ff3b5c}.pltags .a1{color:#4ade80;border-color:#4ade80}.pltags .a2{color:#3fd6e0;border-color:#3fd6e0}.pltags .a3{color:#ffb74d;border-color:#ffb74d}.pltags .a4{color:#ff7ac0;border-color:#ff7ac0}
 .item.plan .act button:disabled{opacity:.25}</style>`);
 window.PLAN = {
-  AUF, html, get, auf: n => { const a = auf(n); return a ? `<div class="pltags">${a}</div>` : ''; }, tab: () => T('⭐ Als Nächstes','⭐ Up next') + (n => n ? ' · ' + n : '')(rows().filter(x => !x[1].done).length),
+  AUF, html, get, pos, aufCode, aufM, MIN, info,
+  /* Reihenfolge aus der Route übernehmen: nur diese Einträge tauschen ihre Plätze, alle anderen bleiben stehen */
+  order(ks){ const l = get(), idx = ks.map(k => l.indexOf(k)).filter(i => i >= 0).sort((a, b) => a - b); ks = ks.filter(k => l.includes(k)); idx.forEach((i, j) => { l[i] = ks[j]; }); put(l); if (curView === 'vKap') renderKap(); }, auf: (n, m) => { const a = auf(n, m); return a ? `<div class="pltags">${a}</div>` : ''; }, tab: () => T('⭐ Als Nächstes','⭐ Up next') + (n => n ? ' · ' + n : '')(rows().filter(x => !x[1].done).length),
   neu: ks => ks.filter(k => !get().includes(k)),
   add(ks){ const l = get(), n = ks.filter(k => !l.includes(k)).slice(0, MAX - l.length); if (n.length) put(l.concat(n), n, true); },
   syncOut: () => ({l: get(), g: LS.get('planLog', {}), t: LS.get('planT', 0)}),
