@@ -105,7 +105,7 @@ const fmtT = t => new Date(t).toLocaleString(LOC, {day: '2-digit', month: '2-dig
 /* ⏳ Überraschung: grobe Restzeit bis 100 % aus Aufwand (Missionen) und 3 Minuten je Sammelsache */
 function rest(){
   let min = 0, nm = 0, nc = 0;
-  for (const m of MISSIONS) if (!found[m.key] && !(window.MISSION_SUB || {})[mBase(m.name)]) { const a = window.PLAN ? PLAN.aufCode(m.name, m) : '2'; min += PLAN.MIN[+(a || '2')[0]] || 30; nm++; }
+  for (const m of MISSIONS) if (!found[m.key] && (m.type === 'main' || !(window.MISSION_SUB || {})[mBase(m.name)])) { const a = window.PLAN ? PLAN.aufCode(m.name, m) : '2'; min += PLAN.MIN[+(a || '2')[0]] || 30; nm++; }
   for (const id in byId) { const m = byId[id]; if (isColl(m) && !isFound(id)) { min += 3; nc++; } }
   return {min, nm, nc};
 }
@@ -137,8 +137,8 @@ function verlauf(){
 let skip = new Set(), fzMin = 60, fzLast = null;
 function vorschlag(B){
   const c = cur(), inPlan = new Set(PLAN.get()), SUB = window.MISSION_SUB || {};
-  const next = MISSIONS.find(m => m.ch === c && m.type === 'main' && !found[m.key]);
-  const cand = MISSIONS.filter(m => !found[m.key] && !inPlan.has(m.key) && !skip.has(m.key) && !SUB[mBase(m.name)] && (mCh(m) <= c || mCh(m) === 9) && (m.type !== 'main' && m.type !== 'part' || m === next))
+  const next = msNext(c);
+  const cand = MISSIONS.filter(m => !found[m.key] && !inPlan.has(m.key) && !skip.has(m.key) && (m.type === 'main' || !SUB[mBase(m.name)]) && (mCh(m) <= c || mCh(m) === 9) && (m.type !== 'main' && m.type !== 'part' || m === next))
     .map(m => [m, missable(m) ? 0 : m.type === 'main' ? 2 : 1, PLAN.MIN[+(PLAN.aufCode(m.name, m) || '2')[0]] || 30])
     .filter(x => x[2] <= B).sort((a, b) => a[1] - b[1] || b[2] - a[2] || mCh(a[0]) - mCh(b[0]));
   const pick = cand[0] || null, mm = pick ? pick[2] : 0;

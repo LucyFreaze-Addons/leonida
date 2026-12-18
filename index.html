@@ -1276,7 +1276,7 @@ function renderKap(){
       <input class="search" id="kq" type="search" placeholder="${T('🔍 Mission suchen (z. B. Spülung, Flush, Dr. Merle)','🔍 Search mission (e.g. Flush, Dr. Merle)')}" value="${esc(kap.q)}" style="margin-top:8px">
       <label class="tog"><input type="checkbox" id="kOpen"${kap.openOnly?' checked':''}>${T('Erledigte ausblenden','Hide completed')}</label>
       <div class="c" style="margin-top:6px"><span style="color:#4ade80">🕒 ${T('geht auch später','can wait')}</span> · <span style="color:#ff6b8b">⚠️ ${T('nur in diesem Kapitel','this chapter only')}</span> · ⏳ ${T('sofort machen','do it right away')}</div>`;
-    const next = MISSIONS.find(m => m.ch===cur && m.type==='main' && !found[m.key]);
+    const next = msNext(cur);
     if (next) h += `<div class="c" style="margin-top:8px">${T('Als Nächstes:','Up next:')} <b style="color:var(--text)">${esc(next.de||next.name)}</b>${dash(next.giver)?' · '+esc(lxText(next.giver)):''}</div>`;
   } else if (window.IDEEN && (kap.mode==='verl' || kap.mode==='bug')) {
   } else if (kap.mode!=='plan' || !window.PLAN) {
@@ -1309,10 +1309,10 @@ function renderKap(){
             const offen = all.filter(o => o.i < m.i && !found[o.key]).length;
             h += `<div class="ponr">🔒 ${T('PUNKT OHNE RÜCKKEHR','POINT OF NO RETURN')} – ${lxQ(esc(m.de||m.name))}<br><span style="font-weight:400">${T('Alles darüber vorher erledigen und von Hand speichern!','Finish everything above first and save manually!')}${offen?` ${T('Noch offen darüber:','Still open above:')} ${offen}.`:' '+T('Darüber ist alles erledigt ✓','Everything above is done ✓')}</span></div>`;
           }
-          const sub = m.type !== 'main';
+          const sub = m.type !== 'main' || (window.MISSION_SUB||{})[mBase(m.name)];
           const MD = EN && window.MISSION_DESC_EN || window.MISSION_DESC || {};
           const desc = MD[m.name] || MD[m.name.replace(/ \(.*\)$/,'').trim()] || '';
-          h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'||(window.MISSION_SUB||{})[mBase(m.name)]?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
+          h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'||m.type!=='main'&&(window.MISSION_SUB||{})[mBase(m.name)]?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
             <div class="txt">${msThumb(m)}<div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
             <div class="s"><span style="color:${t[1]}">${t[0]}</span>${m.type!=='egg'&&isEgg(m)?` · <span style="color:#ffb74d">🥚 Easter Egg</span>`:''}${dash(m.who)?' · 👤 '+esc(lxText(m.who)):''}${dash(m.giver)?' · 📍 '+esc(lxText(m.giver)):''}</div>
             ${mWann(m)}${window.PLAN?PLAN.auf(m.name,m):''}${window.WZ?WZ.trMs(m.name):''}${window.IDEEN?IDEEN.msBug(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${chainHtml(m)}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
@@ -1385,6 +1385,8 @@ document.addEventListener('click', e => {
   const n = msFehlt().length; for (const m of MISSIONS) if (found[m.key]) msPunkte(m, found[m.key]);
   LS.set('found', found); LS.set('newIds', newIds); updateHeader(); renderData(); toast(T('✓ Erledigt. Auf der Karte mit abgehakt: ','✓ Done. Also ticked on the map: ') + n);
 });
+/* Nächste Hauptmission nach der Story, auch wenn eine Reihe in der Liste zusammengezogen ist */
+function msNext(c){ const O = window.MISSION_ORD || {}; return MISSIONS.filter(m => m.ch === c && m.type === 'main' && !found[m.key]).sort((a, b) => (O[a.key] ?? a.i) - (O[b.key] ?? b.i))[0]; }
 function mBase(n){ return n.replace(/ \(.*\)$/,'').trim(); }
 function linksHtml(m){
   const E = window.EXTRAS || {codes:[], autos:[]};
@@ -1438,7 +1440,11 @@ function stepPlaces(base, i){
 /* Zusammengehörende Missionen: alle Teile mit Haken-Stand, der aktuelle hervorgehoben */
 function chainHtml(m){
   const b = mBase(m.name), c = (window.MISSION_CHAIN||{})[b]; if (!c) return '';
-  return `<div class="s" style="margin-top:6px">🔗 ${c.includes(b) ? T(`Teil ${c.indexOf(b)+1} von ${c.length}, der Reihe nach:`, `Part ${c.indexOf(b)+1} of ${c.length}, in this order:`) : T('Besteht aus diesen Missionen, der Reihe nach:','Made up of these missions, in this order:')}</div><div class="links">${c.map((n, i) => { const x = MISSIONS.find(y => mBase(y.name) === n); if (!x) return ''; return `<button data-jm="${esc(n)}"${n===b?' style="font-weight:700;outline:2px solid #c792ff"':''}>${found[x.key]?'✓ ':''}${i+1}. ${esc(x.de || x.name)}</button>`; }).join('')}</div>`;
+  const kopf = c.includes(b) ? T(`Teil ${c.indexOf(b)+1} von ${c.length}, der Reihe nach:`, `Part ${c.indexOf(b)+1} of ${c.length}, in this order:`) : T('Besteht aus diesen Missionen, der Reihe nach:','Made up of these missions, in this order:');
+  const kn = `<div class="links">${c.map((n, i) => { const x = MISSIONS.find(y => mBase(y.name) === n); if (!x) return ''; return `<button data-jm="${esc(n)}"${n===b?' style="font-weight:700;outline:2px solid #c792ff"':''}>${found[x.key]?'✓ ':''}${i+1}. ${esc(x.de || x.name)}</button>`; }).join('')}</div>`;
+  /* lange Reihen zugeklappt, sonst stehen die Knöpfe an jeder Mission im Weg */
+  if (c.length > 6) return `<details class="s" style="margin-top:6px"${b===c[0]?' open':''}><summary>🔗 ${kopf}</summary>${kn}<div class="small">${T('Die Nummer mit # zeigt den Platz in der Story. Dazwischen kommen auch andere Missionen.','The number with # shows the place in the story. Other missions come in between.')}</div></details>`;
+  return `<div class="s" style="margin-top:6px">🔗 ${kopf}</div>${kn}`;
 }
 function stepsHtml(m){
   const S = EN && window.MISSION_STEPS_EN || window.MISSION_STEPS || {}, base = m.name.replace(/ \(.*\)$/,'').replace(/ \(Yago Quest.*$/,'').trim();

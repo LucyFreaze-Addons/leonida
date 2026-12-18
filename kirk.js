@@ -79,6 +79,21 @@ Object.assign(window.MISSION_PLACE_LABEL_EN = window.MISSION_PLACE_LABEL_EN || {
 /* Untermissionen (Wunsch Cheffe 16.12.): {Untermission: Hauptmission}. Stehen eingerückt, die Suche zeigt immer beide. */
 window.MISSION_SUB = Object.assign(window.MISSION_SUB || {}, {'Project Rumba': "President Russo's Bunkers"});
 window.MISSION_CHAIN = Object.assign(window.MISSION_CHAIN || {}, {"President Russo's Bunkers": ["President Russo's Bunkers", 'Project Rumba'], 'Project Rumba': ["President Russo's Bunkers", 'Project Rumba']});
+/* Rauls Reihe (Wunsch Cheffe 19.12.): Fahrdienst als Anfang, alle weiteren Raul-Missionen aus Kapitel 3 eingerückt darunter.
+   MISSION_ORD merkt sich die Story-Reihenfolge für „Als Nächstes“. Der Überfall selbst bleibt am Kapitelende (Punkt ohne Rückkehr). */
+(() => {
+  const A = 'Car Service', K = ['First Impressions', 'Crosstown Traffic', 'Credit Check', 'Sinfrontera National Bank', 'Security Expert', 'Heist Planning', "Raul's Next Job", 'Company Property', 'The Missing Link', 'Safe Word', 'Hidden Charges'];
+  const bs = l => (l.split('|')[2] || '').replace(/ \(.*\)$/, '').trim();
+  let L = (window.MISSIONS_RAW || '').split('\n');
+  window.MISSION_ORD = {}; L.forEach((l, i) => { const p = l.split('|'); if (p[2]) window.MISSION_ORD['ms:' + p[0] + '|' + p[2]] = i; });
+  const all = [A, ...K, 'The Cartel Heist', 'Ocean Beach', 'Heavy Lifting', 'Making Gainz'];
+  for (const n of all) window.MISSION_CHAIN[n] = all;
+  for (const n of K) window.MISSION_SUB[n] = A;
+  const Z = K.map(n => L.find(l => bs(l) === n)).filter(Boolean);
+  L = L.filter(l => !Z.includes(l)); const a = L.findIndex(l => bs(l) === A);
+  if (a < 0) return;
+  L.splice(a + 1, 0, ...Z); window.MISSIONS_RAW = L.join('\n');
+})();
 /* Serienmörder (Wunsch Cheffe 17.12.): Easter Egg als Überschrift, die zwei Fremden-Missionen eingerückt darunter, der Reihe nach */
 (() => {
   const E = 'Serial Killer of Port Gellhorn', A = "Gellhorn's Missing Tourists", B = 'Missing Person', K = [A, B];
