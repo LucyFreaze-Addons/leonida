@@ -117,7 +117,7 @@ window.MISSION_HINT_EN = {
 "Security Expert": "Cartel heist prep: get Nicole out of the house",
 "Heist Planning": "Cartel heist prep",
 "Ride Or Die (Meet Dre'Quan)": "DWNPLY in the Eris store",
-"Company Property (Meet Brian)": "Cartel heist prep",
+"Company Property (Meet Brian)": "⚠️ Prep mission: without it, things don’t continue with Raul. Comes right after \"Security Expert\" and Raul’s briefing",
 "The Missing Link (Meet Andrea)": "Meet Monty. ⚠️ Pick up Monty's 1992 pistol in the photo room",
 "Safe Word (Steal the Practice Safe)": "Cartel heist prep. ⚠️ Take Gil's Kalinga from the safe",
 "Cooties (Shoot the Music Video)": "Photos and car. Reward: Bae-Luxe's bat",

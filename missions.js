@@ -132,9 +132,9 @@ window.MISSIONS_RAW = `
 3|62|Sinfrontera National Bank (Scope Out the Bank)|main|-|-|Vorbereitung Kartell-Überfall
 3|63|Security Expert|main|-|-|Vorbereitung Kartell-Überfall: Nicole aus dem Haus holen
 3|64|Heist Planning|main|-|-|Vorbereitung Kartell-Überfall
+3|66|Company Property (Meet Brian)|main|-|Brian|⚠️ Vorbereitungsmission: Ohne sie geht es mit Raul nicht weiter. Kommt direkt nach „Sicherheitsexpertin“ und Rauls Besprechung
 3|65|Ride Or Die (Meet Dre'Quan)|main|Jason|Dre'Quan|DWNPLY im Eris-Laden
 3|-|Raul's Next Job|main|-|Raul|-
-3|66|Company Property (Meet Brian)|main|-|Brian|Vorbereitung Kartell-Überfall
 3|67|The Missing Link (Meet Andrea)|main|Lucia|Andrea|Monty treffen. ⚠️ Montys 1992-Pistole im Fotoraum aufheben
 3|68|Safe Word (Steal the Practice Safe)|main|-|-|Vorbereitung Kartell-Überfall. ⚠️ Gil's Kalinga aus dem Safe mitnehmen
 3|69|Cooties (Shoot the Music Video)|main|-|-|Fotos und Auto. Belohnung: Bae-Luxe's Schläger
@@ -273,7 +273,7 @@ window.MISSIONS_DE = {
  'Send More Money to Lorena':'Schick Lorena mehr Geld','Top Billing':'Headliner','First Impressions':'Erste Eindrücke','Crosstown Traffic':'Quer durch die Stadt',
  'Credit Check':'Kreditwürdigkeit',"Clonin' Keys, Makin' GS":'Stiehl den Zorrusso für Randy','Ride Or Die':'Ride or die',"Raul's Next Job":'Rauls nächster Job',
  'Race Against Yago':'Rennen gegen Yago','Sinfrontera National Bank':'Sinfrontera National Bank','Security Expert':'Sicherheitsexpertin','Caught Slipping':'Falsche Adresse',
- 'Heist Planning':'Planung des Überfalls','Company Property':'Firmeneigentum','Safe Word':'Safeword','The Missing Link':'Das fehlende Puzzleteil',
+ 'Heist Planning':'Planung des Überfalls','Company Property':'Firmeneigentum (Triff dich mit Brian)','Safe Word':'Safeword','The Missing Link':'Das fehlende Puzzleteil',
  'Mall Rats':'Einkaufszentrum-Ratten','Brother To Brother':'Von Bruder zu Bruder','Cooties':'Cooties','Hidden Charges':'Explosiver Empfang','Bricked Up':'Ziegelhagel',
  'South Leonida Real Estate':'South Leonida Real Estate','The Cartel Heist':'Der Kartellüberfall','Maritime Dispute':'Streit auf See',
  'Climbing the Cellerichain':'Die Cellerica-Leiter hinauf','Pay the Cellerica Fee':'Bezahle die Cellerica-Gebühr','Peach!':'Pfirsich!','Read the Label':'Lies das Etikett',

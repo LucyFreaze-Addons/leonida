@@ -557,29 +557,20 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 ]
 },
 "Sinfrontera National Bank": {
-"s": [
-"Enter the bank in Downtown.",
-"Follow Jason.",
-"Check security: fingerprint reader to the vault floor, 105 cameras, armed guards.",
-"Go to Raul."
-]
+"s": ["Drive to the Sinfrontera National Bank in Downtown together and go in.", "Follow Jason through the hall to the standing table by the counters and lean on it.", "Raul wants to know how the bank is secured. Turn on focus mode (L3 and R3 together), aim with L2 and press R1 to \"Examine\".", "This is what we found: 1) a guard (purple in focus), 2) the staff at the counters, 3) the undercover guard, the man in the light shirt at the next table, 4) the elevator with the biometric scanner, it is the only way to the vault, 5) the cameras on the ceiling above the counters (red in focus).", "When Raul says that’s enough: look up, then follow Jason up the stairs to the seating area with the SNB screens and sit down.", "Raul poses as a customer and meets Nicole Park’s colleague. The job is clear: get Nicole Park, she designed the vault."],
+"t": "✅ Tested ourselves (18.12.): just looking is not enough, it only counts with R1 in focus mode. It then continues with \"Security Expert\" without a break."
 },
 "Security Expert": {
-"s": [
-"Drive to Nicole Park's house in Waning Sands.",
-"Find Nicole, stay close behind Jason (guards).",
-"Take Nicole with you.",
-"Escape with her.",
-"Bring Nicole to the planning room in Stockyard."
-]
+"s": ["In the evening, drive to the Estates at Lake Bonner in Waning Sands (street: Mamey Circle). Nicole’s house is on the west side of the lake. Park a bit before it.", "There are guards in front of the house. Crouch between the houses to the back, along the path by the lake and through the garden gate to the back door.", "Lucia guards the door. With Jason, sneak past the guards inside to Nicole in her office.", "After the scene, pick Nicole up and quietly leave the house with her.", "Stay out of the guards’ sight until it says \"Bring Nicole to the planning room\" at the bottom.", "Stow Nicole at the back: open the truck bed or trunk and press \"Stow: Nicole\" (square). Then get in.", "Drive to the planning room in Stockyard, through the gate into the yard."],
+"t": "✅ Tested ourselves (18.12.): it doesn’t work at the car door, Nicole keeps falling down there. It only works at the back of the car. When the guards are searching, wait between the houses and by the fence at the back. Without kills you get \"Non-lethal\"."
 },
 "Heist Planning": {
-"s": [
-"Return to Raul's planning room in Stockyard."
-]
+"s": ["For us this played by itself as a cutscene as soon as Nicole was in the planning room in Stockyard. Raul talks her into joining the team.", "At the end Jason and Lucia get their task: get weapons. For that, meet Brian at Skeeter’s on the edge of the Grassrivers.", "After that Nicole joins the phone group \"Sinfrontera\" and the new icon appears on the map."],
+"t": "✅ Tested ourselves (19.12.): do \"Meet Brian\" next, things don’t continue without that mission."
 },
 "Company Property": {
 "s": [
+"Meet Brian at Skeeter’s near Hamlet (new icon on the map).",
 "Follow Brian to the airfield near Hamlet.",
 "Load the weapon crates into the truck.",
 "Escape with Pete.",
