@@ -27,7 +27,7 @@ window.EXTRAS.waffen = [
 ["w-mahi-nipper-38", "Mahi Nipper .38", ["Scorpio Mahi Nipper .38"], "Pistolen und Revolver", "found", "", ["mahi-nipper-38"]],
 ["w-martha-s-1992", "Martha's 1992", ["Martha's 1922 Pistol", "Duke Arms Marthas 1922"], "Pistolen und Revolver", "found", "", ["martha-s-1922-pistol"]],
 ["w-money-bag-1992", "Money Bag 1992", ["Money Bag 1922", "Duke Arms Geldsack 1922"], "Pistolen und Revolver", "found", "", ["money-bag-and-deadringer-1922-pistols"]],
-["w-monty-s-1992", "Monty's 1992", [], "Pistolen und Revolver", "?", "Kapitel 3, Mission „The Missing Link“: im Fotoraum am Boden (verpassbar)", []],
+["w-monty-s-1992", "Monty's 1922", ["Montys Pistole 1922", "Monty's 1992"], "Pistolen und Revolver", "?", "Kapitel 3, Mission „The Missing Link“: im Fotoraum am Boden (verpassbar)", []],
 ["w-nite-raptor-k17", "Nite Raptor K17", ["Klose Nite Raptor K17"], "Pistolen und Revolver", "buy", "Black Eagle Ammu-Nation, Balsero, 2.050 $", ["nite-raptor-k17"]],
 ["w-honky-tonk-mustang-357", "Honky Tonk Mustang .357", ["Duke Arms Honky Tonk Mustang .357"], "Pistolen und Revolver", "buy", "Phil's Ammu-Nation, Southside, 3.780 $", ["honky-tonk-mustang-357"]],
 ["w-the-patriarch-drx", "The Patriarch DRX", ["Schlamm, der Patriarch (DRX)"], "Pistolen und Revolver", "found", "", ["the-patriarch-drx"]],

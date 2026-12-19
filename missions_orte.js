@@ -429,6 +429,8 @@ window.MISSION_SERIES = {
 "Company Property": { title: "Triff dich mit Brian: Waffen von Pete holen", dir: "serien/raul-brian/", n: 37, date: "19.12." },
 "Raul's Next Job": { title: "Rauls Anruf: 15 % Anteil", dir: "serien/raul-anruf/", n: 9, date: "19.12." },
 "Safe Word": { title: "Safeword: Gils Tresor holen und knacken", dir: "serien/raul-safeword/", n: 47, date: "19.12." },
+"The Missing Link": { title: "Triff Andrea: Monty und das fehlende Puzzleteil", dir: "serien/raul-andrea/", n: 47, date: "19.12." },
+"dominator-gt": { label: ["Vapid Dominator GT holen und umbauen", "Getting and tuning the Vapid Dominator GT"], title: "Vapid Dominator GT: Fundort, Anmelden und Umbau", dir: "serien/mustang/", n: 33, date: "19.12.", ns: 1, pics: [3,12,24,32] },
 "Silent Hill Hotel": { title: "Silent Hill im Marbelle Hotel (mit Lucia)", dir: "serien/silent-hill/", n: 34, date: "16.12." },
 "Real Easter Egg on the Tower": { title: "Echtes Osterei auf dem Sendemast (mit Lucia)", dir: "serien/osterei-mast/", n: 33, date: "16.12." },
 "Killer Clown Elevator": { title: "Killer-Clown im Aufzug (Haymarket)", dir: "serien/killer-clown/", n: 28, date: "16.12." },

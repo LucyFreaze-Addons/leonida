@@ -141,7 +141,7 @@ window.MISSIONS_RAW = `
 3|-|Raul's Next Job|main|-|Raul|-
 3|65|Ride Or Die (Meet Dre'Quan)|main|Jason|Dre'Quan|DWNPLY im Eris-Laden
 3|68|Safe Word (Steal the Practice Safe)|main|-|-|Vorbereitung Kartell-Überfall. ⚠️ Gil's Kalinga aus dem Safe mitnehmen
-3|67|The Missing Link (Meet Andrea)|main|Lucia|Andrea|⚠️ Heißt im Spiel zuerst „Triff Andrea“ und startet nur mit Lucia. Monty treffen. ⚠️ Montys 1992-Pistole im Fotoraum aufheben
+3|67|The Missing Link (Meet Andrea)|main|Lucia|Andrea|⚠️ Heißt im Spiel zuerst „Triff Andrea“ und startet nur mit Lucia. Monty treffen. ⚠️ Montys Pistole 1922 im Fotoraum aufheben
 3|69|Cooties (Shoot the Music Video)|main|-|-|Fotos und Auto. Belohnung: Bae-Luxe's Schläger
 3|70|South Leonida Real Estate (Meet Mia)|main|Lucia|Mia|Treffen mit M7
 3|-|This is a Free Call From… (Pick up Shayna)|timed|Lucia|Shayna|⏳ Sanduhr! Sofort abholen, wenn Lucias Anruf kommt (laut GTAbase in Kapitel 3)

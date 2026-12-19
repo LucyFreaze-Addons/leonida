@@ -175,7 +175,7 @@ Object.assign(window.EN, {
     'c3-halifax': {t:'Halifax: "Dubious Provenance"', w:'In part 1, hand over the statue right away. Otherwise parts 2 and 3 are lost, along with the money and the ’32 Hustler.'},
     'c3-passion': {t:'Book "Passion B.C."', w:'Bayside apartment, next to the bathtub.'},
     'c3-pricks': {t:'Book "Two Pricks in the Bush"', w:'Bayside apartment, table in front of the TV.'},
-    'c3-monty': {t:'Monty\'s 1992 pistol', w:'On the floor in the photo room.', until:'in "The Missing Link", before the mission ends'},
+    'c3-monty': {t:'Monty\'s 1922 pistol', w:'On the floor in the photo room.', until:'in "The Missing Link", before the mission ends'},
     'c3-growler': {t:'Vanessa\'s Pfister Growler', w:'Garage on Del Rio Boulevard, with a code.'},
     'c3-bag': {t:'Red drug bag ($3,500)', w:'At the end of the table in the apartment\'s first room.', until:'in "Bricked Up", before you leave the room'},
     'c3-kalinga': {t:'Gil’s Kalinga (Unique Weapon)', w:'From the safe, along with cash.', until:'in the mission "Safe Word"'},
