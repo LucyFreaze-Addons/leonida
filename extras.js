@@ -3,6 +3,7 @@
 window.EXTRAS = {
 autos: [
  {id:'growler', t:'Vanessas Pfister Growler (rosa)', ort:'La Perle, Garage am Del Rio Boulevard', wie:'Ab Kapitel 3: Laptop in der Bayside-Wohnung knacken (siehe „Laptop“), dann Garagen-Code 92665. Die Garage gehört danach dir.', hinweis:'Am besten gleich in Kapitel 3 holen, ob es danach noch geht, ist unklar. ✅ Selbst getestet (04.12.): Laptop geknackt, Garage geöffnet, Growler geholt.', serie:'growler', m:'pfister-growler-vanessa-s'},
+ {id:'ganado', t:'Jasons Vapid Ganado (Auto aus Kapitel 1)', ort:'East Hamlet, McClane Garage an der Palmetto Avenue, neben dem Waffenladen Big Shots', wie:'Erst nach der Story: Garage öffnen und einsteigen, das Auto ist nicht abgeschlossen. Danach gehört es dir, die Garage auch.', hinweis:'Am Ende von Kapitel 1 ist der Ganado weg, hier bekommst du ihn zurück. Quelle: vice.com (30.11.).', u:1, m:'mcclane-garage'},
  {id:'penumbra-ff', t:'Maibatsu ’97 Penumbra FF (grün, Paul-Walker-Hommage)', ort:'Vespucci Island, Garage einer Villa Richtung Vice Beach', wie:'Alarm an der Wand ausschalten, dann Garagenschalter. Mit dem Slim Jim von Moses (Kapitel 2) oder Scheibe einschlagen und kurzschließen. Anmelden bei Moses oder im Pay ’n’ Spray.', hinweis:'Von allen Quellen bestätigt. Im Kofferraum ist ein Easter Egg.', m:'maibatsu-penumbra-ff-paul-walker-tribute'},
  {id:'emerus-red', t:'Progen Emerus „Royal Ruby“ (rotes Hypercar)', ort:'Vespucci Island, Garage der Vespucci-Villa am Neptune Circle', wie:'Garage am Eingang der Villa, bewacht. Anmelden kostet etwa 30.000 $.', hinweis:'Laut einer Quelle mit Nitro und ohne Peilsender.', m:'progen-royal-ruby-emerus'},
  {id:'emerus-purple', t:'Progen Emerus „Purple Drank“ (mit Nitro)', ort:'Waxman Island, Container bei Chatfield Storage & Logistics', wie:'Im Container auf dem bewachten Hof. Anmelden im Pay ’n’ Spray, etwa 29.000 $.', u:1, m:'progen-purple-drank-emerus'},
@@ -171,7 +172,7 @@ window.EXTRAS.klassen = ['Hypercars','Sportwagen','Tuner & Drift','Muscle-Cars',
   const K = {
     'emerus-red':'Hypercars','emerus-purple':'Hypercars','thrax':'Hypercars','thrax-trailer':'Hypercars',
     'growler':'Sportwagen','tsunami-zorrusso':'Sportwagen','coquette':'Sportwagen','sultan':'Sportwagen','ult-cheetah':'Sportwagen',
-    'penumbra-ff':'Tuner & Drift','penumbra-shirley':'Tuner & Drift','drifter-elegy':'Tuner & Drift','pixel-elegy':'Tuner & Drift','gtaplus-elegy':'Tuner & Drift',
+    'ganado':'SUVs, Geländewagen & Pick-ups','penumbra-ff':'Tuner & Drift','penumbra-shirley':'Tuner & Drift','drifter-elegy':'Tuner & Drift','pixel-elegy':'Tuner & Drift','gtaplus-elegy':'Tuner & Drift',
     'turbo-ruiner':'Muscle-Cars','firebug':'Muscle-Cars','gin-tulip':'Muscle-Cars','vamos':'Muscle-Cars','devils-rope':'Muscle-Cars','driveshaft':'Muscle-Cars',
     'sentinel':'Klassiker','stanier':'Klassiker','hustler':'Klassiker',
     'toros':'SUVs, Geländewagen & Pick-ups','applesauce':'SUVs, Geländewagen & Pick-ups','crawler-nancy':'SUVs, Geländewagen & Pick-ups','caracara':'SUVs, Geländewagen & Pick-ups','bison-sheriff':'SUVs, Geländewagen & Pick-ups','ult-buggy':'SUVs, Geländewagen & Pick-ups',

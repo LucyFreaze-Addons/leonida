@@ -84,7 +84,7 @@ window.PROZ = (() => {
     const a = alle(), p = summe(), fertig = a.filter(z => quote(z) >= 1).length;
     let h = `<div class="sum"><div class="big">≈ ${num(p)} %</div><div class="c">${fertig} / ${a.length} ${T('Punkte fertig', 'items done')} · ${T('nach deinen Haken und Zählern', 'by your ticks and counters')}</div><div class="pbar" style="margin-top:8px"><i style="width:${p}%"></i></div></div>
       <div class="chips">${[['', T('Alle', 'All')], ['no', T('Noch offen', 'Still open')], ['ok', T('Erledigt', 'Done')]].map(f => `<button class="chip${filt === f[0] ? ' on' : ''}" data-pzf="${f[0]}">${f[1]}</button>`).join('')}</div>
-      <div class="s">${T('Tippe einen Punkt an, dann siehst du alles einzeln. Was du in der App schon abgehakt hast, ist hier auch erledigt, und umgekehrt.', 'Tap an item to see everything one by one. What you already ticked in the app is done here too, and the other way round.')}</div>`;
+      <div class="s">${T('Tippe einen Punkt an, dann siehst du alles einzeln. Was du in der App schon abgehakt hast, ist hier auch erledigt, und umgekehrt. Im Spiel gibt es diese Seite erst, wenn alle Kapitel fertig sind.', 'Tap an item to see everything one by one. What you already ticked in the app is done here too, and the other way round. In the game this page only appears once all chapters are finished.')}</div>`;
     for (const [t, zs] of G) {
       const w = zs.filter(z => { const q = quote(z); return !filt || (filt === 'ok' ? q > 0 : q < 1); });
       if (!w.length) continue;

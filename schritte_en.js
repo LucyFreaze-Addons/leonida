@@ -799,9 +799,10 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "Unfinished Business": {"i": "Not a mission with a map marker but the last free time before the finale.", "s": ["Finish what is open and deposit money into Family Savings.", "Pay Abe's second fee ($150,000, see \"Pay Abe's Fee\").", "Wait for Abe's call, then go to his office in Downtown."], "t": "The law firm mentions $2 million in Family Savings. It is not required, the finale also starts with less (PowerPyx had $500,000). You do need it for the best ending."},
 "Protective Custody": {"i": "Giorgio betrays them. Jason and Lucia are arrested separately and fight corrupt cops.", "s": ["Save manually first, in a free slot.", "Deposit all remaining money into Family Savings.", "Go to Abe's office in Downtown. At the door the game asks: \"Proceed\" or \"Postpone\".", "After \"Proceed\", \"Protective Custody\" and the finale run back to back."], "t": "🔒 After \"Proceed\" there is no saving, free roam or depositing until the credits. For the best ending you need $2 million in Family Savings beforehand, with Abe's $150,000 on top. Cash and checking count as lost (one player kept them), Family Savings stays. After the credits you can free roam again."},
 "The End of the Road": {
+"s": ["First bring the relationship to 4/4 and save manually in a slot of its own.", "Play the finale. After the credits you are free to roam again, with money, cars and houses.", "The finale marker stays on the map. There you can start it again and choose differently.", "Now the 100% completion page is available too: Progress → Stats."],
 "i": "Finale.",
 "c": "The ending depends on choices, relationship, criminal profile and money.",
-"t": "💾 Save manually first. Staying under \"Incorrigible\" keeps all endings open."
+"t": "💾 Save manually first. Staying under \"Incorrigible\" keeps all endings open. After the story only the relationship is fixed, the criminal profile can still change. Endings that need a different relationship therefore only work with an older save. One source says you need an older save for other endings as well, so better save."
 },
 "Cooties": {
 "i": "Shoot the music video: take photos and get a car.",
