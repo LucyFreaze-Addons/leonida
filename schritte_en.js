@@ -552,9 +552,8 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "c": "Buy the sneakers, take them or steal them from the storeroom (ground floor, changing rooms)."
 },
 "Raul's Next Job": {
-"s": [
-"Answer Raul's call."
-]
+"s": ["Wait for Raul’s call and answer it. He estimates the loot in the vault at about 5 to 8.5 million.", "Jason and Lucia are to get 15% of it. After that, wait until the group \"Sinfrontera\" gets in touch."],
+"t": "✅ Tested ourselves (19.12.): for us the call came with Lucia, shortly after \"Meet Brian\". Then it continued with \"Safe Word\"."
 },
 "Sinfrontera National Bank": {
 "s": ["Drive to the Sinfrontera National Bank in Downtown together and go in.", "Follow Jason through the hall to the standing table by the counters and lean on it.", "Raul wants to know how the bank is secured. Turn on focus mode (L3 and R3 together), aim with L2 and press R1 to \"Examine\".", "This is what we found: 1) a guard (purple in focus), 2) the staff at the counters, 3) the undercover guard, the man in the light shirt at the next table, 4) the elevator with the biometric scanner, it is the only way to the vault, 5) the cameras on the ceiling above the counters (red in focus).", "When Raul says that’s enough: look up, then follow Jason up the stairs to the seating area with the SNB screens and sit down.", "Raul poses as a customer and meets Nicole Park’s colleague. The job is clear: get Nicole Park, she designed the vault."],
@@ -569,23 +568,15 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "t": "✅ Tested ourselves (19.12.): do \"Meet Brian\" next, things don’t continue without that mission."
 },
 "Company Property": {
-"s": [
-"Meet Brian at Skeeter’s near Hamlet (new icon on the map).",
-"Follow Brian to the airfield near Hamlet.",
-"Load the weapon crates into the truck.",
-"Escape with Pete.",
-"Protect the cargo.",
-"Return to the planning room and land the plane."
-],
-"t": "Every lost crate means fewer explosives for \"Hidden Charges\"."
+"s": ["Meet Brian at Skeeter’s near Hamlet and talk to him (new icon on the map).", "Follow Brian, get into his truck and drive the short way to the airfield.", "Wait for Pete’s plane. Then carry the green weapon crates from the plane to the truck bed.", "The IAA attacks. Brian and Lucia drive off with the cargo, Jason fights his way out with Pete. Stay in cover and follow Pete through the hall and the woods.", "The small plane is in the hangar. Pete can’t fly, so Jason takes off: full throttle and don’t slow down.", "With Lucia, fend off the pursuers from the truck bed so that no crates fall off.", "Drive the truck back to the planning room in Stockyard.", "Finally land the damaged plane with Jason, away from the airport. Felipe takes the crates at the planning room."],
+"t": "✅ Tested ourselves (19.12.): if the plane gets shot up too badly during takeoff, the mission fails. We crashed when landing in the field, the second time it worked on the strip under the bridge. Two of six crates were lost. Every lost crate means fewer explosives for \"Hidden Charges\"."
 },
 "Safe Word": {
-"s": [
-"Drive to Gil's villa in Peacock Estates and find a way in."
-],
-"t": "⚠️ Take Gil’s Kalinga .50 and $1,500 from the safe. Don't quit the safe-cracking practice early."
+"s": ["Go to the planning room in Stockyard. Nicole needs a safe to practice on, there is one in Gil’s villa.", "Drive the truck from the yard to Gil’s villa in Peacock Estates.", "With Jason, crouch through the gate and go right past the hedge and the cars to the back of the house. A film shoot is going on there, and Jason is mistaken for the pool boy.", "Play along: clean the pool with the net, help with the sunscreen and hit Rodney. Then the game asks whether you join the shoot, you can decline.", "During the break go into the villa and to Gil’s office. Take the remote from the desk, then the picture on the wall moves aside and the safe is there.", "Open the window. Lucia throws in the strap, Jason fastens it to the safe. Then step on the gas with R2 and rip the safe out.", "Escape with the safe in tow. With some swing you can hurl it at pursuers. Lose the police and drive to Felipe.", "Cracking the safe, part 1: drilling. Hold R2 only lightly and stay in the area shown.", "Part 2: borescope. Follow the red and white cable to its end without touching anything, hook it at the ring with R2 and then secure it with X.", "Take the weapon and the money from the safe. Practice again if you like."],
+"t": "✅ Tested ourselves (19.12.): you have 1:40 minutes for the cable. If you touch walls or the cable, the picture gets distorted and you lose the signal. It worked slowly and with distance: first to the middle, then around the corner to the end of the cable. ⚠️ Take Gil’s Kalinga .50 and $1,500 from the safe. After that the messages for \"Cooties\" and \"The Missing Link\" came."
 },
 "The Missing Link": {
+"s": ["After \"Safe Word\" Raul writes in the group \"Sinfrontera\": with Lucia only, go to Andrea at Sloppy Molly’s in Watson Bay."],
 "i": "Lucia meets Monty (through Andrea).",
 "t": "⚠️ Monty's 1992 pistol lies on the floor in the photo room, pick it up before the mission ends."
 },
