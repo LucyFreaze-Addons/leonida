@@ -82,7 +82,7 @@ window.MISSION_CHAIN = Object.assign(window.MISSION_CHAIN || {}, {"President Rus
 /* Rauls Reihe (Wunsch Cheffe 19.12.): Brian (Triff die Heders) als Anfang, alle weiteren Raul-Missionen aus Kapitel 3 eingerückt darunter.
    MISSION_ORD merkt sich die Story-Reihenfolge für „Als Nächstes“. Der Überfall selbst bleibt am Kapitelende (Punkt ohne Rückkehr). */
 (() => {
-  const A = 'Meet the Heders', K = ['Car Service', 'First Impressions', 'Crosstown Traffic', 'Credit Check', "Raul's Next Job", 'Sinfrontera National Bank', 'Security Expert', 'Heist Planning', 'Company Property', 'The Missing Link', 'Safe Word', 'Hidden Charges'];
+  const A = 'Meet the Heders', K = ['Car Service', 'First Impressions', 'Crosstown Traffic', 'Credit Check', 'Sinfrontera National Bank', 'Security Expert', 'Heist Planning', 'Company Property', "Raul's Next Job", 'Safe Word', 'The Missing Link', 'Hidden Charges'];
   const bs = l => (l.split('|')[2] || '').replace(/ \(.*\)$/, '').trim();
   let L = (window.MISSIONS_RAW || '').split('\n');
   window.MISSION_ORD = {}; L.forEach((l, i) => { const p = l.split('|'); if (p[2]) window.MISSION_ORD['ms:' + p[0] + '|' + p[2]] = i; });

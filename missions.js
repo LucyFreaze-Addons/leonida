@@ -14,6 +14,8 @@ window.MISSIONS_RAW = `
 1|-|Steal the Scooter|sf|-|Shirley|⚠️ Verpassbar, nur in Kapitel 1. Belohnung Penumbra in die Garage fahren
 1|8|Hey Arnold!|main|Jason|Meet Brian|Verfolgung mit Brian und Cal, mit einer Entscheidung
 1|9|Island Dreams|main|Jason|Work for Kenton|Tauchen, 3 Schätze
+1|-|Search the Dive Sites|sf|Jason|Kenton|7 Tauchplätze in drei Runden, 5 davon reichen für 100 %. Zählt nicht für die Strangers-Trophäe
+1|-|Check in with Kenton|sf|Jason|Kenton|Kurze Szene im Laden, danach kommen drei neue Tauchplätze. Zählt nicht für die Strangers-Trophäe
 1|10|Feng Shui|main|Jason|Meet Cal|Möbel schleppen mit Cal
 1|-|Pick up Groceries & Drop Off Groceries|opt|Jason|-|Vor „Coming Home“, Lucia freut sich
 1|-|Buy Flowers|opt|Jason|-|Vor „Coming Home“, Lucia freut sich
@@ -59,6 +61,7 @@ window.MISSIONS_RAW = `
 2|39|Breakfast Run|main|Lucia & Jason|Check on Jason|Mehrere Überfälle
 2|40|Coffee Break|main|Jason & Lucia|-|Zwischen Jason und Lucia wechseln, 4 Aufgaben
 2|-|Thrillbillies (Check Out the Mud Club)|sf|-|Billy|Billy 1, Mud Club. Lieber im Motel-Kapitel machen
+2|-|Collect the Dominator Buggy|sf|-|Wyman|Nur Ultimate Edition. Schaltet Wymans Projektautos frei. Zählt nicht für die Strangers-Trophäe
 2|-|Twist Wrist, Smash, Grab (Join Billy on a Job)|sf|-|Billy|Billy 2
 2|-|Hit Avery Pawn|opt|-|Coffee Break|-
 2|-|Hit Kingpin Bowling|opt|-|-|Trophäe „Let's Go Bowling“, Spezialwaffe Gutterball
@@ -91,6 +94,8 @@ window.MISSIONS_RAW = `
 3|50|Here, Kitty Kitty (Speak with Tyrone)|main|Jason|Tyrone|Charles finden, ohne Geld für Bestechung
 3|-|Take Out Kitty Litter (Kitty Litter Labs)|sf|-|Tyrone|-
 3|-|Spin On This (Shut Down the Labs)|sf|-|Tyrone|Trophäe „Spin On This!“
+3|-|Collect Tyrone's Gift|sf|Jason|Tyrone|Goldene W-10 Maschinenpistole. Zählt nicht für die Strangers-Trophäe
+3|-|Tyrone's Robbery Tips|sf|Jason / Lucia|Tyrone|Vier Drogenverstecke in Vice City. Zählt nicht für die Strangers-Trophäe
 3|51|Send Money to Lorena|main|-|-|-
 3|52|Car Service (Steal The Car for Raul)|main|Lucia|Raul|Schafter V12. Startet die Raul-Reihe (nach „Triff die Heders“): Fahrdienst → Erste Eindrücke → Quer durch die Stadt → Kreditwürdigkeit
 3|57|First Impressions (Meeting with Raul)|main|-|Raul|Garagencode und Autotausch
@@ -129,14 +134,14 @@ window.MISSIONS_RAW = `
 3|-|Join a Street Race (Yago Quest 1)|sf|-|Yago|Zählt für die Strangers-Trophäe
 3|-|Bumper to Bumper (Mentor Yago)|sf|Jason|Yago|Yago 2
 3|-|Race Against Yago (Yago Quest 3)|timed|-|Yago|⏳ Sanduhr! Sofort starten, sonst weg (Strangers-Trophäe)
-3|-|Raul's Next Job|main|-|Raul|-
 3|62|Sinfrontera National Bank (Scope Out the Bank)|main|-|-|Vorbereitung Kartell-Überfall
 3|63|Security Expert|main|-|-|Vorbereitung Kartell-Überfall: Nicole aus dem Haus holen
 3|64|Heist Planning|main|-|-|Vorbereitung Kartell-Überfall
 3|66|Company Property (Meet Brian)|main|-|Brian|⚠️ Vorbereitungsmission: Ohne sie geht es mit Raul nicht weiter. Kommt direkt nach „Sicherheitsexpertin“ und Rauls Besprechung
+3|-|Raul's Next Job|main|-|Raul|-
 3|65|Ride Or Die (Meet Dre'Quan)|main|Jason|Dre'Quan|DWNPLY im Eris-Laden
-3|67|The Missing Link (Meet Andrea)|main|Lucia|Andrea|Monty treffen. ⚠️ Montys 1992-Pistole im Fotoraum aufheben
 3|68|Safe Word (Steal the Practice Safe)|main|-|-|Vorbereitung Kartell-Überfall. ⚠️ Gil's Kalinga aus dem Safe mitnehmen
+3|67|The Missing Link (Meet Andrea)|main|Lucia|Andrea|Monty treffen. ⚠️ Montys 1992-Pistole im Fotoraum aufheben
 3|69|Cooties (Shoot the Music Video)|main|-|-|Fotos und Auto. Belohnung: Bae-Luxe's Schläger
 3|70|South Leonida Real Estate (Meet Mia)|main|Lucia|Mia|Treffen mit M7
 3|-|This is a Free Call From… (Pick up Shayna)|timed|Lucia|Shayna|⏳ Sanduhr! Sofort abholen, wenn Lucias Anruf kommt (laut GTAbase in Kapitel 3)
