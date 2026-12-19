@@ -1461,7 +1461,7 @@ function stepsHtml(m){
 /* Suchtext je Reiter: bleibt, bis man ihn im Feld selbst löscht (Wunsch Cheffe 16.12.) */
 const ex = { qs: {}, get q(){ return this.qs[this.tab] || ''; }, set q(v){ this.qs[this.tab] = v; }, off: '', tab: LS.get('exTab','autos'), openOnly: false, fk: LS.get('exFk','') };
 function eur(n){ return n ? (LANG === 'en' ? '$' + n.toLocaleString('en-US') : n.toLocaleString(LOC) + ' $') : T('gratis','free'); }
-function exTabs(){ return [['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes',lxText('🔢 Codes')],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['profil',T('😈 Verbrecherprofil','😈 Criminal profile')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats',lxText('🎮 Cheats')],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['notiz',T('📝 Notizen','📝 Notes')],...(window.KLEID ? [['kleid',KLEID.tab()]] : []),...(window.TATTOOS ? [['tattoo','🖋️ Tattoos']] : []),['fort',T('📊 Fortschritt','📊 Progress')]]; }
+function exTabs(){ return [...(window.PROZ ? [['proz','📊 100 %']] : []),['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes',lxText('🔢 Codes')],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['profil',T('😈 Verbrecherprofil','😈 Criminal profile')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats',lxText('🎮 Cheats')],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['notiz',T('📝 Notizen','📝 Notes')],...(window.KLEID ? [['kleid',KLEID.tab()]] : []),...(window.TATTOOS ? [['tattoo','🖋️ Tattoos']] : []),['fort',T('📊 Fortschritt','📊 Progress')]]; }
 /* Sprung auf einen Eintrag, den der Suchtext verstecken würde: Text bleibt im Feld, die Suche ruht solange */
 function renderExtra(){
   const q = ex.q;
@@ -1639,6 +1639,8 @@ function renderExtraTab(){
     }
     if (q && !hits) h += `<div class="empty">${T('Keine Waffe gefunden.','No weapon found.')}</div>`;
     h += `<div class="c" style="margin-top:8px">${T('Haken = Waffe gefunden. Bei Waffen mit Kartenpunkt ist es derselbe Haken wie in der Liste „Spezialwaffen“ (dort nur die 117 Waffen mit Kartenpunkt). ⭐ = einzigartige Waffe. Namen und Fundorte nach gtapilot.com, gta6-maps.net, gtabase.com und meowdb.com (Stand 01.12.2026). Die Suche kennt englische und deutsche Namen, die Schreibweise kann im Spiel leicht abweichen (z. B. 1922/1992).','Checkmark = weapon found. For weapons with a map spot it is the same checkmark as in the "Unique Weapons" list (which only has the 117 weapons with a map spot). ⭐ = unique weapon. Names and locations from gtapilot.com, gta6-maps.net, gtabase.com and meowdb.com (as of 12/01/2026). The spelling in the game may differ slightly (e.g. 1922/1992).')}</div>`;
+  } else if (ex.tab === 'proz' && window.PROZ) {
+    h += PROZ.seite();
   } else if (ex.tab === 'fort' && E.fortschritt) {
     const F = E.fortschritt;
     const kPct = k => { const zs = k[4].filter(z => !z[4] || !z[4].startsWith('sum:') ); if (!zs.length) return null; return Math.floor(zs.reduce((a, z) => { const p = trValue(z[0]); return a + p.v / p.ziel; }, 0) / zs.length * 100); };
@@ -2574,6 +2576,7 @@ function wDone(w){ return w[6].length ? isFound(w[6][0]) : !!found['x:' + w[0]];
 function trAuto(kind){
   const E = window.EXTRAS || {};
   if (kind === 'medi' && E.medi) return E.medi.list.reduce((a, q) => a + mediDone(q), 0);
+  if (kind && kind.startsWith('pz:')) return window.PROZ ? PROZ.zahl(kind.slice(3)) : 0;
   if (kind === 'cards') { const sets = {}; for (const m of (byCat['collectible-cards'] || [])) { const k = m._set || ''; sets[k] = sets[k] || [0, 0]; sets[k][1]++; if (isFound(m.id)) sets[k][0]++; } return Object.values(sets).filter(x => x[1] && x[0] === x[1]).length; }
   if (kind === 'waink') return ['waink-landmarks','waink-curiosities','waink-sculptures'].reduce((a, c) => a + (byCat[c] || []).filter(m => isFound(m.id)).length, 0);
   if (kind === 'garagen' && E.garagen) return E.garagen.filter(g => g.art === 'kauf' && found['x:'+g.id]).length;
