@@ -802,7 +802,7 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "s": ["First bring the relationship to 4/4 and save manually in a slot of its own.", "Play the finale. After the credits you are free to roam again, with money, cars and houses.", "The finale marker stays on the map. There you can start it again and choose differently.", "Now the 100% completion page is available too: Progress → Stats."],
 "i": "Finale.",
 "c": "The ending depends on choices, relationship, criminal profile and money.",
-"t": "💾 Save manually first. Staying under \"Incorrigible\" keeps all endings open. After the story only the relationship is fixed, the criminal profile can still change. Endings that need a different relationship therefore only work with an older save. One source says you need an older save for other endings as well, so better save."
+"t": "💾 Save manually first. Staying under \"Incorrigible\" keeps all endings open. After the story the relationship is fixed. Endings that need a different relationship therefore only work with an older save. All endings are under Extras → 🎬 Endings."
 },
 "Cooties": {
 "i": "Shoot the music video: take photos and get a car.",

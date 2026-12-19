@@ -189,7 +189,7 @@ Object.assign(window.EN, {
     'c5-abe': {t:'💰 $150,000 for Abe’s second fee', w:'Comes after "Honest Abe", from checking. You can still free roam and deposit afterwards.'},
     'c5-buckme': {t:'$2 million in Family Savings (best ending)', w:'Abe’s $150,000 comes on top. Choose "Proceed" at Abe’s door only once everything is deposited.', until:'"Proceed" at Abe’s office door ("Protective Custody")'},
     'c5-save': {t:'💾 Save before the final mission', w:'After the credits you are back just before the finale and its marker stays on the map, so the finale can be replayed. Only the relationship of Jason and Lucia is fixed by then. With a save from before, it can still be changed too.'},
-    'c5-bez': {t:'❤️ Raise the relationship before the finale', w:'After the story the relationship of Jason and Lucia can no longer be changed, the criminal profile can. The best ending needs the highest level 4/4.', until:'"Proceed" at Abe’s office door ("Protective Custody")'}
+    'c5-bez': {t:'❤️ Raise the relationship before the finale', w:'After the story the relationship of Jason and Lucia can no longer be changed. The best ending needs the highest level 4/4.', until:'"Proceed" at Abe’s office door ("Protective Custody")'}
   }
 });
 })();

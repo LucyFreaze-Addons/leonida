@@ -605,7 +605,7 @@ const MISS = [
  {id:'c5-abe', ch:5, t:'💰 150.000 $ für Abes zweite Gebühr', w:'Kommt nach „Der ehrliche Abe“, vom Girokonto. Danach kannst du noch frei spielen und einzahlen.'},
  {id:'c5-buckme', ch:5, t:'2 Mio. $ auf dem Familiensparkonto (bestes Ende)', w:'Abes 150.000 $ kommen extra dazu. Erst wenn alles eingezahlt ist, an Abes Tür „Proceed“ wählen.', until:'„Proceed“ an Abes Bürotür („Schutzhaft“)'},
  {id:'c5-save', ch:5, t:'💾 Vor der letzten Mission speichern', w:'Nach dem Abspann bist du wieder kurz vor dem Finale, und die Markierung bleibt auf der Karte: Das Finale lässt sich also wiederholen. Nur die Beziehung von Jason und Lucia ist dann fest. Mit einem Spielstand von vorher bleibt auch sie änderbar.'},
- {id:'c5-bez', ch:5, t:'❤️ Beziehung vor dem Finale hochbringen', w:'Nach der Story lässt sich die Beziehung von Jason und Lucia nicht mehr ändern, das Verbrecherprofil schon. Für das beste Ende braucht es die höchste Stufe 4/4.', until:'„Proceed“ an Abes Bürotür („Schutzhaft“)'}
+ {id:'c5-bez', ch:5, t:'❤️ Beziehung vor dem Finale hochbringen', w:'Nach der Story lässt sich die Beziehung von Jason und Lucia nicht mehr ändern. Für das beste Ende braucht es die höchste Stufe 4/4.', until:'„Proceed“ an Abes Bürotür („Schutzhaft“)'}
 ];
 const MISS_BY_MARKER = {};
 for (const x of MISS) for (const id of (x.m||[])) MISS_BY_MARKER[id] = x;
@@ -1462,7 +1462,7 @@ function stepsHtml(m){
 /* Suchtext je Reiter: bleibt, bis man ihn im Feld selbst löscht (Wunsch Cheffe 16.12.) */
 const ex = { qs: {}, get q(){ return this.qs[this.tab] || ''; }, set q(v){ this.qs[this.tab] = v; }, off: '', tab: LS.get('exTab','autos'), openOnly: false, fk: LS.get('exFk','') };
 function eur(n){ return n ? (LANG === 'en' ? '$' + n.toLocaleString('en-US') : n.toLocaleString(LOC) + ' $') : T('gratis','free'); }
-function exTabs(){ return [...(window.PROZ ? [['proz','📊 100 %']] : []),['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes',lxText('🔢 Codes')],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['profil',T('😈 Verbrecherprofil','😈 Criminal profile')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats',lxText('🎮 Cheats')],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['notiz',T('📝 Notizen','📝 Notes')],...(window.KLEID ? [['kleid',KLEID.tab()]] : []),...(window.TATTOOS ? [['tattoo','🖋️ Tattoos']] : []),['fort',T('📊 Fortschritt','📊 Progress')]]; }
+function exTabs(){ return [...(window.PROZ ? [['proz','📊 100 %']] : []),['autos',T('🚗 Gratis-Autos','🚗 Free cars')],['fzg',T('🚙 Alle Fahrzeuge','🚙 All vehicles')],['gfz',T('🏁 Fahrzeug-Sammlung','🏁 Vehicle collection')],['codes',lxText('🔢 Codes')],['garagen',T('🏠 Garagen','🏠 Garages')],['geld',T('💰 Geld machen','💰 Make money')],['raub',T('🦹 Raubzüge','🦹 Robberies')],['profil',T('😈 Verbrecherprofil','😈 Criminal profile')],['radio','📻 Radio'],['stats',T('💪 Stärker werden','💪 Get stronger')],['laptop','💻 Laptop'],['medi','🧘 Meditation'],['cheats',lxText('🎮 Cheats')],['waffen',T('🔫 Waffen','🔫 Weapons')],['troph',T('🏆 Trophäen','🏆 Trophies')],['notiz',T('📝 Notizen','📝 Notes')],...(window.KLEID ? [['kleid',KLEID.tab()]] : []),...(window.TATTOOS ? [['tattoo','🖋️ Tattoos']] : []),...(window.ENDEN ? [ENDEN.tab()] : []),['fort',T('📊 Fortschritt','📊 Progress')]]; }
 /* Sprung auf einen Eintrag, den der Suchtext verstecken würde: Text bleibt im Feld, die Suche ruht solange */
 function renderExtra(){
   const q = ex.q;
@@ -1640,6 +1640,8 @@ function renderExtraTab(){
     }
     if (q && !hits) h += `<div class="empty">${T('Keine Waffe gefunden.','No weapon found.')}</div>`;
     h += `<div class="c" style="margin-top:8px">${T('Haken = Waffe gefunden. Bei Waffen mit Kartenpunkt ist es derselbe Haken wie in der Liste „Spezialwaffen“ (dort nur die 117 Waffen mit Kartenpunkt). ⭐ = einzigartige Waffe. Namen und Fundorte nach gtapilot.com, gta6-maps.net, gtabase.com und meowdb.com (Stand 01.12.2026). Die Suche kennt englische und deutsche Namen, die Schreibweise kann im Spiel leicht abweichen (z. B. 1922/1992).','Checkmark = weapon found. For weapons with a map spot it is the same checkmark as in the "Unique Weapons" list (which only has the 117 weapons with a map spot). ⭐ = unique weapon. Names and locations from gtapilot.com, gta6-maps.net, gtabase.com and meowdb.com (as of 12/01/2026). The spelling in the game may differ slightly (e.g. 1922/1992).')}</div>`;
+  } else if (ex.tab === 'enden' && window.ENDEN) {
+    h += ENDEN.seite();
   } else if (ex.tab === 'proz' && window.PROZ) {
     h += PROZ.seite();
   } else if (ex.tab === 'fort' && E.fortschritt) {
@@ -2674,5 +2676,6 @@ if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && (location.protoco
 <script src="bugs.js"></script>
 <script src="ideen.js"></script>
 <script src="prozent.js"></script>
+<script src="enden.js"></script>
 </body>
 </html>
