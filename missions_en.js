@@ -118,7 +118,7 @@ window.MISSION_HINT_EN = {
 "Heist Planning": "Cartel heist prep",
 "Ride Or Die (Meet Dre'Quan)": "DWNPLY in the Eris store",
 "Company Property (Meet Brian)": "⚠️ Prep mission: without it, things don’t continue with Raul. Comes right after \"Security Expert\" and Raul’s briefing",
-"The Missing Link (Meet Andrea)": "Meet Monty. ⚠️ Pick up Monty's 1992 pistol in the photo room",
+"The Missing Link (Meet Andrea)": "⚠️ Shows up in the game as \"Meet Andrea\" first and only starts with Lucia. Meet Monty. ⚠️ Pick up Monty's 1992 pistol in the photo room",
 "Safe Word (Steal the Practice Safe)": "Cartel heist prep. ⚠️ Take Gil's Kalinga from the safe",
 "Cooties (Shoot the Music Video)": "Photos and car. Reward: Bae-Luxe's bat",
 "South Leonida Real Estate (Meet Mia)": "Meeting with M7",
