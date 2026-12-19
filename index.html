@@ -1444,7 +1444,7 @@ function stepPlaces(base, i){
 function chainHtml(m){
   const b = mBase(m.name), c = (window.MISSION_CHAIN||{})[b]; if (!c) return '';
   const kopf = c.includes(b) ? T(`Teil ${c.indexOf(b)+1} von ${c.length}, der Reihe nach:`, `Part ${c.indexOf(b)+1} of ${c.length}, in this order:`) : T('Besteht aus diesen Missionen, der Reihe nach:','Made up of these missions, in this order:');
-  const kn = `<div class="links">${c.map((n, i) => { const x = MISSIONS.find(y => mBase(y.name) === n); if (!x) return ''; return `<button data-jm="${esc(n)}"${n===b?' style="font-weight:700;outline:2px solid #c792ff"':''}>${found[x.key]?'✓ ':''}${i+1}. ${esc(x.de || x.name)}</button>`; }).join('')}</div>`;
+  const kn = `<div class="links">${c.map((n, i) => { const x = MISSIONS.find(y => mBase(y.name) === n); if (!x) return ''; return `<button data-jm="${esc(n)}"${n===b?' style="font-weight:700;outline:2px solid #c792ff"':''}>${found[x.key]?'✓ ':''}${window.FOLGE && FOLGE.frei.has(n) ? '🔀' : i+1 + '.'} ${esc(x.de || x.name)}</button>`; }).join('')}</div>`;
   /* lange Reihen zugeklappt, sonst stehen die Knöpfe an jeder Mission im Weg */
   if (c.length > 6) return `<details class="s" style="margin-top:6px"${b===c[0]?' open':''}><summary>🔗 ${kopf}</summary>${kn}<div class="small">${T('Die Nummer mit # zeigt den Platz in der Story. Dazwischen kommen auch andere Missionen.','The number with # shows the place in the story. Other missions come in between.')}</div></details>`;
   return `<div class="s" style="margin-top:6px">🔗 ${kopf}</div>${kn}`;

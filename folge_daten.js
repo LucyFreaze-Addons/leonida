@@ -149,7 +149,7 @@ window.MISSION_NEED = {
 "Heist Planning": {b: ["Security Expert"], x: W.bg},
 "Company Property": {b: ["Security Expert"]},
 "Ride Or Die": {b: ["Credit Check", "Top Billing"], x: W.w, u: 1},
-"The Missing Link": {b: ["Company Property"], x: W.w},
+"The Missing Link": {b: ["Company Property", "Raul's Next Job"], x: W.w},
 "Safe Word": {b: ["Company Property", "Raul's Next Job"]},
 "Cooties": {b: ["Ride Or Die"], x: W.w},
 "South Leonida Real Estate": {b: ["Mami Knows Best"], x: W.w},

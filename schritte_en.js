@@ -576,7 +576,7 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "t": "✅ Tested ourselves (19.12.): you have 1:40 minutes for the cable. If you touch walls or the cable, the picture gets distorted and you lose the signal. It worked slowly and with distance: first to the middle, then around the corner to the end of the cable. ⚠️ Take Gil’s Kalinga .50 and $1,500 from the safe. After that the messages for \"Cooties\" and \"The Missing Link\" came."
 },
 "The Missing Link": {
-"s": ["After \"Safe Word\" Raul writes in the group \"Sinfrontera\": with Lucia only, go to Andrea at Sloppy Molly’s in Watson Bay."],
+"s": ["Wait for Raul’s message in the group \"Sinfrontera\". Then go with Lucia only to Andrea at Sloppy Molly’s in Watson Bay."],
 "i": "Lucia meets Monty (through Andrea).",
 "t": "⚠️ Monty's 1992 pistol lies on the floor in the photo room, pick it up before the mission ends."
 },
