@@ -1240,7 +1240,8 @@ const MISSIONS = (window.MISSIONS_RAW||'').trim().split('\n').filter(l => l && !
   const [ch,nr,name,type,who,giver,note] = l.split('|');
   const DE = window.MISSIONS_DE || {}, base = name.replace(/ \(.*\)$/,'').trim();
   const H = EN && window.MISSION_HINT_EN || {};
-  return {key:'ms:'+ch+'|'+name, ch:+ch, nr, name, de: EN ? lxMission(name, base) : (DE[name] || DE[base] || ''), type, who, giver, note: H[name] || H[base] || (window.LX ? lxText(note) : note), i};
+  /* Kapitel am 19.12. berichtigt: Schlüssel bleibt beim alten Kapitel, damit gesetzte Haken erhalten bleiben */
+  return {key:'ms:'+({'The Impaler':2,'Hometown Heroes':2,"Yasmani's Bank Jobs":3,'Tail the Security Van':3}[base] || ch)+'|'+name, ch:+ch, nr, name, de: EN ? lxMission(name, base) : (DE[name] || DE[base] || ''), type, who, giver, note: H[name] || H[base] || (window.LX ? lxText(note) : note), i};
 });
 const kap = { mode: LS.get('kapMode','mis'), filter: LS.get('kapFilter','all'), open: null, openOnly: LS.get('kapOpenOnly', false), steps: LS.get('kapSteps',''), jump: true, q: '' };
 /* Missionssuche (Wunsch Cheffe 13.12.): deutscher und englischer Name, Auftraggeber, Ort, Beschreibung und Schritte */
@@ -1317,7 +1318,7 @@ function renderKap(){
           h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'||m.type!=='main'&&(window.MISSION_SUB||{})[mBase(m.name)]?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
             <div class="txt">${msThumb(m)}<div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
             <div class="s"><span style="color:${t[1]}">${t[0]}</span>${m.type!=='egg'&&isEgg(m)?` · <span style="color:#ffb74d">🥚 Easter Egg</span>`:''}${dash(m.who)?' · 👤 '+esc(lxText(m.who)):''}${dash(m.giver)?' · 📍 '+esc(lxText(m.giver)):''}</div>
-            ${mWann(m)}${window.PLAN?PLAN.auf(m.name,m):''}${window.WZ?WZ.trMs(m.name):''}${window.IDEEN?IDEEN.msBug(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${chainHtml(m)}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
+            ${mWann(m)}${window.PLAN?PLAN.auf(m.name,m):''}${window.WZ?WZ.trMs(m.name):''}${window.IDEEN?IDEEN.msBug(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${window.FOLGE?FOLGE.html(m):''}${chainHtml(m)}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
         }
       }
       h += '</div>';
@@ -1416,7 +1417,7 @@ function gotoExtra(tab, id){
   flashEl(such());
 }
 function gotoMission(base){
-  const m = MISSIONS.find(x => mBase(x.name) === base); if (!m) { toast(T('Mission nicht gefunden','Mission not found')); return; }
+  const m = MISSIONS.find(x => x.name === base) || MISSIONS.find(x => mBase(x.name) === base); if (!m) { toast(T('Mission nicht gefunden','Mission not found')); return; }
   /* Suchtext und Filter bleiben stehen, die angesprungene Mission wird zusätzlich gezeigt (Wunsch Cheffe 16.12.) */
   kap.mode = 'mis'; kap.pin = m.key; if (!kap.open) kap.open = new Set(); kap.open.add(mCh(m));
   show('vKap'); flashEl(document.querySelector(`#vKap .item[data-ms="${CSS.escape(m.key)}"]`));
@@ -1794,7 +1795,7 @@ $('#vKap').addEventListener('click', e => {
     if (!e.target.closest('.chk')) return;
     const k2 = it.dataset.ms;
     if (!found[k2] && kap.steps === k2) { kap.steps = ''; LS.set('kapSteps', ''); }
-    msTick(k2, !found[k2]); renderKap(); return;
+    const neu = !found[k2]; msTick(k2, neu); renderKap(); if (neu && window.FOLGE) FOLGE.frage(k2, renderKap); return;
   }
   const x = MISS.find(y => y.id===it.dataset.mx); if (!x) return;
   if (e.target.closest('.chk')) {
@@ -2664,6 +2665,8 @@ if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && (location.protoco
 <script src="tattoos.js"></script>
 <script src="gebiete.js"></script>
 <script src="werkzeuge.js"></script>
+<script src="folge_daten.js"></script>
+<script src="folge.js"></script>
 <script src="bugs.js"></script>
 <script src="ideen.js"></script>
 </body>

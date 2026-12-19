@@ -79,10 +79,10 @@ Object.assign(window.MISSION_PLACE_LABEL_EN = window.MISSION_PLACE_LABEL_EN || {
 /* Untermissionen (Wunsch Cheffe 16.12.): {Untermission: Hauptmission}. Stehen eingerückt, die Suche zeigt immer beide. */
 window.MISSION_SUB = Object.assign(window.MISSION_SUB || {}, {'Project Rumba': "President Russo's Bunkers"});
 window.MISSION_CHAIN = Object.assign(window.MISSION_CHAIN || {}, {"President Russo's Bunkers": ["President Russo's Bunkers", 'Project Rumba'], 'Project Rumba': ["President Russo's Bunkers", 'Project Rumba']});
-/* Rauls Reihe (Wunsch Cheffe 19.12.): Fahrdienst als Anfang, alle weiteren Raul-Missionen aus Kapitel 3 eingerückt darunter.
+/* Rauls Reihe (Wunsch Cheffe 19.12.): Brian (Triff die Heders) als Anfang, alle weiteren Raul-Missionen aus Kapitel 3 eingerückt darunter.
    MISSION_ORD merkt sich die Story-Reihenfolge für „Als Nächstes“. Der Überfall selbst bleibt am Kapitelende (Punkt ohne Rückkehr). */
 (() => {
-  const A = 'Car Service', K = ['First Impressions', 'Crosstown Traffic', 'Credit Check', 'Sinfrontera National Bank', 'Security Expert', 'Heist Planning', 'Company Property', "Raul's Next Job", 'The Missing Link', 'Safe Word', 'Hidden Charges'];
+  const A = 'Meet the Heders', K = ['Car Service', 'First Impressions', 'Crosstown Traffic', 'Credit Check', "Raul's Next Job", 'Sinfrontera National Bank', 'Security Expert', 'Heist Planning', 'Company Property', 'The Missing Link', 'Safe Word', 'Hidden Charges'];
   const bs = l => (l.split('|')[2] || '').replace(/ \(.*\)$/, '').trim();
   let L = (window.MISSIONS_RAW || '').split('\n');
   window.MISSION_ORD = {}; L.forEach((l, i) => { const p = l.split('|'); if (p[2]) window.MISSION_ORD['ms:' + p[0] + '|' + p[2]] = i; });

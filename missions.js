@@ -8,8 +8,8 @@ window.MISSIONS_RAW = `
 1|3|Gear Up|main|Jason|Pick Up Another Gun|Waffen bei Ammu-Nation kaufen
 1|4|Unwanted Attention|main|Jason|Go See Cal|Auto vom Abschlepphof der Polizei holen
 1|5|Lab Fees|main|Jason|Collect Brian's Rent|-
-1|6|Pipework|main|Jason|Collect Mandy's Rent|Kommt nach den vier Aufträgen davor
 1|7|Just a Scratch|main|Jason|Fix Your Car|Auto kostenlos reparieren
+1|6|Pipework|main|Jason|Collect Mandy's Rent|Kommt nach den vier Aufträgen davor
 1|-|Get Shirley's Rum|sf|-|Shirley|⚠️ Verpassbar, nur in Kapitel 1. Zählt nicht für die Strangers-Trophäe
 1|-|Steal the Scooter|sf|-|Shirley|⚠️ Verpassbar, nur in Kapitel 1. Belohnung Penumbra in die Garage fahren
 1|8|Hey Arnold!|main|Jason|Meet Brian|Verfolgung mit Brian und Cal, mit einer Entscheidung
@@ -76,12 +76,11 @@ window.MISSIONS_RAW = `
 2|-|Steal Vehicles for Moses|sf|-|Moses|Zählt nicht für die Strangers-Trophäe
 2|-|Collect Moses' Gift|sf|-|Moses|Zählt nicht für die Strangers-Trophäe
 2|-|Bret's Hunting Decks|sf|-|Bret Vogel|Trophäe „Fair Game“
-2|-|The Impaler (Steal the Impaler)|sf|-|Billy|Zählt nicht für die Strangers-Trophäe
-2|-|Hometown Heroes (Join Billy on a Job)|sf|-|Billy|Trophäe „The Lone Rider“
 2|-|Peewees' Billboards|opt|-|Mr. Enigma|4 Peewees-Plakate mit WAiNK scannen, die Buchstaben ergeben BELVILLE. Dann in der Peewees-Filiale Belville mit der Filialleitung reden: Kappe und T-Shirt „Mr. Enigma x Peewees“
 2|43|Checking Out|main|Jason & Lucia|Move to Vice City|🔒 Ab hier kein Zurück, Ende von Kapitel 2. Motel-Karten und -Magazine vorher holen
 3|44|Welcome to Vice City|main|-|-|Erster Tag in Vice City
 3|45|Dealer's Choice (Go See Dre'Quan)|main|Jason|Dre'Quan|Entscheidung: gestreckt oder rein
+3|-|Encrypted Hard Drive|main|-|-|-
 3|46|Meet the Heders (Meet Brian & Lori)|main|-|Brian & Lori|Doppel-Date
 3|47|Dubious Provenance (Visit the Antique Store)|main|-|Antiquitätenladen|⚠️ Halifax die Statue gleich geben, sonst fallen Teil 2 und 3 weg. ✅ Selbst getestet (04.12.)
 3|-|Find Halifax (Dubious Provenance part 2)|part|Jason / Lucia|Antiquitätenladen|✅ Schritte selbst getestet (03.12.). Kommt erst nach etwas Spielzeit (andere Missionen spielen oder schlafen), Halifax meldet sich nicht von selbst
@@ -93,7 +92,6 @@ window.MISSIONS_RAW = `
 3|-|Take Out Kitty Litter (Kitty Litter Labs)|sf|-|Tyrone|-
 3|-|Spin On This (Shut Down the Labs)|sf|-|Tyrone|Trophäe „Spin On This!“
 3|51|Send Money to Lorena|main|-|-|-
-3|-|Encrypted Hard Drive|main|-|-|-
 3|52|Car Service (Steal The Car for Raul)|main|Lucia|Raul|Schafter V12. Startet die Raul-Reihe (nach „Triff die Heders“): Fahrdienst → Erste Eindrücke → Quer durch die Stadt → Kreditwürdigkeit
 3|57|First Impressions (Meeting with Raul)|main|-|Raul|Garagencode und Autotausch
 3|59|Crosstown Traffic (Meet Raul / Meet Karim)|main|Lucia / Jason|Raul / Karim|Mit der U-Bahn zurück zum Boot, je Figur anders
@@ -128,13 +126,15 @@ window.MISSIONS_RAW = `
 3|-|Mansion Thrax (Steal the Truffade Thrax)|sf|-|Randy|-
 3|-|Delivery Day (Meet Randy)|sf|-|Randy|Trophäe „Supply & Demand“
 3|-|Collect the Tempesta|sf|-|Randy|-
+3|-|Join a Street Race (Yago Quest 1)|sf|-|Yago|Zählt für die Strangers-Trophäe
+3|-|Bumper to Bumper (Mentor Yago)|sf|Jason|Yago|Yago 2
 3|-|Race Against Yago (Yago Quest 3)|timed|-|Yago|⏳ Sanduhr! Sofort starten, sonst weg (Strangers-Trophäe)
+3|-|Raul's Next Job|main|-|Raul|-
 3|62|Sinfrontera National Bank (Scope Out the Bank)|main|-|-|Vorbereitung Kartell-Überfall
 3|63|Security Expert|main|-|-|Vorbereitung Kartell-Überfall: Nicole aus dem Haus holen
 3|64|Heist Planning|main|-|-|Vorbereitung Kartell-Überfall
 3|66|Company Property (Meet Brian)|main|-|Brian|⚠️ Vorbereitungsmission: Ohne sie geht es mit Raul nicht weiter. Kommt direkt nach „Sicherheitsexpertin“ und Rauls Besprechung
 3|65|Ride Or Die (Meet Dre'Quan)|main|Jason|Dre'Quan|DWNPLY im Eris-Laden
-3|-|Raul's Next Job|main|-|Raul|-
 3|67|The Missing Link (Meet Andrea)|main|Lucia|Andrea|Monty treffen. ⚠️ Montys 1992-Pistole im Fotoraum aufheben
 3|68|Safe Word (Steal the Practice Safe)|main|-|-|Vorbereitung Kartell-Überfall. ⚠️ Gil's Kalinga aus dem Safe mitnehmen
 3|69|Cooties (Shoot the Music Video)|main|-|-|Fotos und Auto. Belohnung: Bae-Luxe's Schläger
@@ -142,10 +142,10 @@ window.MISSIONS_RAW = `
 3|-|This is a Free Call From… (Pick up Shayna)|timed|Lucia|Shayna|⏳ Sanduhr! Sofort abholen, wenn Lucias Anruf kommt (laut GTAbase in Kapitel 3)
 3|71|Hidden Charges (Prepping the Explosives)|main|-|-|Vorbereitung Kartell-Überfall
 3|72|Bricked Up (Return to the Apartment)|main|-|-|⚠️ Rote Drogentasche (3.500 $) im ersten Raum mitnehmen
-3|-|Join a Street Race (Yago Quest 1)|sf|-|Yago|Zählt für die Strangers-Trophäe
 3|-|Buddy? (Check on Kyle)|sf|-|Kyle|Ende der Kyle-Reihe
-3|-|Bumper to Bumper (Mentor Yago)|sf|Jason|Yago|Yago 2
 3|-|Mall Rats (Join Billy on a Job)|sf|nur allein|Billy|Billy 3, zählt für die Trophäe
+3|-|The Impaler (Steal the Impaler)|sf|-|Billy|Zählt nicht für die Strangers-Trophäe
+3|-|Hometown Heroes (Join Billy on a Job)|sf|-|Billy|Trophäe „The Lone Rider“
 3|-|Brother To Brother (Back up Yago)|sf|Jason|Yago|Ende der Yago-Reihe
 3|-|Maritime Dispute (Stop by Kenton's Shop)|sf|-|Kenton|Ab Kapitel 3, Trophäe „This Was No Boat Accident“
 3|-|Climbing the Cellerichain (Teil 1–3)|sf|Lucia|Andy|Zählt nicht für die Strangers-Trophäe
@@ -156,8 +156,6 @@ window.MISSIONS_RAW = `
 3|-|Yasmani's ATM Jobs|timed|-|Yasmani|⏳ Sanduhr! Am selben Spieltag machen, an dem Yasmanis Nachricht kommt: Die Automaten sind nur einen Tag voll
 3|-|Yasmani's Payday Loan Jobs|sf|-|Yasmani|-
 3|-|Steal the Gold Blammer|sf|-|Yasmani|Kann man auslassen
-3|-|Yasmani's Bank Jobs|sf|-|Yasmani|Kann man auslassen
-3|-|Tail the Security Van|sf|-|Yasmani|-
 3|-|Dunk's Robbery Tips|sf|-|Dunk|-
 3|-|The Unknown Stuntman|sf|-|Papa Audacity|Zählt für die Strangers-Trophäe
 3|-|Trial by Tire (Meet the AudaCity Engineer)|sf|-|Papa Audacity|Zählt für die Strangers-Trophäe
@@ -190,25 +188,27 @@ window.MISSIONS_RAW = `
 4|-|Blood Sweat and Gear (Work Out)|main|Lucia|-|-
 4|83|Too Much Baggage (Scope Out the Airport)|main|Jason|-|Flughafen auskundschaften
 4|84|Watch It (Meet Dre'Quan)|main|Jason|Dre'Quan|-
-4|85|Cash Injections (Hang Out With Nate)|main|Lucia|Nate|-
 4|86|Amateur Hour (Workout)|main|Lucia|-|-
 4|-|Call Nate|main|Lucia|Nate|-
+4|85|Cash Injections (Hang Out With Nate)|main|Lucia|Nate|-
 4|87|Dirty Work (Deal with Raina)|main|-|Raina|-
 4|-|Nate Will Be in Touch (Help Kordell's Crew)|main|-|Kordell|-
 4|88|Adventures in Babysitting (Work Security for Andrés)|main|Jason|Andrés|-
 4|-|Rafa's Kidnapping|main|Jason|-|-
 4|89|Fresh Evidence (Meet Dre'Quan)|main|Jason|Dre'Quan|-
-4|90|Power Play (Help Kordell's Crew)|main|Lucia|Kordell|🔒 Beendet „Bad Driver!“
 4|91|Child's Play (Rescue Rafa from Kidnappers)|main|-|-|-
-4|92|Headliners (Help With The Launch Party)|main|-|-|-
+4|90|Power Play (Help Kordell's Crew)|main|Lucia|Kordell|🔒 Beendet „Bad Driver!“
 4|93|Close Surveillance (Spy on the Bodybuilders)|main|Jason|-|-
 4|94|Delivery Method (Help Andrea)|main|Jason|Andrea|-
 4|95|Team Building (Meet Kordell)|main|Lucia|Kordell|-
 4|96|Fully Catered (Steal a Catering Truck)|main|-|-|-
+4|92|Headliners (Help With The Launch Party)|main|-|-|-
 4|-|Heist Plans in Place|main|-|-|Vorbereitung Flughafen-Überfall
 4|97|VCIA Takedown (Start the Airport Heist)|main|-|-|Flughafen-Überfall. ⚠️ Francisco's LMG 6 vor dem Van aufheben
 4|98|Tie Up Loose Ends|main|-|-|-
 4|-|That's Where The Money Is… (Wait at the Cafe)|opt|-|Yasmani|-
+4|-|Tail the Security Van|sf|-|Yasmani|-
+4|-|Yasmani's Bank Jobs|sf|-|Yasmani|Kann man auslassen
 4|-|Call Valentina Back|main|-|Valentina|-
 4|-|Dre'Quan's Gift|opt|-|Dre'Quan|-
 4|-|The Last Mile: Passing the Torch (Recover Pete's Plane)|sf|Jason|Pilot Pete|Spezialwaffe Pete's KZ-59, Safe-Code 3718
