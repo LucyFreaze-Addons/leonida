@@ -59,7 +59,8 @@ window.EXTRAS.fortschritt = {
       ['fp-billard', 'Billard-Gegner geschlagen', 7, 'Gegner', '', '100 %: 5 von 7'],
       ['fp-minigolf', 'Minigolf-Plätze', 3, 'Plätze', '', '100 %: 2 von 3'],
       ['fp-basketball', 'Basketballkörbe', 100, 'Körbe', 'cat:basketball', '100 %: 90 von 100'],
-      ['fp-stunts', 'Stunts', 397, 'Stunts', '', '100 %: 300 von 397']
+      ['fp-stunts', 'Stunts', 397, 'Stunts', '', '100 %: 300 von 397'],
+      ['fp-bret', 'Brets Ziel-Decks (Jagd)', 15, 'Decks', '', '100 %: alle 15']
     ]],
     ['kontakte', '📇', 'Kontakte', 'Leute, die bei dir kaufen oder dir etwas liefern. Im Spiel gibt es hier keine Zähler.', []],
     ['gangs', '💀', 'Gangs', 'Gang-Operationen in ganz Leonida ausheben.', [

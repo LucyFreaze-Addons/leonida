@@ -59,7 +59,8 @@ window.EXTRAS.fortschritt = {
       ['fp-billard', 'Pool opponents beaten', 7, 'opponents', '', '100%: 5 of 7'],
       ['fp-minigolf', 'Mini golf courses', 3, 'courses', '', '100%: 2 of 3'],
       ['fp-basketball', 'Basketball hoops', 100, 'hoops', 'cat:basketball', '100%: 90 of 100'],
-      ['fp-stunts', 'Stunts', 397, 'stunts', '', '100%: 300 of 397']
+      ['fp-stunts', 'Stunts', 397, 'stunts', '', '100%: 300 of 397'],
+      ['fp-bret', 'Bret’s Target Decks (hunting)', 15, 'decks', '', '100%: all 15']
     ]],
     ['kontakte', '📇', 'Contacts', 'People who buy from you or deliver something to you. There are no counters here in the game.', []],
     ['gangs', '💀', 'Gangs', 'Bust gang operations all over Leonida.', [

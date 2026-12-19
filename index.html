@@ -1318,7 +1318,7 @@ function renderKap(){
           h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'||m.type!=='main'&&(window.MISSION_SUB||{})[mBase(m.name)]?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
             <div class="txt">${msThumb(m)}<div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
             <div class="s"><span style="color:${t[1]}">${t[0]}</span>${m.type!=='egg'&&isEgg(m)?` · <span style="color:#ffb74d">🥚 Easter Egg</span>`:''}${dash(m.who)?' · 👤 '+esc(lxText(m.who)):''}${dash(m.giver)?' · 📍 '+esc(lxText(m.giver)):''}</div>
-            ${mWann(m)}${window.PLAN?PLAN.auf(m.name,m):''}${window.WZ?WZ.trMs(m.name):''}${window.IDEEN?IDEEN.msBug(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${window.FOLGE?FOLGE.html(m):''}${chainHtml(m)}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
+            ${mWann(m)}${window.PLAN?PLAN.auf(m.name,m):''}${window.PROZ?PROZ.ms(m):''}${window.WZ?WZ.trMs(m.name):''}${window.IDEEN?IDEEN.msBug(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${window.FOLGE?FOLGE.html(m):''}${chainHtml(m)}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
         }
       }
       h += '</div>';
@@ -1642,7 +1642,7 @@ function renderExtraTab(){
   } else if (ex.tab === 'fort' && E.fortschritt) {
     const F = E.fortschritt;
     const kPct = k => { const zs = k[4].filter(z => !z[4] || !z[4].startsWith('sum:') ); if (!zs.length) return null; return Math.floor(zs.reduce((a, z) => { const p = trValue(z[0]); return a + p.v / p.ziel; }, 0) / zs.length * 100); };
-    h += `<div class="card lap"><div class="s">${esc(F.info)}</div></div><div class="fgrid">`;
+    h += `${window.PROZ?PROZ.karte():''}<div class="card lap"><div class="s">${esc(F.info)}</div></div><div class="fgrid">`;
     for (const k of F.karten) { const p = kPct(k); h += `<button class="fk${ex.fk === k[0] ? ' on' : ''}" data-fk="${k[0]}"><div class="i">${k[1]}</div><div class="n">${esc(k[2])}</div><div class="p">${p === null ? T('ohne Zähler','no counters') : p + ' %'}</div>${p === null ? '' : `<div class="pbar"><i style="width:${p}%"></i></div>`}</button>`; }
     h += `</div>`;
     h += sbox(T('Zähler suchen (z. B. Rennen, Flamingos, Stunts)','Search counters (e.g. races, flamingos, stunts)'));
@@ -2186,7 +2186,7 @@ function openPopup(id){
   const f = isFound(id), tip = TIPS[id];
   const p = $('#popup');
   p.innerHTML = `<button class="x">✕</button><div class="t">${esc(m._de||m.title)}${newIds[id]?`<span class="badge">${T('NEU','NEW')}</span>`:''}</div>${enLine(m)}
-    <div class="small">${catIcon(m.category,'')} ${esc(catInfo(m.category)[1])} · ${esc(reg)}</div>
+    <div class="small">${catIcon(m.category,'')} ${esc(catInfo(m.category)[1])} · ${esc(reg)}</div>${window.PROZ?PROZ.ort(m):''}
     ${mediOf(id)?`<div class="links">${mediBtns(mediOf(id))}</div>`:''}${kapHint(id)}${tip?`<div class="tip">${esc(tip)}</div>`:''}${markerSer(m.id)}${descHtml(m)}${fundHtml(id)}${m.category === 'collectible-cards' ? (m._dupOf && !m._hide ? `<div class="links"><button data-jp="${esc(m._dupOf)}">📍 ${T('Anderer möglicher Fundort','Other possible spot')}</button></div>` : altHtml(m)) : ''}${picsHtml(id)}${srcHtml(id)}
     <div class="row"><button class="${f?'':'ok'}" id="pf">${f?T('↺ Doch nicht gefunden','↺ Not found after all'):T('✓ Gefunden','✓ Found')}</button><button id="pc">📷 ${T('Foto','Photo')}</button><button id="pw">🌐 ${T('Fan-Karte','Fan map')}</button><button id="pl">📋 ${T('Liste','List')}</button></div>${canOwn(m)?`<div class="row"><button id="po"${isOwned(id)?' class="ok"':''}>${isOwned(id)?'🔑 ✓ '+T('In Besitz','Owned'):'🔑 '+T('Als „In Besitz“ markieren','Mark as owned')}</button></div>`:''}`;
   p.querySelector('.small img') && (p.querySelector('.small img').style.cssText='width:16px;height:16px;vertical-align:-3px');
@@ -2669,5 +2669,6 @@ if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && (location.protoco
 <script src="folge.js"></script>
 <script src="bugs.js"></script>
 <script src="ideen.js"></script>
+<script src="prozent.js"></script>
 </body>
 </html>
