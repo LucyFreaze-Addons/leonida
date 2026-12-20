@@ -1268,6 +1268,7 @@ function updateKapBadge(){
   b.textContent = n; b.style.display = n ? 'block' : 'none';
 }
 function dash(s){ return s && s !== '-' ? s : ''; }
+function karteHtml(m){ const k = !EN && (window.MISSION_KARTE || {})[mBase(m.name)]; return k ? `<div class="small">🎮 Karte im Spiel${k[0] === '!' ? ':' : ' etwa:'} „${esc(k.replace('!', ''))}“</div>` : ''; }
 function renderKap(){
   bgApply();
   const cur = LS.get('chapter', 1);
@@ -1321,7 +1322,7 @@ function renderKap(){
           const MD = EN && window.MISSION_DESC_EN || window.MISSION_DESC || {};
           const desc = MD[m.name] || MD[m.name.replace(/ \(.*\)$/,'').trim()] || '';
           h += `<div class="item${d?' found':''}${ponr?' ponr-item':''}${sub?' sub':''}${m.type==='car'||m.type!=='main'&&(window.MISSION_SUB||{})[mBase(m.name)]?' car':''}" data-ms="${esc(m.key)}"><button class="chk">✓</button>
-            <div class="txt">${msThumb(m)}<div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}
+            <div class="txt">${msThumb(m)}<div class="t">${dash(m.nr)?`<span class="small">#${esc(m.nr)} </span>`:''}${esc(m.de||m.name)}</div>${showEn()&&m.de&&m.de!==m.name?`<div class="small">🇬🇧 ${esc(m.name)}</div>`:''}${karteHtml(m)}
             <div class="s"><span style="color:${t[1]}">${t[0]}</span>${m.type!=='egg'&&isEgg(m)?` · <span style="color:#ffb74d">🥚 Easter Egg</span>`:''}${dash(m.who)?' · 👤 '+esc(lxText(m.who)):''}${dash(m.giver)?' · 📍 '+esc(lxText(m.giver)):''}</div>
             ${mWann(m)}${window.PLAN?PLAN.auf(m.name,m):''}${window.PROZ?PROZ.ms(m):''}${window.WZ?WZ.trMs(m.name):''}${window.IDEEN?IDEEN.msBug(m.name):''}${desc?`<div class="mdesc">${esc(desc)}</div>`:''}${window.FOLGE?FOLGE.html(m):''}${chainHtml(m)}${linksHtml(m)}${dash(m.note)?`<div class="s" style="color:#d9cdee;margin-top:3px">${esc(m.note)}</div>`:''}${stepsHtml(m)}</div></div>`;
         }
