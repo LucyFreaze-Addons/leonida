@@ -72,7 +72,7 @@ function teile(maxV){
   for (const k of p.l) A.push(c => { c.l.push(k); c.lt = sec(p.t); return () => c.l.pop(); });
   const rein = n => e => A.push(c => { c[n].push(e); return () => c[n].pop(); });
   alt(p.g).forEach(rein('p'));
-  for (const [n, o] of [['tp', trProg], ['mv', msMove]]) for (const k in o) A.push(c => { (c.x[n] = c.x[n] || {})[k] = o[k]; return () => { delete c.x[n][k]; if (!Object.keys(c.x[n]).length) delete c.x[n]; }; });
+  for (const [n, o] of [['tp', trProg], ['mv', msMove], ['mt', Object.fromEntries(Object.entries(LS.get('msMoveT', {})).map(([k, t]) => [k, sec(t)]))]]) for (const k in o) A.push(c => { (c.x[n] = c.x[n] || {})[k] = o[k]; return () => { delete c.x[n][k]; if (!Object.keys(c.x[n]).length) delete c.x[n]; }; });
   alt(found).forEach(([k, t]) => rein('f')([k, t])); alt(gone).forEach(([k, t]) => rein('g')([k, t]));
   const neu = () => ({l: [], lt: 0, p: [], f: [], g: [], x: {}}), L = [neu()], kopf = adr().length, passt = c => segBits(maxV, kopf, Math.ceil(bytes(c, T0, 0, 0).length / 7) * 17) <= datCw(maxV) * 8; let leer = true;
   for (const a of A) { let c = L[L.length - 1]; const weg = a(c); if (!leer && !passt(c)) { weg(); L.push(c = neu()); a(c); } leer = false; }
@@ -87,7 +87,7 @@ function lies(s){
   const R = {}; for (const n of ['p', 'f', 'g']) { let v = T0; R[n] = []; for (let i = gv(); i > 0; i--) { const k = T.get(g4()); let x = gv(), w = 0; if (n === 'p') { w = x % 2; x = (x - w) / 2; } v -= x; if (k) R[n].push([k, v, w]); else if (n === 'f') fremd++; } }
   const jl = gv(), j = jl ? JSON.parse(new TextDecoder().decode(u.slice(p, p + jl))) : {}, lt = j.l || [];
   for (const n of ['p', 'f', 'g']) for (const [k, z, w] of R[n].concat(j.t && j.t[n] || [])) if (typeof k === 'string') (n === 'p' ? pl.g : d[n])[k] = (w ? -1 : 1) * z * 1000;
-  pl.l = pl.l.map(k => k === 0 ? lt.shift() : k).filter(Boolean); if (j.tp) d.tp = j.tp; if (j.mv) d.mv = j.mv; if (pl.l.length || Object.keys(pl.g).length) d.pl = pl;
+  pl.l = pl.l.map(k => k === 0 ? lt.shift() : k).filter(Boolean); if (j.tp) d.tp = j.tp; if (j.mv) d.mv = j.mv; if (j.mt) d.mt = Object.fromEntries(Object.entries(j.mt).map(([k, t]) => [k, +t * 1000])); if (pl.l.length || Object.keys(pl.g).length) d.pl = pl;
   return {d, nr, von, fremd};
 }
 
@@ -112,7 +112,7 @@ function nehmen(){
   const n = Object.keys(r.d.f).length, m = r.d.pl ? r.d.pl.l.length : 0;
   ask(`${T('Haken und Liste vom anderen Gerät übernehmen?','Apply checkmarks and list from the other device?')}${r.von > 1 ? `<br><b>${T('Code','Code')} ${r.nr} / ${r.von}</b>` : ''}<br>✓ <b>${n}</b> ${T('Haken im Code','checkmarks in the code')}${m ? `<br>⭐ <b>${m}</b> ${T('Einträge für „Als Nächstes“','entries for "Up next"')}` : ''}<br>${T('Es gilt immer die letzte Änderung.','The latest change always counts.')}${Object.keys(found).length ? '' : '<br>⚠️ ' + T('Hier sind noch keine Haken. Wenn das nicht stimmt, ist es der falsche Browser.','There are no checkmarks here yet. If that is wrong, this is the wrong browser.')}`, () => {
     const z = applySync(r.d), B = wlBox('', ''); B.box.querySelector('h2').textContent = '✅ ' + T('Übernommen','Applied');
-    B.say(`<b>${z.add}</b> ${T('neu','new')}, <b>${z.del}</b> ${T('weggenommen','removed')}${m ? `<br>⭐ ${T('Die Liste „Als Nächstes“ ist aktualisiert.','The list "Up next" is updated.')}` : ''}${r.nr < r.von ? `<br><br>👉 ${T('Jetzt am anderen Gerät den nächsten Code zeigen und scannen.','Now show the next code on the other device and scan it.')}` : ''}${r.fremd ? `<br><br>⚠️ <b>${r.fremd}</b> ${T('Einträge kennt diese Version noch nicht. Bitte Leonida hier neu laden und noch einmal scannen.','entries are unknown to this version. Please reload Leonida here and scan again.')}` : ''}`);
+    B.say(`<b>${z.add}</b> ${T('neu','new')}, <b>${z.del}</b> ${T('weggenommen','removed')}${z.mv ? `, 📅 <b>${z.mv}</b> ${T('verschoben','moved')}` : ''}${m ? `<br>⭐ ${T('Die Liste „Als Nächstes“ ist aktualisiert.','The list "Up next" is updated.')}` : ''}${r.nr < r.von ? `<br><br>👉 ${T('Jetzt am anderen Gerät den nächsten Code zeigen und scannen.','Now show the next code on the other device and scan it.')}` : ''}${r.fremd ? `<br><br>⚠️ <b>${r.fremd}</b> ${T('Einträge kennt diese Version noch nicht. Bitte Leonida hier neu laden und noch einmal scannen.','entries are unknown to this version. Please reload Leonida here and scan again.')}` : ''}`);
   }, null, T('Übernehmen','Apply'));
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-qrweg]')) { if (!Object.keys(found).length && !(window.PLAN && PLAN.get().length)) toast(T('Noch nichts abgehakt','Nothing checked yet')); else zeigen(false); } });

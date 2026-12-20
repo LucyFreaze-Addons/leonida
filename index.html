@@ -1235,6 +1235,20 @@ function mWann(m){
 }
 /* Nebenmissionen auf ein späteres Kapitel verschieben (nur Planung, Haken bleibt gleich) */
 let msMove = LS.get('msMove', {});
+/* Wann eine Mission verschoben (oder zurückgeschoben) wurde, steht in msMoveT: beim Abgleich gilt die letzte Änderung (gemeldet vom Cheffe 20.12.) */
+const mvOk = n => [1, 2, 3, 4, 5, 9].includes(+n);
+function mvMerge(mv, mt, off){
+  mv = mv || {}; mt = mt || {}; const T0 = LS.get('msMoveT', {}), now = Date.now(); let c = 0;
+  for (const k of new Set([...Object.keys(mv), ...Object.keys(mt)])) {
+    const n = mvOk(mv[k]) ? +mv[k] : undefined, t = +mt[k] > 0 ? Math.min(now, Math.max(1, +mt[k] + (off || 0))) : 0, a = msMove[k], ta = +T0[k] || 0;
+    /* ohne Zeitangabe (vor dem 20.12. verschoben): das spätere Kapitel gilt, „Nach der Story“ ist das späteste */
+    const nimm = t > ta || (t === ta && n !== undefined && (a === undefined || n > a)); if (!nimm) continue;
+    if (t) T0[k] = t;
+    if (n === a) continue;
+    if (n === undefined) delete msMove[k]; else msMove[k] = n; c++;
+  }
+  LS.set('msMoveT', T0); LS.set('msMove', msMove); return c;
+}
 function mCh(m){ const n = msMove[m.key]; return n === undefined || !mLater(m) ? m.ch : n; }
 const MTYPE = {main:[T('Haupt','Main'),'#3fd6e0'], part:[T('Teil der Hauptmission','Part of main mission'),'#3fd6e0'], car:[T('🚗 Randys Wunschliste','🚗 Randy’s wish list'),'#f9a825'], opt:[lxText('Optional'),'#4ade80'], sf:[lxText('Strangers & Freaks'),'#c792ff'], timed:[T('⏳ Sanduhr','⏳ Timed'),'#ff4fa3'], egg:[T('🥚 Easter Egg','🥚 Easter egg'),'#ffb74d']};
 const MISSIONS = (window.MISSIONS_RAW||'').trim().split('\n').filter(l => l && !l.startsWith('#')).map((l,i) => {
@@ -1785,7 +1799,7 @@ $('#vKap').addEventListener('change', e => {
   const sel = e.target.closest('[data-mv]'); if (!sel) return;
   const m = MISSIONS.find(x => x.key === sel.dataset.mv); if (!m) return;
   const n = +sel.value; if (n === m.ch) delete msMove[m.key]; else msMove[m.key] = n;
-  LS.set('msMove', msMove); renderKap(); updateKapBadge();
+  LS.set('msMove', msMove); LS.set('msMoveT', {...LS.get('msMoveT', {}), [m.key]: Date.now()}); renderKap(); updateKapBadge();
   toast(n === m.ch ? T('✓ Zurück in Kapitel ','✓ Back in chapter ') + m.ch : T(`✓ Verschoben nach ${n === 9 ? '„Jederzeit“' : 'Kapitel ' + n}`, `✓ Moved to ${n === 9 ? '"Anytime"' : 'chapter ' + n}`));
 });
 $('#vKap').addEventListener('toggle', e => {
@@ -2466,7 +2480,7 @@ async function sendProgressLink(keys){
 /* Haken, Zähler und verschobene Missionen trennen; nur was hier noch fehlt */
 function splitProgress(ids){
   const tps = ids.filter(x => x.startsWith('tp:')).map(x => { const p = x.split(':'); return [p[1], +p[2] || 0]; }).filter(([k, v]) => v > (+trProg[k] || 0));
-  const mvs = ids.filter(x => x.startsWith('mv:')).map(x => { const p = x.slice(3), n = p.split(':')[0]; return [p.slice(n.length + 1), +n]; }).filter(([k]) => msMove[k] === undefined);
+  const mvs = ids.filter(x => x.startsWith('mv:')).map(x => { const p = x.slice(3), n = p.split(':')[0]; return [p.slice(n.length + 1), +n]; }).filter(([k, n]) => mvOk(n) && !LS.get('msMoveT', {})[k] && (msMove[k] === undefined || n > msMove[k]));
   const haken = ids.filter(x => !x.startsWith('tp:') && !x.startsWith('mv:') && !x.startsWith('pl:'));
   const pls = window.PLAN ? PLAN.neu(ids.filter(x => x.startsWith('pl:')).map(x => x.slice(3))) : [];
   return {tps, mvs, pls, haken, neu: haken.filter(id => !found[id])};
@@ -2491,7 +2505,7 @@ window.addEventListener('storage', e => { if (!e.key || /^ls_(found|gone|trProg|
 document.addEventListener('visibilitychange', () => { if (!document.hidden) freshen(true); });
 window.addEventListener('pageshow', e => { if (e.persisted) freshen(true); });
 /* WLAN-Abgleich: je Haken gilt, was zuletzt gemacht wurde (abgehakt oder weggenommen) */
-const syncData = () => freshen() || JSON.stringify({now: Date.now(), f: found, g: gone, tp: trProg, mv: msMove, w: window.WZ ? WZ.syncOut() : null, pl: window.PLAN ? PLAN.syncOut() : null});   /* w = Notizen und Route (werkzeuge.js) */
+const syncData = () => freshen() || JSON.stringify({now: Date.now(), f: found, g: gone, tp: trProg, mv: msMove, mt: LS.get('msMoveT', {}), w: window.WZ ? WZ.syncOut() : null, pl: window.PLAN ? PLAN.syncOut() : null});   /* w = Notizen und Route (werkzeuge.js) */
 function applySync(d){
   freshen();
   const now = Date.now(), diff = now - (+d.now || now), off = Math.abs(diff) > 3000 ? diff : 0, at = v => Math.min(now, Math.max(1, (+v || 1) + off));
@@ -2499,13 +2513,13 @@ function applySync(d){
   for (const k in d.f || {}) { const t = at(d.f[k]); if (found[k]) found[k] = Math.max(+found[k] || 1, t); else if (!(gone[k] > t)) { found[k] = t; delete gone[k]; add++; } }
   for (const k in d.g || {}) { const t = at(d.g[k]); if (found[k]) { if (t > (+found[k] || 1)) { delete found[k]; gone[k] = t; del++; } } else gone[k] = Math.max(gone[k] || 0, t); }
   for (const k in d.tp || {}) if (+d.tp[k] > (+trProg[k] || 0)) trProg[k] = +d.tp[k];
-  for (const k in d.mv || {}) if (msMove[k] === undefined) msMove[k] = +d.mv[k];
+  const mv = mvMerge(d.mv, d.mt, off);
   if (del) LS.set('backupFound', {t: now, found: old});
   if (d.w && window.WZ) try { add += WZ.syncIn(d.w, off); } catch (e) {}
   if (d.pl && window.PLAN) try { PLAN.syncIn(d.pl, off); } catch (e) {}
-  goneSnap = null; LS.set('gone', gone); LS.set('trProg', trProg); LS.set('msMove', msMove); LS.set('found', found);
+  goneSnap = null; LS.set('gone', gone); LS.set('trProg', trProg); LS.set('found', found);
   updateHeader(); refreshViews(); if (curView === 'vMap') drawMarkers();
-  return {add, del};
+  return {add, del, mv};
 }
 async function takeProgressFromLink(){
   const h = location.hash; if (!h.startsWith('#f=')) return; freshen(true);

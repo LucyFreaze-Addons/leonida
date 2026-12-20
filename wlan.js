@@ -137,7 +137,7 @@ const wlGet = code => wlJoin('b', code, T('Bilder per WLAN holen','Get pictures 
 function wlSwap(dc, B, ok, bad, alive){
   let txt = '', here = null, there = null;
   const end = () => { if (here === null || there === null) return; ok();
-    const z = (n, x) => `${n}: <b>${x.add}</b> ${T('neu','new')}, <b>${x.del}</b> ${T('weggenommen','removed')}`;
+    const z = (n, x) => `${n}: <b>${x.add}</b> ${T('neu','new')}, <b>${x.del}</b> ${T('weggenommen','removed')}${x.mv ? `, 📅 <b>${x.mv}</b> ${T('verschoben','moved')}` : ''}`;
     B.say(T('✅ Fertig! Beide Geräte haben jetzt dieselben Haken.','✅ Done! Both devices now have the same checkmarks.') + `<br>${z(T('Hier','Here'), here)}<br>${z(T('Anderes Gerät','Other device'), there)}<br>${T('Du kannst das Fenster schließen.','You can close this window.')}`); };
   const start = async () => { try { if (alive) alive(); B.say(T('🔄 Haken werden abgeglichen …','🔄 Syncing checkmarks …')); const s = syncData(); for (let o = 0; o < s.length; o += 16000) dc.send('d' + s.slice(o, o + 16000)); dc.send('e'); } catch (x) { bad(); } };
   if (dc.readyState === 'open') start(); else dc.onopen = start;
@@ -146,7 +146,7 @@ function wlSwap(dc, B, ok, bad, alive){
     const m = String(e.data);
     if (m[0] === 'd') { txt += m.slice(1); if (txt.length > 5e6) { dc.close(); bad(); } }
     else if (m[0] === 'e') { const n = applySync(JSON.parse(txt)); dc.send('k' + JSON.stringify(n)); here = n; end(); }
-    else if (m[0] === 'k') { const x = JSON.parse(m.slice(1)); there = {add: +x.add || 0, del: +x.del || 0}; end(); }
+    else if (m[0] === 'k') { const x = JSON.parse(m.slice(1)); there = {add: +x.add || 0, del: +x.del || 0, mv: +x.mv || 0}; end(); }
   } catch (x) { bad(); } };
 }
 const wlSync = () => wlHost('h', T('Haken per WLAN abgleichen','Sync checkmarks via Wi-Fi'),
