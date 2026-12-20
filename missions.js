@@ -279,7 +279,7 @@ window.MISSIONS_DE = {
  'Credit Check':'Kreditwürdigkeit',"Clonin' Keys, Makin' GS":'Stiehl den Zorrusso für Randy','Ride Or Die':'Ride or die',"Raul's Next Job":'Rauls nächster Job',
  'Race Against Yago':'Rennen gegen Yago','Sinfrontera National Bank':'Sinfrontera National Bank','Security Expert':'Sicherheitsexpertin','Caught Slipping':'Falsche Adresse',
  'Heist Planning':'Planung des Überfalls','Company Property':'Firmeneigentum (Triff dich mit Brian)','Safe Word':'Safeword','The Missing Link':'Das fehlende Puzzleteil (Triff Andrea)',
- 'Mall Rats':'Einkaufszentrum-Ratten','Brother To Brother':'Von Bruder zu Bruder','Cooties':'Cooties','Hidden Charges':'Explosiver Empfang','Bricked Up':'Ziegelhagel',
+ 'Mall Rats':'Einkaufszentrum-Ratten','Brother To Brother':'Von Bruder zu Bruder','Cooties':'Cooties (Drehe das Musikvideo)','Hidden Charges':'Explosiver Empfang','Bricked Up':'Ziegelhagel',
  'South Leonida Real Estate':'South Leonida Real Estate','The Cartel Heist':'Der Kartellüberfall','Maritime Dispute':'Streit auf See',
  'Climbing the Cellerichain':'Die Cellerica-Leiter hinauf','Pay the Cellerica Fee':'Bezahle die Cellerica-Gebühr','Peach!':'Pfirsich!','Read the Label':'Lies das Etikett',
  'Puff Puff Pass':'Zug, Zug, weiter','Yasmani\'s ATM Jobs':'Yasmanis Geldautomaten-Jobs',"Yasmani's Payday Loan Jobs":'Yasmanis Kredithai-Jobs',

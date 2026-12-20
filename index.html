@@ -1275,10 +1275,14 @@ function renderKap(){
   let h = `<div class="sum"><div class="c">${T('Wir sind gerade in:','We are currently in:')}</div>
     <div class="chips" style="margin-top:6px">${CHAPTERS.map(c => `<button class="chip${c.n===cur?' on':''}" data-ch="${c.n}">${c.n?T('Kap. ','Ch. ')+c.n:T('Prolog','Prologue')}</button>`).join('')}</div>
     <div class="chips" style="flex-wrap:wrap">${[['mis',T('📜 Missionen','📜 Missions')],['miss',T('⚠️ Nicht verpassen','⚠️ Don\'t miss')],...(window.PLAN ? [['plan',PLAN.tab()]] : []),...(window.IDEEN ? [['verl',T('📜 Verlauf','📜 History')],['bug',T('🐞 Bekannte Fehler','🐞 Known bugs')]] : [])].map(m => `<button class="chip${kap.mode===m[0]?' on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>`;
+  /* Erledigte ausblenden gilt auch beim Suchen (Cheffe 20.12.), der Hinweis mit Knopf zeigt sie wieder */
+  const kq0 = kap.q.trim(), kWeg = m => kap.openOnly && found[m.key] && m.key !== kap.pin && !(kq0 && kap.alle === kq0);
   if (kap.mode==='mis') {
+    const weg = kq0 ? MISSIONS.filter(m => kWeg(m) && kapHit(m)).length : 0;
     h += `<div class="chips">${[['all',T('Alle','All')],['main',T('Haupt','Main')],['opt',lxText('Optional')],['sf',lxText('Strangers & Freaks')],['egg',lxText('🥚 Easter Eggs')],['timed',T('⏳ Sanduhr','⏳ Timed')]].map(f => `<button class="chip${kap.filter===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
       <input class="search" id="kq" type="search" placeholder="${T('🔍 Mission suchen (z. B. Spülung, Flush, Dr. Merle)','🔍 Search mission (e.g. Flush, Dr. Merle)')}" value="${esc(kap.q)}" style="margin-top:8px">
       <label class="tog"><input type="checkbox" id="kOpen"${kap.openOnly?' checked':''}>${T('Erledigte ausblenden','Hide completed')}</label>
+      ${weg ? `<div class="tip" style="margin:8px 0">⚠️ ${T('Erledigte Treffer ausgeblendet:','Completed hits hidden:')} ${weg} <button class="ownb" data-kalle>${T('Alle Treffer zeigen','Show all hits')}</button></div>` : ''}
       <div class="c" style="margin-top:6px"><span style="color:#4ade80">🕒 ${T('geht auch später','can wait')}</span> · <span style="color:#ff6b8b">⚠️ ${T('nur in diesem Kapitel','this chapter only')}</span> · ⏳ ${T('sofort machen','do it right away')}</div>`;
     const next = msNext(cur);
     if (next) h += `<div class="c" style="margin-top:8px">${T('Als Nächstes:','Up next:')} <b style="color:var(--text)">${esc(next.de||next.name)}</b>${dash(next.giver)?' · '+esc(lxText(next.giver)):''}</div>`;
@@ -1298,13 +1302,13 @@ function renderKap(){
     if (kap.mode==='mis') {
       const all = MISSIONS.filter(m => mCh(m)===c.n);
       const done = all.filter(m => found[m.key]).length;
-      const hits = kap.q.trim() ? all.filter(m => m.key === kap.pin || kapHit(m)).length : -1;
+      const hits = kap.q.trim() ? all.filter(m => m.key === kap.pin || !kWeg(m) && kapHit(m)).length : -1;
       if (hits === 0) continue;
       const isOpen = hits > 0 || kap.open.has(c.n);
       h += `<div class="chap${cls}"><h2 data-tog="${c.n}"><div>${isOpen?'▾':'▸'} ${c.name}${tag}${CH_SUB[c.n]?`<div class="small">${CH_SUB[c.n]}</div>`:''}</div><span>${done} / ${all.length}</span></h2>`;
       if (isOpen) {
         if (c.lock) h += `<div class="lock">🔒 ${T('Kein Zurück ab:','No way back from:')} ${esc(c.lock)}</div>`;
-        const shown = all.filter(m => m.key === kap.pin || (kap.q.trim() || (kap.filter==='all' || m.type===kap.filter || (kap.filter==='egg' && (isEgg(m) || eggSub(m)))) && !(kap.openOnly && found[m.key])) && kapHit(m));
+        const shown = all.filter(m => m.key === kap.pin || (kq0 || kap.filter==='all' || m.type===kap.filter || (kap.filter==='egg' && (isEgg(m) || eggSub(m)))) && !kWeg(m) && kapHit(m));
         if (!shown.length) h += `<div class="empty">${T('Nichts offen 🎉','Nothing left 🎉')}</div>`;
         for (const m of shown) {
           const d = !!found[m.key], t = MTYPE[m.type] || ['?','#888'];
@@ -1352,7 +1356,8 @@ function renderKap(){
   el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { kap.mode = b.dataset.mode; LS.set('kapMode', kap.mode); renderKap(); });
   el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { kap.filter = b.dataset.f; kap.pin = null; LS.set('kapFilter', kap.filter); renderKap(); });
   el.querySelectorAll('[data-tog]').forEach(b => b.onclick = () => { const n = +b.dataset.tog; if (kap.open.has(n)) kap.open.delete(n); else kap.open.add(n); renderKap(); });
-  const ko = $('#kOpen'); if (ko) ko.onchange = () => { kap.openOnly = ko.checked; kap.pin = null; LS.set('kapOpenOnly', kap.openOnly); renderKap(); };
+  { const ka = el.querySelector('[data-kalle]'); if (ka) ka.onclick = () => { kap.alle = kap.q.trim(); renderKap(); }; }
+  const ko = $('#kOpen'); if (ko) ko.onchange = () => { kap.openOnly = ko.checked; kap.pin = null; kap.alle = ''; LS.set('kapOpenOnly', kap.openOnly); renderKap(); };
   updateKapBadge();
 }
 /* Mission abgehakt = ihre Kartenpunkte auch (Wunsch Cheffe 17.12.). EIGEN: zählt im Spiel für sich, bekommt an der Mission einen eigenen Haken.
