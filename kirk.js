@@ -24,6 +24,7 @@ window.MISSION_TAGS = Object.assign(window.MISSION_TAGS || {}, {[K1]: tag, [K2]:
   'Haunted Car': 'geist geisterfrau nebelstraße nebel spukauto geist ghost la llorona nebel fog spuk',
   'Ratman Suit': 'ratman ratface batman kostüm costume anzug outfit furry superheld'});
 window.MARKER_TAGS = Object.assign(window.MARKER_TAGS || {}, Object.fromEntries([...FIG, 'skunk-apeology-101', 'skunk-ape-flyer', 'skunk-ape-poster', 'skunk-ape-sighting', 'easter-egg-skunk-ape-attack-video', 'bigfoot'].map(id => [id, tag])));
+Object.assign(window.MARKER_TAGS, Object.fromEntries(['voice-in-the-sewer','strange-voice-in-the-sewer','man-in-the-sewer','man-in-the-sewer-dna'].map(id => [id, 'gully mann im gully seltsame stimme nichtspüler noflushers wasserbehörde dna andrew node drain'])));
 Object.assign(window.MARKER_TAGS, Object.fromEntries(['vapid-dominator-gt','vapid-dealership','capri-classic'].map(id => [id, 'mustang ford mustang dominator gt cabrio convertible muscle car'])));
 window.MISSION_CHAIN = Object.assign(window.MISSION_CHAIN || {}, {[K1]: [K1, K2, K3], [K2]: [K1, K2, K3], [K3]: [K1, K2, K3]});
 

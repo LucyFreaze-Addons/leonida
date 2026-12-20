@@ -239,4 +239,5 @@ window.UPDATES = [
 ["20.12.", "03:20", "v", "Missionssuche: „Drehe das Musikvideo“ gehört zu „Cooties“ und wird jetzt gefunden. Auch viele andere Missionen findet man jetzt über den Namen, den die Missions-Karte im Spiel zeigt", "Mission search: many missions can now also be found by the German name shown on the in-game mission card"],
 ["20.12.", "04:19", "v", "An rund 80 Missionen steht jetzt „🎮 Karte im Spiel“: so heißt der Auftrag dort, zum Beispiel „Begleite Billy bei einem Job“. Bei „etwa“ ist der Name aus dem Englischen übersetzt", "Around 80 missions can be found by the German name of the in-game mission card (German version only)"],
 ["20.12.", "08:37", "v", "Zwei Kartennamen aus dem Spiel bestätigt: „Hole Shayna ab“ und „Kehre zum Apartment zurück“ (Ziegelhagel)", "Two in-game mission card names confirmed (German version only)"],
+["20.12.", "08:45", "n", "🕳️ Stimme aus dem Gully in Ocean Beach selbst getestet: Text und 8 eigene Bilder am Kartenpunkt. Die Suche findet alle vier Punkte auch mit „Gully“", "🕳️ Voice from the drain in Ocean Beach tested ourselves: text and 8 own pictures at the map point"],
 ];

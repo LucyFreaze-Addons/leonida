@@ -653,7 +653,7 @@ const ZEIT = {
 const zeitHtml = id => ZEIT[id] ? `<div class="wzl zeit">${esc(T(ZEIT[id][0], ZEIT[id][1]))} <small style="opacity:.75;font-weight:400">(${T('laut', 'per')} ${esc(ZEIT[id][2])})</small></div>` : '';
 W.zeit = zeitHtml;
 /* Texte, die mehrere Orte beschreiben (Anleitungen): keine Lage daraus raten */
-const LAGE_AUS = new Set(['st-lucia-lighthouse-ghosts', 'ghost-ship-lighthouse', 'the-ghost-ship', 'cursed-knife']);
+const LAGE_AUS = new Set(['st-lucia-lighthouse-ghosts', 'ghost-ship-lighthouse', 'the-ghost-ship', 'cursed-knife', /* Gully: man steht oben auf der Straße */ 'voice-in-the-sewer', 'strange-voice-in-the-sewer', 'man-in-the-sewer', 'man-in-the-sewer-dna']);
 function lageOf(id){
   if (id in lageCache) return lageCache[id];
   const m = byId[id]; let r = null;
