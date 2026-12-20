@@ -649,6 +649,21 @@ const PDB = {
 };
 function loadMyPics(){ return PDB.all().then(l => { myPics = {}; for (const v of l) (myPics[v.id] = myPics[v.id] || []).push(v); for (const id in myPics) myPics[id].sort((a,b) => a.t - b.t); }).catch(() => {}); }
 function myPicCount(){ return Object.values(myPics).reduce((a, l) => a + l.length, 0); }
+/* Seite neu zeichnen, ohne das Suchfeld anzufassen, in dem gerade getippt wird. Nimmt man es auch nur kurz heraus,
+   fügt die Handy-Tastatur das angefangene Wort noch einmal ein (gemeldet vom Cheffe 20.12.) */
+function neuZeichnen(el, h, id){
+  const q = document.activeElement, weg = (n, oben) => { const l = []; for (; n && n !== oben; n = n.parentNode) l.unshift(n); return l; };
+  if (!q || q.id !== id || !el.contains(q)) { el.innerHTML = h; return; }
+  const t = document.createElement('div'); t.innerHTML = h; const n = t.querySelector('#' + id), A = weg(q, el), B = n ? weg(n, t) : [];
+  if (!n || A.length !== B.length || A.some((x, i) => x.tagName !== B[i].tagName)) { el.innerHTML = h; return; }
+  let o = el, m = t;
+  A.forEach((a, i) => {
+    const b = B[i]; for (const x of [...o.childNodes]) if (x !== a) x.remove();
+    const l = [...m.childNodes], j = l.indexOf(b); a.before(...l.slice(0, j)); a.after(...l.slice(j + 1));
+    if (a !== q) { for (const x of [...a.attributes]) if (!b.hasAttribute(x.name)) a.removeAttribute(x.name); for (const x of b.attributes) a.setAttribute(x.name, x.value); }
+    o = a; m = b;
+  });
+}
 function refreshViews(){
   if (curView === 'vList') renderList(); else if (curView === 'vExtra') renderExtra(); else if (curView === 'vKap') renderKap(); else if (curView === 'vData') renderData();
   if (map.sel && $('#popup').style.display === 'block') openPopup(map.sel);
@@ -1361,9 +1376,8 @@ function renderKap(){
   }
   if (chs.length) h += `<div class="small">${T('Quellen','Sources')}: powerpyx.com, games.gg, promptowy.com, game-checklists.com, vifieldguide.com (${T('Stand','as of')} 27.11.2026). ${T('Reihenfolge und Namen weichen je nach Quelle leicht ab.','Order and names differ slightly between sources.')}</div>`;
   if (kap.mode==='mis' && kap.q.trim() && !MISSIONS.some(kapHit)) h += `<div class="empty">${T('Keine Mission gefunden','No mission found')}</div>`;
-  const el = $('#vKap'), st = el.scrollTop, oldQ = document.activeElement && document.activeElement.id === 'kq' ? document.activeElement : null;
-  el.innerHTML = h;
-  if (oldQ) { const nq = el.querySelector('#kq'); if (nq) { nq.replaceWith(oldQ); oldQ.focus(); } }
+  const el = $('#vKap'), st = el.scrollTop;
+  neuZeichnen(el, h, 'kq');
   el.scrollTop = st;
   { const kq = el.querySelector('#kq'); if (kq) kq.oninput = () => { kap.q = kq.value; kap.pin = null; clearTimeout(renderKap.t); renderKap.t = setTimeout(() => renderKap(), 250); }; }
   if (kap.jump && kap.steps && kap.mode === 'mis' && curView === 'vKap') { kap.jump = false; const d = el.querySelector(`details.steps[open]`); if (d) d.closest('.item').scrollIntoView({block:'start'}); }
@@ -1751,10 +1765,8 @@ function renderExtraTab(){
     h += row(id, `<div class="t">🚗 ${T('Growler geholt','Got the Growler')}</div>`, L.m);
     h += `<div class="c">${T('Bisher ist nur dieser eine Laptop mit Passwort bekannt. Weitere Computer-Codes stehen unter „Codes“ (z. B. CLEAVES im Krabbenlabor).','So far only this one laptop with a password is known. More computer codes are under "Codes" (e.g. CLEAVES in the crab lab).')}</div>`;
   }
-  const st = el.scrollTop, oldQ = document.activeElement && document.activeElement.id === 'xq' ? document.activeElement : null;
-  el.innerHTML = h;
-  /* Beim Tippen das alte Suchfeld behalten (Handy-Tastatur, Leerzeichen, Cursor) */
-  if (oldQ) { const nq = el.querySelector('#xq'); if (nq) { nq.replaceWith(oldQ); oldQ.focus(); } }
+  const st = el.scrollTop;
+  neuZeichnen(el, h, 'xq');
   el.scrollTop = st;
   el.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { ex.tab = b.dataset.x; LS.set('exTab', ex.tab); renderExtra(); el.scrollTop = 0; });
   el.querySelectorAll('[data-kl]').forEach(b => b.onclick = () => { ex.kl = b.dataset.kl; renderExtra(); });
@@ -1907,11 +1919,11 @@ function renderCats(el){
     html += `<button class="cat${a===b?' done':''}" data-cat="${c}">${catIcon(c,'ic')}<div class="n">${esc(catInfo(c)[1])}</div>
       <div class="c">${a} / ${b}${a===b?' ✓':''}${OWN_CATS.has(c)?` · 🔑 ${(byCat[c]||[]).filter(m => isOwned(m.id)).length}`:''}</div><div class="bar"><i style="width:${b?a/b*100:0}%"></i></div>${nNew?`<span class="badge">+${nNew} ${T('neu','new')}</span>`:''}</button>`;
   }
-  el.innerHTML = `
+  neuZeichnen(el, `
     <input class="search" id="gq" type="search" placeholder="${T('🔍 Alles durchsuchen (z. B. Vicki, Tresor, Nipper)','🔍 Search everything (e.g. Vicki, safe, Nipper)')}" value="${esc(list.q)}">
     <div class="chips">${GROUPS.map(g => `<button class="chip${g[0]===list.group?' on':''}" data-g="${g[0]}">${g[1]}</button>`).join('')}</div>
     <div class="sum"><div class="big">${f} / ${t}</div><div class="c">${T(GROUPS.find(g=>g[0]===list.group)[1] + ' erledigt', 'Done: ' + GROUPS.find(g=>g[0]===list.group)[1])}</div><div class="bar"><i style="width:${t?f/t*100:0}%"></i></div></div>
-    <div class="cats">${html}</div>`;
+    <div class="cats">${html}</div>`, 'gq');
   el.querySelectorAll('.chip').forEach(b => b.onclick = () => { list.group=b.dataset.g; LS.set('group',list.group); renderList(); });
   el.querySelectorAll('.cat').forEach(b => b.onclick = () => { if (b.dataset.xjump) { ex.tab = b.dataset.xjump; LS.set('exTab', ex.tab); show('vExtra'); $('#vExtra').scrollTop = 0; return; } list.mode='items'; list.cat=b.dataset.cat; list.pin=null; list.region=''; list.limit=300; renderList(); el.scrollTop=0; });
   $('#gq').oninput = e => { list.q = e.target.value; };
@@ -2005,14 +2017,14 @@ function renderItems(el, partial){
   const bindMore = () => { const more = $('#more'); if (more) more.onclick = () => { list.limit += 300; const s=el.scrollTop; renderList(); el.scrollTop=s; }; };
   /* Beim Tippen nur Ergebnisse neu zeichnen, das Suchfeld bleibt stehen (Handy-Tastatur, Leerzeichen, Cursor) */
   if (partial && $('#ibody')) { $('#isum').innerHTML = sumHtml; $('#reg').innerHTML = regHtml; $('#ibody').innerHTML = body; bindMore(); return; }
-  el.innerHTML = `
+  neuZeichnen(el, `
     <div class="sum" id="isum">${sumHtml}</div>
     <div class="tools">
       <button id="lback" class="lback" title="${T('Zurück zur Übersicht','Back to overview')}">${list.mode==='search'?'✕':'←'}</button>
       <input id="iq" type="search" placeholder="${list.mode==='search'?T('🔍 Neue Suche (alles)','🔍 New search (everything)'):T('🔍 In der Liste suchen','🔍 Search this list')}" value="${esc(list.q)}" style="flex:2;min-width:140px">
       <select id="reg">${regHtml}</select>
       <label class="tog"><input type="checkbox" id="hf"${hideFound?' checked':''}>${T('Gefundene ausblenden','Hide found')}</label><label class="tog"><input type="checkbox" id="of"${onlyFound?' checked':''}>${T('Nur gesammelte anzeigen','Show collected only')}</label>${items.some(canOwn)?`<label class="tog"><input type="checkbox" id="hown"${ownOn?' checked':''}>${T('🔑 Nur in Besitz','🔑 Owned only')}</label>`:''}
-    </div><div id="ibody">${body}</div>`;
+    </div><div id="ibody">${body}</div>`, 'iq');
   const iq = $('#iq');
   $('#lback').onclick = () => { if (list.mode==='search') list.q=''; list.mode='cats'; list.pin=null; renderList(); el.scrollTop=0; };
   if (iq) iq.oninput = () => { if (list.mode==='search' && !iq.value.trim()) { clearTimeout(renderItems.t); list.q=''; list.mode='cats'; renderList(); el.scrollTop=0; const g=$('#gq'); if (g) { g.value=''; g.focus(); } return; } list.q = iq.value; list.pin = null; clearTimeout(renderItems.t); renderItems.t = setTimeout(() => renderItems(el, true), 250); };
@@ -2630,6 +2642,37 @@ function setTrProg(id, n){
   if (n) trProg[id] = n; else delete trProg[id];
   LS.set('trProg', trProg); LS.set('trProgT', Date.now());
 }
+/* ---------- Neustart nach einem Update: danach wieder an derselben Stelle (gemeldet vom Cheffe 20.12.) ---------- */
+function platzMerken(){
+  try {
+    if (M3D.open) { const w = window.Karte3D.getView(); leave3D(w); map.z = w.zoom; }
+    const s = {t: Date.now(), v: curView, st: $('#' + curView).scrollTop, sel: $('#popup').style.display === 'block' ? map.sel : null,
+      list: {qs: list.qs, mode: list.mode, cat: list.cat, region: list.region, limit: list.limit, group: list.group, own: list.own},
+      kap: {q: kap.q, mode: kap.mode, filter: kap.filter, steps: kap.steps, pin: kap.pin, alle: kap.alle, open: kap.open ? [...kap.open] : null}, ex: {qs: ex.qs, tab: ex.tab, kl: ex.kl, off: ex.off, fk: ex.fk, fc: ex.fc, openOnly: ex.openOnly}, map: {cx: map.cx, cy: map.cy, z: map.z}};
+    sessionStorage.setItem('platz', JSON.stringify(s));
+  } catch (e) {}
+}
+function neustart(){ platzMerken(); location.reload(); }
+function platzHolen(){
+  let s = null; try { s = JSON.parse(sessionStorage.getItem('platz')); sessionStorage.removeItem('platz'); } catch (e) {}
+  if (!s || !(Date.now() - s.t < 120000) || !/^v(List|Kap|Map|Extra|Data)$/.test(s.v)) return false;
+  try {
+    Object.assign(list, s.list); Object.assign(kap, s.kap, {open: s.kap.open ? new Set(s.kap.open) : null, jump: false}); Object.assign(ex, s.ex); Object.assign(map, s.map);
+    show(s.v); const el = $('#' + s.v); el.scrollTop = s.st; setTimeout(() => { if (curView === s.v && Math.abs(el.scrollTop - s.st) > 4) el.scrollTop = s.st; }, 400);
+    if (s.v === 'vMap' && s.sel && byId[s.sel]) openPopup(s.sel);
+  } catch (e) { show('vList'); }
+  return true;
+}
+let tippT = 0; for (const n of ['pointerdown', 'keydown', 'input', 'touchmove', 'wheel']) document.addEventListener(n, () => { tippT = Date.now(); }, {capture: true, passive: true});
+/* Der Offline-Speicher der neuen Version ist fertig. Läuft die neue Version hier schon, ist kein zweiter Neustart nötig;
+   sonst erst neu starten, wenn gerade nichts getippt, gelesen oder übertragen wird */
+async function neueVersionDa(){
+  try { const m = (await (await fetch('flavor.js', {cache: 'no-store'})).text()).match(/BUILD = '([^']+)'/); if (m && m[1] === window.BUILD) return; } catch (e) {}
+  const go = () => { const a = document.activeElement, zu = id => !$(id) || !/^(flex|block)$/.test($(id).style.display);
+    const ruhig = !$('#fpBox') && ['#dlg', '#series', '#viewer', '#legal', '#panel'].every(zu) && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !document.hidden) && (document.hidden || Date.now() - tippT > 5000);
+    if (ruhig) neustart(); else setTimeout(go, 1500); };
+  go();
+}
 /* ---------- Web-Version: nach neuer App-Version suchen ---------- */
 const WEB = !window.Android && /^https?:/.test(location.protocol);
 function buildText(){ const b = window.BUILD; if (!b) return T('Entwicklerversion','developer version'); const d = new Date(b); return isNaN(d) ? b : fmtDate(d.getTime()); }
@@ -2643,7 +2686,7 @@ async function checkWebUpdate(){
     if (reg) { try { await reg.update(); } catch (e) {} }
     if (neu && neu !== window.BUILD) {
       toast(T('🔄 Neue Version gefunden, lade neu …','🔄 New version found, reloading …'));
-      setTimeout(() => location.reload(), 600);
+      setTimeout(neustart, 600);
       return;
     }
     updating = false; if (curView === 'vData') renderData(T(`✓ Du hast schon die neueste Version (${esc(buildText())}).`, `✓ You already have the latest version (${esc(buildText())}).`));
@@ -2680,12 +2723,12 @@ window.onDataUpdate = function(ok, err){
 loadRaw().then(txt => {
   try { applyData(txt); }
   catch (e) { $('#vList').innerHTML = `<div class="empty">${T('Daten konnten nicht geladen werden.','Data could not be loaded.')}</div>`; return; }
-  updateHeader(); renderList();
+  updateHeader(); renderList(); const zurueck = platzHolen();
   initPhotos(); takeProgressFromLink(); wlFromLink(); if (window.QRWEG) QRWEG.nehmen();
-  showWelcome(); loadDeko(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); takeShared(); });
+  if (!zurueck) showWelcome(); loadDeko(); loadMyPics().then(() => { if (myPicCount()) refreshViews(); takeShared(); });
   if (LS.get('autoUpdate', true) && Date.now() - LS.get('lastCheck', 0) > 20*3600e3) setTimeout(() => startUpdate(true), 1500);
 });
-if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (window.__reloaded) return; window.__reloaded = true; const go = () => $('#fpBox') || $('#dlg').style.display === 'flex' ? setTimeout(go, 1500) : location.reload(); go(); });
+if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (window.__reloaded) return; window.__reloaded = true; neueVersionDa(); });
 if (window.FLAVOR === 'web' && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 <script src="tattoos.js"></script>
