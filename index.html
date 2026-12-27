@@ -2340,6 +2340,7 @@ $('#mfilter').onclick = openPanel;
 function openPanel(){
   const p = $('#panel');
   let h = `<label class="tog" style="font-size:15px;color:var(--text);margin:4px 0 6px"><input type="checkbox" id="phf"${hideFound?' checked':''}>${T('Gefundene ausblenden','Hide found')}</label>`;
+  if (window.WZ && WZ.hatRoute()) h += `<label class="tog" style="font-size:15px;color:var(--text);margin:4px 0 6px"><input type="checkbox" id="prt"${WZ.routeAn()?' checked':''}>🛣️ ${T('Meine Route zeigen','Show my route')}</label>`;
   for (const [g, gname] of GROUPS) {
     const cats = Object.keys(byCat).filter(c => catInfo(c)[0]===g).sort((a,b) => Object.keys(CATS).indexOf(a)-Object.keys(CATS).indexOf(b));
     if (!cats.length) continue;
@@ -2348,13 +2349,15 @@ function openPanel(){
   }
   p.innerHTML = h + `<button class="pbtn" id="pclose">${T('Fertig','Done')}</button>`;
   p.style.display='block';
-  p.querySelectorAll('input[data-c]').forEach(i => i.onchange = () => { i.checked ? mapCats.add(i.dataset.c) : mapCats.delete(i.dataset.c); LS.set('mapCats',[...mapCats]); });
+  p.querySelectorAll('input[data-c]').forEach(i => i.onchange = () => { i.checked ? mapCats.add(i.dataset.c) : mapCats.delete(i.dataset.c); if (i.checked && window.WZ) WZ.katAn(); LS.set('mapCats',[...mapCats]); });
   p.querySelectorAll('[data-all],[data-none]').forEach(b => b.onclick = () => {
     const g = b.dataset.all || b.dataset.none, on = !!b.dataset.all;
     Object.keys(byCat).filter(c => catInfo(c)[0]===g).forEach(c => on ? mapCats.add(c) : mapCats.delete(c));
+    if (on && window.WZ) WZ.katAn();
     LS.set('mapCats',[...mapCats]); openPanel();
   });
   $('#phf').onchange = e => { hideFound = e.target.checked; LS.set('hideFound',hideFound); };
+  const pr = $('#prt'); if (pr) pr.onchange = e => WZ.setRoute(e.target.checked);
   $('#pclose').onclick = closePanel;
 }
 function closePanel(){ $('#panel').style.display='none'; drawMarkers(); }

@@ -62,6 +62,7 @@ css.textContent = `
 .wzl{display:inline-block;margin-top:4px;font-size:12px;padding:2px 7px;border-radius:10px;background:#20324a;color:#cfe6ff}
 .wzl.down{background:#3b2a1a;color:#ffd9b0}.wzl.roof{background:#2a2346;color:#d9ccff}.wzl.in{background:#2b3140;color:#cfe0ff}
 #zfilt{top:260px;font-size:19px}#zfilt.on{color:#ffd23f;border-color:#ffd23f;background:#3a2c10}
+#zroute{top:310px;font-size:19px;display:none}#zroute.on{border-color:var(--pink);background:#3a1030}#zroute.off::after{content:'';position:absolute;left:5px;right:5px;top:50%;height:3px;margin-top:-1px;border-radius:2px;background:#ff4d6d;box-shadow:0 0 0 1px #000a;transform:rotate(-45deg)}
 #wzSheet .gl button.amp{background-repeat:no-repeat}
 #wzSheet details summary{cursor:pointer;padding:8px 0;font-weight:600}.wzl.water{background:#123a44;color:#b9f3ff}
 .wznote{background:var(--bg2);border:1px solid var(--line);border-left:4px solid #ffd23f;border-radius:12px;padding:10px;margin-bottom:8px}
@@ -86,10 +87,17 @@ body.kompakt .sum{padding:8px;margin-bottom:8px}
 body.kompakt .item .txt .t{cursor:pointer}`;
 document.head.appendChild(css);
 const vMap = $('#vMap');
-vMap.insertAdjacentHTML('beforeend', `<button class="mbtn" id="ztools" aria-label="${T('Werkzeuge','Tools')}">🧭</button><button class="mbtn" id="zfilt" aria-label="${T('Filter','Filter')}">🎛️</button><div id="wzSheet"></div><div id="wzHint"></div><div id="wzCross"></div>`);
+vMap.insertAdjacentHTML('beforeend', `<button class="mbtn" id="ztools" aria-label="${T('Werkzeuge','Tools')}">🧭</button><button class="mbtn" id="zfilt" aria-label="${T('Filter','Filter')}">🎛️</button><button class="mbtn" id="zroute" aria-label="${T('Route ein- oder ausblenden','Show or hide route')}" title="${T('Route ein- oder ausblenden','Show or hide route')}">🛣️</button><div id="wzSheet"></div><div id="wzHint"></div><div id="wzCross"></div>`);
 const sheet = $('#wzSheet'), hint = $('#wzHint');
 $('#ztools').onclick = () => W.sheet ? closeSheet() : openMenu();
 $('#zfilt').onclick = () => W.sheet === 'filter' ? closeSheet() : openFilter();
+/* 🛣️ Route ein-/ausblenden (Wunsch Cheffe 27.12.): W.f.hide = Linie und Nummern weg, die Stopps bleiben gespeichert */
+W.hatRoute = () => W.route.some(id => posOf(id) && !doneOf(id));
+W.routeAn = () => !W.f.hide && W.hatRoute();
+W.nurRoute = () => W.f.only && W.routeAn();
+W.setRoute = an => { W.f.hide = !an; saveF(); if (!an && W.sheet === 'route') closeSheet(); else if (W.sheet === 'filter') openFilter(); else drawMarkers(); };
+W.katAn = () => { if (!W.nurRoute()) return; W.f.only = false; saveF(); toast(T('🛣️ „Nur Route zeigen“ ist jetzt aus, damit du deine Auswahl siehst', '🛣️ "Show route only" is now off so you can see your selection')); };
+$('#zroute').onclick = () => { const an = !W.routeAn(); W.setRoute(an); toast(an ? T('🛣️ Route eingeblendet', '🛣️ Route shown') : T('🛣️ Route ausgeblendet, deine Stopps bleiben gespeichert', '🛣️ Route hidden, your stops stay saved')); };
 
 function closeSheet(){ W.sheet = null; sheet.style.display = 'none'; $('#ztools').classList.remove('on'); drawMarkers(); }
 function openSheet(kind, html){
@@ -248,6 +256,7 @@ function ordered(){
 }
 function openRoute(keep){
   W.route = W.route.filter(id => posOf(id)); saveRoute();
+  if (W.f.hide) { W.f.hide = false; saveF(); }   // wer die Route öffnet, will sie sehen
   const ord = ordered(), open = ord.filter(id => !doneOf(id));
   let total = 0, prev = W.pt, legs = {};
   for (const id of open) { const p = posOf(id); if (prev) { legs[id] = dist(prev, p); total += legs[id]; } prev = p; }
@@ -269,7 +278,7 @@ function openRoute(keep){
   $('#wrFit').onclick = fitRoute;
   $('#wrClean').onclick = () => { W.route = W.route.filter(id => !doneOf(id)); saveRoute(); openRoute(); };
   $('#wrClear').onclick = () => ask(T('Alle Stopps aus der Route nehmen?', 'Remove all stops from the route?'), () => { W.route = []; W.planMap = {}; LS.set('wzPlanMap', {}); saveRoute(); openRoute(); });
-  const wo = $('#wrOnly'); if (wo) wo.onclick = () => { W.f.only = !W.f.only; saveF(); openRoute(true); };
+  const wo = $('#wrOnly'); if (wo) wo.onclick = () => { W.f.only = !W.f.only; W.f.hide = false; saveF(); openRoute(true); };
   const wp = $('#wrPlan'); if (wp) wp.onclick = () => { const pm = W.planMap || {}, ks = [...new Set(W.ord.map(id => pm[id]).filter(Boolean))]; if (window.PLAN && ks.length) { PLAN.order(ks); toast(T('⭐ Deine Liste hat jetzt die Reihenfolge der Route', '⭐ Your list now follows the route order')); } };
   const ww = $('#wrWeg'); if (ww) ww.ontoggle = () => { if (W.wegAuf !== ww.open) { W.wegAuf = ww.open; openRoute(true); } };
   if (!keep) fitRoute();
@@ -287,6 +296,7 @@ function fitRoute(){
 W.draw = function(){
   if (!map.W || curView !== 'vMap') return;
   const r = map.z < 3.5 ? 3.5 : map.z < 5 ? 5.5 : 8;
+  const zr = $('#zroute'), hat = W.hatRoute(), an = W.routeAn(); zr.style.display = hat ? 'block' : 'none'; zr.classList.toggle('on', an); zr.classList.toggle('off', !an);
   drawAreas();
   // Umkreis
   if (W.pt && W.sheet === 'near') {
@@ -294,14 +304,14 @@ W.draw = function(){
     ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fillStyle = '#3fd6e022'; ctx.fill(); ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.strokeStyle = '#3fd6e0'; ctx.stroke(); ctx.setLineDash([]);
   }
   // Route
-  if (W.route.length) {
+  if (an) {
     const ids = W.sheet === 'route' && W.ord ? W.ord : ordered().filter(id => !doneOf(id));
     const P = ids.map(posOf).filter(Boolean), pts = (W.pt ? [W.pt] : []).concat(P).map(p => toScreen(p.x, p.y));
     if (pts.length > 1) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.lineWidth = 4; ctx.strokeStyle = '#000a'; ctx.stroke(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#ff4fa3'; ctx.setLineDash([9, 6]); ctx.stroke(); ctx.setLineDash([]); }
     P.forEach((p, i) => { const [x, y] = toScreen(p.x, p.y); ctx.beginPath(); ctx.arc(x, y - r - 11, 9, 0, 7); ctx.fillStyle = '#ff4fa3'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), x, y - r - 7); ctx.textAlign = 'start'; });
   }
   // Standort
-  if (W.pt && (W.sheet === 'near' || W.sheet === 'route' || W.route.length)) { const [x, y] = toScreen(W.pt.x, W.pt.y); ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.fillStyle = '#2f7cff'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); }
+  if (W.pt && (W.sheet === 'near' || W.sheet === 'route' || an)) { const [x, y] = toScreen(W.pt.x, W.pt.y); ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.fillStyle = '#2f7cff'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); }
   // Notiz-Pins
   for (const n of W.notes) {
     const [x, y] = toScreen(n.x, n.y); if (x < -30 || y < -30 || x > map.W + 30 || y > map.H + 30) continue;
@@ -804,7 +814,7 @@ function drawAreas(){
     if (H.length > 2) { ctx.beginPath(); H.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fillStyle = '#3fd6e01c'; ctx.fill(); ctx.lineWidth = 2; ctx.setLineDash([7, 5]); ctx.strokeStyle = '#3fd6e0'; ctx.stroke(); ctx.setLineDash([]); }
   }
   if (!W.gebNamen()) return;
-  if (W.route.some(id => posOf(id) && !doneOf(id))) return; // Route sichtbar: Namen würden die Nummern verdecken
+  if (W.routeAn()) return; // Route sichtbar: Namen würden die Nummern verdecken
   const A = areas(), z = map.z;
   const lv = z < 3.2 ? ['c'] : z < 4.5 ? ['l'] : ['n', 'l'];
   const fs = z < 3.2 ? 13 : z < 4.5 ? 12 : 11;
@@ -840,7 +850,7 @@ W.areaStat = areaStat; W.areas = () => areas(); W.inArea = inArea; W.amp = s => 
 
 /* ---------- 🎛️ Filter für die Karte (Wunsch Cheffe 18.12.): Ebene, Tageszeit, Figur, nur Route ---------- */
 W.f = Object.assign({eb: '', zt: '', fig: '', only: false, allc: true, amp: true}, LS.get('wzF', {}));
-function saveF(){ LS.set('wzF', W.f); const b = $('#zfilt'); if (b) b.classList.toggle('on', !!(W.f.eb || W.f.zt || W.f.fig || (W.f.only && W.route.length))); }
+function saveF(){ LS.set('wzF', W.f); const b = $('#zfilt'); if (b) b.classList.toggle('on', !!(W.f.eb || W.f.zt || W.f.fig || W.nurRoute())); }
 const RX_NACHT = /nur nachts|nachts|bei Nacht|in der Nacht|nach 22 Uhr|ab 22 Uhr|zwischen 2[0-3] und [0-6] Uhr/i;
 const RX_TAG = /tagsüber|nur am Tag|bei Tageslicht|zwischen 12 und 13 Uhr|12–13 Uhr|nur mittags/i;
 let FIG = null, ZT = null;
@@ -871,7 +881,7 @@ function passF(m){
 const vm0 = window.visibleMarkers;
 window.visibleMarkers = function(){
   const f = W.f;
-  if (f.only && W.route.length) { const out = []; for (const id of new Set(W.route.concat(W.weg || []))) { const m = byId[id]; if (m && !m._hide) out.push(m); } return out; }
+  if (W.nurRoute()) { const out = []; for (const id of new Set(W.route.concat(W.weg || []))) { const m = byId[id]; if (m && !m._hide) out.push(m); } return out; }
   if (!(f.eb || f.zt || f.fig)) return vm0();
   if (!f.allc) return vm0().filter(passF);
   const out = []; for (const c in byCat) for (const m of (byCat[c] || []).concat(altByCat[c] || [])) if ((!hideFound || !isFound(m.id) || m.id === map.hl) && passF(m)) out.push(m);
@@ -892,7 +902,7 @@ function openFilter(){
     <div class="small" style="margin-top:8px;color:var(--dim)">${T('Ebene: aus den Fundort-Texten, nicht jeder Punkt hat eine. Tageszeit und Figur: aus den Missionen und Hinweisen, nur wo eine Quelle es sagt. „Beide zusammen“ = Jason und Lucia gemeinsam, z. B. für die Beziehung.', 'Level: from the spot texts, not every spot has one. Time and character: from missions and notes, only where a source says so. "Both together" = Jason and Lucia together, e.g. for the relationship.')}</div>`);
   sheet.querySelectorAll('[data-wfk]').forEach(b => b.onclick = () => { f[b.dataset.wfk] = b.dataset.wfv; saveF(); openFilter(); });
   $('#wfAll').onchange = e => { f.allc = e.target.checked; saveF(); openFilter(); };
-  $('#wfOnly').onchange = e => { f.only = e.target.checked; saveF(); openFilter(); };
+  $('#wfOnly').onchange = e => { f.only = e.target.checked; if (f.only) f.hide = false; saveF(); openFilter(); };
   $('#wfAmp').onchange = e => { f.amp = e.target.checked; saveF(); openFilter(); };
   const r = $('#wfReset'); if (r) r.onclick = () => { f.eb = f.zt = f.fig = ''; saveF(); openFilter(); };
 }
@@ -918,7 +928,7 @@ W.planRoute = function(pairs){
   if (!ids.length) { toast(T('Auf deiner Liste ist nichts Offenes mit Kartenpunkt.', 'Nothing open on your list has a map spot.')); return; }
   const los = add => {
     W.route = add ? [...new Set(W.route.concat(ids))] : ids; W.planMap = Object.assign(add ? W.planMap : {}, pm); LS.set('wzPlanMap', W.planMap); saveRoute();
-    W.f.only = true; W.wegAuf = false; saveF(); show('vMap');
+    W.f.only = true; W.f.hide = false; W.wegAuf = false; saveF(); show('vMap');
     setTimeout(() => { if (W.pt) { openRoute(); toast(T('🏁 Start ist dein letzter Standort. „Start ändern“ setzt einen neuen.', '🏁 Start is your last position. "Change start" sets a new one.')); } else waitTap('start'); }, 120);
   };
   const alt = W.route.filter(id => !doneOf(id) && !pm[id]);

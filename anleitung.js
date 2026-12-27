@@ -19,6 +19,7 @@ window.ANLEITUNG = [
     'Bei jedem Fundort bringt dich 🗺️ direkt zur Stelle auf der Karte.',
     '🌐 öffnet den Punkt auf der Fan-Karte gta6-maps.net.',
     '🎛️ Filter auf der Karte: nur Dächer, oben, im Gebäude, unter der Erde oder unter Wasser, nur nachts oder am Tag, nur Jason, nur Lucia oder beide zusammen. Dazu „Nur meine Route zeigen“.',
+    '🛣️ Route ein- oder ausblenden: Der Knopf unter dem Filter erscheint, sobald du eine Route hast. Deine Stopps bleiben gespeichert.',
     '🚦 Unter 🧭 → „Gebiet wählen“ zeigt jedes Gebiet eine Ampel: rot unter 50 %, gelb ab 50 %, grün bei 100 %. Der Punkt an den Gebietsnamen auf der Karte zeigt das auch.'
   ]],
   ['📜 Kapitel und Missionen', [

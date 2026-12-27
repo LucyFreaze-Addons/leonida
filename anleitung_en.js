@@ -20,6 +20,7 @@ window.ANLEITUNG = [
     'For every location, 🗺️ takes you straight to the spot on the map.',
     '🌐 opens the point on the fan map gta6-maps.net.',
     '🎛️ Map filters: only roofs, high up, inside, underground or underwater, only at night or by day, only Jason, only Lucia or both together. Plus "Show my route only".',
+    '🛣️ Show or hide the route: the button below the filter appears as soon as you have a route. Your stops stay saved.',
     '🚦 Under 🧭 → "Choose an area" every area shows a traffic light: red below 50 %, yellow from 50 %, green at 100 %. The dot at the area names on the map shows it too.'
   ]],
   ['📜 Chapters and missions', [
