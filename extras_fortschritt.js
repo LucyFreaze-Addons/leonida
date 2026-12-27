@@ -38,7 +38,7 @@ window.EXTRAS.fortschritt = {
       ['fp-unterwasser', 'Unterwasser-Funde', 33, 'Funde', 'cat:underwater-discoveries', '100 %: alle 33'],
       ['fp-lesen', 'Magazine, Bücher und Comics', 34, 'Stück', '', '100 %: 30 von 34'],
       ['fp-medi', 'Meditationsplätze', 18, 'Meditationen', 'medi', '100 %: 15 von 18'],
-      ['fp-flamingo', 'Koks-Flamingos', 125, 'Flamingos', '', '100 %: 100 von 125'],
+      ['fp-flamingo', 'Kokain-Flamingos', 125, 'Flamingos', '', '100 %: 100 von 125'],
       ['fp-playlist', 'Besondere Playlists', 2, 'Playlists', '', '100 %: 2 von 2'],
       ['fp-stile', 'Entdeckte Stile', 79, 'Stile', '', '100 %: 70 von 79']
     ]],

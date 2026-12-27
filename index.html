@@ -425,6 +425,7 @@ const CATS = {
  'shipwrecks':['c','Schiffswracks','#00838f',null],
  'underwater-discoveries':['c','Unterwasser-Funde','#0277bd',null],
  'outfit-pickups':['c','Outfits zum Aufheben','#ad1457',null],
+ 'cocaine-flamingos':['c','Kokain-Flamingos','#ff408c','flamingo'],
  'hidden-items':['c','Verstecke & Geheimnisse','#8d6e63','hidden-package'],
  'meteorites':['c','Meteoriten','#ff6f00',null],
  'treasures':['c','Schätze','#c79100','treasure'],
@@ -975,7 +976,7 @@ function srcHtml(id){
 function descHtml(m){ if (CLEAN) return ''; const d=(window.DESC_DE||{})[m.id]||m.description; return d ? `<div class="desc">${esc(d)}</div>` : ''; }
 function fundHtml(id){ const t=(EN && (window.CARD_TXT_EN||{})[id]) || (window.CARD_TXT||{})[id]; return t ? `<div class="fund">📍 ${esc(t)}</div>` : ''; }
 function showPic(src, own){ const v=$('#viewer'); v.querySelector('img').src=src; const b=$('#vdel'); b.style.display=own?'block':'none'; b.dataset.k=own||''; v.style.display='flex'; }
-const DEFAULT_MAP_CATS = ['collectible-cards','magazines','book-swaps','unique-weapons','easter-eggs','hidden-items','treasures','meteorites','messages-in-a-bottle'];
+const DEFAULT_MAP_CATS = ['collectible-cards','magazines','book-swaps','unique-weapons','easter-eggs','cocaine-flamingos','hidden-items','treasures','meteorites','messages-in-a-bottle'];
 
 /* ---------- Speicher ---------- */
 const LS = {
@@ -1048,13 +1049,15 @@ if (found['x:laptop-growler']) { const t = found['x:laptop-growler']; found['x:g
 let newIds = LS.get('newIds',{});
 let mapCats = new Set(LS.get('mapCats',DEFAULT_MAP_CATS));
 if (mapCats.has('gas-stations') && !LS.get('gasShopsMig', false)) { mapCats.add('gas-shops'); LS.set('gasShopsMig', true); }
+/* Kokain-Flamingos waren bis 27.12. in „Verstecke & Geheimnisse“: wer die auf der Karte hatte, sieht auch die neue Kategorie (einmalig) */
+if (!LS.get('flamingoMig', false)) { if (mapCats.has('hidden-items') && !mapCats.has('cocaine-flamingos')) { mapCats.add('cocaine-flamingos'); LS.set('mapCats', [...mapCats]); } LS.set('flamingoMig', true); }
 let hideFound = LS.get('hideFound',false);
 let onlyFound = LS.get('onlyFound',false); // Liste: nur gesammelte zeigen (Wunsch Cheffe 06.12.)
 let markers = [], byId = {}, byCat = {}, altByCat = {};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const OWN_ICONS = {'money-spot':1}; // selbst gezeichnete Symbole, auch in der Web-Version
+const OWN_ICONS = {'money-spot':1, 'flamingo':1}; // selbst gezeichnete Symbole, auch in der Web-Version
 function catInfo(id){ const c = CATS[id] || ['c', id.replace(/-/g,' '), '#888888', null]; return CLEAN && c[3] && !OWN_ICONS[c[3]] ? [c[0], c[1], c[2], null] : c; }
 function catIcon(id, cls){
   const c = catInfo(id);
@@ -1154,6 +1157,8 @@ function applyData(txt){
     byId[m.id] = m;
     /* Anwalt im Müllcontainer: auf der Fan-Karte Zufallsereignis, bei uns Easter Egg (Wunsch Cheffe 06.12.) */
     if (/^dumpster-(lawyer|man)(-\d+)?$/.test(m.id)) { m.category = 'easter-eggs'; TIPS[m.id] = TIPS[m.id] || DL_TIP; }
+    /* Kokain-Flamingos: auf der Fan-Karte unter Verstecke, bei uns eigene Kategorie (Wunsch Cheffe 27.12., Frage auf trophies.de) */
+    if (m.category === 'hidden-items' && /flamingo/i.test(m.title)) m.category = 'cocaine-flamingos';
     if (m._dupOf) {
       if (found[m.id] && !found[m._dupOf]) found[m._dupOf] = found[m.id];
       delete found[m.id];

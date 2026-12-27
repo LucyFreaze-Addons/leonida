@@ -16,6 +16,7 @@ Object.assign(window.EN, {
     'shipwrecks':'Shipwrecks',
     'underwater-discoveries':'Underwater Discoveries',
     'outfit-pickups':'Outfit Pickups',
+    'cocaine-flamingos':'Cocaine Flamingos',
     'hidden-items':'Hidden Items & Secrets',
     'meteorites':'Meteorites',
     'treasures':'Treasures',

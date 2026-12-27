@@ -16,7 +16,7 @@
  *         color(cat)    -> '#rrggbb' fuer farbige Punkte
  *         onPick(id)    -> beim Antippen eines Punkts
  *         onLeave(view) -> beim Herauszoomen unter leaveZoom (zurueck zur flachen Karte)
- *         ownIconsOnly  -> true: nur icons/money-spot.webp als Bild, sonst farbige Punkte
+ *         ownIconsOnly  -> true: nur icons/money-spot.webp und flamingo.webp als Bild, sonst farbige Punkte
  *         tileUrl(z,x,y)-> URL einer Kachel, Standard 'tiles/z/x/y.jpg' (relativ zur Seite)
  *         leaveZoom     -> Standard 5.5
  *         tilt          -> Neigung nach dem Oeffnen in Grad, Standard 65 (beim Hineinzoomen bis 75)
@@ -814,8 +814,7 @@ function setMarkers(markers = []) {
   for (const [kat, liste] of Object.entries(nachKat)) {
     let url = a.o.iconUrl(kat);
     const geld = kat === 'money-spots';
-    if (a.o.ownIconsOnly && !geld) url = null;
-    if (a.o.ownIconsOnly && geld && !/money-spot\.webp/.test(url || '')) url = null;
+    if (a.o.ownIconsOnly && !/(money-spot|flamingo)\.webp/.test(url || '')) url = null;   // nur selbst gezeichnete Symbole
     const arr = [];
     for (const m of liste) {
       const yb = Math.max(0, grobHoehe(m.x, m.y)) * VEX, y = yb + (geld ? 55 : 38);

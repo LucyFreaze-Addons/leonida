@@ -32,7 +32,7 @@ window.PROZ = (() => {
     return b('≈ ' + je('opt') + ' % ' + von() + (zu ? ' + ' + zu : ''), 'opt');
   }
   function ort(m){
-    if (m.category === 'hidden-items' && /flamingo/i.test(m.title)) return b(stueck('fp-flamingo'), 'fp-flamingo');
+    if (m.category === 'cocaine-flamingos') return b(stueck('fp-flamingo'), 'fp-flamingo');
     if (m.category === 'pool' && /^Opponent/.test(m.title)) return b(stueck('fp-billard', 5), 'fp-billard');
     if (/^Robbery Opportunity/.test(m.title)) return '';
     const c = C[m.category]; return c && (c[0] !== 'fp-lesen' || keinStil(m)) ? b(stueck(c[0], c[1]), c[0]) : '';
@@ -48,7 +48,7 @@ window.PROZ = (() => {
     'fp-bank': () => cat('banks'), 'fp-payday': () => cat('payday-loans'), 'fp-smash': () => cat('smash-and-grabs'),
     'fp-waink': () => cat(['waink-landmarks', 'waink-curiosities', 'waink-sculptures']), 'fp-unterwasser': () => cat('underwater-discoveries'),
     'fp-lesen': () => cat(['magazines', 'comics'], keinStil, m => heft(m.title)),
-    'fp-medi': () => cat('meditations'), 'fp-flamingo': () => cat('hidden-items', m => /flamingo/i.test(m.title)),
+    'fp-medi': () => cat('meditations'), 'fp-flamingo': () => cat('cocaine-flamingos'),
     'fp-rennen': () => cat('races'), 'fp-drohne': () => cat('drone-races'), 'fp-videospiele': () => cat('arcades', null, m => m.title),
     'fp-billard': () => cat('pool', m => /^Opponent/.test(m.title)), 'fp-minigolf': () => cat('mini-golf'), 'fp-basketball': () => cat('basketball'),
     'fp-stunts': () => cat(['stunt-jumps', 'under-the-bridge', 'knife-flights', 'base-jumps'])
