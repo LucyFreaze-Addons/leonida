@@ -1106,7 +1106,22 @@ const EIGENE_PUNKTE = [
   {id:'serial-killer-warehouse', category:'landmarks', region:'port-gellhorn', x:-6425, y:3340, title:'Serial Killer Warehouse', named:true, hasPage:false, wie:'moses'},
   {id:'serial-killer-mine', category:'landmarks', region:'ambrosia', x:-2986, y:7009, title:'Abandoned Mine (Dawson Dam)', named:true, hasPage:false, wie:'meteorite-fragment-082'},
   /* Nicoles Haus (19.12.): rosa Zielgebiet auf der Spielkarte im eigenen Video, an Straße und See abgelesen */
-  {id:'nicole-park-house', category:'landmarks', region:'vice-city', x:-18, y:3515, title:'Nicole Park’s House (Lake Bonner)', named:true, hasPage:false, wie:'luxury-watch-b-and-g-ark-royal-ashore'}
+  {id:'nicole-park-house', category:'landmarks', region:'vice-city', x:-18, y:3515, title:'Nicole Park’s House (Lake Bonner)', named:true, hasPage:false, wie:'luxury-watch-b-and-g-ark-royal-ashore'},
+  /* 14 Kokain-Flamingos, die auf der Fan-Karte fehlen (27.12.): Lage aus drei anderen Karten mit je 125 abgeglichen (EtalonGame, gtaside, gamerguides), zusammen genau 125 */
+  {id:"flamingo-eigen-key-lento-kahuna", category:'cocaine-flamingos', region:"leonida-keys", x:-2178, y:-5801, title:"Cocaine Flamingo: Key Lento #5", named:true, hasPage:false, wie:"cocaine-flamingo-160"},
+  {id:"flamingo-eigen-watson-bay-flags", category:'cocaine-flamingos', region:"vice-city", x:-5088, y:-3030, title:"Cocaine Flamingo: Watson Bay #3", named:true, hasPage:false, wie:"molotov-cocktails"},
+  {id:"flamingo-eigen-belpoint-white-house", category:'cocaine-flamingos', region:"port-gellhorn", x:-7986, y:-508, title:"Cocaine Flamingo: Belpoint", named:true, hasPage:false, wie:"cocaine-flamingo-lighthouse"},
+  {id:"flamingo-eigen-belpoint-fire", category:'cocaine-flamingos', region:"port-gellhorn", x:-8624, y:-332, title:"Cocaine Flamingo: Belpoint #2", named:true, hasPage:false, wie:"cocaine-flamingo-071"},
+  {id:"flamingo-eigen-belpoint-container", category:'cocaine-flamingos', region:"port-gellhorn", x:-8666, y:-368, title:"Cocaine Flamingo: Belpoint #3", named:true, hasPage:false, wie:"cocaine-flamingo-071"},
+  {id:"flamingo-eigen-belpoint-north-dock", category:'cocaine-flamingos', region:"port-gellhorn", x:-8743, y:488, title:"Cocaine Flamingo: Belpoint #4", named:true, hasPage:false, wie:"cocaine-flamingo-054"},
+  {id:"flamingo-eigen-catalan-key-aquarium", category:'cocaine-flamingos', region:"leonida-keys", x:14, y:-1639, title:"Cocaine Flamingo: Catalan Key", named:true, hasPage:false, wie:"cocaine-flamingo-006"},
+  {id:"flamingo-eigen-balsero-market", category:'cocaine-flamingos', region:"vice-city", x:-2879, y:722, title:"Cocaine Flamingo: Balsero #2", named:true, hasPage:false, wie:"cocaine-flamingo-023"},
+  {id:"flamingo-eigen-ambrosia-row-house", category:'cocaine-flamingos', region:"ambrosia", x:-3410, y:4152, title:"Cocaine Flamingo: Ambrosia #3", named:true, hasPage:false, wie:"hoop-4-kelly-county"},
+  {id:"flamingo-eigen-barebone-park-rock", category:'cocaine-flamingos', region:"ambrosia", x:-55, y:5762, title:"Cocaine Flamingo: Richard Barebone State Park #2", named:true, hasPage:false, wie:"cocaine-flamingos-2"},
+  {id:"flamingo-eigen-little-hardin-hole", category:'cocaine-flamingos', region:"vice-city", x:640, y:6106, title:"Cocaine Flamingo: Little Hardin Island", named:true, hasPage:false, wie:"cocaine-flamingo-little-hardin-island"},
+  {id:"flamingo-eigen-attaway-cave", category:'cocaine-flamingos', region:"ambrosia", x:-3036, y:8372, title:"Cocaine Flamingo: Saint Attaway Islands #2", named:true, hasPage:false, wie:"cocaine-flamingos-2-005"},
+  {id:"flamingo-eigen-featherstone-containers", category:'cocaine-flamingos', region:"port-gellhorn", x:-5316, y:8098, title:"Cocaine Flamingo: Featherstone Islands", named:true, hasPage:false, wie:"cocaine-flamingo-beach"},
+  {id:"flamingo-eigen-featherstone-beach", category:'cocaine-flamingos', region:"port-gellhorn", x:-5351, y:8098, title:"Cocaine Flamingo: Featherstone Islands #2", named:true, hasPage:false, wie:"cocaine-flamingo-beach"}
 ];
 // Gibt die Liste der neu hinzugekommenen IDs zurück
 function applyData(txt){
@@ -1143,6 +1158,10 @@ function applyData(txt){
     /* Jede Sammelkarte gibt es nur einmal: der zweite Punkt führt zu nichts und kommt nicht auf die Karte */
     if (m._dupOf && m.category === 'collectible-cards' && !EIGENE_PUNKTE.some(x => x.id === m.id)) m._hide = true;   // selbst gefundene bleiben sichtbar
   }
+  /* Ein Flamingo war in Port Gellhorn doppelt eingetragen: ein Haken für beide */
+  { const a = markers.find(m => m.id === 'cocaine-flamingo-034'); if (a && markers.some(m => m.id === 'cocaine-flamingo-trailer')) { a._dupOf = 'cocaine-flamingo-trailer'; a._hide = true; } }
+  /* „(2)“ stand für zwei, der zweite hat jetzt einen eigenen Punkt */
+  const FLAM_NAME = {'cocaine-flamingos-2': 'Cocaine Flamingo: Richard Barebone State Park', 'cocaine-flamingos-2-005': 'Cocaine Flamingo: Saint Attaway Islands', 'cocaine-flamingos-dock': 'Cocaine Flamingo (dock)'};
   const DL_TIP = T("Anwalt im Müllcontainer (auch „Mann im Müllcontainer“), als Jason oder Lucia. Er springt aus einem von über 20 Müllcontainern in Vice City, oft wenn du vor der Polizei fliehst, und will Pillen. Gib ihm Zombix oder andere Drogen, dann bekommst du einen Rechtstipp. Beim 3. Treffen mit Drogen schenkt er dir die Pistole „Dumpster K17 MCD“ (Müllcontainer K17 MCD). Danach kann er dich bei niedriger Fahndungsstufe in seinem Container verstecken. Hast du Schmuck dabei, will er manchmal den statt Drogen. Alle Container: unter Easter Eggs. Quelle: gtabase.com", "Dumpster Lawyer (also “Dumpster Man”), as Jason or Lucia. He pops out of one of more than 20 dumpsters in Vice City, often while you flee from the police, and asks for pills. Give him Zombix or other drugs and you get a bit of legal advice. At the 3rd meeting with drugs he gives you the pistol “Dumpster K17 MCD”. After that he can hide you in his dumpster at a low wanted level. If you carry jewelry he sometimes wants that instead. All dumpsters: under Easter Eggs. Source: gtabase.com");
   /* Tankstellen mit Minimarkt (Wunsch Cheffe 13.12.): nur dort gibt es eine Kasse zum Überfallen.
      Laden-Punkt (Kategorie Läden) höchstens 60 m neben der Tankstelle = Minimarkt. */
@@ -1158,7 +1177,8 @@ function applyData(txt){
     /* Anwalt im Müllcontainer: auf der Fan-Karte Zufallsereignis, bei uns Easter Egg (Wunsch Cheffe 06.12.) */
     if (/^dumpster-(lawyer|man)(-\d+)?$/.test(m.id)) { m.category = 'easter-eggs'; TIPS[m.id] = TIPS[m.id] || DL_TIP; }
     /* Kokain-Flamingos: auf der Fan-Karte unter Verstecke, bei uns eigene Kategorie (Wunsch Cheffe 27.12., Frage auf trophies.de) */
-    if (m.category === 'hidden-items' && /flamingo/i.test(m.title)) m.category = 'cocaine-flamingos';
+    if (m.category === 'hidden-items' && /flamingo/i.test(m.title) && m.id !== 'cocaine-flamingo-floaty') m.category = 'cocaine-flamingos';   // Schwimmtier: nur Kokain, auf keiner 125er-Karte
+    if (FLAM_NAME[m.id]) m.title = FLAM_NAME[m.id];
     if (m._dupOf) {
       if (found[m.id] && !found[m._dupOf]) found[m._dupOf] = found[m.id];
       delete found[m.id];
@@ -2004,7 +2024,7 @@ function renderItems(el, partial){
     const fw = suchW(fq.toLowerCase().replace(/[’']/g, ''));
     const fn = fw.length && window.FAHRZEUGE ? window.FAHRZEUGE.filter(r => { const t = fzText(r).toLowerCase().replace(/[’']/g, ''); return fw.every(w => t.includes(w)); }).length : 0;
     if (fn) body = `<button class="ownb" data-fzq="${esc(fq.trim())}">🚙 ${T(`${fn} Fahrzeug${fn>1?'e':''} ohne Kartenpunkt: unter Extras → Alle Fahrzeuge`, `${fn} vehicle${fn>1?'s':''} without map spot: Extras → All vehicles`)}</button>` + (shown.length ? body : ''); }
-  const readInfo = () => list.mode !== 'items' ? '' : (list.cat === 'magazines' || list.cat === 'book-swaps') ? (() => { const a = countCat('magazines')[0], b = countCat('book-swaps')[0]; return `<div class="c" style="margin-top:4px">📚 ${T(`Für 100 % brauchst du 30 von 34: 27 Zeitschriften, Bücher und Comics plus 7 Bücher-Tausch. Ein zweites Exemplar zählt nicht. Du hast ${a + b} von 34${a + b >= 30 ? ' ✓' : ''}.`, `For 100% you need 30 of 34: 27 magazines, books and comics plus 7 book swaps. A second copy does not count. You have ${a + b} of 34${a + b >= 30 ? ' ✓' : ''}.`)}</div>`; })() : list.cat === 'reading-extra' ? `<div class="c" style="margin-top:4px">${T('Zählt nicht für 100 %. Styling- und Tattoo-Magazine schalten Frisuren, Make-up und Tattoos frei (im Spiel unter den entdeckten Styles).','Does not count for 100%. Styling and tattoo magazines unlock hairstyles, make-up and tattoos (in the game under discovered styles).')}</div>` : '';
+  const readInfo = () => list.mode !== 'items' ? '' : list.cat === 'cocaine-flamingos' ? `<div class="c" style="margin-top:4px">🦩 ${T('Für 100 % reichen 100 von 125. Es zählen nur Flamingos mit schwarz-weißem Schnabel. Mit schwarz-gelbem Schnabel ist es nur Gartendeko.', '100 of 125 are enough for 100%. Only flamingos with a black and white beak count. A black and yellow beak means it is just garden decor.')}</div>` : (list.cat === 'magazines' || list.cat === 'book-swaps') ? (() => { const a = countCat('magazines')[0], b = countCat('book-swaps')[0]; return `<div class="c" style="margin-top:4px">📚 ${T(`Für 100 % brauchst du 30 von 34: 27 Zeitschriften, Bücher und Comics plus 7 Bücher-Tausch. Ein zweites Exemplar zählt nicht. Du hast ${a + b} von 34${a + b >= 30 ? ' ✓' : ''}.`, `For 100% you need 30 of 34: 27 magazines, books and comics plus 7 book swaps. A second copy does not count. You have ${a + b} of 34${a + b >= 30 ? ' ✓' : ''}.`)}</div>`; })() : list.cat === 'reading-extra' ? `<div class="c" style="margin-top:4px">${T('Zählt nicht für 100 %. Styling- und Tattoo-Magazine schalten Frisuren, Make-up und Tattoos frei (im Spiel unter den entdeckten Styles).','Does not count for 100%. Styling and tattoo magazines unlock hairstyles, make-up and tattoos (in the game under discovered styles).')}</div>` : '';
   const sumNow = () => { const [f,t] = list.mode==='items' ? countCat(list.cat) : [items.filter(m=>isFound(m.id)).length, items.length]; return `<div class="big">${title}</div>${list.mode==='items' && window.WZ ? WZ.trCat(list.cat) : ''}<div class="c">${f} / ${t} ${T('gefunden','found')}${(()=>{ const own = items.filter(m => canOwn(m) && isOwned(m.id)).length; return items.some(canOwn) ? ` · 🔑 ${own} ${T('in Besitz','owned')}` : ''; })()}</div>${readInfo()}<div class="bar"><i style="width:${t?f/t*100:0}%"></i></div>`; }, sumHtml = sumNow();
   /* Nach jedem Haken die Zahlen oben und je Kartensatz mitzählen, ohne die Liste neu zu zeichnen */
   renderItems.count = () => { const b = $('#isum'); if (b) b.innerHTML = sumNow(); if (isCards) el.querySelectorAll('[data-set]').forEach(x => { const l = items.filter(m => m._set === x.dataset.set); x.lastElementChild.textContent = `${l.filter(m => isFound(m.id)).length} / ${l.length}`; }); };
@@ -2059,7 +2079,7 @@ $('#vList').addEventListener('click', e => {
     drawMarkers();
   } else if (e.target.closest('.go')) { focusOnMap(id); }
   else if (e.target.closest('.cam')) { pickPhoto(id); }
-  else if (e.target.closest('.web')) { openUrl(FAN_MAP + encodeURIComponent(id)); }
+  else if (e.target.closest('.web')) { openUrl(FAN_MAP + encodeURIComponent(byId[id].wie || id)); }
 });
 function openUrl(u){ if (window.Android && Android.openUrl) Android.openUrl(u); else window.open(u, '_blank'); }
 
