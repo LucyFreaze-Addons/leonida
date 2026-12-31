@@ -216,11 +216,13 @@ Object.assign(window.MISSION_STEPS, {
   t:'Belohnung 12.000 $. Nur allein startbar. Zählt für die Strangers-Trophäe.'},
 'The Impaler':{s:[
   'Nach „Mall Rats“ ein paar Tage auf Billys Anruf und Wymans SMS warten und Wyman antworten.',
-  'Zum Polizei-Abstellplatz in Ambrosia, über den Zaun.',
+  'Zum Polizei-Abstellplatz in Ambrosia. Am ruhigsten geht es über das Dach nebenan: hochklettern, geduckt nach hinten und beim Polizeiboot in den Hof hinunter.',
+  '⚠️ Nicht verwechseln: Gesucht ist der alte schwarz-weiße Declasse Impaler SZ (1995) mit „SHERIFF“ auf der Tür. Die weißen Polizeiwagen und Pick-ups mit gelbem Streifen zählen nicht.',
   'Der einzige schwarz-weiße Streifenwagen steht hinten mit zwei Polizisten. Leise oder mit Waffe ausschalten, einsteigen, Knopf links vom Haupttor drücken.',
   'Drei Sterne loswerden: Im Eisenbahntunnel nördlich von Ambrosia verfolgt dich die Polizei nicht.',
-  'Ohne Schaden zum Abgabepunkt, im Tunnel parken und zu Fuß weg.'],
-  t:'Zählt nicht für die Strangers-Trophäe.'},
+  'Ohne Schaden zum Tunnel nördlich vom Mud Club, im Tunnel parken und aussteigen. Nicht zu Wymans Werkstatt bringen.',
+  'Am Tunnel hat Wyman ein Motorrad für die Rückfahrt abgestellt (Maibatsu Sanchez).'],
+  t:'Zählt nicht für die Strangers-Trophäe. ✅ Selbst getestet (31.12.) mit Lucia, mit eigener Bilderserie. Beim ersten Versuch war es der falsche Wagen, ein Polizei-Pick-up. Beim zweiten Versuch über das Dach ging es ohne viel Stress.'},
 'Hometown Heroes':{s:[
   'Ein paar Tage nach „The Impaler“ schreibt Billy. Start im Thrillbilly Mud Club, Jason und Lucia sind beide dabei.',
   'Als Jason im umgebauten Streifenwagen den Bikern zur Rennstrecke folgen und die anderen Fahrer rammen.',
@@ -252,7 +254,7 @@ Object.assign(window.MISSION_STEPS, {
   'Als Lucia spielen, bis Cecilia schreibt (kann dauern).',
   'Am markierten Ort in North Vice City die zwei Junkies am Lieferwagen ausschalten und einsteigen.',
   'Zum Lager in Belville fahren und auf dem gelben Parkplatz abstellen.'],
-  t:'Nur Lucia, 1.800 $ über BuckMe. Danach kommt „Puff Puff Pass“.'}
+  t:'Nur Lucia, 1.800 $ über BuckMe. Danach kommt „Verdampft“. ✅ Selbst getestet (31.12.) mit eigener Bilderserie: Der grüne Lieferwagen von „Paper Boys“ steht unter der Autobahnbrücke am Wasser. Unterwegs ruft Andy an.'}
 });
 Object.assign(window.MISSION_DESC, {
 'Bumper to Bumper':'Yago will, dass Jason ihm alles übers Rennenfahren beibringt.',
@@ -277,7 +279,7 @@ Object.assign(window.MISSION_STEPS, {
   'Im verschlossenen Raum oben wartet Andy. Lucia weigert sich, sie zu töten.',
   'Andy vor den Sektenmitgliedern beschützen und das ganze Gebäude freikämpfen.',
   'Mit irgendeinem Fahrzeug zu Cecilias Villa: in der Lobby durch die rechte Tür, die Treppe hoch, in den Raum am Ende des Flurs. Sie greift an: schnell schießen.'],
-  t:'Nur Lucia. Belohnung 10.000 $ und die 5.000 $ Gebühr zurück, Trophäe „Road to Rehabilitation“.'},
+  t:'Nur Lucia. Trophäe „Road to Rehabilitation“. ✅ Selbst getestet (31.12.) mit eigener Bilderserie: Das Geld kommt nicht sofort. Erst einige Zeit später schreibt Andy Lucia an und schickt 10.000 $ über BuckMe, als zurückgeholte Mitgliedsgebühr, Dank und Entschuldigung.'},
 "Yasmani's ATM Jobs":{s:[
   'Nach „Yasmani’s Jewelry Jobs“ und „Credit Check“ auf Yasmani warten. Ohne das Farbbomben-Störgerät aus „Credit Check“ keinen Automaten anfassen!',
   'Ein Fahrzeug mit Seilwinde holen: am einfachsten Yasmanis Declasse Rancher ’86 hinter seinem Vape & Smoke Shop, oder einen Abschleppwagen stehlen.',
@@ -393,8 +395,9 @@ Object.assign(window.MISSION_STEPS, {
   '1. Wohnwagenpark Scattered Pines in Port Gellhorn, südlich von Wild Hog Point: die Wohnwagen nach Crystal durchsuchen.',
   '2. Wohnwagenpark Lost Vista in Kelly County: Pillenversteck in einem der Wohnwagen.',
   'Bei Dunks Wohnwagen verkaufen (die ersten beiden brachten etwa 2.160 $).',
-  '3. Tankstelle 247 in Kelly County an der Grenze zu Leonard County: Crystal suchen und auch bei Dunk verkaufen.'],
-  t:'Dunk zahlt schlecht. Schmuck und markierte Scheine lieber bei besseren Hehlern verkaufen.'},
+  '3. Tankstelle 247 in Kelly County an der Grenze zu Leonard County: Crystal suchen und auch bei Dunk verkaufen.',
+  '4. Starlet Motel in Port Gellhorn (Kapitel 3, jetzt verlassen): Vor den Zimmern sind ein paar Leute, die sich wehren. Die blaue Tür von Zimmer 08 aufbrechen, drinnen wartet noch jemand. Crystal an der Küchenzeile einsammeln und das Gebiet verlassen.'],
+  t:'✅ Starlet Motel selbst getestet (31.12.) mit eigener Bilderserie: Crystal im Wert von 3.320 $. Dunk zahlt schlecht. Schmuck und markierte Scheine lieber bei besseren Hehlern verkaufen.'},
 'Bring Out the Chimp':{s:[
   'Die Demonstranten unter dem gelben Zelt am südlichen Autobahnrand beim VCIA finden und mit Noah (Megafon) reden.',
   'Auf Noahs SMS warten, zum pinken Dodo-Punkt südlich davon: Boot unter einer Brücke. Nachts fahren sie dich zum Labor.',
@@ -722,13 +725,13 @@ Object.assign(window.MISSION_STEPS, {
 'Find Transgressors':{s:[
   'Wyman lernt man in Kapitel 2 am Starlet Motel in Port Gellhorn kennen. Nach „Thrillbillies“ schreibt er: erst seinen ’67 Dominator Buggy in der Paradise Garage (Watson Bay) abholen.',
   'Etwas Spielzeit später kommt seine SMS zum ’67 Transgressor. Drei Wracks in Port Gellhorn finden, Reihenfolge egal. Die Wracks fahren nicht, man muss sie nur finden.',
-  'Bei jedem Wrack aussteigen und mit der WAiNK-App scannen (Handy, dann Scannen). Jeder Scan schickt Wyman den Ort und bringt 50 $.',
+  'Bei jedem Wrack aussteigen und mit der WAiNK-App scannen (Handy, dann Scannen). Jeder Scan schickt Wyman den Ort und bringt 125 $.',
   'Teil 1: Wohnwagensiedlung in der Mitte der Stadt (Prairie Court, hinter McCarthy’s Obst- und Gemüsestand). Am Wohnwagen mit dem Hausschwein vorbei, das Wrack steht im Schatten auf einer Betonplatte.',
   'Teil 2: Norden der Stadt, nahe Kolt & Associates. Blaues Haus mit grün-weißer Sonnenblumen-Deko, das Wrack steht im offenen Schuppen hinter dem Pick-up in der Einfahrt.',
   'Teil 3: Südrand der Stadt. Neben dem Motorradladen den Feldweg in die kleine Wohnwagensiedlung, hinter dem kleinen Haus mit dem Wohnmobil davor am Holzzaun.',
   'Nach allen drei Scans auf Wymans Nachricht warten und die Restaurierung bezahlen (1.500 $ per BuckMe-Anfrage).',
-  'Das Auto bei Wyman abholen (Schrottplatz mit dem W auf der Karte) und in einer freien Garage anmelden.'],
-  t:'Laut zwei Quellen gehört die Wyman-Reihe zur Ultimate Edition. Danach folgen Riata, Mamba GT und Kit Car. Die Teile stehen in der Liste „Oldtimer-Teile“ mit Haken.'},
+  'Das Auto bei Wyman abholen (Schrottplatz mit dem W auf der Karte). Zum Behalten im Pay ’n’ Spray registrieren (100 $). Ohne freien Garagenplatz geht das nicht. Wird es nicht gespeichert, kehrt es zum Schrottplatz zurück.'],
+  t:'✅ Selbst getestet (31.12.) mit eigener Bilderserie. Laut zwei Quellen gehört die Wyman-Reihe zur Ultimate Edition. Danach folgen Riata, Mamba GT und Kit Car. Die Teile stehen in der Liste „Oldtimer-Teile“ mit Haken.'},
 "Wyman's '70 Riata":{s:[
   'Nach dem Transgressor meldet sich Wyman nach etwas Spielzeit wieder: drei Wracks eines ’70 Riata in den Leonida Keys.',
   'Teil 1: Key Lento, hinter der Polizeiwache am Sunbelt Highway. Hochgebautes Haus über einer Einfahrt, neben einem Jetski auf dem Anhänger.',

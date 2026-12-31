@@ -34,7 +34,7 @@ window.MISSION_STEPS = {
 'Discharge Time':{s:['Jason im 1. Stock finden und dich verteidigen.','Zur Waffe kriechen, Schrotflinte im Rollstuhl-Bereich nehmen.','Den Krankenwagen verteidigen.'],t:'💾 Am Ende speichern, danach beginnt Kapitel 2.'},
 "What's in the Bag?":{s:['Den Zettel lesen.']},
 'Take Care of Jason':{s:['Jeden Tag im Motel nach Jason sehen (erledigt sich über andere Missionen).']},
-'Overnight Charges':{s:['Linda an der Rezeption besuchen.'],c:'Hat Jason die Halskette gekauft, gibt Lucia sie als Pfand.'},
+'Overnight Charges':{s:['Linda an der Rezeption besuchen.'],c:'Hat Jason die Halskette gekauft, gibt Lucia sie als Pfand.',t:'✅ Selbst getestet (31.12.): Das bezahlte Geld kann man sich später zurückholen. In Kapitel 3, wenn das Motel verlassen ist, die Tür der Rezeption knacken, durch die Tür neben dem Tresen nach hinten und den verschlossenen Schrank öffnen. In der Kassette liegen 900 $ und noch einmal 1.670 $, dazu Schmuck.'},
 'Just Moved In':{s:['Im Alpha-Laden gegenüber acht Sachen kaufen.']},
 "Girls' Trip":{s:['Nach Schmerzmitteln fragen und bei Vicki in Zimmer 10 Pillen kaufen (50 $).','Pillen zu Jason bringen, mit Vickis Auto zum Delights fahren und warten.','Frankie, dann Vicki zu Dunks Wohnwagen folgen.','Zur Bootswerft und Waschanlage, die Kolts stellen und das Rolltor öffnen.','Zu Dunk und zurück zu seinem Wohnwagen fahren.'],c:'An der Waschanlage beide Male „Entschärfen“ wählen.',t:'Hängt das Ziel: Dunk anrufen oder neu laden.'},
 'Moses':{s:['Moses folgen und Fahrzeuge mit WAiNK scannen.','Den Slim Jim nehmen und an einem Auto benutzen.','Das Fahrzeug anmelden.'],t:'Autos ohne Peilsender kann man sofort anmelden.'},

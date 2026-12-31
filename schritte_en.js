@@ -252,7 +252,8 @@ window.MISSION_STEPS_EN = Object.assign(window.MISSION_STEPS_EN || {}, {
 "s": [
 "Visit Linda at the front desk."
 ],
-"c": "If Jason bought the necklace, Lucia hands it over as a deposit."
+"c": "If Jason bought the necklace, Lucia hands it over as a deposit.",
+"t": "✅ Tested ourselves (12/31): you can get the money you paid back later. In chapter 3, when the motel is abandoned, pick the lock of the reception door, go to the back through the door next to the counter and open the locked cabinet. The cash box holds $900 and another $1,670, plus jewelry."
 },
 "Just Moved In": {
 "s": [
